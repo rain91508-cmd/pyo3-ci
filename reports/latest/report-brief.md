@@ -3,12 +3,12 @@
 |  |  |
 |---|---|
 | **Result** | **PASS** |
-| Run | [rain91508-cmd/pyo3-ci#46152103396](https://github.com/rain91508-cmd/pyo3-ci/actions/runs/46152103396) |
+| Run | [rain91508-cmd/pyo3-ci#46182357993](https://github.com/rain91508-cmd/pyo3-ci/actions/runs/46182357993) |
 | Commit | `868ac0989f` (pycpu) |
 | Triggered by | rain91508-cmd |
-| Base seed | 1795874299, 1795874300, 1795874301, 1795874302, 1795874304, 1795874305, 1795874306, 1795874415, 1795874450, 1795874453, 1795874454, 1795874456, 1795874463, 1795874464, 1795874465, 1795874468, 1795874470, 1795874473, 1795874474, 1795874503, 1795874504, 1795874519, 1795874595, 1795874681, 1795874707, 1795874831, 1795875060, 1795875067, 1795875069, 1795875113, 1795875162, 1795875164, 1795875219, 1795875300, 1795875303, 1795875304, 1795875333, 1795875391, 1795875410, 1795875477, 1795875479, 1795875482, 1795875603, 1795875708, 1795875799, 1795875801 |
+| Base seed | 1795894899, 1795894900, 1795894901, 1795894903, 1795894904, 1795894908, 1795894910, 1795894911, 1795894912, 1795894913, 1795895059, 1795895063, 1795895065, 1795895067, 1795895070, 1795895071, 1795895074, 1795895075, 1795895085, 1795895095, 1795895104, 1795895116, 1795895118, 1795895128, 1795895137, 1795895143, 1795895225, 1795895290, 1795895369, 1795895467, 1795895783, 1795895877, 1795895880, 1795895944, 1795896019, 1795896022, 1795896037, 1795896080, 1795896082, 1795896089, 1795896103, 1795896133, 1795896157, 1795896237, 1795896342, 1795896346, 1795896349, 1795896359, 1795896408, 1795896532 |
 | Testbench | default |
-| Generated | 2026-11-28 14:27 UTC |
+| Generated | 2026-11-28 20:12 UTC |
 
 ## Suites
 
@@ -34,26 +34,26 @@
 | arch-test-e | 7/20 | default | 8 | 0 | 0+0 | 0 | 0 | 0 | 8 | PASS |
 | arch-test-e | 8/20 | default | 8 | 0 | 0+0 | 0 | 0 | 0 | 8 | PASS |
 | arch-test-e | 9/20 | default | 8 | 0 | 0+0 | 0 | 0 | 0 | 8 | PASS |
-| arch-test-p | 1/20 | default | 14 | 0 | 0+0 | 0 | 0 | 0 | 14 | PASS |
-| arch-test-p | 10/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 11/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 12/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 13/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 14/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 15/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 16/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 17/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 18/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 19/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 2/20 | default | 14 | 0 | 0+0 | 0 | 0 | 0 | 14 | PASS |
-| arch-test-p | 20/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 3/20 | default | 14 | 0 | 0+0 | 0 | 0 | 0 | 14 | PASS |
-| arch-test-p | 4/20 | default | 14 | 0 | 0+0 | 0 | 0 | 0 | 14 | PASS |
-| arch-test-p | 5/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 6/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 7/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 8/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
-| arch-test-p | 9/20 | default | 13 | 0 | 0+0 | 0 | 0 | 0 | 13 | PASS |
+| arch-test-p | 1/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 10/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 11/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 12/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 13/20 | default | 19 | 0 | 0+0 | 0 | 0 | 0 | 19 | PASS |
+| arch-test-p | 14/20 | default | 19 | 0 | 0+0 | 0 | 0 | 0 | 19 | PASS |
+| arch-test-p | 15/20 | default | 19 | 0 | 0+0 | 0 | 0 | 0 | 19 | PASS |
+| arch-test-p | 16/20 | default | 19 | 0 | 0+0 | 0 | 0 | 0 | 19 | PASS |
+| arch-test-p | 17/20 | default | 19 | 0 | 0+0 | 0 | 0 | 0 | 19 | PASS |
+| arch-test-p | 18/20 | default | 19 | 0 | 0+0 | 0 | 0 | 0 | 19 | PASS |
+| arch-test-p | 19/20 | default | 19 | 0 | 0+0 | 0 | 0 | 0 | 19 | PASS |
+| arch-test-p | 2/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 20/20 | default | 19 | 0 | 0+0 | 0 | 0 | 0 | 19 | PASS |
+| arch-test-p | 3/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 4/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 5/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 6/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 7/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 8/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
+| arch-test-p | 9/20 | default | 20 | 0 | 0+0 | 0 | 0 | 0 | 20 | PASS |
 | block-BACV2 | none | default | 134 | 0 | 0+0 | 0 | 0 | 0 | 134 | PASS |
 | block-BPredUnitV2 | none | default | 698 | 0 | 0+0 | 0 | 0 | 0 | 698 | PASS |
 | block-CSRFile | none | default | 56 | 0 | 0+0 | 0 | 0 | 0 | 56 | PASS |
@@ -110,10 +110,10 @@
 | v- | 7/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | v- | 8/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | v- | 9/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
-| **all** |  |  | 4304 | 0 | 0+0 | 0 | 0 | 0 | 4304 | PASS |
+| **all** |  |  | 4432 | 0 | 0+0 | 0 | 0 | 0 | 4432 | PASS |
 
 ## Failures
 
 None.
 
-_Full 4304-test table: see the `pyo3-ci-report.md` asset._
+_Full 4432-test table: see the `pyo3-ci-report.md` asset._
