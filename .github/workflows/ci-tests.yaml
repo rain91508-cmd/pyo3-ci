@@ -343,10 +343,10 @@ jobs:
     # the -v- suite, except the shard count is dynamic: a plan job derives
     # it from the built ELF count to spread the tests across up to
     # PYO3_ARCH_TEST_HOSTS hosts -- GitHub's concurrent-runner limit
-    # (417 ELFs -> 20 hosts today). In-host, the runner still fans out
+    # (545 ELFs -> 20 hosts today). In-host, the runner still fans out
     # nproc-wide on its own.
     #
-    # Two DUT configs are built and run: rv64i (264 ELFs, suite
+    # Two DUT configs are built and run: rv64i (392 ELFs, suite
     # arch-test-p, the model's default 32 integer registers) and rv64e
     # (153 ELFs, suite arch-test-e, PYO3_ARCH_INT_REGS=16). Both suites
     # are report-only: the arch-test- prefix keeps every row out of the
@@ -394,12 +394,24 @@ jobs:
             # config, EXTENSIONS does not apply to it), staged under
             # work/pyo3-o3cl-rv64e/elfs/rv64e. The script's UDB-E view
             # adapter patch step is what makes that config buildable.
+            #
+            # EXTENSIONS is the rv64i pass's suite filter, spelled with
+            # the ACT4 framework's suite-directory names (A and C are not
+            # filter names: A surfaces as Zaamo/Zalrsc, C as Zca/Zcd --
+            # the old 'I,M,A,F,D,C' silently built only I/M/F/D). The
+            # list must stay EXPLICIT: an empty EXTENSIONS means "all
+            # suites in the config" and would pull in the held suites
+            # (Zfh, Zfhmin, Zfa, Zalrsc, Zicntr, Zcd, Zicclsm -- timeouts
+            # and a forward-progress deadlock still under investigation)
+            # with their ~90 non-passing rows. The 15 suites beyond
+            # I/M/F/D are the DUT-config-declared suites that scoped
+            # all-green on the bare-metal TB (2026-11-28).
             - name: Build the ACT4 self-checking ELFs
               working-directory: src/cpu/pyo3
               env:
                   BUILD_RV64E: '1'
                   GITHUB_API_TOKEN: ${{ secrets.KEY_PULL_REPO }}
-                  EXTENSIONS: 'I,M,A,F,D,C'
+                  EXTENSIONS: 'I,M,F,D,Zaamo,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zicboz,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
               run: ./build_riscv_arch_tests.sh
 
             # Stage exactly the rv64i/ and rv64e/ trees the runner
@@ -428,7 +440,7 @@ jobs:
                   (cd "$RUNNER_TEMP/arch-elfs" && find rv64i -name '*.elf' | sort > elf-manifest.txt)
                   (cd "$RUNNER_TEMP/arch-elfs" && find rv64e -name '*.elf' | sort > elf-manifest-rv64e.txt)
                   count=$(find "$RUNNER_TEMP/arch-elfs" -name '*.elf' | wc -l)
-                  echo "collected $count ELFs (expect 417: 264 rv64i + 153 rv64e)"
+                  echo "collected $count ELFs (expect 545: 392 rv64i + 153 rv64e)"
                   echo "elf-count=$count" >> "$GITHUB_OUTPUT"
 
             - uses: actions/upload-artifact@v4
@@ -480,10 +492,10 @@ jobs:
         name: pyo3 / arch-test regression (ACT4, report-only) shard ${{ matrix.shard }}/${{ needs.pyo3-arch-tests-plan.outputs.shard-count }}
         if: ${{ inputs.enable_cosim != 'true' }}
         runs-on: ubuntu-24.04
-        # Per host: ceil(264/20)=14 rv64i + ceil(153/20)=8 rv64e = 22
+        # Per host: ceil(392/20)=20 rv64i + ceil(153/20)=8 rv64e = 28
         # tests, nproc-wide in-host (4 vCPU runner): the pathological
-        # bound is ceil(22/4) = 6 waves x the 900s per-test timeout =
-        # 90 min if every test wedged to its timeout; 120 leaves
+        # bound is ceil(28/4) = 7 waves x the 900s per-test timeout =
+        # 105 min if every test wedged to its timeout; 120 leaves
         # setup/download headroom for the two steps. Passing tests
         # finish far below the timeout.
         timeout-minutes: 120
