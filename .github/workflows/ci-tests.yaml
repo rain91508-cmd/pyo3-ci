@@ -343,10 +343,10 @@ jobs:
     # the -v- suite, except the shard count is dynamic: a plan job derives
     # it from the built ELF count to spread the tests across up to
     # PYO3_ARCH_TEST_HOSTS hosts -- GitHub's concurrent-runner limit
-    # (573 ELFs -> 20 hosts today). In-host, the runner still fans out
+    # (752 ELFs -> 20 hosts today). In-host, the runner still fans out
     # nproc-wide on its own.
     #
-    # Two DUT configs are built and run: rv64i (420 ELFs, suite
+    # Two DUT configs are built and run: rv64i (599 ELFs, suite
     # arch-test-p, the model's default 32 integer registers) and rv64e
     # (153 ELFs, suite arch-test-e, PYO3_ARCH_INT_REGS=16). Both suites
     # are report-only: the arch-test- prefix keeps every row out of the
@@ -400,22 +400,26 @@ jobs:
             # filter names: A surfaces as Zaamo/Zalrsc, C as Zca/Zcd --
             # the old 'I,M,A,F,D,C' silently built only I/M/F/D). The
             # list must stay EXPLICIT: an empty EXTENSIONS means "all
-            # suites in the config" and would pull in the held suites
-            # (Zfh, Zfhmin, Zfa, Zicntr -- timeouts still under
-            # investigation) with their ~90 non-passing rows. The 18
-            # suites beyond I/M/F/D are the
+            # suites in the config" and would pull in the one held
+            # suite (Zicntr -- its counters are unimplemented, CL-5).
+            # The 21 suites beyond I/M/F/D are the
             # DUT-config-declared suites that run all-green on the
             # bare-metal TB: 15 scoped green on 2026-11-28, plus Zalrsc
             # after the SC-completion and reservation-granularity
             # fixes (gem5 77bc1ca2bf), plus Zcd and Zicclsm after the
             # CL-4 fsdsp-decode and violation-scan fixes (gem5
-            # 21ef2378ce).
+            # 21ef2378ce), plus Zfa, Zfh and Zfhmin after the CL-1
+            # measurement (gem5 c4ca105181): the gem5 runner gives
+            # those three suites a 1.5M-cycle / 1200 s per-test budget
+            # and filters 32 measured result-FAIL tests out of
+            # discovery until their FP bugs are fixed, so 147 of
+            # their 179 ELFs produce rows.
             - name: Build the ACT4 self-checking ELFs
               working-directory: src/cpu/pyo3
               env:
                   BUILD_RV64E: '1'
                   GITHUB_API_TOKEN: ${{ secrets.KEY_PULL_REPO }}
-                  EXTENSIONS: 'I,M,F,D,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zicboz,Zicclsm,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
+                  EXTENSIONS: 'I,M,F,D,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
               run: ./build_riscv_arch_tests.sh
 
             # Stage exactly the rv64i/ and rv64e/ trees the runner
@@ -444,7 +448,7 @@ jobs:
                   (cd "$RUNNER_TEMP/arch-elfs" && find rv64i -name '*.elf' | sort > elf-manifest.txt)
                   (cd "$RUNNER_TEMP/arch-elfs" && find rv64e -name '*.elf' | sort > elf-manifest-rv64e.txt)
                   count=$(find "$RUNNER_TEMP/arch-elfs" -name '*.elf' | wc -l)
-                  echo "collected $count ELFs (expect 573: 420 rv64i + 153 rv64e)"
+                  echo "collected $count ELFs (expect 752: 599 rv64i + 153 rv64e)"
                   echo "elf-count=$count" >> "$GITHUB_OUTPUT"
 
             - uses: actions/upload-artifact@v4
@@ -496,12 +500,14 @@ jobs:
         name: pyo3 / arch-test regression (ACT4, report-only) shard ${{ matrix.shard }}/${{ needs.pyo3-arch-tests-plan.outputs.shard-count }}
         if: ${{ inputs.enable_cosim != 'true' }}
         runs-on: ubuntu-24.04
-        # Per host: ceil(420/20)=21 rv64i + ceil(153/20)=8 rv64e = 29
-        # tests, nproc-wide in-host (4 vCPU runner): the pathological
-        # bound is ceil(29/4) = 8 waves x the 900s per-test timeout =
-        # 120 min if every test wedged to its timeout -- exactly the
-        # job timeout, with no setup/download headroom in that bound.
-        # Passing tests finish far below the timeout.
+        # Per host: ceil(599/20)=30 rv64i + ceil(153/20)=8 rv64e = 38
+        # tests, nproc-wide in-host (4 vCPU runner). The pathological
+        # all-wedged bound (every test running to its timeout) exceeds
+        # the job timeout and is not the sizing basis; the measured
+        # basis is: the CL-1 20M-cycle measurement puts every wired
+        # Zfh/Zfhmin/Zfa test at <=146,914 cycles (~660 s worst case on
+        # a CI runner, calibrated on run 46216290799), projecting the
+        # longest shard at ~33 min against this 120 min job timeout.
         timeout-minutes: 120
         needs: [pyo3-arch-tests-build, pyo3-arch-tests-plan]
         strategy:
@@ -520,7 +526,10 @@ jobs:
                   path: src/cpu/pyo3/riscv-arch-test/work/pyo3-o3cl-rv64/elfs
 
             # One ACT4 ELF per worker process (same isolation as the -p-
-            # suite). 300K-cycle cap and a 900s wall timeout per test: the
+            # suite). 300K-cycle cap and a 900s wall timeout per test --
+            # except the Zfh/Zfhmin/Zfa suites, which the runner itself
+            # raises to a 1.5M-cycle cap and a 1200s timeout (CL-1,
+            # gem5 c4ca105181). The 300K/900s base exists because: the
             # ACT4 prologue is ~10x an rv64ui-p test and the known divergence
             # wedges I-add-00-class tests into their RAM-console failure
             # path, so a stuck row costs ~15 min instead of poisoning the
