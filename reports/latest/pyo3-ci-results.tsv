@@ -1,549 +1,553 @@
 test	status	suite	shard	exit	cycles	wall_s	perm	detail	tb
-E-E-add-00	PASS	arch-test-e	1/20		10	95	394229420		default
-E-E-addi-00	PASS	arch-test-e	2/20		10	89	332572726		default
-E-E-addiw-00	PASS	arch-test-e	3/20		10	106	720150791		default
-E-E-addw-00	PASS	arch-test-e	4/20		10	93	165203690		default
-E-E-and-00	PASS	arch-test-e	5/20		10	93	63746192		default
-E-E-andi-00	PASS	arch-test-e	6/20		10	87	954274425		default
-E-E-auipc-00	PASS	arch-test-e	7/20		10	41	985717779		default
-E-E-beq-00	PASS	arch-test-e	8/20		10	139	866310896		default
-E-E-bge-00	PASS	arch-test-e	9/20		10	110	898713305		default
-E-E-bgeu-00	PASS	arch-test-e	10/20		10	110	279910472		default
-E-E-blt-00	PASS	arch-test-e	11/20		10	110	197471731		default
-E-E-bltu-00	PASS	arch-test-e	12/20		10	107	125887671		default
-E-E-bne-00	PASS	arch-test-e	13/20		10	118	22365000		default
-E-E-fence-00	PASS	arch-test-e	14/20		298	41	31498087		default
-E-E-jal-00	PASS	arch-test-e	15/20		10	57	560759632		default
-E-E-jalr-00	PASS	arch-test-e	16/20		10	80	259113891		default
-E-E-lb-00	PASS	arch-test-e	17/20		10	37	666746480		default
-E-E-lbu-00	PASS	arch-test-e	18/20		10	62	90805458		default
-E-E-ld-00	PASS	arch-test-e	19/20		10	42	295338063		default
-E-E-lh-00	PASS	arch-test-e	20/20		10	44	769119330		default
-E-E-lhu-00	PASS	arch-test-e	1/20		10	45	110695746		default
-E-E-lui-00	PASS	arch-test-e	2/20		10	40	336475934		default
-E-E-lw-00	PASS	arch-test-e	3/20		10	53	835819286		default
-E-E-lwu-00	PASS	arch-test-e	4/20		10	43	613197668		default
-E-E-nop-00	PASS	arch-test-e	5/20		10	36	555373121		default
-E-E-or-00	PASS	arch-test-e	6/20		10	90	752360554		default
-E-E-ori-00	PASS	arch-test-e	7/20		10	89	429490475		default
-E-E-sb-00	PASS	arch-test-e	8/20		10	69	531375387		default
-E-E-sd-00	PASS	arch-test-e	9/20		10	47	442895043		default
-E-E-sh-00	PASS	arch-test-e	10/20		10	47	273629974		default
-E-E-sll-00	PASS	arch-test-e	11/20		10	96	817610792		default
-E-E-slli-00	PASS	arch-test-e	12/20		10	72	879077520		default
-E-E-slliw-00	PASS	arch-test-e	13/20		10	59	122696264		default
-E-E-sllw-00	PASS	arch-test-e	14/20		10	96	4192151		default
-E-E-slt-00	PASS	arch-test-e	15/20		10	105	567171900		default
-E-E-slti-00	PASS	arch-test-e	16/20		10	124	620823019		default
-E-E-sltiu-00	PASS	arch-test-e	17/20		10	73	813038341		default
-E-E-sltu-00	PASS	arch-test-e	18/20		10	127	414648738		default
-E-E-sra-00	PASS	arch-test-e	19/20		10	92	979771277		default
-E-E-srai-00	PASS	arch-test-e	20/20		10	73	534395376		default
-E-E-sraiw-00	PASS	arch-test-e	1/20		10	60	15111951		default
-E-E-sraw-00	PASS	arch-test-e	2/20		10	95	616387816		default
-E-E-srl-00	PASS	arch-test-e	3/20		10	111	988852929		default
-E-E-srli-00	PASS	arch-test-e	4/20		10	71	249485070		default
-E-E-srliw-00	PASS	arch-test-e	5/20		10	59	972930523		default
-E-E-srlw-00	PASS	arch-test-e	6/20		10	93	294603303		default
-E-E-sub-00	PASS	arch-test-e	7/20		10	95	808068427		default
-E-E-subw-00	PASS	arch-test-e	8/20		10	137	551927288		default
-E-E-sw-00	PASS	arch-test-e	9/20		10	47	923263521		default
-E-E-xor-00	PASS	arch-test-e	10/20		10	94	380258158		default
-E-E-xori-00	PASS	arch-test-e	11/20		10	91	757952396		default
-M-M-div-00	PASS	arch-test-e	12/20		10	93	630092863		default
-M-M-divu-00	PASS	arch-test-e	13/20		10	95	13249866		default
-M-M-divuw-00	PASS	arch-test-e	14/20		10	96	719051525		default
-M-M-divw-00	PASS	arch-test-e	15/20		10	106	547427743		default
-M-M-mul-00	PASS	arch-test-e	16/20		10	133	158054436		default
-M-M-mulh-00	PASS	arch-test-e	17/20		10	78	289026318		default
-M-M-mulhsu-00	PASS	arch-test-e	18/20		10	132	508216642		default
-M-M-mulhu-00	PASS	arch-test-e	19/20		10	94	523421720		default
-M-M-mulw-00	PASS	arch-test-e	20/20		10	96	360723736		default
-M-M-rem-00	PASS	arch-test-e	1/20		10	95	83779305		default
-M-M-remu-00	PASS	arch-test-e	2/20		10	95	438227223		default
-M-M-remuw-00	PASS	arch-test-e	3/20		10	115	431955780		default
-M-M-remw-00	PASS	arch-test-e	4/20		10	93	551276119		default
-Zba-Zba-add.uw-00	PASS	arch-test-e	5/20		10	98	697441138		default
-Zba-Zba-sh1add-00	PASS	arch-test-e	6/20		10	97	925674486		default
-Zba-Zba-sh1add.uw-00	PASS	arch-test-e	7/20		10	103	663014491		default
-Zba-Zba-sh2add-00	PASS	arch-test-e	8/20		10	144	552634850		default
-Zba-Zba-sh2add.uw-00	PASS	arch-test-e	9/20		10	105	272998019		default
-Zba-Zba-sh3add-00	PASS	arch-test-e	10/20		10	100	665531171		default
-Zba-Zba-sh3add.uw-00	PASS	arch-test-e	11/20		10	106	701726283		default
-Zba-Zba-slli.uw-00	PASS	arch-test-e	12/20		10	80	276987195		default
-Zbb-Zbb-andn-00	PASS	arch-test-e	13/20		10	96	358795884		default
-Zbb-Zbb-clz-00	PASS	arch-test-e	14/20		10	53	988292071		default
-Zbb-Zbb-clzw-00	PASS	arch-test-e	15/20		10	60	475999602		default
-Zbb-Zbb-cpop-00	PASS	arch-test-e	16/20		10	76	553381392		default
-Zbb-Zbb-cpopw-00	PASS	arch-test-e	17/20		10	44	453964200		default
-Zbb-Zbb-ctz-00	PASS	arch-test-e	18/20		10	72	62683731		default
-Zbb-Zbb-ctzw-00	PASS	arch-test-e	19/20		10	49	312273939		default
-Zbb-Zbb-max-00	PASS	arch-test-e	20/20		10	97	594387686		default
-Zbb-Zbb-maxu-00	PASS	arch-test-e	1/20		10	96	280407374		default
-Zbb-Zbb-min-00	PASS	arch-test-e	2/20		10	97	234027968		default
-Zbb-Zbb-minu-00	PASS	arch-test-e	3/20		10	112	3873156		default
-Zbb-Zbb-orc.b-00	PASS	arch-test-e	4/20		10	49	361366835		default
-Zbb-Zbb-orn-00	PASS	arch-test-e	5/20		10	94	877781990		default
-Zbb-Zbb-rev8-00	PASS	arch-test-e	6/20		14	45	989670352		default
-Zbb-Zbb-rol-00	PASS	arch-test-e	7/20		10	97	137366328		default
-Zbb-Zbb-rolw-00	PASS	arch-test-e	8/20		10	143	789848071		default
-Zbb-Zbb-ror-00	PASS	arch-test-e	9/20		10	97	253707589		default
-Zbb-Zbb-rori-00	PASS	arch-test-e	10/20		10	75	517395584		default
-Zbb-Zbb-roriw-00	PASS	arch-test-e	11/20		10	65	636252585		default
-Zbb-Zbb-rorw-00	PASS	arch-test-e	12/20		10	91	659288818		default
-Zbb-Zbb-sext.b-00	PASS	arch-test-e	13/20		10	49	265655702		default
-Zbb-Zbb-sext.h-00	PASS	arch-test-e	14/20		10	49	162517423		default
-Zbb-Zbb-xnor-00	PASS	arch-test-e	15/20		10	87	139620940		default
-Zbb-Zbb-zext.h-00	PASS	arch-test-e	16/20		10	68	318642522		default
-Zbs-Zbs-bclr-00	PASS	arch-test-e	17/20		10	66	341576008		default
-Zbs-Zbs-bclri-00	PASS	arch-test-e	18/20		10	91	321701394		default
-Zbs-Zbs-bext-00	PASS	arch-test-e	19/20		10	82	318263667		default
-Zbs-Zbs-bexti-00	PASS	arch-test-e	20/20		10	77	795711064		default
-Zbs-Zbs-binv-00	PASS	arch-test-e	1/20		10	92	904733790		default
-Zbs-Zbs-binvi-00	PASS	arch-test-e	2/20		10	66	22778507		default
-Zbs-Zbs-bset-00	PASS	arch-test-e	3/20		10	91	460478715		default
-Zbs-Zbs-bseti-00	PASS	arch-test-e	4/20		10	68	544764701		default
-Zca-Zca-c.add-00	PASS	arch-test-e	5/20		10	85	903938673		default
-Zca-Zca-c.addi-00	PASS	arch-test-e	6/20		10	60	297694087		default
-Zca-Zca-c.addi16sp-00	PASS	arch-test-e	7/20		10	55	419234804		default
-Zca-Zca-c.addi4spn-00	PASS	arch-test-e	8/20		10	101	771725360		default
-Zca-Zca-c.addiw-00	PASS	arch-test-e	9/20		10	75	790872789		default
-Zca-Zca-c.addw-00	PASS	arch-test-e	10/20		10	67	169351085		default
-Zca-Zca-c.and-00	PASS	arch-test-e	11/20		10	89	317198650		default
-Zca-Zca-c.andi-00	PASS	arch-test-e	12/20		10	70	486185435		default
-Zca-Zca-c.beqz-00	PASS	arch-test-e	13/20		10	47	367702919		default
-Zca-Zca-c.bnez-00	PASS	arch-test-e	14/20		10	47	733327795		default
-Zca-Zca-c.j-00	PASS	arch-test-e	15/20		10	49	186231743		default
-Zca-Zca-c.jalr-00	PASS	arch-test-e	16/20		10	64	217850505		default
-Zca-Zca-c.jr-00	PASS	arch-test-e	17/20		10	35	383719572		default
-Zca-Zca-c.ld-00	PASS	arch-test-e	18/20		10	62	785369376		default
-Zca-Zca-c.ldsp-00	PASS	arch-test-e	19/20		10	51	617185255		default
-Zca-Zca-c.li-00	PASS	arch-test-e	20/20		10	48	527303755		default
-Zca-Zca-c.lui-00	PASS	arch-test-e	1/20		10	49	744638963		default
-Zca-Zca-c.lw-00	PASS	arch-test-e	2/20		10	46	589897509		default
-Zca-Zca-c.lwsp-00	PASS	arch-test-e	3/20		10	58	868202246		default
-Zca-Zca-c.mv-00	PASS	arch-test-e	4/20		10	43	240485601		default
-Zca-Zca-c.nop-00	PASS	arch-test-e	5/20		10	39	27490128		default
-Zca-Zca-c.or-00	PASS	arch-test-e	6/20		10	73	866649503		default
-Zca-Zca-c.sd-00	PASS	arch-test-e	7/20		10	48	715197525		default
-Zca-Zca-c.sdsp-00	PASS	arch-test-e	8/20		10	84	792113349		default
-Zca-Zca-c.slli-00	PASS	arch-test-e	9/20		10	62	892870019		default
-Zca-Zca-c.srai-00	PASS	arch-test-e	10/20		10	77	704870127		default
-Zca-Zca-c.srli-00	PASS	arch-test-e	11/20		10	84	862814534		default
-Zca-Zca-c.sub-00	PASS	arch-test-e	12/20		10	76	334853775		default
-Zca-Zca-c.subw-00	PASS	arch-test-e	13/20		10	64	635265922		default
-Zca-Zca-c.sw-00	PASS	arch-test-e	14/20		10	34	969483439		default
-Zca-Zca-c.swsp-00	PASS	arch-test-e	15/20		10	40	554443998		default
-Zca-Zca-c.xor-00	PASS	arch-test-e	16/20		10	81	279020796		default
-Zcb-Zcb-c.lbu-00	PASS	arch-test-e	17/20		10	25	202130302		default
-Zcb-Zcb-c.lh-00	PASS	arch-test-e	18/20		10	38	188527448		default
-Zcb-Zcb-c.lhu-00	PASS	arch-test-e	19/20		10	29	926634203		default
-Zcb-Zcb-c.not-00	PASS	arch-test-e	20/20		10	29	331620162		default
-Zcb-Zcb-c.sb-00	PASS	arch-test-e	1/20		14	46	781684530		default
-Zcb-Zcb-c.sh-00	PASS	arch-test-e	2/20		10	46	345697136		default
-Zcb-Zcb-c.zext.b-00	PASS	arch-test-e	3/20		10	53	424513341		default
-Zcb-ZcbZba-c.zext.w-00	PASS	arch-test-e	4/20		10	33	166086267		default
-Zcb-ZcbZbb-c.sext.b-00	PASS	arch-test-e	5/20		10	45	426483719		default
-Zcb-ZcbZbb-c.sext.h-00	PASS	arch-test-e	6/20		10	49	980471655		default
-Zcb-ZcbZbb-c.zext.h-00	PASS	arch-test-e	7/20		10	48	310986021		default
-Zcb-ZcbZmmul-c.mul-00	PASS	arch-test-e	8/20		10	109	78806482		default
-Zmmul-Zmmul-mul-00	PASS	arch-test-e	9/20		10	76	517781183		default
-Zmmul-Zmmul-mulh-00	PASS	arch-test-e	10/20		10	83	852254113		default
-Zmmul-Zmmul-mulhsu-00	PASS	arch-test-e	11/20		10	82	255829012		default
-Zmmul-Zmmul-mulhu-00	PASS	arch-test-e	12/20		10	73	619037212		default
-Zmmul-Zmmul-mulw-00	PASS	arch-test-e	13/20		10	75	189468653		default
-D-D-fadd.d-00	PASS	arch-test-p	1/20		0	385	774246061		default
-D-D-fadd.d-01	PASS	arch-test-p	2/20		0	387	270016503		default
-D-D-fadd.d-02	PASS	arch-test-p	3/20		0	448	30229937		default
-D-D-fadd.d-03	PASS	arch-test-p	4/20		0	395	911130614		default
-D-D-fadd.d-04	PASS	arch-test-p	5/20		0	366	979687338		default
-D-D-fadd.s-00	PASS	arch-test-p	6/20		0	50	86454785		default
-D-D-fclass.d-00	PASS	arch-test-p	7/20		0	76	48263666		default
-D-D-fclass.s-00	PASS	arch-test-p	8/20		0	71	303068134		default
-D-D-fcvt.d.l-00	PASS	arch-test-p	9/20		0	77	486883171		default
-D-D-fcvt.d.lu-00	PASS	arch-test-p	10/20		0	77	556565919		default
-D-D-fcvt.d.s-00	PASS	arch-test-p	11/20		0	91	530951745		default
-D-D-fcvt.d.w-00	PASS	arch-test-p	12/20		0	84	70101242		default
-D-D-fcvt.d.wu-00	PASS	arch-test-p	13/20		0	72	479610054		default
-D-D-fcvt.l.d-00	PASS	arch-test-p	14/20		0	129	714996563		default
-D-D-fcvt.l.s-00	PASS	arch-test-p	15/20		0	53	298139514		default
-D-D-fcvt.lu.d-00	PASS	arch-test-p	16/20		0	162	839903100		default
-D-D-fcvt.lu.s-00	PASS	arch-test-p	17/20		0	42	169707786		default
-D-D-fcvt.s.d-00	PASS	arch-test-p	18/20		0	188	415203151		default
-D-D-fcvt.s.l-00	PASS	arch-test-p	19/20		0	44	499421990		default
-D-D-fcvt.s.lu-00	PASS	arch-test-p	20/20		0	46	813811895		default
-D-D-fcvt.s.w-00	PASS	arch-test-p	1/20		0	44	520633667		default
-D-D-fcvt.s.wu-00	PASS	arch-test-p	2/20		0	44	786160581		default
-D-D-fcvt.w.d-00	PASS	arch-test-p	3/20		0	131	864478950		default
-D-D-fcvt.w.s-00	PASS	arch-test-p	4/20		0	49	505382351		default
-D-D-fcvt.wu.d-00	PASS	arch-test-p	5/20		0	117	80227218		default
-D-D-fcvt.wu.s-00	PASS	arch-test-p	6/20		0	48	45001808		default
-D-D-fdiv.d-00	PASS	arch-test-p	7/20		0	386	847889575		default
-D-D-fdiv.d-01	PASS	arch-test-p	8/20		0	560	695582915		default
-D-D-fdiv.d-02	PASS	arch-test-p	9/20		0	389	454832567		default
-D-D-fdiv.d-03	PASS	arch-test-p	10/20		0	389	111527349		default
-D-D-fdiv.d-04	PASS	arch-test-p	11/20		0	364	900595240		default
-D-D-fdiv.s-00	PASS	arch-test-p	12/20		0	61	255162837		default
-D-D-feq.d-00	PASS	arch-test-p	13/20		0	323	786928921		default
-D-D-feq.s-00	PASS	arch-test-p	14/20		0	49	713864626		default
-D-D-fld-00	PASS	arch-test-p	15/20		0	75	750039929		default
-D-D-fle.d-00	PASS	arch-test-p	16/20		0	458	360345983		default
-D-D-fle.s-00	PASS	arch-test-p	17/20		0	42	36505878		default
-D-D-flt.d-00	PASS	arch-test-p	18/20		0	437	623351020		default
-D-D-flt.s-00	PASS	arch-test-p	19/20		0	49	623626402		default
-D-D-flw-00	PASS	arch-test-p	20/20		0	39	707017147		default
-D-D-fmadd.d-00	PASS	arch-test-p	1/20		0	407	406068277		default
-D-D-fmadd.d-01	PASS	arch-test-p	2/20		0	407	370552431		default
-D-D-fmadd.d-02	PASS	arch-test-p	3/20		0	466	661799250		default
-D-D-fmadd.d-03	PASS	arch-test-p	4/20		0	409	11413593		default
-D-D-fmadd.d-04	PASS	arch-test-p	5/20		0	410	610969156		default
-D-D-fmadd.d-05	PASS	arch-test-p	6/20		0	400	720969771		default
-D-D-fmadd.d-06	PASS	arch-test-p	7/20		0	408	701505324		default
-D-D-fmadd.d-07	PASS	arch-test-p	8/20		0	596	937635390		default
-D-D-fmadd.d-08	PASS	arch-test-p	9/20		0	405	135544736		default
-D-D-fmadd.d-09	PASS	arch-test-p	10/20		0	303	691121162		default
-D-D-fmadd.s-00	PASS	arch-test-p	11/20		0	58	130567838		default
-D-D-fmax.d-00	PASS	arch-test-p	12/20		0	359	318847127		default
-D-D-fmax.d-01	PASS	arch-test-p	13/20		0	42	691092102		default
-D-D-fmax.s-00	PASS	arch-test-p	14/20		0	52	840478042		default
-D-D-fmin.d-00	PASS	arch-test-p	15/20		0	397	643877506		default
-D-D-fmin.d-01	PASS	arch-test-p	16/20		0	58	123203289		default
-D-D-fmin.s-00	PASS	arch-test-p	17/20		0	47	633635988		default
-D-D-fmsub.d-00	PASS	arch-test-p	18/20		0	545	680447862		default
-D-D-fmsub.d-01	PASS	arch-test-p	19/20		0	401	123915786		default
-D-D-fmsub.d-02	PASS	arch-test-p	20/20		0	408	318759463		default
-D-D-fmsub.d-03	PASS	arch-test-p	1/20		0	408	686423457		default
-D-D-fmsub.d-04	PASS	arch-test-p	2/20		0	405	807427189		default
-D-D-fmsub.d-05	PASS	arch-test-p	3/20		0	465	245411121		default
-D-D-fmsub.d-06	PASS	arch-test-p	4/20		0	415	507544666		default
-D-D-fmsub.d-07	PASS	arch-test-p	5/20		0	408	773724412		default
-D-D-fmsub.d-08	PASS	arch-test-p	6/20		0	397	3862380		default
-D-D-fmsub.d-09	PASS	arch-test-p	7/20		0	310	906454498		default
-D-D-fmsub.s-00	PASS	arch-test-p	8/20		0	85	368252242		default
-D-D-fmul.d-00	PASS	arch-test-p	9/20		0	383	443788528		default
-D-D-fmul.d-01	PASS	arch-test-p	10/20		0	382	248131256		default
-D-D-fmul.d-02	PASS	arch-test-p	11/20		0	396	70929834		default
-D-D-fmul.d-03	PASS	arch-test-p	12/20		0	401	550336829		default
-D-D-fmul.d-04	PASS	arch-test-p	13/20		0	361	354528662		default
-D-D-fmul.s-00	PASS	arch-test-p	14/20		0	51	703081647		default
-D-D-fmv.d.x-00	PASS	arch-test-p	15/20		0	78	838724602		default
-D-D-fmv.w.x-00	PASS	arch-test-p	16/20		0	62	133617492		default
-D-D-fmv.x.d-00	PASS	arch-test-p	17/20		0	65	935150653		default
-D-D-fmv.x.w-00	PASS	arch-test-p	18/20		0	64	671654340		default
-D-D-fnmadd.d-00	PASS	arch-test-p	19/20		0	402	560091503		default
-D-D-fnmadd.d-01	PASS	arch-test-p	20/20		0	413	153900301		default
-D-D-fnmadd.d-02	PASS	arch-test-p	1/20		0	405	36211980		default
-D-D-fnmadd.d-03	PASS	arch-test-p	2/20		0	400	758955937		default
-D-D-fnmadd.d-04	PASS	arch-test-p	3/20		0	457	690134358		default
-D-D-fnmadd.d-05	PASS	arch-test-p	4/20		0	413	60459534		default
-D-D-fnmadd.d-06	PASS	arch-test-p	5/20		0	397	140449035		default
-D-D-fnmadd.d-07	PASS	arch-test-p	6/20		0	390	8710502		default
-D-D-fnmadd.d-08	PASS	arch-test-p	7/20		0	406	535536576		default
-D-D-fnmadd.d-09	PASS	arch-test-p	8/20		0	445	450503140		default
-D-D-fnmadd.s-00	PASS	arch-test-p	9/20		0	57	916754080		default
-D-D-fnmsub.d-00	PASS	arch-test-p	10/20		0	401	1478247		default
-D-D-fnmsub.d-01	PASS	arch-test-p	11/20		0	405	892335579		default
-D-D-fnmsub.d-02	PASS	arch-test-p	12/20		0	411	668208843		default
-D-D-fnmsub.d-03	PASS	arch-test-p	13/20		0	401	354067536		default
-D-D-fnmsub.d-04	PASS	arch-test-p	14/20		0	408	959490612		default
-D-D-fnmsub.d-05	PASS	arch-test-p	15/20		0	445	721864600		default
-D-D-fnmsub.d-06	PASS	arch-test-p	16/20		0	566	650415551		default
-D-D-fnmsub.d-07	PASS	arch-test-p	17/20		0	326	128790702		default
-D-D-fnmsub.d-08	PASS	arch-test-p	18/20		0	546	9924975		default
-D-D-fnmsub.d-09	PASS	arch-test-p	19/20		0	301	689843221		default
-D-D-fnmsub.s-00	PASS	arch-test-p	20/20		0	57	189445247		default
-D-D-fsd-00	PASS	arch-test-p	1/20		0	77	676867166		default
-D-D-fsgnj.d-00	PASS	arch-test-p	2/20		0	351	599707201		default
-D-D-fsgnj.s-00	PASS	arch-test-p	3/20		0	60	739752753		default
-D-D-fsgnjn.d-00	PASS	arch-test-p	4/20		0	358	551015518		default
-D-D-fsgnjn.s-00	PASS	arch-test-p	5/20		0	53	787643157		default
-D-D-fsgnjx.d-00	PASS	arch-test-p	6/20		0	343	847277487		default
-D-D-fsgnjx.s-00	PASS	arch-test-p	7/20		0	51	656387051		default
-D-D-fsqrt.d-00	PASS	arch-test-p	8/20		0	129	899558728		default
-D-D-fsqrt.s-00	PASS	arch-test-p	9/20		0	46	109639317		default
-D-D-fsub.d-00	PASS	arch-test-p	10/20		0	380	758023110		default
-D-D-fsub.d-01	PASS	arch-test-p	11/20		0	388	712680059		default
-D-D-fsub.d-02	PASS	arch-test-p	12/20		0	389	410067471		default
-D-D-fsub.d-03	PASS	arch-test-p	13/20		0	384	163920140		default
-D-D-fsub.d-04	PASS	arch-test-p	14/20		0	362	887494268		default
-D-D-fsub.s-00	PASS	arch-test-p	15/20		0	56	194410469		default
-D-D-fsw-00	PASS	arch-test-p	16/20		0	59	126992109		default
-F-F-fadd.s-00	PASS	arch-test-p	17/20		0	305	539115504		default
-F-F-fadd.s-01	PASS	arch-test-p	18/20		0	513	977436932		default
-F-F-fadd.s-02	PASS	arch-test-p	19/20		0	379	275454627		default
-F-F-fadd.s-03	PASS	arch-test-p	20/20		0	385	324776919		default
-F-F-fadd.s-04	PASS	arch-test-p	1/20		0	360	736863147		default
-F-F-fclass.s-00	PASS	arch-test-p	2/20		0	68	531092226		default
-F-F-fcvt.l.s-00	PASS	arch-test-p	3/20		1	145	421260705		default
-F-F-fcvt.lu.s-00	PASS	arch-test-p	4/20		1	117	616203070		default
-F-F-fcvt.s.l-00	PASS	arch-test-p	5/20		0	72	549365636		default
-F-F-fcvt.s.lu-00	PASS	arch-test-p	6/20		0	75	94238579		default
-F-F-fcvt.s.w-00	PASS	arch-test-p	7/20		0	73	707364825		default
-F-F-fcvt.s.wu-00	PASS	arch-test-p	8/20		0	110	654381909		default
-F-F-fcvt.w.s-00	PASS	arch-test-p	9/20		1	113	255258481		default
-F-F-fcvt.wu.s-00	PASS	arch-test-p	10/20		1	114	277117691		default
-F-F-fdiv.s-00	PASS	arch-test-p	11/20		0	387	401493778		default
-F-F-fdiv.s-01	PASS	arch-test-p	12/20		0	371	415673742		default
-F-F-fdiv.s-02	PASS	arch-test-p	13/20		0	384	777096597		default
-F-F-fdiv.s-03	PASS	arch-test-p	14/20		0	391	24406342		default
-F-F-fdiv.s-04	PASS	arch-test-p	15/20		0	402	368926415		default
-F-F-feq.s-00	PASS	arch-test-p	16/20		0	452	207107714		default
-F-F-fle.s-00	PASS	arch-test-p	17/20		0	258	538880460		default
-F-F-flt.s-00	PASS	arch-test-p	18/20		0	433	64062228		default
-F-F-flw-00	PASS	arch-test-p	19/20		0	65	52075201		default
-F-F-fmadd.s-00	PASS	arch-test-p	20/20		0	399	416699296		default
-F-F-fmadd.s-01	PASS	arch-test-p	1/20		0	405	311389218		default
-F-F-fmadd.s-02	PASS	arch-test-p	2/20		0	404	751883866		default
-F-F-fmadd.s-03	PASS	arch-test-p	3/20		0	464	868703511		default
-F-F-fmadd.s-04	PASS	arch-test-p	4/20		0	404	605483749		default
-F-F-fmadd.s-05	PASS	arch-test-p	5/20		0	395	398690927		default
-F-F-fmadd.s-06	PASS	arch-test-p	6/20		0	391	283863615		default
-F-F-fmadd.s-07	PASS	arch-test-p	7/20		0	405	799199055		default
-F-F-fmadd.s-08	PASS	arch-test-p	8/20		0	587	425641747		default
-F-F-fmadd.s-09	PASS	arch-test-p	9/20		0	303	345271157		default
-F-F-fmax.s-00	PASS	arch-test-p	10/20		0	347	17840793		default
-F-F-fmax.s-01	PASS	arch-test-p	11/20		0	42	611469729		default
-F-F-fmin.s-00	PASS	arch-test-p	12/20		0	339	493999160		default
-F-F-fmin.s-01	PASS	arch-test-p	13/20		0	40	10451242		default
-F-F-fmsub.s-00	PASS	arch-test-p	14/20		0	405	884776258		default
-F-F-fmsub.s-01	PASS	arch-test-p	15/20		0	445	859513992		default
-F-F-fmsub.s-02	PASS	arch-test-p	16/20		0	567	544239837		default
-F-F-fmsub.s-03	PASS	arch-test-p	17/20		0	325	239173006		default
-F-F-fmsub.s-04	PASS	arch-test-p	18/20		0	539	60481983		default
-F-F-fmsub.s-05	PASS	arch-test-p	19/20		0	391	886736839		default
-F-F-fmsub.s-06	PASS	arch-test-p	20/20		0	406	690139753		default
-F-F-fmsub.s-07	PASS	arch-test-p	1/20		0	406	440590681		default
-F-F-fmsub.s-08	PASS	arch-test-p	2/20		0	403	948943201		default
-F-F-fmsub.s-09	PASS	arch-test-p	3/20		0	353	701524554		default
-F-F-fmul.s-00	PASS	arch-test-p	4/20		0	382	894444979		default
-F-F-fmul.s-01	PASS	arch-test-p	5/20		0	376	308108712		default
-F-F-fmul.s-02	PASS	arch-test-p	6/20		0	379	644536068		default
-F-F-fmul.s-03	PASS	arch-test-p	7/20		0	388	776002687		default
-F-F-fmul.s-04	PASS	arch-test-p	8/20		0	516	834457461		default
-F-F-fmv.w.x-00	PASS	arch-test-p	9/20		0	69	708765450		default
-F-F-fmv.x.w-00	PASS	arch-test-p	10/20		0	67	266720730		default
-F-F-fnmadd.s-00	PASS	arch-test-p	11/20		0	405	958535468		default
-F-F-fnmadd.s-01	PASS	arch-test-p	12/20		0	379	877181318		default
-F-F-fnmadd.s-02	PASS	arch-test-p	13/20		0	402	711301517		default
-F-F-fnmadd.s-03	PASS	arch-test-p	14/20		0	386	273011531		default
-F-F-fnmadd.s-04	PASS	arch-test-p	15/20		0	444	972772059		default
-F-F-fnmadd.s-05	PASS	arch-test-p	16/20		0	568	744935062		default
-F-F-fnmadd.s-06	PASS	arch-test-p	17/20		0	337	662343645		default
-F-F-fnmadd.s-07	PASS	arch-test-p	18/20		0	538	200571149		default
-F-F-fnmadd.s-08	PASS	arch-test-p	19/20		0	393	975544010		default
-F-F-fnmadd.s-09	PASS	arch-test-p	20/20		0	306	635347840		default
-F-F-fnmsub.s-00	PASS	arch-test-p	1/20		0	405	745004401		default
-F-F-fnmsub.s-01	PASS	arch-test-p	2/20		0	402	173698355		default
-F-F-fnmsub.s-02	PASS	arch-test-p	3/20		0	467	992412280		default
-F-F-fnmsub.s-03	PASS	arch-test-p	4/20		0	404	806105406		default
-F-F-fnmsub.s-04	PASS	arch-test-p	5/20		0	394	816211054		default
-F-F-fnmsub.s-05	PASS	arch-test-p	6/20		0	393	390423037		default
-F-F-fnmsub.s-06	PASS	arch-test-p	7/20		0	404	898424164		default
-F-F-fnmsub.s-07	PASS	arch-test-p	8/20		0	590	598634510		default
-F-F-fnmsub.s-08	PASS	arch-test-p	9/20		0	392	483884928		default
-F-F-fnmsub.s-09	PASS	arch-test-p	10/20		0	302	501640242		default
-F-F-fsgnj.s-00	PASS	arch-test-p	11/20		0	358	799282132		default
-F-F-fsgnjn.s-00	PASS	arch-test-p	12/20		0	333	974956280		default
-F-F-fsgnjx.s-00	PASS	arch-test-p	13/20		0	352	984150820		default
-F-F-fsqrt.s-00	PASS	arch-test-p	14/20		0	137	590675010		default
-F-F-fsub.s-00	PASS	arch-test-p	15/20		0	423	341744733		default
-F-F-fsub.s-01	PASS	arch-test-p	16/20		0	538	425083076		default
-F-F-fsub.s-02	PASS	arch-test-p	17/20		0	324	656246135		default
-F-F-fsub.s-03	PASS	arch-test-p	18/20		0	517	91520308		default
-F-F-fsub.s-04	PASS	arch-test-p	19/20		0	351	402522074		default
-F-F-fsw-00	PASS	arch-test-p	20/20		0	76	403380025		default
-I-I-add-00	PASS	arch-test-p	1/20		0	109	205408428		default
-I-I-addi-00	PASS	arch-test-p	2/20		0	93	960784800		default
-I-I-addiw-00	PASS	arch-test-p	3/20		0	118	737820739		default
-I-I-addw-00	PASS	arch-test-p	4/20		0	108	328926758		default
-I-I-and-00	PASS	arch-test-p	5/20		0	106	778658370		default
-I-I-andi-00	PASS	arch-test-p	6/20		0	94	887048512		default
-I-I-auipc-00	PASS	arch-test-p	7/20		0	45	43727562		default
-I-I-beq-00	PASS	arch-test-p	8/20		1	153	512208353		default
-I-I-bge-00	PASS	arch-test-p	9/20		1	117	443534647		default
-I-I-bgeu-00	PASS	arch-test-p	10/20		1	119	830254494		default
-I-I-blt-00	PASS	arch-test-p	11/20		1	116	949578320		default
-I-I-bltu-00	PASS	arch-test-p	12/20		1	109	46161510		default
-I-I-bne-00	PASS	arch-test-p	13/20		1	127	253173290		default
-I-I-fence-00	PASS	arch-test-p	14/20		305	42	224339000		default
-I-I-jal-00	PASS	arch-test-p	15/20		0	56	918270211		default
-I-I-jalr-00	PASS	arch-test-p	16/20		0	97	888722479		default
-I-I-lb-00	PASS	arch-test-p	17/20		0	42	610544267		default
-I-I-lbu-00	PASS	arch-test-p	18/20		0	70	960460748		default
-I-I-ld-00	PASS	arch-test-p	19/20		0	47	729412604		default
-I-I-lh-00	PASS	arch-test-p	20/20		0	50	325113172		default
-I-I-lhu-00	PASS	arch-test-p	1/20		0	51	218934032		default
-I-I-lui-00	PASS	arch-test-p	2/20		0	41	148817236		default
-I-I-lw-00	PASS	arch-test-p	3/20		0	59	58782698		default
-I-I-lwu-00	PASS	arch-test-p	4/20		0	50	759132588		default
-I-I-nop-00	PASS	arch-test-p	5/20		0	37	286750579		default
-I-I-or-00	PASS	arch-test-p	6/20		0	103	151473869		default
-I-I-ori-00	PASS	arch-test-p	7/20		0	93	783029842		default
-I-I-sb-00	PASS	arch-test-p	8/20		0	78	894844134		default
-I-I-sd-00	PASS	arch-test-p	9/20		0	51	998559406		default
-I-I-sh-00	PASS	arch-test-p	10/20		0	52	585370567		default
-I-I-sll-00	PASS	arch-test-p	11/20		0	110	598663429		default
-I-I-slli-00	PASS	arch-test-p	12/20		1	75	63961124		default
-I-I-slliw-00	PASS	arch-test-p	13/20		0	66	356939688		default
-I-I-sllw-00	PASS	arch-test-p	14/20		0	110	862845518		default
-I-I-slt-00	PASS	arch-test-p	15/20		0	119	476629281		default
-I-I-slti-00	PASS	arch-test-p	16/20		0	133	708313687		default
-I-I-sltiu-00	PASS	arch-test-p	17/20		0	84	374052390		default
-I-I-sltu-00	PASS	arch-test-p	18/20		0	146	344278847		default
-I-I-sra-00	PASS	arch-test-p	19/20		0	103	282104406		default
-I-I-srai-00	PASS	arch-test-p	20/20		1	79	549686353		default
-I-I-sraiw-00	PASS	arch-test-p	1/20		0	68	802712542		default
-I-I-sraw-00	PASS	arch-test-p	2/20		0	110	841443426		default
-I-I-srl-00	PASS	arch-test-p	3/20		0	125	987443692		default
-I-I-srli-00	PASS	arch-test-p	4/20		1	79	877904945		default
-I-I-srliw-00	PASS	arch-test-p	5/20		0	64	974881935		default
-I-I-srlw-00	PASS	arch-test-p	6/20		0	106	557205773		default
-I-I-sub-00	PASS	arch-test-p	7/20		0	110	534489650		default
-I-I-subw-00	PASS	arch-test-p	8/20		0	161	678911012		default
-I-I-sw-00	PASS	arch-test-p	9/20		0	53	462001451		default
-I-I-xor-00	PASS	arch-test-p	10/20		0	108	634111775		default
-I-I-xori-00	PASS	arch-test-p	11/20		0	97	625599840		default
-M-M-div-00	PASS	arch-test-p	12/20		0	102	616089828		default
-M-M-divu-00	PASS	arch-test-p	13/20		0	108	113247173		default
-M-M-divuw-00	PASS	arch-test-p	14/20		0	110	916049123		default
-M-M-divw-00	PASS	arch-test-p	15/20		0	121	591424882		default
-M-M-mul-00	PASS	arch-test-p	16/20		0	154	986050934		default
-M-M-mulh-00	PASS	arch-test-p	17/20		0	96	573024177		default
-M-M-mulhsu-00	PASS	arch-test-p	18/20		0	151	104212437		default
-M-M-mulhu-00	PASS	arch-test-p	19/20		0	106	617419009		default
-M-M-mulw-00	PASS	arch-test-p	20/20		0	110	501721166		default
-M-M-rem-00	PASS	arch-test-p	1/20		0	109	27776144		default
-M-M-remu-00	PASS	arch-test-p	2/20		0	107	400224116		default
-M-M-remuw-00	PASS	arch-test-p	3/20		0	124	297952385		default
-M-M-remw-00	PASS	arch-test-p	4/20		0	108	512273009		default
-Zaamo-Zaamo-amoadd.d-00	PASS	arch-test-p	5/20		0	108	450783		default
-Zaamo-Zaamo-amoadd.w-00	PASS	arch-test-p	6/20		0	106	618166542		default
-Zaamo-Zaamo-amoand.d-00	PASS	arch-test-p	7/20		0	111	177166897		default
-Zaamo-Zaamo-amoand.w-00	PASS	arch-test-p	8/20		0	164	779080317		default
-Zaamo-Zaamo-amomax.d-00	PASS	arch-test-p	9/20		0	132	176023061		default
-Zaamo-Zaamo-amomax.w-00	PASS	arch-test-p	10/20		0	134	412958780		default
-Zaamo-Zaamo-amomaxu.d-00	PASS	arch-test-p	11/20		0	137	427749927		default
-Zaamo-Zaamo-amomaxu.w-00	PASS	arch-test-p	12/20		0	130	364433402		default
-Zaamo-Zaamo-amomin.d-00	PASS	arch-test-p	13/20		0	130	704880752		default
-Zaamo-Zaamo-amomin.w-00	PASS	arch-test-p	14/20		0	134	316812657		default
-Zaamo-Zaamo-amominu.d-00	PASS	arch-test-p	15/20		0	151	764895113		default
-Zaamo-Zaamo-amominu.w-00	PASS	arch-test-p	16/20		0	190	839667851		default
-Zaamo-Zaamo-amoor.d-00	PASS	arch-test-p	17/20		0	90	657315415		default
-Zaamo-Zaamo-amoor.w-00	PASS	arch-test-p	18/20		0	150	913846210		default
-Zaamo-Zaamo-amoswap.d-00	PASS	arch-test-p	19/20		0	109	497966523		default
-Zaamo-Zaamo-amoswap.w-00	PASS	arch-test-p	20/20		0	113	515013642		default
-Zaamo-Zaamo-amoxor.d-00	PASS	arch-test-p	1/20		0	111	433375308		default
-Zaamo-Zaamo-amoxor.w-00	PASS	arch-test-p	2/20		0	110	563330783		default
-Zba-Zba-add.uw-00	PASS	arch-test-p	3/20		0	128	573437773		default
-Zba-Zba-sh1add-00	PASS	arch-test-p	4/20		0	113	635670623		default
-Zba-Zba-sh1add.uw-00	PASS	arch-test-p	5/20		0	115	929012296		default
-Zba-Zba-sh2add-00	PASS	arch-test-p	6/20		0	110	677632232		default
-Zba-Zba-sh2add.uw-00	PASS	arch-test-p	7/20		0	119	535995815		default
-Zba-Zba-sh3add-00	PASS	arch-test-p	8/20		0	167	653528142		default
-Zba-Zba-sh3add.uw-00	PASS	arch-test-p	9/20		0	118	692723263		default
-Zba-Zba-slli.uw-00	PASS	arch-test-p	10/20		1	85	291984247		default
-Zbb-Zbb-andn-00	PASS	arch-test-p	11/20		0	114	395793002		default
-Zbb-Zbb-clz-00	PASS	arch-test-p	12/20		0	58	186289665		default
-Zbb-Zbb-clzw-00	PASS	arch-test-p	13/20		0	57	593996963		default
-Zbb-Zbb-cpop-00	PASS	arch-test-p	14/20		0	60	390377910		default
-Zbb-Zbb-cpopw-00	PASS	arch-test-p	15/20		0	66	733962047		default
-Zbb-Zbb-ctz-00	PASS	arch-test-p	16/20		0	84	595679344		default
-Zbb-Zbb-ctzw-00	PASS	arch-test-p	17/20		0	48	357271081		default
-Zbb-Zbb-max-00	PASS	arch-test-p	18/20		0	150	778385245		default
-Zbb-Zbb-maxu-00	PASS	arch-test-p	19/20		0	101	50403691		default
-Zbb-Zbb-min-00	PASS	arch-test-p	20/20		0	111	186024831		default
-Zbb-Zbb-minu-00	PASS	arch-test-p	1/20		0	112	934869963		default
-Zbb-Zbb-orc.b-00	PASS	arch-test-p	2/20		0	54	299363656		default
-Zbb-Zbb-orn-00	PASS	arch-test-p	3/20		0	125	753778625		default
-Zbb-Zbb-rev8-00	PASS	arch-test-p	4/20		0	53	699666489		default
-Zbb-Zbb-rol-00	PASS	arch-test-p	5/20		0	107	403364133		default
-Zbb-Zbb-rolw-00	PASS	arch-test-p	6/20		0	108	914845453		default
-Zbb-Zbb-ror-00	PASS	arch-test-p	7/20		0	112	516705385		default
-Zbb-Zbb-rori-00	PASS	arch-test-p	8/20		1	119	505392555		default
-Zbb-Zbb-roriw-00	PASS	arch-test-p	9/20		0	69	627249565		default
-Zbb-Zbb-rorw-00	PASS	arch-test-p	10/20		0	110	674285870		default
-Zbb-Zbb-sext.b-00	PASS	arch-test-p	11/20		0	56	302652820		default
-Zbb-Zbb-sext.h-00	PASS	arch-test-p	12/20		0	55	360515024		default
-Zbb-Zbb-xnor-00	PASS	arch-test-p	13/20		0	104	257618301		default
-Zbb-Zbb-zext.h-00	PASS	arch-test-p	14/20		0	55	155639040		default
-Zbc-Zbc-clmul-00	PASS	arch-test-p	15/20		0	129	770650999		default
-Zbc-Zbc-clmulh-00	PASS	arch-test-p	16/20		0	160	470154005		default
-Zbc-Zbc-clmulr-00	PASS	arch-test-p	17/20		0	98	127764402		default
-Zbkb-Zbkb-andn-00	PASS	arch-test-p	18/20		0	151	247504908		default
-Zbkb-Zbkb-brev8-00	PASS	arch-test-p	19/20		0	54	919113191		default
-Zbkb-Zbkb-orn-00	PASS	arch-test-p	20/20		0	113	183376278		default
-Zbkb-Zbkb-pack-00	PASS	arch-test-p	1/20		0	105	432637868		default
-Zbkb-Zbkb-packh-00	PASS	arch-test-p	2/20		0	106	799643983		default
-Zbkb-Zbkb-packw-00	PASS	arch-test-p	3/20		0	122	312890164		default
-Zbkb-Zbkb-rev8-00	PASS	arch-test-p	4/20		0	54	510775195		default
-Zbkb-Zbkb-rol-00	PASS	arch-test-p	5/20		0	109	780755764		default
-Zbkb-Zbkb-rolw-00	PASS	arch-test-p	6/20		0	108	725697405		default
-Zbkb-Zbkb-ror-00	PASS	arch-test-p	7/20		0	109	809214109		default
-Zbkb-Zbkb-rori-00	PASS	arch-test-p	8/20		1	120	340721769		default
-Zbkb-Zbkb-roriw-00	PASS	arch-test-p	9/20		0	69	993868933		default
-Zbkb-Zbkb-rorw-00	PASS	arch-test-p	10/20		0	110	648579808		default
-Zbkb-Zbkb-xnor-00	PASS	arch-test-p	11/20		0	113	857849779		default
-Zbkc-Zbkc-clmul-00	PASS	arch-test-p	12/20		0	103	399022027		default
-Zbkc-Zbkc-clmulh-00	PASS	arch-test-p	13/20		0	94	525560426		default
-Zbkx-Zbkx-xperm4-00	PASS	arch-test-p	14/20		0	101	39119264		default
-Zbkx-Zbkx-xperm8-00	PASS	arch-test-p	15/20		0	111	657443645		default
-Zbs-Zbs-bclr-00	PASS	arch-test-p	16/20		0	135	623573861		default
-Zbs-Zbs-bclri-00	PASS	arch-test-p	17/20		1	73	856697013		default
-Zbs-Zbs-bext-00	PASS	arch-test-p	18/20		0	143	424260992		default
-Zbs-Zbs-bexti-00	PASS	arch-test-p	19/20		1	77	967708587		default
-Zbs-Zbs-binv-00	PASS	arch-test-p	20/20		0	107	643730014		default
-Zbs-Zbs-binvi-00	PASS	arch-test-p	1/20		1	74	179775985		default
-Zbs-Zbs-bset-00	PASS	arch-test-p	2/20		0	95	196474930		default
-Zbs-Zbs-bseti-00	PASS	arch-test-p	3/20		1	87	612761912		default
-Zca-Zca-c.add-00	PASS	arch-test-p	4/20		1	68	672934987		default
-Zca-Zca-c.addi-00	PASS	arch-test-p	5/20		1	72	258690977		default
-Zca-Zca-c.addi16sp-00	PASS	arch-test-p	6/20		0	53	783232903		default
-Zca-Zca-c.addi4spn-00	PASS	arch-test-p	7/20		0	78	572721770		default
-Zca-Zca-c.addiw-00	PASS	arch-test-p	8/20		1	110	980870366		default
-Zca-Zca-c.addw-00	PASS	arch-test-p	9/20		0	90	158348059		default
-Zca-Zca-c.and-00	PASS	arch-test-p	10/20		0	87	341195729		default
-Zca-Zca-c.andi-00	PASS	arch-test-p	11/20		0	74	471182397		default
-Zca-Zca-c.beqz-00	PASS	arch-test-p	12/20		0	50	405700040		default
-Zca-Zca-c.bnez-00	PASS	arch-test-p	13/20		0	49	993325582		default
-Zca-Zca-c.j-00	PASS	arch-test-p	14/20		0	44	241228915		default
-Zca-Zca-c.jalr-00	PASS	arch-test-p	15/20		0	59	43846990		default
-Zca-Zca-c.jr-00	PASS	arch-test-p	16/20		0	66	665717425		default
-Zca-Zca-c.ld-00	PASS	arch-test-p	17/20		0	30	320364988		default
-Zca-Zca-c.ldsp-00	PASS	arch-test-p	18/20		0	73	723182580		default
-Zca-Zca-c.li-00	PASS	arch-test-p	19/20		0	52	699301278		default
-Zca-Zca-c.lui-00	PASS	arch-test-p	20/20		0	54	483635187		default
-Zca-Zca-c.lw-00	PASS	arch-test-p	1/20		0	47	746894987		default
-Zca-Zca-c.lwsp-00	PASS	arch-test-p	2/20		0	54	604198461		default
-Zca-Zca-c.mv-00	PASS	arch-test-p	3/20		0	65	308482812		default
-Zca-Zca-c.nop-00	PASS	arch-test-p	4/20		0	41	796486449		default
-Zca-Zca-c.or-00	PASS	arch-test-p	5/20		0	69	827646393		default
-Zca-Zca-c.sd-00	PASS	arch-test-p	6/20		0	48	79195617		default
-Zca-Zca-c.sdsp-00	PASS	arch-test-p	7/20		0	51	593109759		default
-Zca-Zca-c.slli-00	PASS	arch-test-p	8/20		0	119	82867589		default
-Zca-Zca-c.srai-00	PASS	arch-test-p	9/20		0	86	693867101		default
-Zca-Zca-c.srli-00	PASS	arch-test-p	10/20		0	77	886811613		default
-Zca-Zca-c.sub-00	PASS	arch-test-p	11/20		0	80	319850737		default
-Zca-Zca-c.subw-00	PASS	arch-test-p	12/20		0	86	673263043		default
-Zca-Zca-c.sw-00	PASS	arch-test-p	13/20		0	49	229481219		default
-Zca-Zca-c.swsp-00	PASS	arch-test-p	14/20		0	59	609441170		default
-Zca-Zca-c.xor-00	PASS	arch-test-p	15/20		0	63	105017281		default
-Zicboz-Zicboz-cbo.zero-00	PASS	arch-test-p	16/20		433	59	910184281		default
-Zicond-Zicond-czero.eqz-00	PASS	arch-test-p	17/20		0	71	333076931		default
-Zicond-Zicond-czero.nez-00	PASS	arch-test-p	18/20		0	105	183953859		default
-Zicsr-Zicsr-csrrc-00	PASS	arch-test-p	19/20		0	57	155175875		default
-Zicsr-Zicsr-csrrci-00	PASS	arch-test-p	20/20		0	45	767741313		default
-Zicsr-Zicsr-csrrs-00	PASS	arch-test-p	1/20		0	67	439832371		default
-Zicsr-Zicsr-csrrsi-00	PASS	arch-test-p	2/20		0	63	540338223		default
-Zicsr-Zicsr-csrrw-00	PASS	arch-test-p	3/20		0	76	821937080		default
-Zicsr-Zicsr-csrrwi-00	PASS	arch-test-p	4/20		0	52	892596052		default
-Zifencei-Zifencei-fence.i-00	PASS	arch-test-p	5/20		0	44	317545481		default
-Zihpm-Zihpm-csrrc-00	PASS	arch-test-p	6/20		0	41	882678350		default
-Zihpm-Zihpm-csrrs-00	PASS	arch-test-p	7/20		0	33	447761292		default
-Zmmul-Zmmul-mul-00	PASS	arch-test-p	8/20		0	114	707778760		default
-Zmmul-Zmmul-mulh-00	PASS	arch-test-p	9/20		0	85	841251087		default
-Zmmul-Zmmul-mulhsu-00	PASS	arch-test-p	10/20		0	76	279826091		default
-Zmmul-Zmmul-mulhu-00	PASS	arch-test-p	11/20		0	89	604034174		default
-Zmmul-Zmmul-mulw-00	PASS	arch-test-p	12/20		0	68	227465774		default
+E-E-add-00	PASS	arch-test-e	1/20		10	94	159303540		default
+E-E-addi-00	PASS	arch-test-e	2/20		10	133	617648406		default
+E-E-addiw-00	PASS	arch-test-e	3/20		10	129	649225403		default
+E-E-addw-00	PASS	arch-test-e	4/20		10	97	950277877		default
+E-E-and-00	PASS	arch-test-e	5/20		10	104	695819920		default
+E-E-andi-00	PASS	arch-test-e	6/20		10	67	150346838		default
+E-E-auipc-00	PASS	arch-test-e	7/20		10	43	709791776		default
+E-E-beq-00	PASS	arch-test-e	8/20		10	109	398384317		default
+E-E-bge-00	PASS	arch-test-e	9/20		10	109	653787395		default
+E-E-bgeu-00	PASS	arch-test-e	10/20		10	163	440985780		default
+E-E-blt-00	PASS	arch-test-e	11/20		10	120	102546271		default
+E-E-bltu-00	PASS	arch-test-e	12/20		10	109	264962913		default
+E-E-bne-00	PASS	arch-test-e	13/20		10	118	794439148		default
+E-E-fence-00	PASS	arch-test-e	14/20		298	66	364573911		default
+E-E-jal-00	PASS	arch-test-e	15/20		10	49	266833575		default
+E-E-jalr-00	PASS	arch-test-e	16/20		10	56	735187151		default
+E-E-lb-00	PASS	arch-test-e	17/20		10	43	554820969		default
+E-E-lbu-00	PASS	arch-test-e	18/20		10	69	124880385		default
+E-E-ld-00	PASS	arch-test-e	19/20		10	45	54412165		default
+E-E-lh-00	PASS	arch-test-e	20/20		10	45	695193933		default
+E-E-lhu-00	PASS	arch-test-e	1/20		10	43	875769873		default
+E-E-lui-00	PASS	arch-test-e	2/20		10	60	621551614		default
+E-E-lw-00	PASS	arch-test-e	3/20		10	63	764893898		default
+E-E-lwu-00	PASS	arch-test-e	4/20		10	46	398271848		default
+E-E-nop-00	PASS	arch-test-e	5/20		10	41	187446842		default
+E-E-or-00	PASS	arch-test-e	6/20		10	71	948432974		default
+E-E-ori-00	PASS	arch-test-e	7/20		10	89	153564472		default
+E-E-sb-00	PASS	arch-test-e	8/20		10	57	63448808		default
+E-E-sd-00	PASS	arch-test-e	9/20		10	46	197969133		default
+E-E-sh-00	PASS	arch-test-e	10/20		10	71	434705282		default
+E-E-sll-00	PASS	arch-test-e	11/20		10	106	722685332		default
+E-E-slli-00	PASS	arch-test-e	12/20		10	74	18152755		default
+E-E-slliw-00	PASS	arch-test-e	13/20		10	60	894770412		default
+E-E-sllw-00	PASS	arch-test-e	14/20		10	154	337267975		default
+E-E-slt-00	PASS	arch-test-e	15/20		10	94	273245843		default
+E-E-slti-00	PASS	arch-test-e	16/20		10	88	96896272		default
+E-E-sltiu-00	PASS	arch-test-e	17/20		10	87	701112830		default
+E-E-sltu-00	PASS	arch-test-e	18/20		10	140	448723665		default
+E-E-sra-00	PASS	arch-test-e	19/20		10	96	738845379		default
+E-E-srai-00	PASS	arch-test-e	20/20		10	75	460469979		default
+E-E-sraiw-00	PASS	arch-test-e	1/20		10	60	780186078		default
+E-E-sraw-00	PASS	arch-test-e	2/20		10	144	901463496		default
+E-E-srl-00	PASS	arch-test-e	3/20		10	135	917927541		default
+E-E-srli-00	PASS	arch-test-e	4/20		10	75	34559250		default
+E-E-srliw-00	PASS	arch-test-e	5/20		10	66	605004244		default
+E-E-srlw-00	PASS	arch-test-e	6/20		10	72	490675723		default
+E-E-sub-00	PASS	arch-test-e	7/20		10	95	532142424		default
+E-E-subw-00	PASS	arch-test-e	8/20		10	109	84000709		default
+E-E-sw-00	PASS	arch-test-e	9/20		10	46	678337611		default
+E-E-xor-00	PASS	arch-test-e	10/20		10	143	541333466		default
+E-E-xori-00	PASS	arch-test-e	11/20		10	101	663026936		default
+M-M-div-00	PASS	arch-test-e	12/20		10	95	769168105		default
+M-M-divu-00	PASS	arch-test-e	13/20		10	95	785324014		default
+M-M-divuw-00	PASS	arch-test-e	14/20		10	154	52127342		default
+M-M-divw-00	PASS	arch-test-e	15/20		10	95	253501686		default
+M-M-mul-00	PASS	arch-test-e	16/20		10	95	634127696		default
+M-M-mulh-00	PASS	arch-test-e	17/20		10	93	177100807		default
+M-M-mulhsu-00	PASS	arch-test-e	18/20		10	146	542291569		default
+M-M-mulhu-00	PASS	arch-test-e	19/20		10	98	282495822		default
+M-M-mulw-00	PASS	arch-test-e	20/20		10	97	286798339		default
+M-M-rem-00	PASS	arch-test-e	1/20		10	92	848853432		default
+M-M-remu-00	PASS	arch-test-e	2/20		10	142	723302903		default
+M-M-remuw-00	PASS	arch-test-e	3/20		10	138	361030392		default
+M-M-remw-00	PASS	arch-test-e	4/20		10	97	336350299		default
+Zba-Zba-add.uw-00	PASS	arch-test-e	5/20		10	112	329514859		default
+Zba-Zba-sh1add-00	PASS	arch-test-e	6/20		10	76	121746899		default
+Zba-Zba-sh1add.uw-00	PASS	arch-test-e	7/20		10	104	387088488		default
+Zba-Zba-sh2add-00	PASS	arch-test-e	8/20		10	113	84708271		default
+Zba-Zba-sh2add.uw-00	PASS	arch-test-e	9/20		10	102	28072109		default
+Zba-Zba-sh3add-00	PASS	arch-test-e	10/20		10	149	826606479		default
+Zba-Zba-sh3add.uw-00	PASS	arch-test-e	11/20		10	121	606800823		default
+Zba-Zba-slli.uw-00	PASS	arch-test-e	12/20		10	80	416062437		default
+Zbb-Zbb-andn-00	PASS	arch-test-e	13/20		10	98	130870025		default
+Zbb-Zbb-clz-00	PASS	arch-test-e	14/20		10	86	321367888		default
+Zbb-Zbb-clzw-00	PASS	arch-test-e	15/20		10	50	182073545		default
+Zbb-Zbb-cpop-00	PASS	arch-test-e	16/20		10	55	29454645		default
+Zbb-Zbb-cpopw-00	PASS	arch-test-e	17/20		10	50	342038689		default
+Zbb-Zbb-ctz-00	PASS	arch-test-e	18/20		10	81	96758658		default
+Zbb-Zbb-ctzw-00	PASS	arch-test-e	19/20		10	52	71348041		default
+Zbb-Zbb-max-00	PASS	arch-test-e	20/20		10	99	520462289		default
+Zbb-Zbb-maxu-00	PASS	arch-test-e	1/20		10	94	45481494		default
+Zbb-Zbb-min-00	PASS	arch-test-e	2/20		10	143	519103648		default
+Zbb-Zbb-minu-00	PASS	arch-test-e	3/20		10	141	932947775		default
+Zbb-Zbb-orc.b-00	PASS	arch-test-e	4/20		10	50	146441015		default
+Zbb-Zbb-orn-00	PASS	arch-test-e	5/20		10	106	509855711		default
+Zbb-Zbb-rev8-00	PASS	arch-test-e	6/20		14	37	185742765		default
+Zbb-Zbb-rol-00	PASS	arch-test-e	7/20		10	98	861440332		default
+Zbb-Zbb-rolw-00	PASS	arch-test-e	8/20		10	117	321921492		default
+Zbb-Zbb-ror-00	PASS	arch-test-e	9/20		10	95	8781679		default
+Zbb-Zbb-rori-00	PASS	arch-test-e	10/20		10	113	678470892		default
+Zbb-Zbb-roriw-00	PASS	arch-test-e	11/20		10	77	541327125		default
+Zbb-Zbb-rorw-00	PASS	arch-test-e	12/20		10	98	798364060		default
+Zbb-Zbb-sext.b-00	PASS	arch-test-e	13/20		10	49	37729843		default
+Zbb-Zbb-sext.h-00	PASS	arch-test-e	14/20		10	79	495593247		default
+Zbb-Zbb-xnor-00	PASS	arch-test-e	15/20		10	78	845694890		default
+Zbb-Zbb-zext.h-00	PASS	arch-test-e	16/20		10	49	794715782		default
+Zbs-Zbs-bclr-00	PASS	arch-test-e	17/20		10	78	229650497		default
+Zbs-Zbs-bclri-00	PASS	arch-test-e	18/20		10	100	355776321		default
+Zbs-Zbs-bext-00	PASS	arch-test-e	19/20		10	82	77337769		default
+Zbs-Zbs-bexti-00	PASS	arch-test-e	20/20		10	69	721785667		default
+Zbs-Zbs-binv-00	PASS	arch-test-e	1/20		10	90	669807910		default
+Zbs-Zbs-binvi-00	PASS	arch-test-e	2/20		10	96	307854187		default
+Zbs-Zbs-bset-00	PASS	arch-test-e	3/20		10	116	389553327		default
+Zbs-Zbs-bseti-00	PASS	arch-test-e	4/20		10	69	329838881		default
+Zca-Zca-c.add-00	PASS	arch-test-e	5/20		10	92	536012394		default
+Zca-Zca-c.addi-00	PASS	arch-test-e	6/20		10	49	493766507		default
+Zca-Zca-c.addi16sp-00	PASS	arch-test-e	7/20		10	55	143308801		default
+Zca-Zca-c.addi4spn-00	PASS	arch-test-e	8/20		10	81	303798781		default
+Zca-Zca-c.addiw-00	PASS	arch-test-e	9/20		10	73	545946879		default
+Zca-Zca-c.addw-00	PASS	arch-test-e	10/20		10	117	330426393		default
+Zca-Zca-c.and-00	PASS	arch-test-e	11/20		10	94	222273190		default
+Zca-Zca-c.andi-00	PASS	arch-test-e	12/20		10	73	625260677		default
+Zca-Zca-c.beqz-00	PASS	arch-test-e	13/20		10	46	139777060		default
+Zca-Zca-c.bnez-00	PASS	arch-test-e	14/20		10	74	66403612		default
+Zca-Zca-c.j-00	PASS	arch-test-e	15/20		10	42	892305693		default
+Zca-Zca-c.jalr-00	PASS	arch-test-e	16/20		10	45	693923765		default
+Zca-Zca-c.jr-00	PASS	arch-test-e	17/20		10	43	271794061		default
+Zca-Zca-c.ld-00	PASS	arch-test-e	18/20		10	68	819444303		default
+Zca-Zca-c.ldsp-00	PASS	arch-test-e	19/20		10	53	376259357		default
+Zca-Zca-c.li-00	PASS	arch-test-e	20/20		10	47	453378358		default
+Zca-Zca-c.lui-00	PASS	arch-test-e	1/20		10	49	509713083		default
+Zca-Zca-c.lw-00	PASS	arch-test-e	2/20		10	68	874973189		default
+Zca-Zca-c.lwsp-00	PASS	arch-test-e	3/20		10	73	797276858		default
+Zca-Zca-c.mv-00	PASS	arch-test-e	4/20		10	44	25559781		default
+Zca-Zca-c.nop-00	PASS	arch-test-e	5/20		10	46	659563856		default
+Zca-Zca-c.or-00	PASS	arch-test-e	6/20		10	56	62721916		default
+Zca-Zca-c.sd-00	PASS	arch-test-e	7/20		10	49	439271522		default
+Zca-Zca-c.sdsp-00	PASS	arch-test-e	8/20		10	67	324186770		default
+Zca-Zca-c.slli-00	PASS	arch-test-e	9/20		10	61	647944109		default
+Zca-Zca-c.srai-00	PASS	arch-test-e	10/20		10	91	865945435		default
+Zca-Zca-c.srli-00	PASS	arch-test-e	11/20		10	95	767889074		default
+Zca-Zca-c.sub-00	PASS	arch-test-e	12/20		10	77	473929017		default
+Zca-Zca-c.subw-00	PASS	arch-test-e	13/20		10	64	407340063		default
+Zca-Zca-c.sw-00	PASS	arch-test-e	14/20		10	47	302559256		default
+Zca-Zca-c.swsp-00	PASS	arch-test-e	15/20		10	37	260517941		default
+Zca-Zca-c.xor-00	PASS	arch-test-e	16/20		10	61	755094056		default
+Zcb-Zcb-c.lbu-00	PASS	arch-test-e	17/20		10	30	90204791		default
+Zcb-Zcb-c.lh-00	PASS	arch-test-e	18/20		10	40	222602375		default
+Zcb-Zcb-c.lhu-00	PASS	arch-test-e	19/20		10	32	685708305		default
+Zcb-Zcb-c.not-00	PASS	arch-test-e	20/20		10	35	257694765		default
+Zcb-Zcb-c.sb-00	PASS	arch-test-e	1/20		14	45	546758650		default
+Zcb-Zcb-c.sh-00	PASS	arch-test-e	2/20		10	64	630772816		default
+Zcb-Zcb-c.zext.b-00	PASS	arch-test-e	3/20		10	70	353587953		default
+Zcb-ZcbZba-c.zext.w-00	PASS	arch-test-e	4/20		10	33	951160454		default
+Zcb-ZcbZbb-c.sext.b-00	PASS	arch-test-e	5/20		10	49	58557440		default
+Zcb-ZcbZbb-c.sext.h-00	PASS	arch-test-e	6/20		10	35	176544068		default
+Zcb-ZcbZbb-c.zext.h-00	PASS	arch-test-e	7/20		10	47	35060018		default
+Zcb-ZcbZmmul-c.mul-00	PASS	arch-test-e	8/20		10	88	610879910		default
+Zmmul-Zmmul-mul-00	PASS	arch-test-e	9/20		10	74	272855273		default
+Zmmul-Zmmul-mulh-00	PASS	arch-test-e	10/20		10	117	13329414		default
+Zmmul-Zmmul-mulhsu-00	PASS	arch-test-e	11/20		10	107	160903552		default
+Zmmul-Zmmul-mulhu-00	PASS	arch-test-e	12/20		10	87	758112454		default
+Zmmul-Zmmul-mulw-00	PASS	arch-test-e	13/20		10	75	961542801		default
+D-D-fadd.d-00	PASS	arch-test-p	1/20		0	383	543320193		default
+D-D-fadd.d-01	PASS	arch-test-p	2/20		0	559	22090584		default
+D-D-fadd.d-02	PASS	arch-test-p	3/20		0	561	692303755		default
+D-D-fadd.d-03	PASS	arch-test-p	4/20		0	396	653204665		default
+D-D-fadd.d-04	PASS	arch-test-p	5/20		0	398	457760597		default
+D-D-fadd.s-00	PASS	arch-test-p	6/20		0	39	444527691		default
+D-D-fclass.d-00	PASS	arch-test-p	7/20		0	76	749337601		default
+D-D-fclass.s-00	PASS	arch-test-p	8/20		0	71	72142266		default
+D-D-fcvt.d.l-00	PASS	arch-test-p	9/20		0	77	258957312		default
+D-D-fcvt.d.lu-00	PASS	arch-test-p	10/20		0	115	316640024		default
+D-D-fcvt.d.s-00	PASS	arch-test-p	11/20		0	102	311025910		default
+D-D-fcvt.d.w-00	PASS	arch-test-p	12/20		0	72	158176331		default
+D-D-fcvt.d.wu-00	PASS	arch-test-p	13/20		0	72	201684045		default
+D-D-fcvt.l.d-00	PASS	arch-test-p	14/20		0	198	501070746		default
+D-D-fcvt.l.s-00	PASS	arch-test-p	15/20		0	48	77213676		default
+D-D-fcvt.lu.d-00	PASS	arch-test-p	16/20		0	119	608977232		default
+D-D-fcvt.lu.s-00	PASS	arch-test-p	17/20		0	49	967782012		default
+D-D-fcvt.s.d-00	PASS	arch-test-p	18/20		0	197	393277910		default
+D-D-fcvt.s.l-00	PASS	arch-test-p	19/20		0	44	241496041		default
+D-D-fcvt.s.lu-00	PASS	arch-test-p	20/20		0	45	758886555		default
+D-D-fcvt.s.w-00	PASS	arch-test-p	1/20		0	43	289707799		default
+D-D-fcvt.s.wu-00	PASS	arch-test-p	2/20		0	66	538234662		default
+D-D-fcvt.w.d-00	PASS	arch-test-p	3/20		0	167	526552761		default
+D-D-fcvt.w.s-00	PASS	arch-test-p	4/20		0	48	247456402		default
+D-D-fcvt.wu.d-00	PASS	arch-test-p	5/20		0	127	558300484		default
+D-D-fcvt.wu.s-00	PASS	arch-test-p	6/20		0	37	403074714		default
+D-D-fdiv.d-00	PASS	arch-test-p	7/20		0	395	548963503		default
+D-D-fdiv.d-01	PASS	arch-test-p	8/20		0	497	464657047		default
+D-D-fdiv.d-02	PASS	arch-test-p	9/20		0	391	226906708		default
+D-D-fdiv.d-03	PASS	arch-test-p	10/20		0	579	871601461		default
+D-D-fdiv.d-04	PASS	arch-test-p	11/20		0	424	680669405		default
+D-D-fdiv.s-00	PASS	arch-test-p	12/20		0	52	343237926		default
+D-D-feq.d-00	PASS	arch-test-p	13/20		0	325	509002912		default
+D-D-feq.s-00	PASS	arch-test-p	14/20		0	77	499938809		default
+D-D-fld-00	PASS	arch-test-p	15/20		0	68	529114091		default
+D-D-fle.d-00	PASS	arch-test-p	16/20		0	331	129420115		default
+D-D-fle.s-00	PASS	arch-test-p	17/20		0	49	834580104		default
+D-D-flt.d-00	PASS	arch-test-p	18/20		0	461	601425779		default
+D-D-flt.s-00	PASS	arch-test-p	19/20		0	49	365700453		default
+D-D-flw-00	PASS	arch-test-p	20/20		0	39	652091807		default
+D-D-fmadd.d-00	PASS	arch-test-p	1/20		0	397	175142409		default
+D-D-fmadd.d-01	PASS	arch-test-p	2/20		0	587	122626512		default
+D-D-fmadd.d-02	PASS	arch-test-p	3/20		0	586	323873061		default
+D-D-fmadd.d-03	PASS	arch-test-p	4/20		0	410	753487651		default
+D-D-fmadd.d-04	PASS	arch-test-p	5/20		0	446	89042415		default
+D-D-fmadd.d-05	PASS	arch-test-p	6/20		0	305	79042670		default
+D-D-fmadd.d-06	PASS	arch-test-p	7/20		0	414	402579252		default
+D-D-fmadd.d-07	PASS	arch-test-p	8/20		0	517	706709522		default
+D-D-fmadd.d-08	PASS	arch-test-p	9/20		0	407	907618884		default
+D-D-fmadd.d-09	PASS	arch-test-p	10/20		0	453	451195267		default
+D-D-fmadd.s-00	PASS	arch-test-p	11/20		0	67	910642010		default
+D-D-fmax.d-00	PASS	arch-test-p	12/20		0	362	406922216		default
+D-D-fmax.d-01	PASS	arch-test-p	13/20		0	42	413166093		default
+D-D-fmax.s-00	PASS	arch-test-p	14/20		0	80	626552225		default
+D-D-fmin.d-00	PASS	arch-test-p	15/20		0	348	422951668		default
+D-D-fmin.d-01	PASS	arch-test-p	16/20		0	42	892277428		default
+D-D-fmin.s-00	PASS	arch-test-p	17/20		0	50	431710207		default
+D-D-fmsub.d-00	PASS	arch-test-p	18/20		0	572	658522621		default
+D-D-fmsub.d-01	PASS	arch-test-p	19/20		0	408	865989844		default
+D-D-fmsub.d-02	PASS	arch-test-p	20/20		0	414	263834123		default
+D-D-fmsub.d-03	PASS	arch-test-p	1/20		0	403	455497589		default
+D-D-fmsub.d-04	PASS	arch-test-p	2/20		0	582	559501270		default
+D-D-fmsub.d-05	PASS	arch-test-p	3/20		0	581	907484939		default
+D-D-fmsub.d-06	PASS	arch-test-p	4/20		0	411	249618717		default
+D-D-fmsub.d-07	PASS	arch-test-p	5/20		0	445	251797671		default
+D-D-fmsub.d-08	PASS	arch-test-p	6/20		0	308	361935286		default
+D-D-fmsub.d-09	PASS	arch-test-p	7/20		0	314	607528426		default
+D-D-fmsub.s-00	PASS	arch-test-p	8/20		0	80	137326374		default
+D-D-fmul.d-00	PASS	arch-test-p	9/20		0	382	215862669		default
+D-D-fmul.d-01	PASS	arch-test-p	10/20		0	570	8205361		default
+D-D-fmul.d-02	PASS	arch-test-p	11/20		0	453	851004006		default
+D-D-fmul.d-03	PASS	arch-test-p	12/20		0	396	638411918		default
+D-D-fmul.d-04	PASS	arch-test-p	13/20		0	361	76602653		default
+D-D-fmul.s-00	PASS	arch-test-p	14/20		0	80	489155830		default
+D-D-fmv.d.x-00	PASS	arch-test-p	15/20		0	69	617798764		default
+D-D-fmv.w.x-00	PASS	arch-test-p	16/20		0	43	902691631		default
+D-D-fmv.x.d-00	PASS	arch-test-p	17/20		0	73	733224872		default
+D-D-fmv.x.w-00	PASS	arch-test-p	18/20		0	67	649729099		default
+D-D-fnmadd.d-00	PASS	arch-test-p	19/20		0	402	302165554		default
+D-D-fnmadd.d-01	PASS	arch-test-p	20/20		0	413	98974961		default
+D-D-fnmadd.d-02	PASS	arch-test-p	1/20		0	400	805286119		default
+D-D-fnmadd.d-03	PASS	arch-test-p	2/20		0	581	511030018		default
+D-D-fnmadd.d-04	PASS	arch-test-p	3/20		0	577	352208169		default
+D-D-fnmadd.d-05	PASS	arch-test-p	4/20		0	408	802533592		default
+D-D-fnmadd.d-06	PASS	arch-test-p	5/20		0	439	618522301		default
+D-D-fnmadd.d-07	PASS	arch-test-p	6/20		0	305	366783408		default
+D-D-fnmadd.d-08	PASS	arch-test-p	7/20		0	413	236610504		default
+D-D-fnmadd.d-09	PASS	arch-test-p	8/20		0	375	219577272		default
+D-D-fnmadd.s-00	PASS	arch-test-p	9/20		0	58	688828221		default
+D-D-fnmsub.d-00	PASS	arch-test-p	10/20		0	591	761552359		default
+D-D-fnmsub.d-01	PASS	arch-test-p	11/20		0	458	672409744		default
+D-D-fnmsub.d-02	PASS	arch-test-p	12/20		0	411	756283932		default
+D-D-fnmsub.d-03	PASS	arch-test-p	13/20		0	402	76141527		default
+D-D-fnmsub.d-04	PASS	arch-test-p	14/20		0	627	745564795		default
+D-D-fnmsub.d-05	PASS	arch-test-p	15/20		0	398	500938762		default
+D-D-fnmsub.d-06	PASS	arch-test-p	16/20		0	412	419489683		default
+D-D-fnmsub.d-07	PASS	arch-test-p	17/20		0	394	926864928		default
+D-D-fnmsub.d-08	PASS	arch-test-p	18/20		0	575	987999741		default
+D-D-fnmsub.d-09	PASS	arch-test-p	19/20		0	308	431917272		default
+D-D-fnmsub.s-00	PASS	arch-test-p	20/20		0	58	134519907		default
+D-D-fsd-00	PASS	arch-test-p	1/20		0	74	445941298		default
+D-D-fsgnj.d-00	PASS	arch-test-p	2/20		0	509	351781282		default
+D-D-fsgnj.s-00	PASS	arch-test-p	3/20		0	73	401826564		default
+D-D-fsgnjn.d-00	PASS	arch-test-p	4/20		0	359	293089569		default
+D-D-fsgnjn.s-00	PASS	arch-test-p	5/20		0	56	265716416		default
+D-D-fsgnjx.d-00	PASS	arch-test-p	6/20		0	268	205350386		default
+D-D-fsgnjx.s-00	PASS	arch-test-p	7/20		0	53	357460979		default
+D-D-fsqrt.d-00	PASS	arch-test-p	8/20		0	114	668632860		default
+D-D-fsqrt.s-00	PASS	arch-test-p	9/20		0	46	881713465		default
+D-D-fsub.d-00	PASS	arch-test-p	10/20		0	559	518097215		default
+D-D-fsub.d-01	PASS	arch-test-p	11/20		0	447	492754224		default
+D-D-fsub.d-02	PASS	arch-test-p	12/20		0	394	498142560		default
+D-D-fsub.d-03	PASS	arch-test-p	13/20		0	385	885994138		default
+D-D-fsub.d-04	PASS	arch-test-p	14/20		0	560	673568451		default
+D-D-fsub.s-00	PASS	arch-test-p	15/20		0	49	973484638		default
+D-D-fsw-00	PASS	arch-test-p	16/20		0	43	896066248		default
+F-F-fadd.s-00	PASS	arch-test-p	17/20		0	371	337189723		default
+F-F-fadd.s-01	PASS	arch-test-p	18/20		0	555	955511691		default
+F-F-fadd.s-02	PASS	arch-test-p	19/20		0	390	17528678		default
+F-F-fadd.s-03	PASS	arch-test-p	20/20		0	393	269851579		default
+F-F-fadd.s-04	PASS	arch-test-p	1/20		0	352	505937279		default
+F-F-fclass.s-00	PASS	arch-test-p	2/20		0	102	283166307		default
+F-F-fcvt.l.s-00	PASS	arch-test-p	3/20		1	181	83334516		default
+F-F-fcvt.lu.s-00	PASS	arch-test-p	4/20		1	114	358277121		default
+F-F-fcvt.s.l-00	PASS	arch-test-p	5/20		0	81	27438895		default
+F-F-fcvt.s.lu-00	PASS	arch-test-p	6/20		0	58	452311485		default
+F-F-fcvt.s.w-00	PASS	arch-test-p	7/20		0	74	408438753		default
+F-F-fcvt.s.wu-00	PASS	arch-test-p	8/20		0	98	423456041		default
+F-F-fcvt.w.s-00	PASS	arch-test-p	9/20		1	112	27332622		default
+F-F-fcvt.wu.s-00	PASS	arch-test-p	10/20		1	167	37191796		default
+F-F-fdiv.s-00	PASS	arch-test-p	11/20		0	447	181567943		default
+F-F-fdiv.s-01	PASS	arch-test-p	12/20		0	387	503748831		default
+F-F-fdiv.s-02	PASS	arch-test-p	13/20		0	385	499170588		default
+F-F-fdiv.s-03	PASS	arch-test-p	14/20		0	600	810480532		default
+F-F-fdiv.s-04	PASS	arch-test-p	15/20		0	351	148000577		default
+F-F-feq.s-00	PASS	arch-test-p	16/20		0	328	976181853		default
+F-F-fle.s-00	PASS	arch-test-p	17/20		0	314	336954679		default
+F-F-flt.s-00	PASS	arch-test-p	18/20		0	467	42136987		default
+F-F-flw-00	PASS	arch-test-p	19/20		0	68	794149259		default
+F-F-fmadd.s-00	PASS	arch-test-p	20/20		0	408	361773956		default
+F-F-fmadd.s-01	PASS	arch-test-p	1/20		0	398	80463350		default
+F-F-fmadd.s-02	PASS	arch-test-p	2/20		0	587	503957947		default
+F-F-fmadd.s-03	PASS	arch-test-p	3/20		0	571	530777322		default
+F-F-fmadd.s-04	PASS	arch-test-p	4/20		0	410	347557800		default
+F-F-fmadd.s-05	PASS	arch-test-p	5/20		0	444	876764193		default
+F-F-fmadd.s-06	PASS	arch-test-p	6/20		0	298	641936521		default
+F-F-fmadd.s-07	PASS	arch-test-p	7/20		0	401	500272983		default
+F-F-fmadd.s-08	PASS	arch-test-p	8/20		0	481	194715879		default
+F-F-fmadd.s-09	PASS	arch-test-p	9/20		0	301	117345298		default
+F-F-fmax.s-00	PASS	arch-test-p	10/20		0	513	777914905		default
+F-F-fmax.s-01	PASS	arch-test-p	11/20		0	47	391543894		default
+F-F-fmin.s-00	PASS	arch-test-p	12/20		0	353	582074249		default
+F-F-fmin.s-01	PASS	arch-test-p	13/20		0	41	732525240		default
+F-F-fmsub.s-00	PASS	arch-test-p	14/20		0	618	670850441		default
+F-F-fmsub.s-01	PASS	arch-test-p	15/20		0	393	638588154		default
+F-F-fmsub.s-02	PASS	arch-test-p	16/20		0	408	313313969		default
+F-F-fmsub.s-03	PASS	arch-test-p	17/20		0	390	37247225		default
+F-F-fmsub.s-04	PASS	arch-test-p	18/20		0	596	38556742		default
+F-F-fmsub.s-05	PASS	arch-test-p	19/20		0	404	628810890		default
+F-F-fmsub.s-06	PASS	arch-test-p	20/20		0	410	635214413		default
+F-F-fmsub.s-07	PASS	arch-test-p	1/20		0	395	209664813		default
+F-F-fmsub.s-08	PASS	arch-test-p	2/20		0	582	701017282		default
+F-F-fmsub.s-09	PASS	arch-test-p	3/20		0	433	363598365		default
+F-F-fmul.s-00	PASS	arch-test-p	4/20		0	385	636519030		default
+F-F-fmul.s-01	PASS	arch-test-p	5/20		0	415	786181978		default
+F-F-fmul.s-02	PASS	arch-test-p	6/20		0	285	2608967		default
+F-F-fmul.s-03	PASS	arch-test-p	7/20		0	392	477076615		default
+F-F-fmul.s-04	PASS	arch-test-p	8/20		0	426	603531593		default
+F-F-fmv.w.x-00	PASS	arch-test-p	9/20		0	69	480839591		default
+F-F-fmv.x.w-00	PASS	arch-test-p	10/20		0	98	26794835		default
+F-F-fnmadd.s-00	PASS	arch-test-p	11/20		0	474	738609633		default
+F-F-fnmadd.s-01	PASS	arch-test-p	12/20		0	405	965256407		default
+F-F-fnmadd.s-02	PASS	arch-test-p	13/20		0	406	433375508		default
+F-F-fnmadd.s-03	PASS	arch-test-p	14/20		0	629	59085714		default
+F-F-fnmadd.s-04	PASS	arch-test-p	15/20		0	395	751846221		default
+F-F-fnmadd.s-05	PASS	arch-test-p	16/20		0	409	514009194		default
+F-F-fnmadd.s-06	PASS	arch-test-p	17/20		0	393	460417864		default
+F-F-fnmadd.s-07	PASS	arch-test-p	18/20		0	603	178645908		default
+F-F-fnmadd.s-08	PASS	arch-test-p	19/20		0	408	717618061		default
+F-F-fnmadd.s-09	PASS	arch-test-p	20/20		0	312	580422500		default
+F-F-fnmsub.s-00	PASS	arch-test-p	1/20		0	392	514078533		default
+F-F-fnmsub.s-01	PASS	arch-test-p	2/20		0	583	925772443		default
+F-F-fnmsub.s-02	PASS	arch-test-p	3/20		0	581	654486091		default
+F-F-fnmsub.s-03	PASS	arch-test-p	4/20		0	414	548179457		default
+F-F-fnmsub.s-04	PASS	arch-test-p	5/20		0	439	294284313		default
+F-F-fnmsub.s-05	PASS	arch-test-p	6/20		0	301	748495943		default
+F-F-fnmsub.s-06	PASS	arch-test-p	7/20		0	407	599498092		default
+F-F-fnmsub.s-07	PASS	arch-test-p	8/20		0	466	367708642		default
+F-F-fnmsub.s-08	PASS	arch-test-p	9/20		0	396	255959069		default
+F-F-fnmsub.s-09	PASS	arch-test-p	10/20		0	450	261714347		default
+F-F-fsgnj.s-00	PASS	arch-test-p	11/20		0	418	579356297		default
+F-F-fsgnjn.s-00	PASS	arch-test-p	12/20		0	354	63031362		default
+F-F-fsgnjx.s-00	PASS	arch-test-p	13/20		0	353	706224811		default
+F-F-fsqrt.s-00	PASS	arch-test-p	14/20		0	211	376749193		default
+F-F-fsub.s-00	PASS	arch-test-p	15/20		0	375	120818895		default
+F-F-fsub.s-01	PASS	arch-test-p	16/20		0	388	194157208		default
+F-F-fsub.s-02	PASS	arch-test-p	17/20		0	371	454320354		default
+F-F-fsub.s-03	PASS	arch-test-p	18/20		0	564	69595067		default
+F-F-fsub.s-04	PASS	arch-test-p	19/20		0	362	144596125		default
+F-F-fsw-00	PASS	arch-test-p	20/20		0	78	348454685		default
+I-I-add-00	PASS	arch-test-p	1/20		0	105	974482567		default
+I-I-addi-00	PASS	arch-test-p	2/20		0	137	712858881		default
+I-I-addiw-00	PASS	arch-test-p	3/20		0	138	399894550		default
+I-I-addw-00	PASS	arch-test-p	4/20		0	113	71000809		default
+I-I-and-00	PASS	arch-test-p	5/20		0	119	256731629		default
+I-I-andi-00	PASS	arch-test-p	6/20		0	71	245121411		default
+I-I-auipc-00	PASS	arch-test-p	7/20		0	45	744801497		default
+I-I-beq-00	PASS	arch-test-p	8/20		1	128	281282485		default
+I-I-bge-00	PASS	arch-test-p	9/20		1	117	215608788		default
+I-I-bgeu-00	PASS	arch-test-p	10/20		1	179	590328599		default
+I-I-blt-00	PASS	arch-test-p	11/20		1	134	729652485		default
+I-I-bltu-00	PASS	arch-test-p	12/20		1	116	134236599		default
+I-I-bne-00	PASS	arch-test-p	13/20		1	127	975247288		default
+I-I-fence-00	PASS	arch-test-p	14/20		305	65	10413183		default
+I-I-jal-00	PASS	arch-test-p	15/20		0	50	697344373		default
+I-I-jalr-00	PASS	arch-test-p	16/20		0	69	657796611		default
+I-I-lb-00	PASS	arch-test-p	17/20		0	49	408618486		default
+I-I-lbu-00	PASS	arch-test-p	18/20		0	75	938535507		default
+I-I-ld-00	PASS	arch-test-p	19/20		0	50	471486655		default
+I-I-lh-00	PASS	arch-test-p	20/20		0	50	270187832		default
+I-I-lhu-00	PASS	arch-test-p	1/20		0	51	988008171		default
+I-I-lui-00	PASS	arch-test-p	2/20		0	59	900891324		default
+I-I-lw-00	PASS	arch-test-p	3/20		0	71	720856516		default
+I-I-lwu-00	PASS	arch-test-p	4/20		0	52	501206639		default
+I-I-nop-00	PASS	arch-test-p	5/20		0	41	764823845		default
+I-I-or-00	PASS	arch-test-p	6/20		0	80	509546775		default
+I-I-ori-00	PASS	arch-test-p	7/20		0	94	484103770		default
+I-I-sb-00	PASS	arch-test-p	8/20		0	62	663918266		default
+I-I-sd-00	PASS	arch-test-p	9/20		0	51	770633547		default
+I-I-sh-00	PASS	arch-test-p	10/20		0	78	345444672		default
+I-I-sll-00	PASS	arch-test-p	11/20		0	135	378737594		default
+I-I-slli-00	PASS	arch-test-p	12/20		1	79	152036213		default
+I-I-slliw-00	PASS	arch-test-p	13/20		0	65	79013679		default
+I-I-sllw-00	PASS	arch-test-p	14/20		0	172	648919701		default
+I-I-slt-00	PASS	arch-test-p	15/20		0	106	255703443		default
+I-I-slti-00	PASS	arch-test-p	16/20		0	96	477387819		default
+I-I-sltiu-00	PASS	arch-test-p	17/20		0	93	172126609		default
+I-I-sltu-00	PASS	arch-test-p	18/20		0	170	322353606		default
+I-I-sra-00	PASS	arch-test-p	19/20		0	109	24178457		default
+I-I-srai-00	PASS	arch-test-p	20/20		1	80	494761013		default
+I-I-sraiw-00	PASS	arch-test-p	1/20		0	65	571786674		default
+I-I-sraw-00	PASS	arch-test-p	2/20		0	161	593517507		default
+I-I-srl-00	PASS	arch-test-p	3/20		0	155	649517503		default
+I-I-srli-00	PASS	arch-test-p	4/20		1	81	619978996		default
+I-I-srliw-00	PASS	arch-test-p	5/20		0	73	452955194		default
+I-I-srlw-00	PASS	arch-test-p	6/20		0	83	915278679		default
+I-I-sub-00	PASS	arch-test-p	7/20		0	107	235563578		default
+I-I-subw-00	PASS	arch-test-p	8/20		0	126	447985144		default
+I-I-sw-00	PASS	arch-test-p	9/20		0	51	234075592		default
+I-I-xor-00	PASS	arch-test-p	10/20		0	159	394185880		default
+I-I-xori-00	PASS	arch-test-p	11/20		0	119	405674005		default
+M-M-div-00	PASS	arch-test-p	12/20		0	108	704164917		default
+M-M-divu-00	PASS	arch-test-p	13/20		0	108	835321171		default
+M-M-divuw-00	PASS	arch-test-p	14/20		0	176	702123306		default
+M-M-divw-00	PASS	arch-test-p	15/20		0	107	370499044		default
+M-M-mul-00	PASS	arch-test-p	16/20		0	110	755125066		default
+M-M-mulh-00	PASS	arch-test-p	17/20		0	107	371098396		default
+M-M-mulhsu-00	PASS	arch-test-p	18/20		0	164	82287196		default
+M-M-mulhu-00	PASS	arch-test-p	19/20		0	111	359493060		default
+M-M-mulw-00	PASS	arch-test-p	20/20		0	112	446795826		default
+M-M-rem-00	PASS	arch-test-p	1/20		0	107	796850283		default
+M-M-remu-00	PASS	arch-test-p	2/20		0	162	152298197		default
+M-M-remuw-00	PASS	arch-test-p	3/20		0	160	960026203		default
+M-M-remw-00	PASS	arch-test-p	4/20		0	112	254347060		default
+Zaamo-Zaamo-amoadd.d-00	PASS	arch-test-p	5/20		0	122	478524049		default
+Zaamo-Zaamo-amoadd.w-00	PASS	arch-test-p	6/20		0	83	976239448		default
+Zaamo-Zaamo-amoand.d-00	PASS	arch-test-p	7/20		0	110	878240832		default
+Zaamo-Zaamo-amoand.w-00	PASS	arch-test-p	8/20		0	132	548154449		default
+Zaamo-Zaamo-amomax.d-00	PASS	arch-test-p	9/20		0	129	948097209		default
+Zaamo-Zaamo-amomax.w-00	PASS	arch-test-p	10/20		0	199	173032885		default
+Zaamo-Zaamo-amomaxu.d-00	PASS	arch-test-p	11/20		0	160	207824092		default
+Zaamo-Zaamo-amomaxu.w-00	PASS	arch-test-p	12/20		0	134	452508491		default
+Zaamo-Zaamo-amomin.d-00	PASS	arch-test-p	13/20		0	130	426954743		default
+Zaamo-Zaamo-amomin.w-00	PASS	arch-test-p	14/20		0	214	102886840		default
+Zaamo-Zaamo-amominu.d-00	PASS	arch-test-p	15/20		0	131	543969275		default
+Zaamo-Zaamo-amominu.w-00	PASS	arch-test-p	16/20		0	137	608741983		default
+Zaamo-Zaamo-amoor.d-00	PASS	arch-test-p	17/20		0	106	455389634		default
+Zaamo-Zaamo-amoor.w-00	PASS	arch-test-p	18/20		0	161	891920969		default
+Zaamo-Zaamo-amoswap.d-00	PASS	arch-test-p	19/20		0	113	240040574		default
+Zaamo-Zaamo-amoswap.w-00	PASS	arch-test-p	20/20		0	114	460088302		default
+Zaamo-Zaamo-amoxor.d-00	PASS	arch-test-p	1/20		0	109	202449440		default
+Zaamo-Zaamo-amoxor.w-00	PASS	arch-test-p	2/20		0	164	315404864		default
+Zalrsc-Zalrsc-lr.d-00	PASS	arch-test-p	3/20		0	80	625401162		default
+Zalrsc-Zalrsc-lr.w-00	PASS	arch-test-p	4/20		0	57	394922967		default
+Zalrsc-Zalrsc-sc.d-00	PASS	arch-test-p	5/20		0	262	349398658		default
+Zalrsc-Zalrsc-sc.w-00	PASS	arch-test-p	6/20		0	181	799312190		default
+Zba-Zba-add.uw-00	PASS	arch-test-p	7/20		0	115	192511455		default
+Zba-Zba-sh1add-00	PASS	arch-test-p	8/20		0	127	356744611		default
+Zba-Zba-sh1add.uw-00	PASS	arch-test-p	9/20		0	115	403085543		default
+Zba-Zba-sh2add-00	PASS	arch-test-p	10/20		0	169	74705248		default
+Zba-Zba-sh2add.uw-00	PASS	arch-test-p	11/20		0	140	247069773		default
+Zba-Zba-sh3add-00	PASS	arch-test-p	12/20		0	115	746603246		default
+Zba-Zba-sh3add.uw-00	PASS	arch-test-p	13/20		0	117	480797452		default
+Zba-Zba-slli.uw-00	PASS	arch-test-p	14/20		1	136	48058340		default
+Zbb-Zbb-andn-00	PASS	arch-test-p	15/20		0	110	163867131		default
+Zbb-Zbb-clz-00	PASS	arch-test-p	16/20		0	59	945363774		default
+Zbb-Zbb-clzw-00	PASS	arch-test-p	17/20		0	56	322070972		default
+Zbb-Zbb-cpop-00	PASS	arch-test-p	18/20		0	88	422452831		default
+Zbb-Zbb-cpopw-00	PASS	arch-test-p	19/20		0	58	529036257		default
+Zbb-Zbb-ctz-00	PASS	arch-test-p	20/20		0	61	560754064		default
+Zbb-Zbb-ctzw-00	PASS	arch-test-p	1/20		0	56	349345882		default
+Zbb-Zbb-max-00	PASS	arch-test-p	2/20		0	164	497459227		default
+Zbb-Zbb-maxu-00	PASS	arch-test-p	3/20		0	161	821477836		default
+Zbb-Zbb-min-00	PASS	arch-test-p	4/20		0	114	961098988		default
+Zbb-Zbb-minu-00	PASS	arch-test-p	5/20		0	121	491943459		default
+Zbb-Zbb-orc.b-00	PASS	arch-test-p	6/20		0	41	29437671		default
+Zbb-Zbb-orn-00	PASS	arch-test-p	7/20		0	111	372852307		default
+Zbb-Zbb-rev8-00	PASS	arch-test-p	8/20		0	60	420740477		default
+Zbb-Zbb-rol-00	PASS	arch-test-p	9/20		0	110	877437387		default
+Zbb-Zbb-rolw-00	PASS	arch-test-p	10/20		0	165	311918469		default
+Zbb-Zbb-ror-00	PASS	arch-test-p	11/20		0	129	227779343		default
+Zbb-Zbb-rori-00	PASS	arch-test-p	12/20		1	83	598467659		default
+Zbb-Zbb-roriw-00	PASS	arch-test-p	13/20		0	68	415323754		default
+Zbb-Zbb-rorw-00	PASS	arch-test-p	14/20		0	177	430359963		default
+Zbb-Zbb-sext.b-00	PASS	arch-test-p	15/20		0	56	70726949		default
+Zbb-Zbb-sext.h-00	PASS	arch-test-p	16/20		0	56	119589126		default
+Zbb-Zbb-xnor-00	PASS	arch-test-p	17/20		0	108	985692317		default
+Zbb-Zbb-zext.h-00	PASS	arch-test-p	18/20		0	83	187713961		default
+Zbc-Zbc-clmul-00	PASS	arch-test-p	19/20		0	98	565725209		default
+Zbc-Zbc-clmulh-00	PASS	arch-test-p	20/20		0	116	435228725		default
+Zbc-Zbc-clmulr-00	PASS	arch-test-p	1/20		0	106	119839203		default
+Zbkb-Zbkb-andn-00	PASS	arch-test-p	2/20		0	145	966578897		default
+Zbkb-Zbkb-brev8-00	PASS	arch-test-p	3/20		0	80	690187329		default
+Zbkb-Zbkb-orn-00	PASS	arch-test-p	4/20		0	113	958450435		default
+Zbkb-Zbkb-pack-00	PASS	arch-test-p	5/20		0	119	989711371		default
+Zbkb-Zbkb-packh-00	PASS	arch-test-p	6/20		0	86	529717998		default
+Zbkb-Zbkb-packw-00	PASS	arch-test-p	7/20		0	102	931963853		default
+Zbkb-Zbkb-rev8-00	PASS	arch-test-p	8/20		0	64	231849183		default
+Zbkb-Zbkb-rol-00	PASS	arch-test-p	9/20		0	110	254829011		default
+Zbkb-Zbkb-rolw-00	PASS	arch-test-p	10/20		0	163	122770421		default
+Zbkb-Zbkb-ror-00	PASS	arch-test-p	11/20		0	129	520288067		default
+Zbkb-Zbkb-rori-00	PASS	arch-test-p	12/20		1	84	433796873		default
+Zbkb-Zbkb-roriw-00	PASS	arch-test-p	13/20		0	70	781943122		default
+Zbkb-Zbkb-rorw-00	PASS	arch-test-p	14/20		0	177	404653901		default
+Zbkb-Zbkb-xnor-00	PASS	arch-test-p	15/20		0	100	625923908		default
+Zbkc-Zbkc-clmul-00	PASS	arch-test-p	16/20		0	107	158096129		default
+Zbkc-Zbkc-clmulh-00	PASS	arch-test-p	17/20		0	113	253634435		default
+Zbkx-Zbkx-xperm4-00	PASS	arch-test-p	18/20		0	126	71194185		default
+Zbkx-Zbkx-xperm8-00	PASS	arch-test-p	19/20		0	106	452517855		default
+Zbs-Zbs-bclr-00	PASS	arch-test-p	20/20		0	109	588648581		default
+Zbs-Zbs-bclri-00	PASS	arch-test-p	1/20		1	80	848771814		default
+Zbs-Zbs-bext-00	PASS	arch-test-p	2/20		0	145	143334974		default
+Zbs-Zbs-bexti-00	PASS	arch-test-p	3/20		1	118	738782725		default
+Zbs-Zbs-binv-00	PASS	arch-test-p	4/20		0	111	418804164		default
+Zbs-Zbs-binvi-00	PASS	arch-test-p	5/20		1	91	736849488		default
+Zbs-Zbs-bset-00	PASS	arch-test-p	6/20		0	85	926548952		default
+Zbs-Zbs-bseti-00	PASS	arch-test-p	7/20		1	84	231835594		default
+Zca-Zca-c.add-00	PASS	arch-test-p	8/20		1	101	394008975		default
+Zca-Zca-c.addi-00	PASS	arch-test-p	9/20		1	75	732764231		default
+Zca-Zca-c.addi16sp-00	PASS	arch-test-p	10/20		0	82	180305919		default
+Zca-Zca-c.addi4spn-00	PASS	arch-test-p	11/20		0	83	283795728		default
+Zca-Zca-c.addiw-00	PASS	arch-test-p	12/20		1	77	73945463		default
+Zca-Zca-c.addw-00	PASS	arch-test-p	13/20		0	89	946422255		default
+Zca-Zca-c.and-00	PASS	arch-test-p	14/20		0	140	97269822		default
+Zca-Zca-c.andi-00	PASS	arch-test-p	15/20		0	71	239256526		default
+Zca-Zca-c.beqz-00	PASS	arch-test-p	16/20		0	49	164774142		default
+Zca-Zca-c.bnez-00	PASS	arch-test-p	17/20		0	44	721399591		default
+Zca-Zca-c.j-00	PASS	arch-test-p	18/20		0	64	273303836		default
+Zca-Zca-c.jalr-00	PASS	arch-test-p	19/20		0	53	838921207		default
+Zca-Zca-c.jr-00	PASS	arch-test-p	20/20		0	47	630792145		default
+Zca-Zca-c.ld-00	PASS	arch-test-p	1/20		0	42	312439789		default
+Zca-Zca-c.ldsp-00	PASS	arch-test-p	2/20		0	80	442256562		default
+Zca-Zca-c.li-00	PASS	arch-test-p	3/20		0	61	470375416		default
+Zca-Zca-c.lui-00	PASS	arch-test-p	4/20		0	55	258709337		default
+Zca-Zca-c.lw-00	PASS	arch-test-p	5/20		0	53	303968483		default
+Zca-Zca-c.lwsp-00	PASS	arch-test-p	6/20		0	41	334272476		default
+Zca-Zca-c.mv-00	PASS	arch-test-p	7/20		0	51	927556501		default
+Zca-Zca-c.nop-00	PASS	arch-test-p	8/20		0	48	517560437		default
+Zca-Zca-c.or-00	PASS	arch-test-p	9/20		0	77	301719640		default
+Zca-Zca-c.sd-00	PASS	arch-test-p	10/20		0	75	476268640		default
+Zca-Zca-c.sdsp-00	PASS	arch-test-p	11/20		0	58	304183717		default
+Zca-Zca-c.slli-00	PASS	arch-test-p	12/20		0	80	175942693		default
+Zca-Zca-c.srai-00	PASS	arch-test-p	13/20		0	78	481941290		default
+Zca-Zca-c.srli-00	PASS	arch-test-p	14/20		0	120	642885706		default
+Zca-Zca-c.sub-00	PASS	arch-test-p	15/20		0	74	87924866		default
+Zca-Zca-c.subw-00	PASS	arch-test-p	16/20		0	89	432337145		default
+Zca-Zca-c.sw-00	PASS	arch-test-p	17/20		0	42	957555235		default
+Zca-Zca-c.swsp-00	PASS	arch-test-p	18/20		0	80	641516091		default
+Zca-Zca-c.xor-00	PASS	arch-test-p	19/20		0	79	900091498		default
+Zicboz-Zicboz-cbo.zero-00	PASS	arch-test-p	20/20		433	63	875259001		default
+Zicond-Zicond-czero.eqz-00	PASS	arch-test-p	1/20		0	89	325151732		default
+Zicond-Zicond-czero.nez-00	PASS	arch-test-p	2/20		0	138	903027848		default
+Zicsr-Zicsr-csrrc-00	PASS	arch-test-p	3/20		0	82	926250020		default
+Zicsr-Zicsr-csrrci-00	PASS	arch-test-p	4/20		0	46	542815463		default
+Zicsr-Zicsr-csrrs-00	PASS	arch-test-p	5/20		0	63	996905874		default
+Zicsr-Zicsr-csrrsi-00	PASS	arch-test-p	6/20		0	35	270412238		default
+Zicsr-Zicsr-csrrw-00	PASS	arch-test-p	7/20		0	64	441010762		default
+Zicsr-Zicsr-csrrwi-00	PASS	arch-test-p	8/20		0	49	613670040		default
+Zifencei-Zifencei-fence.i-00	PASS	arch-test-p	9/20		0	45	791618735		default
+Zihpm-Zihpm-csrrc-00	PASS	arch-test-p	10/20		0	41	279751366		default
+Zihpm-Zihpm-csrrs-00	PASS	arch-test-p	11/20		0	45	158835250		default
+Zmmul-Zmmul-mul-00	PASS	arch-test-p	12/20		0	84	800853864		default
+Zmmul-Zmmul-mulh-00	PASS	arch-test-p	13/20		0	73	629325276		default
+Zmmul-Zmmul-mulhsu-00	PASS	arch-test-p	14/20		0	104	35900184		default
+Zmmul-Zmmul-mulhu-00	PASS	arch-test-p	15/20		0	87	372108303		default
+Zmmul-Zmmul-mulw-00	PASS	arch-test-p	16/20		0	77	986539883		default
 test_bac_v2_adr0057.TestMachineWidePresentationForm::test_foreign_tid_slot_is_not_intaken_by_this_thread	PASS	block-BACV2	none			0			default
 test_bac_v2_adr0057.TestMachineWidePresentationForm::test_slots_are_one_shared_array_of_issue_width	PASS	block-BACV2	none			0			default
 test_bac_v2_adr0057.TestTG1SquashInPriority::test_squash_issues_in_arrival_cycle_with_buffered_prefix	PASS	block-BACV2	none			0			default
@@ -1375,7 +1379,7 @@ test_tage_v2_transport::test_a_squash_flushes_the_tage_pipeline_before_the_next_
 test_tage_v2_transport::test_a_tage_window_flows_accept_to_finalize	PASS	block-BPredUnitV2	none			0			default
 test_tage_v2_transport::test_the_accept_gate_refuses_when_a_full_pipe_cannot_be_drained	PASS	block-BPredUnitV2	none			0			default
 test_tage_v2_transport::test_the_tage_accept_is_due_gated	PASS	block-BPredUnitV2	none			0		The block test issues predict_ft after the BPU's up_process; the composed order is BAC.up_tick (predict) BEFORE bpu.up_process.  The due gate depends on that order, so this pin belongs to the composed TAGE test (6c.4), not the block harness.	default
-test_v1_v2_parity::test_v1_v2_commit_value_stream_parity	PASS	block-BPredUnitV2	none			6		STANDING ACCEPTANCE GATE (plan D3/L0.4), not a normal test: the v2 core does not exist until L9. Fails at L0 for the correct reason (no v2 O3CoreCL). Flipped to REQUIRED at L9 — do NOT delete this test to make the suite green; remove the xfail instead.	default
+test_v1_v2_parity::test_v1_v2_commit_value_stream_parity	PASS	block-BPredUnitV2	none			5		STANDING ACCEPTANCE GATE (plan D3/L0.4), not a normal test: the v2 core does not exist until L9. Fails at L0 for the correct reason (no v2 O3CoreCL). Flipped to REQUIRED at L9 — do NOT delete this test to make the suite green; remove the xfail instead.	default
 test_csr_file_cl.TestConstruction::test_constructs_with_default_params	PASS	block-CSRFile	none			0			default
 test_csr_file_cl.TestConstruction::test_exposes_read_callee_ifc	PASS	block-CSRFile	none			0			default
 test_csr_file_cl.TestConstruction::test_exposes_write_callee_ifc	PASS	block-CSRFile	none			0			default
@@ -1986,7 +1990,7 @@ test_fu_pool_cl_adr0033_speculation.TestFuEarlyCompleteTiming::test_early_comple
 test_fu_pool_cl_adr0033_squash_force_ack.TestSquashForceEarlyCompleteADR0033::test_fu_pool_exposes_ic_squash_port	PASS	block-FUPool	none			0			default
 test_fu_pool_cl_adr0033_squash_force_ack.TestSquashForceEarlyCompleteADR0033::test_ic_squash_is_callable	PASS	block-FUPool	none			0			default
 test_fu_pool_cl_adr0033_squash_force_ack.TestSquashForceEarlyCompleteADR0033::test_squash_mid_flight_fires_force_early_complete	PASS	block-FUPool	none			0			default
-test_fetch_cl.TestAssertionANoBBLeftUnmarked::test_rv64ui_p_add_leaves_no_bb_unmarked	PASS	block-Fetch	none			4			default
+test_fetch_cl.TestAssertionANoBBLeftUnmarked::test_rv64ui_p_add_leaves_no_bb_unmarked	PASS	block-Fetch	none			3			default
 test_fetch_cl.TestBackwardCtrlBusRestructure::test_f320_bc_has_commit_info	PASS	block-Fetch	none			0			default
 test_fetch_cl.TestBackwardCtrlBusRestructure::test_f321_bc_no_dec_to_fetch	PASS	block-Fetch	none			0			default
 test_fetch_cl.TestBackwardCtrlBusRestructure::test_f323_bc_no_old_flat_arrays	PASS	block-Fetch	none			0			default
@@ -2272,12 +2276,12 @@ test_frontend_v2_compose.TestComposition::test_frontend_v2_constructs_and_resets
 test_frontend_v2_compose.TestComposition::test_ft_flows_bac_ftq_fetch_decode	PASS	block-FrontEnd	none			0			default
 test_frontend_v2_compose.TestComposition::test_ftq_head_bb_idx_comes_from_the_bpu_row_allocator	PASS	block-FrontEnd	none			0			default
 test_frontend_v2_compose.TestComposition::test_the_path_does_not_park_before_the_end_of_the_run	PASS	block-FrontEnd	none			0			default
-test_frontend_v2_compose.TestScheduleSeedSweep::test_identical_outcomes_across_schedule_seeds	PASS	block-FrontEnd	none			2			default
+test_frontend_v2_compose.TestScheduleSeedSweep::test_identical_outcomes_across_schedule_seeds	PASS	block-FrontEnd	none			1			default
 test_frontend_v2_compose.TestScheduleSeedSweep::test_sweep_reaches_a_formed_ft	PASS	block-FrontEnd	none			0			default
 test_frontend_v2_compose.TestWindowAttach::test_member_bitmap_is_absolute_not_ft_relative	PASS	block-FrontEnd	none			0			default
 test_frontend_v2_compose.TestWindowAttach::test_member_instruction_gets_absolute_slot	PASS	block-FrontEnd	none			0			default
 test_frontend_v2_finalize_level_edge.TestFinalizeLevelEdge::test_the_edge_alone_orders_the_driver_ahead_of_the_finalize	PASS	block-FrontEnd	none			0			default
-test_frontend_v2_finalize_level_edge.TestFinalizeLevelEdge::test_the_level_stalls_the_finalize_of_its_own_cycle_at_every_seed	PASS	block-FrontEnd	none			5			default
+test_frontend_v2_finalize_level_edge.TestFinalizeLevelEdge::test_the_level_stalls_the_finalize_of_its_own_cycle_at_every_seed	PASS	block-FrontEnd	none			4			default
 test_frontend_v2_finalize_level_edge.TestFinalizeLevelEdge::test_the_scenario_is_not_vacuous_without_the_level	PASS	block-FrontEnd	none			1			default
 test_icache_cl.TestBackpressure::test_i51_ready_after_reset	PASS	block-ICache	none			0			default
 test_icache_cl.TestBackpressure::test_i52_not_ready_when_mshr_full	PASS	block-ICache	none			0			default
@@ -3211,7 +3215,7 @@ test_mmu_pl2_resp_hold.TestQ29SameCycleServe::test_same_cycle_serve_two_stage_wa
 test_mmu_snapshot_retire.TestT21SatpSnapshotMidWalk::test_dside_walk_completes_under_latched_root_and_asid	PASS	block-MMU	none			0			default
 test_mmu_snapshot_retire.TestT21SatpSnapshotMidWalk::test_iside_walk_completes_under_latched_root_and_asid	PASS	block-MMU	none			0			default
 test_mmu_snapshot_retire.TestT21SatpSnapshotMidWalk::test_two_stage_fill_carries_latched_asid_and_vmid	PASS	block-MMU	none			0			default
-test_mmu_snapshot_retire.TestTBWalkerRetirement::test_tb_walk_path_not_consulted_identical_responses	PASS	block-MMU	none			2			default
+test_mmu_snapshot_retire.TestTBWalkerRetirement::test_tb_walk_path_not_consulted_identical_responses	PASS	block-MMU	none			1			default
 test_mmu_walk_cache_l2.TestT02WalkCacheResume::test_l2_hit_refills_l1_without_walk	PASS	block-MMU	none			0			default
 test_mmu_walk_cache_l2.TestT02WalkCacheResume::test_neighbouring_page_same_2m_region_one_table_read	PASS	block-MMU	none			0			default
 test_mmu_walk_cache_l2.TestT07L2One2MUnit::test_1g_leaf_native_hit_l2_holds_containing_unit	PASS	block-MMU	none			0			default
@@ -3882,65 +3886,65 @@ test_o3_core_bare_metal_tb_cl.TestVAProbeCoordinator::test_va_probe_resp_fires_2
 test_o3_core_v2.TestCoreBuildsV2Frontend::test_core_frontend_carries_the_v2_blocks	PASS	block-Testbench	none			0			default
 test_o3_core_v2.TestCoreBuildsV2Frontend::test_core_frontend_is_frontend_v2	PASS	block-Testbench	none			0			default
 test_o3_core_v2.TestCoreBuildsV2Frontend::test_v2_core_exposes_the_testbench_surface	PASS	block-Testbench	none			0		L9b ACCEPTANCE SCAFFOLD — the v2 core schedules now (F-41 fixed: `FrontendV2` no longer carries the `M(decode_bpu_correction_sink) < M(backward_ctrl)` edge, so the same-cycle loop `M(sink) < M(backward_ctrl) < U(decode.up_dispatch) < M(decode_bpu_correction) = M(sink)` has no leg 2 -- the sink itself stays, and `bac_backward_ctrl` is now an alias of the merging `backward_ctrl` CalleeIfcCL), but `r	default
-test_o3_core_v2.TestElfOnV2Core::test_rv64ui_p_add_passes_on_v2	PASS	block-Testbench	none			5			default
-test_o3_core_v2.TestElfOnV2Core::test_v2_core_commits_instructions_and_retires_stores	PASS	block-Testbench	none			5			default
+test_o3_core_v2.TestElfOnV2Core::test_rv64ui_p_add_passes_on_v2	PASS	block-Testbench	none			4			default
+test_o3_core_v2.TestElfOnV2Core::test_v2_core_commits_instructions_and_retires_stores	PASS	block-Testbench	none			4			default
 test_o3_core_v2.TestFetchTargetPairingLaw::test_d14s_act_less_row_is_never_reached	PASS	block-Testbench	none			0			default
 test_o3_core_v2.TestFetchTargetPairingLaw::test_every_claim_becomes_a_stage_or_is_destroyed_once	PASS	block-Testbench	none			0			default
-test_o3_core_v2.TestFetchTargetPairingLaw::test_every_queued_fetch_target_leaves_the_queue_exactly_once	PASS	block-Testbench	none			5			default
+test_o3_core_v2.TestFetchTargetPairingLaw::test_every_queued_fetch_target_leaves_the_queue_exactly_once	PASS	block-Testbench	none			4			default
 test_o3_core_v2.TestFetchTargetPairingLaw::test_one_request_per_fetch_target_presented	PASS	block-Testbench	none			0			default
 test_o3_core_v2.TestFetchTargetPairingLaw::test_the_fill_is_the_only_pop	PASS	block-Testbench	none			0			default
-test_o3_core_v2.TestNackChainOrdering::test_elf_reaches_exit_on_every_schedule_seed	PASS	block-Testbench	none			29			default
-test_o3_core_v2.TestNackChainOrdering::test_no_seed_stalls_the_frontend	PASS	block-Testbench	none			29			default
-test_o3_core_v2.TestNackChainOrdering::test_the_sweep_actually_executed_the_frontend	PASS	block-Testbench	none			6			default
-test_riscv_tests_isa::test_riscv_tests_smoke_add	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-add:R-type addition]	PASS	block-Testbench	none			3			default
+test_o3_core_v2.TestNackChainOrdering::test_elf_reaches_exit_on_every_schedule_seed	PASS	block-Testbench	none			25			default
+test_o3_core_v2.TestNackChainOrdering::test_no_seed_stalls_the_frontend	PASS	block-Testbench	none			25			default
+test_o3_core_v2.TestNackChainOrdering::test_the_sweep_actually_executed_the_frontend	PASS	block-Testbench	none			5			default
+test_riscv_tests_isa::test_riscv_tests_smoke_add	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-add:R-type addition]	PASS	block-Testbench	none			4			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-addi:I-type add immediate]	PASS	block-Testbench	none			2			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-addiw:IW-type add immediate]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-addw:R-type add word]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-and:R-type AND]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-andi:I-type AND immediate]	PASS	block-Testbench	none			3			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-addiw:IW-type add immediate]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-addw:R-type add word]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-and:R-type AND]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-andi:I-type AND immediate]	PASS	block-Testbench	none			2			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-auipc:add upper immediate to PC]	PASS	block-Testbench	none			1			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-beq:branch equal]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-beq:branch equal]	PASS	block-Testbench	none			3			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-bge:branch greater equal]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-bgeu:branch greater equal unsigned]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-blt:branch less than]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-bltu:branch less than unsigned]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-bne:branch not equal]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-fence_i:instruction fence]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-bgeu:branch greater equal unsigned]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-blt:branch less than]	PASS	block-Testbench	none			3			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-bltu:branch less than unsigned]	PASS	block-Testbench	none			3			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-bne:branch not equal]	PASS	block-Testbench	none			3			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-fence_i:instruction fence]	PASS	block-Testbench	none			3			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-jal:jump and link]	PASS	block-Testbench	none			1			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-jalr:jump and link register]	PASS	block-Testbench	none			2			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lb:load byte]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lbu:load byte unsigned]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-ld:load double]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lh:load half]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lb:load byte]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lbu:load byte unsigned]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-ld:load double]	PASS	block-Testbench	none			3			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lh:load half]	PASS	block-Testbench	none			3			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lhu:load half unsigned]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lui:load upper immediate]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lui:load upper immediate]	PASS	block-Testbench	none			1			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lw:load word]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lwu:load word unsigned]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-or:R-type OR]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-ori:I-type OR immediate]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sb:store byte]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sd:store double]	PASS	block-Testbench	none			5			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-lwu:load word unsigned]	PASS	block-Testbench	none			3			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-or:R-type OR]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-ori:I-type OR immediate]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sb:store byte]	PASS	block-Testbench	none			3			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sd:store double]	PASS	block-Testbench	none			4			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sh:store half]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sll:shift left logical]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-slli:shift left logical immediate]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sllw:shift left logical word]	PASS	block-Testbench	none			5			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sll:shift left logical]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-slli:shift left logical immediate]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sllw:shift left logical word]	PASS	block-Testbench	none			4			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-slt:set less than]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-slti:set less than immediate]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sltiu:set less than immediate unsigned]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sltu:set less than unsigned]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sra:shift right arithmetic]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-srai:shift right arithmetic immediate]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sraw:shift right arithmetic word]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-srl:shift right logical]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-srli:shift right logical immediate]	PASS	block-Testbench	none			2			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-srlw:shift right logical word]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sub:R-type subtraction]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-subw:R-type sub word]	PASS	block-Testbench	none			3			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-slti:set less than immediate]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sltiu:set less than immediate unsigned]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sltu:set less than unsigned]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sra:shift right arithmetic]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-srai:shift right arithmetic immediate]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sraw:shift right arithmetic word]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-srl:shift right logical]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-srli:shift right logical immediate]	PASS	block-Testbench	none			3			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-srlw:shift right logical word]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sub:R-type subtraction]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-subw:R-type sub word]	PASS	block-Testbench	none			4			default
 test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-sw:store word]	PASS	block-Testbench	none			4			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-xor:R-type XOR]	PASS	block-Testbench	none			5			default
-test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-xori:I-type XOR immediate]	PASS	block-Testbench	none			3			default
-test_riscv_tests_isa::test_rv64uziccid_p_ziccid	PASS	block-Testbench	none			13			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-xor:R-type XOR]	PASS	block-Testbench	none			4			default
+test_riscv_tests_isa::test_rv64ui_p[rv64ui-p-xori:I-type XOR immediate]	PASS	block-Testbench	none			2			default
+test_riscv_tests_isa::test_rv64uziccid_p_ziccid	PASS	block-Testbench	none			12			default
 test_sbuf_fence_gate_wiring::test_absorbed_store_holds_commit_gate_through_tb_wire	PASS	block-Testbench	none			0			default
 test_tlbi_controller_cl.TestEdgeCases::test_second_tlbi_req_after_first_completes	PASS	block-TlbiController	none			0			default
 test_tlbi_controller_cl.TestEdgeCases::test_sync_comp_before_inv_sent_ignored_or_buffered	PASS	block-TlbiController	none			0			default
@@ -4054,380 +4058,380 @@ test_write_back_cl_adr0033_primary.TestBypassQueryInterface::test_bypass_query_r
 test_write_back_cl_adr0033_primary.TestBypassQueryInterface::test_bypass_query_returns_miss_when_buf_empty	PASS	block-WriteBack	none			0			default
 test_write_back_cl_adr0033_primary.TestSbSetRegRemovedFromWriteBack::test_normal_completion_does_not_fire_sb_setReg	PASS	block-WriteBack	none			0			default
 test_write_back_cl_adr0033_primary.TestSbSetRegRemovedFromWriteBack::test_sb_setReg_caller_ifc_removed	PASS	block-WriteBack	none			0			default
-hypervisor-p-2-stage_translation	PASS	p-	none		1059	6	437049692	(6s) cyc=1059 order=c3a07174c421	default
-hypervisor-p-2-stage_translation_implicit_load_error	PASS	p-	none		1303	7	84757386	(7s) cyc=1303 order=f8a996d851a8	default
-hypervisor-p-2-stage_translation_implicit_load_error_hs	PASS	p-	none		1460	7	709404114	(7s) cyc=1460 order=e7e1bb4c63cf	default
-hypervisor-svadu-p-2-stage_translation_implicit_store_error	PASS	p-	none		1417	7	79949294	(7s) cyc=1417 order=3063b31daa13	default
-hypervisor-svadu-p-2-stage_translation_implicit_store_error_hs	PASS	p-	none		1607	7	165553289	(7s) cyc=1607 order=0fc465256078	default
-rv64mi-p-breakpoint	PASS	p-	none		2280	8	838857677	(8s) cyc=2280 order=e00638a61ad5	default
-rv64mi-p-csr	PASS	p-	none		2254	9	517262104	(9s) cyc=2254 order=8eddf1688f72	default
-rv64mi-p-illegal	PASS	p-	none		2688	10	535712086	(10s) cyc=2688 order=4cf1ff068e32	default
-rv64mi-p-instret_overflow	PASS	p-	none		813	4	317172177	(4s) cyc=813 order=6a2826794dd9	default
-rv64mi-p-ld-misaligned	PASS	p-	none		1056	5	403471230	(5s) cyc=1056 order=076da9efefd0	default
-rv64mi-p-lh-misaligned	PASS	p-	none		793	4	580420076	(4s) cyc=793 order=c7a22ce009d5	default
-rv64mi-p-lw-misaligned	PASS	p-	none		843	4	132655850	(4s) cyc=843 order=df2e3a19d216	default
-rv64mi-p-ma_addr	PASS	p-	none		1182	5	173520741	(5s) cyc=1182 order=30e939152a2e	default
-rv64mi-p-ma_fetch	PASS	p-	none		1174	4	526042004	(4s) cyc=1174 order=aaebcb43121c	default
-rv64mi-p-mcsr	PASS	p-	none		910	4	757148397	(4s) cyc=910 order=b2deb7e4f8d4	default
-rv64mi-p-pmpaddr	PASS	p-	none		729	3	784897463	(3s) cyc=729 order=861994f16ab9	default
-rv64mi-p-sbreak	PASS	p-	none		829	4	141649387	(4s) cyc=829 order=dbb7aa06035c	default
-rv64mi-p-scall	PASS	p-	none		808	4	375942324	(4s) cyc=808 order=b9e5fb6e54ec	default
-rv64mi-p-sd-misaligned	PASS	p-	none		1140	5	109292850	(5s) cyc=1140 order=42c2496d5786	default
-rv64mi-p-sh-misaligned	PASS	p-	none		811	4	581013508	(4s) cyc=811 order=98f9e6b5ee99	default
-rv64mi-p-sw-misaligned	PASS	p-	none		867	4	426768646	(4s) cyc=867 order=492d347e9850	default
-rv64mi-p-zicntr	PASS	p-	none		905	5	498871034	(5s) cyc=905 order=95e4733374d9	default
-rv64mzicbo-p-zero	PASS	p-	none		851	5	605487050	(5s) cyc=851 order=88d382fe0e3f	default
-rv64si-p-csr	PASS	p-	none		1531	7	495364661	(7s) cyc=1531 order=7d7e41fdcd6a	default
-rv64si-p-dirty	PASS	p-	none		1607	6	396141369	(6s) cyc=1607 order=60a17618ac7d	default
-rv64si-p-icache-alias	PASS	p-	none		1867	7	700112769	(7s) cyc=1867 order=2f17bb6a5344	default
-rv64si-p-ma_fetch	PASS	p-	none		873	4	527955474	(4s) cyc=873 order=5627cebaf60f	default
-rv64si-p-sbreak	PASS	p-	none		881	4	935462823	(4s) cyc=881 order=956f81d59253	default
-rv64si-p-scall	PASS	p-	none		939	4	945915296	(4s) cyc=939 order=3ec274e97e30	default
-rv64si-p-wfi	PASS	p-	none		803	3	484273942	(3s) cyc=803 order=7b4eecbf2fee	default
-rv64ssvnapot-p-napot	PASS	p-	none		1245	5	179655004	(5s) cyc=1245 order=9d8abad27a1b	default
-rv64ua-p-amoadd_d	PASS	p-	none		764	4	385981169	(4s) cyc=764 order=f664f6645fa3	default
-rv64ua-p-amoadd_w	PASS	p-	none		806	4	23478819	(4s) cyc=806 order=dc9edaeaf7f2	default
-rv64ua-p-amoand_d	PASS	p-	none		808	4	880968952	(4s) cyc=808 order=90183397790a	default
-rv64ua-p-amoand_w	PASS	p-	none		800	4	318259256	(4s) cyc=800 order=ce18581cf53a	default
-rv64ua-p-amomax_d	PASS	p-	none		752	4	170064222	(4s) cyc=752 order=e2b4bbac7da4	default
-rv64ua-p-amomax_w	PASS	p-	none		768	4	668579230	(4s) cyc=768 order=7de2e592ff96	default
-rv64ua-p-amomaxu_d	PASS	p-	none		752	4	615386968	(4s) cyc=752 order=acbfa2cd7cd6	default
-rv64ua-p-amomaxu_w	PASS	p-	none		768	4	181321738	(4s) cyc=768 order=4201d0f9ad4a	default
-rv64ua-p-amomin_d	PASS	p-	none		752	4	9860430	(4s) cyc=752 order=531c07ee70ff	default
-rv64ua-p-amomin_w	PASS	p-	none		768	4	499876885	(4s) cyc=768 order=58a75d7754c0	default
-rv64ua-p-amominu_d	PASS	p-	none		752	4	945603210	(4s) cyc=752 order=1bd088b443a7	default
-rv64ua-p-amominu_w	PASS	p-	none		768	4	295555281	(4s) cyc=768 order=000275117b50	default
-rv64ua-p-amoor_d	PASS	p-	none		802	4	509062218	(4s) cyc=802 order=1dcda588c174	default
-rv64ua-p-amoor_w	PASS	p-	none		802	4	946442	(4s) cyc=802 order=cff0114f288e	default
-rv64ua-p-amoswap_d	PASS	p-	none		808	4	432573439	(4s) cyc=808 order=a5442bf025b9	default
-rv64ua-p-amoswap_w	PASS	p-	none		800	4	781671245	(4s) cyc=800 order=3e2f97441ba0	default
-rv64ua-p-amoxor_d	PASS	p-	none		814	4	995427003	(4s) cyc=814 order=3cbc2c27eb87	default
-rv64ua-p-amoxor_w	PASS	p-	none		822	4	480231035	(4s) cyc=822 order=3b4e83451923	default
-rv64ua-p-lrsc	PASS	p-	none		16338	46	915683248	(46s) cyc=16338 order=3d047b6a09cf	default
-rv64uc-p-rvc	PASS	p-	none		1148	4	680679450	(4s) cyc=1148 order=60a7c8778848	default
-rv64ud-p-fadd	PASS	p-	none		1321	6	513704206	(6s) cyc=1321 order=11f5bd2adaef	default
-rv64ud-p-fclass	PASS	p-	none		880	5	256335786	(5s) cyc=880 order=45340f50a4ce	default
-rv64ud-p-fcmp	PASS	p-	none		1505	7	946275409	(7s) cyc=1505 order=c04d3b916dfb	default
-rv64ud-p-fcvt	PASS	p-	none		1219	5	208235625	(5s) cyc=1219 order=8fb922795723	default
-rv64ud-p-fcvt_w	PASS	p-	none		2585	10	522978838	(10s) cyc=2585 order=b1639665a72f	default
-rv64ud-p-fdiv	PASS	p-	none		1191	5	920266779	(5s) cyc=1191 order=993fb409a9be	default
-rv64ud-p-fmadd	PASS	p-	none		1437	6	116191672	(6s) cyc=1437 order=7dd631f2db0f	default
-rv64ud-p-fmin	PASS	p-	none		1777	8	883549485	(8s) cyc=1777 order=0280bc80cb5e	default
-rv64ud-p-ldst	PASS	p-	none		800	4	568194744	(4s) cyc=800 order=0463ff06cf97	default
-rv64ud-p-move	PASS	p-	none		2335	8	239070501	(8s) cyc=2335 order=a7f235e82c68	default
-rv64ud-p-recoding	PASS	p-	none		855	4	787658359	(4s) cyc=855 order=f13f47bfc154	default
-rv64ud-p-structural	PASS	p-	none		1316	5	563623125	(5s) cyc=1316 order=7bbc5a2bac3e	default
-rv64uf-p-fadd	PASS	p-	none		1321	6	972624304	(6s) cyc=1321 order=93a90cb03205	default
-rv64uf-p-fclass	PASS	p-	none		864	4	486859297	(4s) cyc=864 order=40c72ec34679	default
-rv64uf-p-fcmp	PASS	p-	none		1505	6	470577525	(6s) cyc=1505 order=4179b00b2ec2	default
-rv64uf-p-fcvt	PASS	p-	none		1049	5	879992662	(5s) cyc=1049 order=ef4ab1dce220	default
-rv64uf-p-fcvt_w	PASS	p-	none		2340	10	215591869	(10s) cyc=2340 order=14ec234e9f50	default
-rv64uf-p-fdiv	PASS	p-	none		1137	5	370794660	(5s) cyc=1137 order=55640fc6805e	default
-rv64uf-p-fmadd	PASS	p-	none		1437	6	197998321	(6s) cyc=1437 order=5e8d64d3a8d4	default
-rv64uf-p-fmin	PASS	p-	none		1777	8	572117137	(8s) cyc=1777 order=a05b86785251	default
-rv64uf-p-ldst	PASS	p-	none		814	4	822662655	(4s) cyc=814 order=ab27605b22bc	default
-rv64uf-p-move	PASS	p-	none		1310	5	485154458	(5s) cyc=1310 order=47aae41346b3	default
-rv64uf-p-recoding	PASS	p-	none		808	4	652164117	(4s) cyc=808 order=ebd6a646de7b	default
-rv64ui-p-add	PASS	p-	none		2140	8	676297138	(8s) cyc=2140 order=31ce2d492b90	default
-rv64ui-p-addi	PASS	p-	none		1322	6	362895489	(6s) cyc=1322 order=fbf18948ffdf	default
-rv64ui-p-addiw	PASS	p-	none		1316	5	360525563	(5s) cyc=1316 order=7b90400717ca	default
-rv64ui-p-addw	PASS	p-	none		2132	8	361894320	(8s) cyc=2132 order=39f2f43bffba	default
-rv64ui-p-and	PASS	p-	none		2292	8	488875712	(8s) cyc=2292 order=45f6b0a76788	default
-rv64ui-p-andi	PASS	p-	none		1290	5	334205653	(5s) cyc=1290 order=3dc74b4a6848	default
-rv64ui-p-auipc	PASS	p-	none		701	4	956321237	(4s) cyc=701 order=e22a45c64e25	default
-rv64ui-p-beq	PASS	p-	none		1851	7	43146807	(7s) cyc=1851 order=b05ff5e1fb2f	default
-rv64ui-p-bge	PASS	p-	none		1988	7	334546386	(7s) cyc=1988 order=e8816a81371a	default
-rv64ui-p-bgeu	PASS	p-	none		2252	9	794569249	(9s) cyc=2252 order=13d9c4cfc9ab	default
-rv64ui-p-blt	PASS	p-	none		1853	8	326935263	(8s) cyc=1853 order=ecfab52dd02a	default
-rv64ui-p-bltu	PASS	p-	none		2108	8	903305092	(8s) cyc=2108 order=196d83416b64	default
-rv64ui-p-bne	PASS	p-	none		1873	8	114556213	(8s) cyc=1873 order=fbe9f3aebdbe	default
-rv64ui-p-fence_i	PASS	p-	none		1747	6	526837078	(6s) cyc=1747 order=b5e1dfcc1f29	default
-rv64ui-p-jal	PASS	p-	none		714	3	892234837	(3s) cyc=714 order=57d84515189e	default
-rv64ui-p-jalr	PASS	p-	none		1395	6	106371329	(6s) cyc=1395 order=9ef0fdf1f49c	default
-rv64ui-p-lb	PASS	p-	none		1364	5	926287954	(5s) cyc=1364 order=300214655e5c	default
-rv64ui-p-lbu	PASS	p-	none		1364	6	584939803	(6s) cyc=1364 order=203311c9e42b	default
-rv64ui-p-ld	PASS	p-	none		1742	7	574316451	(7s) cyc=1742 order=f486607d15bd	default
-rv64ui-p-ld_st	PASS	p-	none		4779	15	576588841	(15s) cyc=4779 order=f07f75483668	default
-rv64ui-p-lh	PASS	p-	none		1386	6	501177247	(6s) cyc=1386 order=4462c6733999	default
-rv64ui-p-lhu	PASS	p-	none		1408	6	770788337	(6s) cyc=1408 order=53b63baaaa40	default
-rv64ui-p-lui	PASS	p-	none		756	4	879307027	(4s) cyc=756 order=728240c42ad0	default
-rv64ui-p-lw	PASS	p-	none		1416	6	995913066	(6s) cyc=1416 order=c72c8bf9f7e6	default
-rv64ui-p-lwu	PASS	p-	none		1466	6	464397894	(6s) cyc=1466 order=23372f18a8f6	default
-rv64ui-p-ma_data	PASS	p-	none		10346	31	314959683	(31s) cyc=10346 order=e518ed53b752	default
-rv64ui-p-or	PASS	p-	none		2352	8	163783893	(8s) cyc=2352 order=536d7ecde618	default
-rv64ui-p-ori	PASS	p-	none		1280	5	298687260	(5s) cyc=1280 order=c7559e15766b	default
-rv64ui-p-sb	PASS	p-	none		1944	7	98478104	(7s) cyc=1944 order=66d54e6e7b76	default
-rv64ui-p-sd	PASS	p-	none		2314	8	871855720	(8s) cyc=2314 order=15bca8aa7f9b	default
-rv64ui-p-sh	PASS	p-	none		2004	8	740570834	(8s) cyc=2004 order=c9e087a64615	default
-rv64ui-p-simple	PASS	p-	none		680	3	696424100	(3s) cyc=680 order=b1f2415b4557	default
-rv64ui-p-sll	PASS	p-	none		2268	9	393044393	(9s) cyc=2268 order=30bf8ebd79c4	default
-rv64ui-p-slli	PASS	p-	none		1372	6	927220581	(6s) cyc=1372 order=130b3aa14d4d	default
-rv64ui-p-slliw	PASS	p-	none		1378	5	690599239	(5s) cyc=1378 order=cf53ae735258	default
-rv64ui-p-sllw	PASS	p-	none		2266	9	88346288	(9s) cyc=2266 order=97b27a262713	default
-rv64ui-p-slt	PASS	p-	none		2120	8	975050202	(8s) cyc=2120 order=12344e1833d3	default
-rv64ui-p-slti	PASS	p-	none		1308	5	670623533	(5s) cyc=1308 order=a8f3d20d9eca	default
-rv64ui-p-sltiu	PASS	p-	none		1308	6	845902011	(6s) cyc=1308 order=3a3427ff6b3f	default
-rv64ui-p-sltu	PASS	p-	none		2158	8	651246348	(8s) cyc=2158 order=59cb55b2004e	default
-rv64ui-p-sra	PASS	p-	none		2218	8	549684764	(8s) cyc=2218 order=564b08077b16	default
-rv64ui-p-srai	PASS	p-	none		1350	6	817150134	(6s) cyc=1350 order=1c9bc778d634	default
-rv64ui-p-sraiw	PASS	p-	none		1444	6	82833947	(6s) cyc=1444 order=67a5cc321a97	default
-rv64ui-p-sraw	PASS	p-	none		2290	8	907582370	(8s) cyc=2290 order=170f7b67763e	default
-rv64ui-p-srl	PASS	p-	none		2292	9	735652099	(9s) cyc=2292 order=e94699561546	default
-rv64ui-p-srli	PASS	p-	none		1390	6	686669399	(6s) cyc=1390 order=10c2686e11b3	default
-rv64ui-p-srliw	PASS	p-	none		1398	6	581394124	(6s) cyc=1398 order=b59a91e0e73f	default
-rv64ui-p-srlw	PASS	p-	none		2278	8	35953658	(8s) cyc=2278 order=719b4c8f4e5c	default
-rv64ui-p-st_ld	PASS	p-	none		1678	7	705922411	(7s) cyc=1678 order=81412e8fed91	default
-rv64ui-p-sub	PASS	p-	none		2126	8	308514274	(8s) cyc=2126 order=d59998207b34	default
-rv64ui-p-subw	PASS	p-	none		2118	8	261672121	(8s) cyc=2118 order=fbe5ec5ca41a	default
-rv64ui-p-sw	PASS	p-	none		2040	8	360528552	(8s) cyc=2040 order=60572e5cbd29	default
-rv64ui-p-xor	PASS	p-	none		2346	9	71054757	(9s) cyc=2346 order=eaec6f28f85c	default
-rv64ui-p-xori	PASS	p-	none		1280	5	172981760	(5s) cyc=1280 order=a181e7cc3428	default
-rv64um-p-div	PASS	p-	none		842	4	521873430	(4s) cyc=842 order=46a76dfe8f3b	default
-rv64um-p-divu	PASS	p-	none		842	4	620256551	(4s) cyc=842 order=c17e9819b1ed	default
-rv64um-p-divuw	PASS	p-	none		830	4	448141511	(4s) cyc=830 order=85d87c7db611	default
-rv64um-p-divw	PASS	p-	none		826	4	307598621	(4s) cyc=826 order=deeeef6331aa	default
-rv64um-p-mul	PASS	p-	none		2128	8	433877679	(8s) cyc=2128 order=58523621bdc4	default
-rv64um-p-mulh	PASS	p-	none		2158	8	964686723	(8s) cyc=2158 order=1621c5cf49b0	default
-rv64um-p-mulhsu	PASS	p-	none		2158	8	628116753	(8s) cyc=2158 order=307616491997	default
-rv64um-p-mulhu	PASS	p-	none		2218	8	890576209	(8s) cyc=2218 order=ee220a002f06	default
-rv64um-p-mulw	PASS	p-	none		2018	7	528205194	(7s) cyc=2018 order=8de732c054d7	default
-rv64um-p-rem	PASS	p-	none		826	4	8752882	(4s) cyc=826 order=818592f36bc8	default
-rv64um-p-remu	PASS	p-	none		828	4	220481129	(4s) cyc=828 order=10213c1f4b5a	default
-rv64um-p-remuw	PASS	p-	none		818	4	890294000	(4s) cyc=818 order=5ce06913b951	default
-rv64um-p-remw	PASS	p-	none		826	4	539176571	(4s) cyc=826 order=e7ed5b2fd481	default
-rv64uzba-p-add_uw	PASS	p-	none		2150	9	317020672	(9s) cyc=2150 order=e7f73b32d123	default
-rv64uzba-p-sh1add	PASS	p-	none		2156	8	340742447	(8s) cyc=2156 order=488af0507623	default
-rv64uzba-p-sh1add_uw	PASS	p-	none		2164	8	184037596	(8s) cyc=2164 order=30a60fc84dfe	default
-rv64uzba-p-sh2add	PASS	p-	none		2156	8	915442307	(8s) cyc=2156 order=97ae66d21f41	default
-rv64uzba-p-sh2add_uw	PASS	p-	none		2164	8	937071630	(8s) cyc=2164 order=a163f758d52f	default
-rv64uzba-p-sh3add	PASS	p-	none		2156	8	724595207	(8s) cyc=2156 order=6ab2ec6131d4	default
-rv64uzba-p-sh3add_uw	PASS	p-	none		2164	8	614341953	(8s) cyc=2164 order=ae22a9066300	default
-rv64uzba-p-slli_uw	PASS	p-	none		1394	6	273234124	(6s) cyc=1394 order=32a099d8061b	default
-rv64uzbb-p-andn	PASS	p-	none		2336	8	680375059	(8s) cyc=2336 order=1249f2c1357a	default
-rv64uzbb-p-clz	PASS	p-	none		1188	5	890000729	(5s) cyc=1188 order=1deea306c4b8	default
-rv64uzbb-p-clzw	PASS	p-	none		1158	5	436820503	(5s) cyc=1158 order=38bb5dff07c9	default
-rv64uzbb-p-cpop	PASS	p-	none		1188	5	135938261	(5s) cyc=1188 order=bbffa8a9b57d	default
-rv64uzbb-p-cpopw	PASS	p-	none		1158	6	659179043	(6s) cyc=1158 order=86bd6d475529	default
-rv64uzbb-p-ctz	PASS	p-	none		1188	6	575715729	(6s) cyc=1188 order=382194c52011	default
-rv64uzbb-p-ctzw	PASS	p-	none		1158	5	330278512	(5s) cyc=1158 order=d964f8e16df1	default
-rv64uzbb-p-max	PASS	p-	none		2130	9	466223469	(9s) cyc=2130 order=15f9c9cffeaa	default
-rv64uzbb-p-maxu	PASS	p-	none		2188	8	284662769	(8s) cyc=2188 order=c27f67d95184	default
-rv64uzbb-p-min	PASS	p-	none		2122	8	346102238	(8s) cyc=2122 order=7e9a1b9205b0	default
-rv64uzbb-p-minu	PASS	p-	none		2170	9	666470103	(9s) cyc=2170 order=3fddd31d10a7	default
-rv64uzbb-p-orc_b	PASS	p-	none		1230	5	838322493	(5s) cyc=1230 order=3f85845fe2ae	default
-rv64uzbb-p-orn	PASS	p-	none		2356	8	846530811	(8s) cyc=2356 order=3ab11105a2b7	default
-rv64uzbb-p-rev8	PASS	p-	none		1266	5	998918050	(5s) cyc=1266 order=787aa3440735	default
-rv64uzbb-p-rol	PASS	p-	none		2278	8	487864632	(8s) cyc=2278 order=8a4c1c712649	default
-rv64uzbb-p-rolw	PASS	p-	none		2274	9	428396449	(9s) cyc=2274 order=a462609ae5ba	default
-rv64uzbb-p-ror	PASS	p-	none		2334	9	232726811	(9s) cyc=2334 order=c9d22449c537	default
-rv64uzbb-p-rori	PASS	p-	none		1406	6	899753461	(6s) cyc=1406 order=471c905d24df	default
-rv64uzbb-p-roriw	PASS	p-	none		1318	6	57603745	(6s) cyc=1318 order=bea4f408bad6	default
-rv64uzbb-p-rorw	PASS	p-	none		2202	8	820842071	(8s) cyc=2202 order=6b06afc003d7	default
-rv64uzbb-p-sext_b	PASS	p-	none		1188	5	187276938	(5s) cyc=1188 order=f637396cd4ee	default
-rv64uzbb-p-sext_h	PASS	p-	none		1194	6	810498924	(6s) cyc=1194 order=6da956a862b8	default
-rv64uzbb-p-xnor	PASS	p-	none		2354	8	747469380	(8s) cyc=2354 order=78cfbaf547d5	default
-rv64uzbb-p-zext_h	PASS	p-	none		1200	5	880357115	(5s) cyc=1200 order=ebfb157475bc	default
-rv64uzbc-p-clmul	PASS	p-	none		2130	8	465170774	(8s) cyc=2130 order=7cacd25ffeb8	default
-rv64uzbc-p-clmulh	PASS	p-	none		2140	8	780146725	(8s) cyc=2140 order=c1d3bf5916ee	default
-rv64uzbc-p-clmulr	PASS	p-	none		2136	8	227577944	(8s) cyc=2136 order=69554d4f0b24	default
-rv64uzbkb-p-brev8	PASS	p-	none		1218	6	834392781	(6s) cyc=1218 order=d0dbe7dfee1c	default
-rv64uzbkb-p-pack	PASS	p-	none		2588	9	441263401	(9s) cyc=2588 order=d977bed8baaa	default
-rv64uzbkb-p-packh	PASS	p-	none		2258	9	304042456	(9s) cyc=2258 order=40d8bbefd5b9	default
-rv64uzbkb-p-packw	PASS	p-	none		2128	8	193039790	(8s) cyc=2128 order=b3c24c4ea507	default
-rv64uzbkx-p-xperm4	PASS	p-	none		2428	9	676745491	(9s) cyc=2428 order=4b33246702e8	default
-rv64uzbkx-p-xperm8	PASS	p-	none		3276	11	382024757	(11s) cyc=3276 order=751ca2b318e4	default
-rv64uzbs-p-bclr	PASS	p-	none		2474	9	232765150	(9s) cyc=2474 order=25ff48e6a107	default
-rv64uzbs-p-bclri	PASS	p-	none		1462	6	387754730	(6s) cyc=1462 order=63987d7cf80c	default
-rv64uzbs-p-bext	PASS	p-	none		2340	9	566894543	(9s) cyc=2340 order=dfdb80774647	default
-rv64uzbs-p-bexti	PASS	p-	none		1396	6	378189580	(6s) cyc=1396 order=569ce4ef989a	default
-rv64uzbs-p-binv	PASS	p-	none		2308	9	176389866	(9s) cyc=2308 order=b8f059edcc0c	default
-rv64uzbs-p-binvi	PASS	p-	none		1400	6	651881535	(6s) cyc=1400 order=f0001a692c74	default
-rv64uzbs-p-bset	PASS	p-	none		2478	9	137169956	(9s) cyc=2478 order=03c26fb4c5e6	default
-rv64uzbs-p-bseti	PASS	p-	none		1476	6	40122237	(6s) cyc=1476 order=38ed3f364407	default
-rv64uzfh-p-fadd	PASS	p-	none		1321	5	892951694	(5s) cyc=1321 order=34dd2516564a	default
-rv64uzfh-p-fclass	PASS	p-	none		866	4	524130535	(4s) cyc=866 order=3037e041b02c	default
-rv64uzfh-p-fcmp	PASS	p-	none		1055	5	388474578	(5s) cyc=1055 order=d47cbc031b96	default
-rv64uzfh-p-fcvt	PASS	p-	none		1189	5	979292936	(5s) cyc=1189 order=c2bc28391bf8	default
-rv64uzfh-p-fcvt_w	PASS	p-	none		2340	10	255250107	(10s) cyc=2340 order=a18224a4ba88	default
-rv64uzfh-p-fdiv	PASS	p-	none		1137	5	486323075	(5s) cyc=1137 order=a67a1517e3d2	default
-rv64uzfh-p-fmadd	PASS	p-	none		1437	6	211758123	(6s) cyc=1437 order=bac0517af20f	default
-rv64uzfh-p-fmin	PASS	p-	none		1777	8	304764870	(8s) cyc=1777 order=b199176715ac	default
-rv64uzfh-p-ldst	PASS	p-	none		830	4	62571080	(4s) cyc=830 order=1840219f43a0	default
-rv64uzfh-p-move	PASS	p-	none		1309	6	391956893	(6s) cyc=1309 order=fad0e70e52cf	default
-rv64uzfh-p-recoding	PASS	p-	none		808	3	779631602	(3s) cyc=808 order=eaea1767fb00	default
-rv64uziccid-p-ziccid	PASS	p-	none		7137	16	472925768	(16s) cyc=7137 order=6febb3d57d54	default
-rv64uzicond-p-czero_eqz	PASS	p-	none		2064	7	579756232	(7s) cyc=2064 order=ac7cfe21d18f	default
-rv64uzicond-p-czero_nez	PASS	p-	none		2064	5	483960030	(5s) cyc=2064 order=33f08304d461	default
-rv64ua-v-amoadd_d	PASS	v-	15/18		21125	61	718896568	(61s) cyc=21125 order=621e41ecaf59	default
-rv64ua-v-amoadd_w	PASS	v-	16/18		21087	95	342151311	(95s) cyc=21087 order=562210d9e0f0	default
-rv64ua-v-amoand_d	PASS	v-	17/18		21075	60	682334706	(60s) cyc=21075 order=978ef93153fa	default
-rv64ua-v-amoand_w	PASS	v-	18/18		21101	91	110770702	(91s) cyc=21101 order=bdc21b69a708	default
-rv64ua-v-amomax_d	PASS	v-	1/18		21073	76	357763392	(76s) cyc=21073 order=7cafa1cb5df4	default
-rv64ua-v-amomax_w	PASS	v-	4/18		21077	60	9035987	(60s) cyc=21077 order=3b0e6e218822	default
-rv64ua-v-amomaxu_d	PASS	v-	2/18		21073	79	870269606	(79s) cyc=21073 order=ae623b5448eb	default
-rv64ua-v-amomaxu_w	PASS	v-	3/18		21077	88	443790747	(88s) cyc=21077 order=4f7bc2aaf614	default
-rv64ua-v-amomin_d	PASS	v-	5/18		21075	67	528465837	(67s) cyc=21075 order=dbfe313bfa28	default
-rv64ua-v-amomin_w	PASS	v-	8/18		21117	61	18239420	(61s) cyc=21117 order=eadb24758be1	default
-rv64ua-v-amominu_d	PASS	v-	6/18		21098	65	203297517	(65s) cyc=21098 order=e9fed22d782a	default
-rv64ua-v-amominu_w	PASS	v-	7/18		21100	84	549253057	(84s) cyc=21100 order=9aeb6997ad71	default
-rv64ua-v-amoor_d	PASS	v-	9/18		21038	61	477646289	(61s) cyc=21038 order=28e0f4e3015d	default
-rv64ua-v-amoor_w	PASS	v-	10/18		21038	58	896126738	(58s) cyc=21038 order=fb44701c75ba	default
-rv64ua-v-amoswap_d	PASS	v-	11/18		21077	67	152561796	(67s) cyc=21077 order=7e9760110167	default
-rv64ua-v-amoswap_w	PASS	v-	12/18		21099	69	502333083	(69s) cyc=21099 order=6a3afe7a00b3	default
-rv64ua-v-amoxor_d	PASS	v-	13/18		21061	58	515790076	(58s) cyc=21061 order=683559a1bec7	default
-rv64ua-v-amoxor_w	PASS	v-	14/18		21023	58	8836997	(58s) cyc=21023 order=4a77194b6fb6	default
-rv64ua-v-lrsc	PASS	v-	15/18		36160	87	418491427	(87s) cyc=36160 order=ac746ce8f1a2	default
-rv64uc-v-rvc	PASS	v-	14/18		29202	83	454898961	(83s) cyc=29202 order=854d8ec26e53	default
-rv64ud-v-fadd	PASS	v-	9/18		20567	61	885129037	(61s) cyc=20567 order=d40c601b6501	default
-rv64ud-v-fclass	PASS	v-	10/18		11971	35	792913733	(35s) cyc=11971 order=9dac14fa0512	default
-rv64ud-v-fcmp	PASS	v-	11/18		20734	69	595422893	(69s) cyc=20734 order=917d88ede107	default
-rv64ud-v-fcvt	PASS	v-	12/18		20359	71	725858069	(71s) cyc=20359 order=a87805d71988	default
-rv64ud-v-fcvt_w	PASS	v-	13/18		29884	79	132463376	(79s) cyc=29884 order=e4df95acfe9e	default
-rv64ud-v-fdiv	PASS	v-	14/18		20438	59	291671633	(59s) cyc=20438 order=cba7eb278aa7	default
-rv64ud-v-fmadd	PASS	v-	15/18		20700	61	259803271	(61s) cyc=20700 order=6b942228fb65	default
-rv64ud-v-fmin	PASS	v-	16/18		21023	98	497936464	(98s) cyc=21023 order=40398d9547b4	default
-rv64ud-v-ldst	PASS	v-	17/18		21028	52	767569822	(52s) cyc=21028 order=e02dad174254	default
-rv64ud-v-move	PASS	v-	18/18		21599	96	556211653	(96s) cyc=21599 order=f7ce73dedc98	default
-rv64ud-v-recoding	PASS	v-	1/18		21019	77	434271305	(77s) cyc=21019 order=74fcff996d9d	default
-rv64ud-v-structural	PASS	v-	2/18		12413	48	59660121	(48s) cyc=12413 order=7e9666c85879	default
-rv64uf-v-fadd	PASS	v-	16/18		20565	97	555303891	(97s) cyc=20565 order=455c46866c25	default
-rv64uf-v-fclass	PASS	v-	17/18		11955	35	948185063	(35s) cyc=11955 order=0f798538e540	default
-rv64uf-v-fcmp	PASS	v-	18/18		20734	93	899471246	(93s) cyc=20734 order=0547ff99c16d	default
-rv64uf-v-fcvt	PASS	v-	1/18		20188	75	174418920	(75s) cyc=20188 order=a05429ceed41	default
-rv64uf-v-fcvt_w	PASS	v-	2/18		29624	109	593338684	(109s) cyc=29624 order=2325601271db	default
-rv64uf-v-fdiv	PASS	v-	3/18		20378	88	954461459	(88s) cyc=20378 order=a1b1709977b9	default
-rv64uf-v-fmadd	PASS	v-	4/18		20698	61	320798759	(61s) cyc=20698 order=1684c8544627	default
-rv64uf-v-fmin	PASS	v-	5/18		21023	69	965241138	(69s) cyc=21023 order=bacd19cf9d7f	default
-rv64uf-v-ldst	PASS	v-	6/18		21113	66	376783983	(66s) cyc=21113 order=a1d94d5a39a5	default
-rv64uf-v-move	PASS	v-	7/18		12400	53	171032754	(53s) cyc=12400 order=2dccc4049d17	default
-rv64uf-v-recoding	PASS	v-	8/18		19984	60	707529676	(60s) cyc=19984 order=d15bac1fd270	default
-rv64ui-v-add	PASS	v-	1/18		13275	52	843951991	(52s) cyc=13275 order=e25d6fb54498	default
-rv64ui-v-addi	PASS	v-	2/18		12416	51	979112747	(51s) cyc=12416 order=a71afc17b0ba	default
-rv64ui-v-addiw	PASS	v-	3/18		12418	58	59898284	(58s) cyc=12418 order=951da8108597	default
-rv64ui-v-addw	PASS	v-	4/18		13267	41	174543522	(41s) cyc=13267 order=7ed093649937	default
-rv64ui-v-and	PASS	v-	7/18		13567	59	931242661	(59s) cyc=13567 order=de35e08b6c72	default
-rv64ui-v-andi	PASS	v-	8/18		12479	39	856873008	(39s) cyc=12479 order=4591f2e1bece	default
-rv64ui-v-auipc	PASS	v-	12/18		11836	42	472797726	(42s) cyc=11836 order=039350f328ed	default
-rv64ui-v-beq	PASS	v-	13/18		12899	39	131019365	(39s) cyc=12899 order=975f263c7112	default
-rv64ui-v-bge	PASS	v-	14/18		13032	39	977329378	(39s) cyc=13032 order=80f36a65bd2d	default
-rv64ui-v-bgeu	PASS	v-	15/18		13306	40	392834552	(40s) cyc=13306 order=d3b2b2545099	default
-rv64ui-v-blt	PASS	v-	16/18		12899	61	135198520	(61s) cyc=12899 order=8cfc8d7ac8e4	default
-rv64ui-v-bltu	PASS	v-	17/18		13158	39	308559580	(39s) cyc=13158 order=586c8077c619	default
-rv64ui-v-bne	PASS	v-	18/18		12907	60	82984698	(60s) cyc=12907 order=bfe1dee24b7c	default
-rv64ui-v-fence_i	PASS	v-	17/18		21910	62	289835227	(62s) cyc=21910 order=f2ecdf181cfe	default
-rv64ui-v-jal	PASS	v-	1/18		11837	47	527195162	(47s) cyc=11837 order=836ad056b5a3	default
-rv64ui-v-jalr	PASS	v-	2/18		12267	50	291310281	(50s) cyc=12267 order=ab77153cf890	default
-rv64ui-v-lb	PASS	v-	3/18		20682	92	777315442	(92s) cyc=20682 order=3daffeb5e63d	default
-rv64ui-v-lbu	PASS	v-	4/18		20682	62	696671802	(62s) cyc=20682 order=fa40ac4857e6	default
-rv64ui-v-ld	PASS	v-	9/18		21149	65	187163955	(65s) cyc=21149 order=70b12d62658e	default
-rv64ui-v-ld_st	PASS	v-	14/18		40093	111	868575552	(111s) cyc=40093 order=d5abdbc76935	default
-rv64ui-v-lh	PASS	v-	5/18		20735	69	471901027	(69s) cyc=20735 order=e0140fd19fc2	default
-rv64ui-v-lhu	PASS	v-	6/18		20770	65	452002128	(65s) cyc=20770 order=d1fc3f295dfc	default
-rv64ui-v-lui	PASS	v-	11/18		11888	43	640532131	(43s) cyc=11888 order=035cbaf9f499	default
-rv64ui-v-lw	PASS	v-	7/18		20716	88	604052189	(88s) cyc=20716 order=8fc35a6db407	default
-rv64ui-v-lwu	PASS	v-	8/18		20802	63	632748512	(63s) cyc=20802 order=a3d3179a4543	default
-rv64ui-v-ma_data	PASS	v-	18/18		43080	173	539896746	(173s) cyc=43080 order=a842bc914f32	default
-rv64ui-v-or	PASS	v-	9/18		13590	42	550934087	(42s) cyc=13590 order=ea80fa6c0eaa	default
-rv64ui-v-ori	PASS	v-	10/18		12423	38	203698079	(38s) cyc=12423 order=d905ff742cfd	default
-rv64ui-v-sb	PASS	v-	10/18		22052	62	477859074	(62s) cyc=22052 order=717976251350	default
-rv64ui-v-sd	PASS	v-	13/18		30546	86	20891165	(86s) cyc=30546 order=60cac31335eb	default
-rv64ui-v-sh	PASS	v-	11/18		22148	79	95373023	(79s) cyc=22148 order=30aabd68c725	default
-rv64ui-v-simple	PASS	v-	16/18		11775	56	130904121	(56s) cyc=11775 order=412af0d44c7d	default
-rv64ui-v-sll	PASS	v-	17/18		21451	62	743967424	(62s) cyc=21451 order=934b462757a1	default
-rv64ui-v-slli	PASS	v-	18/18		12470	58	257578903	(58s) cyc=12470 order=398b27ccf76a	default
-rv64ui-v-slliw	PASS	v-	1/18		12472	49	655437605	(49s) cyc=12472 order=d2ea2f1c24b9	default
-rv64ui-v-sllw	PASS	v-	2/18		21445	85	447316216	(85s) cyc=21445 order=eb9890d5ba35	default
-rv64ui-v-slt	PASS	v-	13/18		13255	39	452659240	(39s) cyc=13255 order=871bcbbc14ab	default
-rv64ui-v-slti	PASS	v-	14/18		12406	37	979147018	(37s) cyc=12406 order=f0850cecbe1e	default
-rv64ui-v-sltiu	PASS	v-	16/18		12406	59	509837048	(59s) cyc=12406 order=7c10e4c2bca3	default
-rv64ui-v-sltu	PASS	v-	15/18		13287	40	415204611	(40s) cyc=13287 order=f16aab524752	default
-rv64ui-v-sra	PASS	v-	7/18		13353	58	574049263	(58s) cyc=13353 order=64dd633bdbbb	default
-rv64ui-v-srai	PASS	v-	8/18		12464	38	512107009	(38s) cyc=12464 order=ce86fbd311c2	default
-rv64ui-v-sraiw	PASS	v-	9/18		12570	39	361269543	(39s) cyc=12570 order=b9ee0af75a91	default
-rv64ui-v-sraw	PASS	v-	10/18		21433	63	498491455	(63s) cyc=21433 order=2fd71c48dbbf	default
-rv64ui-v-srl	PASS	v-	3/18		21514	96	492466079	(96s) cyc=21514 order=e8a3d2fe844c	default
-rv64ui-v-srli	PASS	v-	4/18		12535	39	534973993	(39s) cyc=12535 order=afd2fa030c44	default
-rv64ui-v-srliw	PASS	v-	5/18		12500	43	863453503	(43s) cyc=12500 order=9c48a9a12f87	default
-rv64ui-v-srlw	PASS	v-	6/18		21497	68	616717944	(68s) cyc=21497 order=6a30c8421266	default
-rv64ui-v-st_ld	PASS	v-	15/18		30045	87	594495530	(87s) cyc=30045 order=0d1330de4a90	default
-rv64ui-v-sub	PASS	v-	5/18		13261	45	991632948	(45s) cyc=13261 order=70737f9e1425	default
-rv64ui-v-subw	PASS	v-	6/18		13253	42	911625657	(42s) cyc=13253 order=87a65b3c50a5	default
-rv64ui-v-sw	PASS	v-	12/18		22152	77	375571862	(77s) cyc=22152 order=28806e8afcf9	default
-rv64ui-v-xor	PASS	v-	11/18		13589	48	554384711	(48s) cyc=13589 order=08d119dfecaf	default
-rv64ui-v-xori	PASS	v-	12/18		12425	45	892203436	(45s) cyc=12425 order=4d91e0ec347a	default
-rv64um-v-div	PASS	v-	5/18		11995	42	74281103	(42s) cyc=11995 order=7041a2188da4	default
-rv64um-v-divu	PASS	v-	6/18		12029	38	171967801	(38s) cyc=12029 order=bfee9348eec4	default
-rv64um-v-divuw	PASS	v-	11/18		12009	44	908787811	(44s) cyc=12009 order=738648e2f026	default
-rv64um-v-divw	PASS	v-	10/18		11975	36	504958075	(36s) cyc=11975 order=5bf50e612ed7	default
-rv64um-v-mul	PASS	v-	1/18		13373	53	194003618	(53s) cyc=13373 order=fafa07052542	default
-rv64um-v-mulh	PASS	v-	2/18		13299	54	683668998	(54s) cyc=13299 order=6ef5ee6db037	default
-rv64um-v-mulhsu	PASS	v-	3/18		13299	62	114160805	(62s) cyc=13299 order=e406ffc03f74	default
-rv64um-v-mulhu	PASS	v-	4/18		13359	41	610335893	(41s) cyc=13359 order=67de93bac221	default
-rv64um-v-mulw	PASS	v-	9/18		13153	41	870563561	(41s) cyc=13153 order=d0864664285d	default
-rv64um-v-rem	PASS	v-	7/18		11973	53	155438807	(53s) cyc=11973 order=44b2e402162f	default
-rv64um-v-remu	PASS	v-	8/18		11979	37	580285534	(37s) cyc=11979 order=c401add6d944	default
-rv64um-v-remuw	PASS	v-	13/18		11965	36	474180375	(36s) cyc=11965 order=2148699ae6f2	default
-rv64um-v-remw	PASS	v-	12/18		11975	42	265051385	(42s) cyc=11975 order=25dbb762f172	default
-rv64uzba-v-add_uw	PASS	v-	3/18		13321	60	846696882	(60s) cyc=13321 order=50c8de8672ea	default
-rv64uzba-v-sh1add	PASS	v-	4/18		13325	39	82317092	(39s) cyc=13325 order=1d36a60162ae	default
-rv64uzba-v-sh1add_uw	PASS	v-	5/18		13333	44	909159985	(44s) cyc=13333 order=a4876265a114	default
-rv64uzba-v-sh2add	PASS	v-	6/18		13325	45	530636476	(45s) cyc=13325 order=2d74fa3d6e36	default
-rv64uzba-v-sh2add_uw	PASS	v-	7/18		13333	57	655704830	(57s) cyc=13333 order=e53e7fbec607	default
-rv64uzba-v-sh3add	PASS	v-	8/18		13325	40	315072171	(40s) cyc=13325 order=8a4a252454a2	default
-rv64uzba-v-sh3add_uw	PASS	v-	9/18		13333	40	886069077	(40s) cyc=13333 order=93395a7365f4	default
-rv64uzba-v-slli_uw	PASS	v-	10/18		12524	36	306878655	(36s) cyc=12524 order=c9bee7edc75d	default
-rv64uzbb-v-andn	PASS	v-	11/18		13611	47	104067556	(47s) cyc=13611 order=cc8d42f90974	default
-rv64uzbb-v-clz	PASS	v-	12/18		12340	44	531158948	(44s) cyc=12340 order=a23797c03301	default
-rv64uzbb-v-clzw	PASS	v-	13/18		12318	36	765302164	(36s) cyc=12318 order=8e61856be0fc	default
-rv64uzbb-v-cpop	PASS	v-	14/18		12340	36	402440505	(36s) cyc=12340 order=c0c88b716d1c	default
-rv64uzbb-v-cpopw	PASS	v-	15/18		12318	36	634943214	(36s) cyc=12318 order=52b786fdf292	default
-rv64uzbb-v-ctz	PASS	v-	16/18		12340	59	812479452	(59s) cyc=12340 order=081c48947ca3	default
-rv64uzbb-v-ctzw	PASS	v-	17/18		12316	36	596504500	(36s) cyc=12316 order=c7223ed73c7b	default
-rv64uzbb-v-max	PASS	v-	18/18		13289	60	625471314	(60s) cyc=13289 order=f9993847dc47	default
-rv64uzbb-v-maxu	PASS	v-	1/18		13349	50	639566611	(50s) cyc=13349 order=b11872b4b404	default
-rv64uzbb-v-min	PASS	v-	2/18		13281	51	150151255	(51s) cyc=13281 order=434a47b816fc	default
-rv64uzbb-v-minu	PASS	v-	3/18		13325	59	391259928	(59s) cyc=13325 order=45dde93cf499	default
-rv64uzbb-v-orc_b	PASS	v-	4/18		12388	37	592056437	(37s) cyc=12388 order=64ba1df45ce3	default
-rv64uzbb-v-orn	PASS	v-	5/18		21664	66	380063060	(66s) cyc=21664 order=da606021dd17	default
-rv64uzbb-v-rev8	PASS	v-	6/18		12437	42	385390807	(42s) cyc=12437 order=e8362ad5e4f8	default
-rv64uzbb-v-rol	PASS	v-	7/18		21496	73	770184971	(73s) cyc=21496 order=c2bda4f5492b	default
-rv64uzbb-v-rolw	PASS	v-	8/18		21496	54	226392940	(54s) cyc=21496 order=9fe2954421b2	default
-rv64uzbb-v-ror	PASS	v-	9/18		21544	54	944701963	(54s) cyc=21544 order=9a39436cf39a	default
-rv64uzbb-v-rori	PASS	v-	10/18		12539	36	628826546	(36s) cyc=12539 order=30f6a01da449	default
-rv64uzbb-v-roriw	PASS	v-	11/18		12438	43	289871942	(43s) cyc=12438 order=679582697ae6	default
-rv64uzbb-v-rorw	PASS	v-	12/18		13363	42	381023603	(42s) cyc=13363 order=b90c207e96e0	default
-rv64uzbb-v-sext_b	PASS	v-	13/18		12340	30	555245506	(30s) cyc=12340 order=4a617756dea2	default
-rv64uzbb-v-sext_h	PASS	v-	14/18		12350	29	271890223	(29s) cyc=12350 order=58a7cc30d5fb	default
-rv64uzbb-v-xnor	PASS	v-	15/18		21665	55	187096537	(55s) cyc=21665 order=a779ad3bf1ba	default
-rv64uzbb-v-zext_h	PASS	v-	16/18		12358	59	392223363	(59s) cyc=12358 order=276132e646f7	default
-rv64uzbc-v-clmul	PASS	v-	17/18		13377	37	904746079	(37s) cyc=13377 order=762e8c3ec8a5	default
-rv64uzbc-v-clmulh	PASS	v-	18/18		13385	48	397407520	(48s) cyc=13385 order=390b307f8224	default
-rv64uzbc-v-clmulr	PASS	v-	1/18		13381	41	754154869	(41s) cyc=13381 order=32bc30243f41	default
-rv64uzbkb-v-brev8	PASS	v-	2/18		12400	48	445490995	(48s) cyc=12400 order=68556c72e7a4	default
-rv64uzbkb-v-pack	PASS	v-	3/18		21990	60	199564522	(60s) cyc=21990 order=268fac6d697d	default
-rv64uzbkb-v-packh	PASS	v-	4/18		13567	33	158056173	(33s) cyc=13567 order=eec143bbd176	default
-rv64uzbkb-v-packw	PASS	v-	5/18		13352	37	159291420	(37s) cyc=13352 order=6bfd3185cc8e	default
-rv64uzbkx-v-xperm4	PASS	v-	6/18		21755	44	157592892	(44s) cyc=21755 order=aa9a91907a18	default
-rv64uzbkx-v-xperm8	PASS	v-	7/18		22652	76	965501751	(76s) cyc=22652 order=927de0a9b970	default
-rv64uzbs-v-bclr	PASS	v-	8/18		21772	55	854262841	(55s) cyc=21772 order=4f20650da9b8	default
-rv64uzbs-v-bclri	PASS	v-	9/18		12678	38	974576611	(38s) cyc=12678 order=9a6626e1c7c5	default
-rv64uzbs-v-bext	PASS	v-	10/18		21556	48	229466629	(48s) cyc=21556 order=675db4ecd89b	default
-rv64uzbs-v-bexti	PASS	v-	11/18		12573	34	925711529	(34s) cyc=12573 order=1c372afa5cd0	default
-rv64uzbs-v-binv	PASS	v-	12/18		21470	53	897708182	(53s) cyc=21470 order=b15f7459f050	default
-rv64uzbs-v-binvi	PASS	v-	13/18		12508	30	651795564	(30s) cyc=12508 order=266a79eea556	default
-rv64uzbs-v-bset	PASS	v-	14/18		21776	48	660608494	(48s) cyc=21776 order=a4a52c69ebe4	default
-rv64uzbs-v-bseti	PASS	v-	15/18		12646	34	331598925	(34s) cyc=12646 order=a90a6022495b	default
-rv64uzfh-v-fadd	PASS	v-	16/18		20565	67	292135752	(67s) cyc=20565 order=3377987f3d38	default
-rv64uzfh-v-fclass	PASS	v-	17/18		11957	31	136417546	(31s) cyc=11957 order=f9022e5dbca6	default
-rv64uzfh-v-fcmp	PASS	v-	18/18		20284	62	933717080	(62s) cyc=20284 order=bebf2b9860c2	default
-rv64uzfh-v-fcvt	PASS	v-	1/18		20317	47	658535943	(47s) cyc=20317 order=05c0de3515ce	default
-rv64uzfh-v-fcvt_w	PASS	v-	2/18		29628	73	783894558	(73s) cyc=29628 order=be7f0f06e348	default
-rv64uzfh-v-fdiv	PASS	v-	3/18		20378	54	886528133	(54s) cyc=20378 order=6fb17ba3549a	default
-rv64uzfh-v-fmadd	PASS	v-	4/18		20700	40	320932209	(40s) cyc=20700 order=4e4ddcc9e26d	default
-rv64uzfh-v-fmin	PASS	v-	5/18		21021	49	889768912	(49s) cyc=21021 order=26c6df5c899f	default
-rv64uzfh-v-ldst	PASS	v-	6/18		21059	40	478651492	(40s) cyc=21059 order=497e01ecc201	default
-rv64uzfh-v-move	PASS	v-	7/18		12405	49	679747933	(49s) cyc=12405 order=5a0a04930d8a	default
-rv64uzfh-v-recoding	PASS	v-	8/18		19984	44	713365421	(44s) cyc=19984 order=c313a3881df2	default
-rv64uziccid-v-ziccid	PASS	v-	11/18		157648	323	88987856	(323s) cyc=157648 order=455a8e589a5c	default
-rv64uzicond-v-czero_eqz	PASS	v-	9/18		13237	32	845158100	(32s) cyc=13237 order=f2dd87c40f13	default
-rv64uzicond-v-czero_nez	PASS	v-	10/18		13304	26	753161828	(26s) cyc=13304 order=35b19879cbc5	default
+hypervisor-p-2-stage_translation	PASS	p-	none		1059	6	208123830	(6s) cyc=1059 order=f980f2ba67ad	default
+hypervisor-p-2-stage_translation_implicit_load_error	PASS	p-	none		1303	7	855831531	(7s) cyc=1303 order=ecb4c227f24f	default
+hypervisor-p-2-stage_translation_implicit_load_error_hs	PASS	p-	none		1460	7	480478252	(7s) cyc=1460 order=ca9f7cc5f5a5	default
+hypervisor-svadu-p-2-stage_translation_implicit_store_error	PASS	p-	none		1417	7	851023439	(7s) cyc=1417 order=8bc420943223	default
+hypervisor-svadu-p-2-stage_translation_implicit_store_error_hs	PASS	p-	none		1607	6	936627434	(6s) cyc=1607 order=1dd65c5dbebc	default
+rv64mi-p-breakpoint	PASS	p-	none		2280	8	609931815	(8s) cyc=2280 order=d89d294d2aca	default
+rv64mi-p-csr	PASS	p-	none		2254	8	288336242	(8s) cyc=2254 order=8e6e2956feee	default
+rv64mi-p-illegal	PASS	p-	none		2688	9	306786224	(9s) cyc=2688 order=259154976dba	default
+rv64mi-p-instret_overflow	PASS	p-	none		813	4	88246315	(4s) cyc=813 order=9a1c3d0f47a3	default
+rv64mi-p-ld-misaligned	PASS	p-	none		1056	5	174545368	(5s) cyc=1056 order=e6d3af79d8fe	default
+rv64mi-p-lh-misaligned	PASS	p-	none		793	3	351494214	(3s) cyc=793 order=f149884aa5b4	default
+rv64mi-p-lw-misaligned	PASS	p-	none		843	4	903729995	(4s) cyc=843 order=8d5025890692	default
+rv64mi-p-ma_addr	PASS	p-	none		1182	6	944594886	(6s) cyc=1182 order=3ca2a7238f54	default
+rv64mi-p-ma_fetch	PASS	p-	none		1174	5	297116142	(5s) cyc=1174 order=9a0313b6c52d	default
+rv64mi-p-mcsr	PASS	p-	none		910	4	528222535	(4s) cyc=910 order=044cd17dc4ca	default
+rv64mi-p-pmpaddr	PASS	p-	none		729	4	555971601	(4s) cyc=729 order=9e1ff9cb62bc	default
+rv64mi-p-sbreak	PASS	p-	none		829	4	912723532	(4s) cyc=829 order=ef8cf0fa5024	default
+rv64mi-p-scall	PASS	p-	none		808	4	147016462	(4s) cyc=808 order=fc17098b6166	default
+rv64mi-p-sd-misaligned	PASS	p-	none		1140	5	880366995	(5s) cyc=1140 order=d795354ef17d	default
+rv64mi-p-sh-misaligned	PASS	p-	none		811	4	352087646	(4s) cyc=811 order=29e6a035d8ae	default
+rv64mi-p-sw-misaligned	PASS	p-	none		867	4	197842784	(4s) cyc=867 order=8408c6858ad4	default
+rv64mi-p-zicntr	PASS	p-	none		905	4	269945172	(4s) cyc=905 order=5cef96d9b7c5	default
+rv64mzicbo-p-zero	PASS	p-	none		851	4	376561188	(4s) cyc=851 order=7f060f32cf62	default
+rv64si-p-csr	PASS	p-	none		1531	6	266438799	(6s) cyc=1531 order=df5613d7a63c	default
+rv64si-p-dirty	PASS	p-	none		1607	6	167215507	(6s) cyc=1607 order=5a0003ec2a94	default
+rv64si-p-icache-alias	PASS	p-	none		1867	7	471186907	(7s) cyc=1867 order=33a18f406b88	default
+rv64si-p-ma_fetch	PASS	p-	none		873	4	299029612	(4s) cyc=873 order=0da1fbf8bb71	default
+rv64si-p-sbreak	PASS	p-	none		881	5	706536961	(5s) cyc=881 order=f4ac9799d521	default
+rv64si-p-scall	PASS	p-	none		939	4	716989434	(4s) cyc=939 order=fbb826006f5a	default
+rv64si-p-wfi	PASS	p-	none		803	4	255348080	(4s) cyc=803 order=a2bd48612ce7	default
+rv64ssvnapot-p-napot	PASS	p-	none		1245	6	950729149	(6s) cyc=1245 order=315cdc1731f0	default
+rv64ua-p-amoadd_d	PASS	p-	none		764	3	157055307	(3s) cyc=764 order=b7a5cf777f1d	default
+rv64ua-p-amoadd_w	PASS	p-	none		806	4	794552964	(4s) cyc=806 order=578d72d90034	default
+rv64ua-p-amoand_d	PASS	p-	none		808	4	652043090	(4s) cyc=808 order=8a7e6a060c40	default
+rv64ua-p-amoand_w	PASS	p-	none		800	4	89333394	(4s) cyc=800 order=60b0e34a4c4c	default
+rv64ua-p-amomax_d	PASS	p-	none		752	4	941138367	(4s) cyc=752 order=d587fe350547	default
+rv64ua-p-amomax_w	PASS	p-	none		768	4	439653368	(4s) cyc=768 order=3551f11bfd10	default
+rv64ua-p-amomaxu_d	PASS	p-	none		752	4	386461106	(4s) cyc=752 order=9348337b5d02	default
+rv64ua-p-amomaxu_w	PASS	p-	none		767	4	952395883	(4s) cyc=767 order=ae33f394c4ee	default
+rv64ua-p-amomin_d	PASS	p-	none		752	4	780934575	(4s) cyc=752 order=10b80c9f2679	default
+rv64ua-p-amomin_w	PASS	p-	none		768	4	270951023	(4s) cyc=768 order=5fd6bea90ac8	default
+rv64ua-p-amominu_d	PASS	p-	none		752	4	716677348	(4s) cyc=752 order=92107f6bef2f	default
+rv64ua-p-amominu_w	PASS	p-	none		768	4	66629419	(4s) cyc=768 order=355720618f69	default
+rv64ua-p-amoor_d	PASS	p-	none		802	4	280136356	(4s) cyc=802 order=60d2b2e10cb7	default
+rv64ua-p-amoor_w	PASS	p-	none		802	4	772020587	(4s) cyc=802 order=c721b0cbd330	default
+rv64ua-p-amoswap_d	PASS	p-	none		808	3	203647577	(3s) cyc=808 order=8e15cfd048e3	default
+rv64ua-p-amoswap_w	PASS	p-	none		800	4	552745383	(4s) cyc=800 order=bf0fa0a363f4	default
+rv64ua-p-amoxor_d	PASS	p-	none		814	4	766501141	(4s) cyc=814 order=6638b89a676b	default
+rv64ua-p-amoxor_w	PASS	p-	none		822	4	251305173	(4s) cyc=822 order=0561f68cb23b	default
+rv64ua-p-lrsc	PASS	p-	none		16338	46	686757386	(46s) cyc=16338 order=fe51e8ea8499	default
+rv64uc-p-rvc	PASS	p-	none		1148	5	451753588	(5s) cyc=1148 order=a76bb759475d	default
+rv64ud-p-fadd	PASS	p-	none		1321	5	284778344	(5s) cyc=1321 order=dd441f6bfcf0	default
+rv64ud-p-fclass	PASS	p-	none		880	4	27409924	(4s) cyc=880 order=c4fa7c5f48a4	default
+rv64ud-p-fcmp	PASS	p-	none		1505	6	717349547	(6s) cyc=1505 order=3fb6ea81ffa7	default
+rv64ud-p-fcvt	PASS	p-	none		1219	5	979309770	(5s) cyc=1219 order=8d92eef745ec	default
+rv64ud-p-fcvt_w	PASS	p-	none		2585	10	294052976	(10s) cyc=2585 order=3545e1e3a864	default
+rv64ud-p-fdiv	PASS	p-	none		1191	5	691340917	(5s) cyc=1191 order=d1b20d403651	default
+rv64ud-p-fmadd	PASS	p-	none		1437	6	887265817	(6s) cyc=1437 order=fb3b3c2deff4	default
+rv64ud-p-fmin	PASS	p-	none		1777	7	654623623	(7s) cyc=1777 order=e95bb46238f7	default
+rv64ud-p-ldst	PASS	p-	none		800	4	339268882	(4s) cyc=800 order=ee1e66d41fee	default
+rv64ud-p-move	PASS	p-	none		2335	8	10144639	(8s) cyc=2335 order=b147d428cb27	default
+rv64ud-p-recoding	PASS	p-	none		855	4	558732497	(4s) cyc=855 order=7a96e008436d	default
+rv64ud-p-structural	PASS	p-	none		1316	5	334697263	(5s) cyc=1316 order=3cde913db85e	default
+rv64uf-p-fadd	PASS	p-	none		1321	6	743698442	(6s) cyc=1321 order=7d9442fb1371	default
+rv64uf-p-fclass	PASS	p-	none		864	4	257933435	(4s) cyc=864 order=a1e21841d83e	default
+rv64uf-p-fcmp	PASS	p-	none		1505	6	241651663	(6s) cyc=1505 order=db7953a59737	default
+rv64uf-p-fcvt	PASS	p-	none		1049	5	651066800	(5s) cyc=1049 order=9194099ad944	default
+rv64uf-p-fcvt_w	PASS	p-	none		2340	10	986666014	(10s) cyc=2340 order=c2af3ca20990	default
+rv64uf-p-fdiv	PASS	p-	none		1137	5	141868798	(5s) cyc=1137 order=adbc8d1a6f76	default
+rv64uf-p-fmadd	PASS	p-	none		1437	6	969072466	(6s) cyc=1437 order=e828870b5323	default
+rv64uf-p-fmin	PASS	p-	none		1777	7	343191275	(7s) cyc=1777 order=6c7fff2ed588	default
+rv64uf-p-ldst	PASS	p-	none		814	3	593736793	(3s) cyc=814 order=044fa0019607	default
+rv64uf-p-move	PASS	p-	none		1310	6	256228596	(6s) cyc=1310 order=6fcdccc42308	default
+rv64uf-p-recoding	PASS	p-	none		808	4	423238255	(4s) cyc=808 order=c96934a5fa83	default
+rv64ui-p-add	PASS	p-	none		2140	8	447371276	(8s) cyc=2140 order=a147d5d40c96	default
+rv64ui-p-addi	PASS	p-	none		1322	5	133969627	(5s) cyc=1322 order=feff1959b47d	default
+rv64ui-p-addiw	PASS	p-	none		1316	6	131599701	(6s) cyc=1316 order=08f3521f1193	default
+rv64ui-p-addw	PASS	p-	none		2132	9	132968458	(9s) cyc=2132 order=d3dbabd78e16	default
+rv64ui-p-and	PASS	p-	none		2292	9	259949850	(9s) cyc=2292 order=9aaec0a2c2f8	default
+rv64ui-p-andi	PASS	p-	none		1290	5	105279791	(5s) cyc=1290 order=02caee1c6c48	default
+rv64ui-p-auipc	PASS	p-	none		701	3	727395375	(3s) cyc=701 order=e553a3b58c52	default
+rv64ui-p-beq	PASS	p-	none		1851	8	814220952	(8s) cyc=1851 order=67c1283fcab6	default
+rv64ui-p-bge	PASS	p-	none		1988	7	105620524	(7s) cyc=1988 order=720771d34470	default
+rv64ui-p-bgeu	PASS	p-	none		2252	9	565643387	(9s) cyc=2252 order=845591ea2063	default
+rv64ui-p-blt	PASS	p-	none		1853	7	98009401	(7s) cyc=1853 order=b08e00f56097	default
+rv64ui-p-bltu	PASS	p-	none		2108	8	674379230	(8s) cyc=2108 order=d5978cec7d8b	default
+rv64ui-p-bne	PASS	p-	none		1873	8	885630358	(8s) cyc=1873 order=0a265f59ce3c	default
+rv64ui-p-fence_i	PASS	p-	none		1747	7	297911216	(7s) cyc=1747 order=6efa71338e29	default
+rv64ui-p-jal	PASS	p-	none		714	4	663308975	(4s) cyc=714 order=d19e45b25086	default
+rv64ui-p-jalr	PASS	p-	none		1395	5	877445474	(5s) cyc=1395 order=bcc36e242b5b	default
+rv64ui-p-lb	PASS	p-	none		1364	5	697362092	(5s) cyc=1364 order=1d17f5bbdc1c	default
+rv64ui-p-lbu	PASS	p-	none		1364	6	356013941	(6s) cyc=1364 order=1f714e18578d	default
+rv64ui-p-ld	PASS	p-	none		1742	7	345390589	(7s) cyc=1742 order=32b1fee4ef58	default
+rv64ui-p-ld_st	PASS	p-	none		4779	15	347662979	(15s) cyc=4779 order=cb11741c37e1	default
+rv64ui-p-lh	PASS	p-	none		1386	6	272251385	(6s) cyc=1386 order=12c71113e34e	default
+rv64ui-p-lhu	PASS	p-	none		1408	6	541862475	(6s) cyc=1408 order=34f567e83abd	default
+rv64ui-p-lui	PASS	p-	none		756	3	650381165	(3s) cyc=756 order=5f6f7cca94cd	default
+rv64ui-p-lw	PASS	p-	none		1416	6	766987204	(6s) cyc=1416 order=ca0701ebc2be	default
+rv64ui-p-lwu	PASS	p-	none		1466	6	235472032	(6s) cyc=1466 order=ff733e96ece7	default
+rv64ui-p-ma_data	PASS	p-	none		10346	32	86033821	(32s) cyc=10346 order=dc635668b3f4	default
+rv64ui-p-or	PASS	p-	none		2352	9	934858038	(9s) cyc=2352 order=ef9c03ea94ba	default
+rv64ui-p-ori	PASS	p-	none		1280	5	69761398	(5s) cyc=1280 order=e13d742d0250	default
+rv64ui-p-sb	PASS	p-	none		1944	7	869552249	(7s) cyc=1944 order=9b79fa45e486	default
+rv64ui-p-sd	PASS	p-	none		2314	9	642929858	(9s) cyc=2314 order=9bcf5195653b	default
+rv64ui-p-sh	PASS	p-	none		2004	7	511644972	(7s) cyc=2004 order=72d47febebdf	default
+rv64ui-p-simple	PASS	p-	none		680	3	467498238	(3s) cyc=680 order=ed9fa34f6e6e	default
+rv64ui-p-sll	PASS	p-	none		2268	8	164118531	(8s) cyc=2268 order=294fd18fb0ad	default
+rv64ui-p-slli	PASS	p-	none		1372	5	698294719	(5s) cyc=1372 order=37b363bec251	default
+rv64ui-p-slliw	PASS	p-	none		1378	6	461673377	(6s) cyc=1378 order=9aa07001896a	default
+rv64ui-p-sllw	PASS	p-	none		2266	9	859420433	(9s) cyc=2266 order=d5fb1446a926	default
+rv64ui-p-slt	PASS	p-	none		2120	8	746124340	(8s) cyc=2120 order=61c3b2ed1472	default
+rv64ui-p-slti	PASS	p-	none		1308	6	441697671	(6s) cyc=1308 order=7d5d456cf407	default
+rv64ui-p-sltiu	PASS	p-	none		1308	6	616976149	(6s) cyc=1308 order=3dbfc030c34b	default
+rv64ui-p-sltu	PASS	p-	none		2158	8	422320486	(8s) cyc=2158 order=c43373f2381d	default
+rv64ui-p-sra	PASS	p-	none		2218	8	320758902	(8s) cyc=2218 order=b2bf19b040e5	default
+rv64ui-p-srai	PASS	p-	none		1350	6	588224272	(6s) cyc=1350 order=f414fef2dbc4	default
+rv64ui-p-sraiw	PASS	p-	none		1444	6	853908092	(6s) cyc=1444 order=185568d164cc	default
+rv64ui-p-sraw	PASS	p-	none		2290	8	678656508	(8s) cyc=2290 order=45b44d106bba	default
+rv64ui-p-srl	PASS	p-	none		2292	8	506726237	(8s) cyc=2292 order=74ffb4df6787	default
+rv64ui-p-srli	PASS	p-	none		1390	6	457743537	(6s) cyc=1390 order=819b7a641703	default
+rv64ui-p-srliw	PASS	p-	none		1398	6	352468262	(6s) cyc=1398 order=9c88dc1b96b2	default
+rv64ui-p-srlw	PASS	p-	none		2278	8	807027803	(8s) cyc=2278 order=85519c2a42a9	default
+rv64ui-p-st_ld	PASS	p-	none		1678	7	476996549	(7s) cyc=1678 order=3c2b737f2038	default
+rv64ui-p-sub	PASS	p-	none		2126	8	79588412	(8s) cyc=2126 order=f2f8f2d021c3	default
+rv64ui-p-subw	PASS	p-	none		2118	8	32746259	(8s) cyc=2118 order=ea9661678e7d	default
+rv64ui-p-sw	PASS	p-	none		2040	7	131602690	(7s) cyc=2040 order=7f80a0ab90cd	default
+rv64ui-p-xor	PASS	p-	none		2346	9	842128902	(9s) cyc=2346 order=857060a3e1a1	default
+rv64ui-p-xori	PASS	p-	none		1280	6	944055905	(6s) cyc=1280 order=dff753f4f26b	default
+rv64um-p-div	PASS	p-	none		842	4	292947568	(4s) cyc=842 order=5dcf2705bafe	default
+rv64um-p-divu	PASS	p-	none		842	4	391330689	(4s) cyc=842 order=a3df4b504f97	default
+rv64um-p-divuw	PASS	p-	none		830	4	219215649	(4s) cyc=830 order=3ab4e1b8f5bf	default
+rv64um-p-divw	PASS	p-	none		826	4	78672759	(4s) cyc=826 order=e6b612c963ba	default
+rv64um-p-mul	PASS	p-	none		2128	8	204951817	(8s) cyc=2128 order=6c2d53169be0	default
+rv64um-p-mulh	PASS	p-	none		2158	8	735760861	(8s) cyc=2158 order=c1c792146414	default
+rv64um-p-mulhsu	PASS	p-	none		2158	8	399190891	(8s) cyc=2158 order=74e1a4f673d3	default
+rv64um-p-mulhu	PASS	p-	none		2218	9	661650347	(9s) cyc=2218 order=12aa3f3ba80a	default
+rv64um-p-mulw	PASS	p-	none		2018	8	299279332	(8s) cyc=2018 order=882d4a738b83	default
+rv64um-p-rem	PASS	p-	none		826	4	779827027	(4s) cyc=826 order=36072bf38a21	default
+rv64um-p-remu	PASS	p-	none		828	4	991555274	(4s) cyc=828 order=c4a9676035d1	default
+rv64um-p-remuw	PASS	p-	none		818	4	661368138	(4s) cyc=818 order=8a377871beff	default
+rv64um-p-remw	PASS	p-	none		826	4	310250709	(4s) cyc=826 order=f1bafc76f8e9	default
+rv64uzba-p-add_uw	PASS	p-	none		2150	8	88094810	(8s) cyc=2150 order=290ae5b20d84	default
+rv64uzba-p-sh1add	PASS	p-	none		2156	8	111816585	(8s) cyc=2156 order=6c477fa3cd12	default
+rv64uzba-p-sh1add_uw	PASS	p-	none		2164	8	955111741	(8s) cyc=2164 order=bf0a9c357e9b	default
+rv64uzba-p-sh2add	PASS	p-	none		2156	8	686516445	(8s) cyc=2156 order=85aefb620753	default
+rv64uzba-p-sh2add_uw	PASS	p-	none		2164	8	708145768	(8s) cyc=2164 order=2af338e86342	default
+rv64uzba-p-sh3add	PASS	p-	none		2156	8	495669345	(8s) cyc=2156 order=aa5b15c84581	default
+rv64uzba-p-sh3add_uw	PASS	p-	none		2164	8	385416091	(8s) cyc=2164 order=92ab031b25d1	default
+rv64uzba-p-slli_uw	PASS	p-	none		1394	6	44308262	(6s) cyc=1394 order=6131401e0eca	default
+rv64uzbb-p-andn	PASS	p-	none		2336	9	451449197	(9s) cyc=2336 order=efb086fabcb5	default
+rv64uzbb-p-clz	PASS	p-	none		1188	5	661074867	(5s) cyc=1188 order=ea1aed8d5179	default
+rv64uzbb-p-clzw	PASS	p-	none		1158	5	207894641	(5s) cyc=1158 order=57455fc6a82d	default
+rv64uzbb-p-cpop	PASS	p-	none		1188	5	907012406	(5s) cyc=1188 order=6cb3001066c7	default
+rv64uzbb-p-cpopw	PASS	p-	none		1158	5	430253181	(5s) cyc=1158 order=fbc3b324f968	default
+rv64uzbb-p-ctz	PASS	p-	none		1188	6	346789867	(6s) cyc=1188 order=2cbd6b13d0cb	default
+rv64uzbb-p-ctzw	PASS	p-	none		1158	5	101352650	(5s) cyc=1158 order=9c458ffd8cce	default
+rv64uzbb-p-max	PASS	p-	none		2130	8	237297607	(8s) cyc=2130 order=e2f1bff5e36d	default
+rv64uzbb-p-maxu	PASS	p-	none		2188	9	55736907	(9s) cyc=2188 order=2adbd47d6c79	default
+rv64uzbb-p-min	PASS	p-	none		2122	8	117176376	(8s) cyc=2122 order=be653dd2c7f2	default
+rv64uzbb-p-minu	PASS	p-	none		2170	8	437544241	(8s) cyc=2170 order=9c3cf63d2625	default
+rv64uzbb-p-orc_b	PASS	p-	none		1230	5	609396631	(5s) cyc=1230 order=8693924080ca	default
+rv64uzbb-p-orn	PASS	p-	none		2356	8	617604949	(8s) cyc=2356 order=b29cda5ce9f3	default
+rv64uzbb-p-rev8	PASS	p-	none		1266	5	769992188	(5s) cyc=1266 order=43d77e11aace	default
+rv64uzbb-p-rol	PASS	p-	none		2278	8	258938770	(8s) cyc=2278 order=3f3a0ddd0592	default
+rv64uzbb-p-rolw	PASS	p-	none		2274	9	199470587	(9s) cyc=2274 order=837d390cb897	default
+rv64uzbb-p-ror	PASS	p-	none		2334	9	3800949	(9s) cyc=2334 order=4feedea03b65	default
+rv64uzbb-p-rori	PASS	p-	none		1406	6	670827599	(6s) cyc=1406 order=ebf876240668	default
+rv64uzbb-p-roriw	PASS	p-	none		1318	6	828677890	(6s) cyc=1318 order=f4f84fb57192	default
+rv64uzbb-p-rorw	PASS	p-	none		2202	8	591916209	(8s) cyc=2202 order=e33480531ac9	default
+rv64uzbb-p-sext_b	PASS	p-	none		1188	5	958351083	(5s) cyc=1188 order=54c0f257859a	default
+rv64uzbb-p-sext_h	PASS	p-	none		1194	5	581573062	(5s) cyc=1194 order=28eb754eddd1	default
+rv64uzbb-p-xnor	PASS	p-	none		2354	9	518543518	(9s) cyc=2354 order=d6fc394bdc98	default
+rv64uzbb-p-zext_h	PASS	p-	none		1200	5	651431253	(5s) cyc=1200 order=20f81574e790	default
+rv64uzbc-p-clmul	PASS	p-	none		2130	8	236244912	(8s) cyc=2130 order=778148a94e04	default
+rv64uzbc-p-clmulh	PASS	p-	none		2140	8	551220863	(8s) cyc=2140 order=f34ecb4a4079	default
+rv64uzbc-p-clmulr	PASS	p-	none		2136	8	998652089	(8s) cyc=2136 order=67d1baa273cc	default
+rv64uzbkb-p-brev8	PASS	p-	none		1218	6	605466919	(6s) cyc=1218 order=536b3c12188f	default
+rv64uzbkb-p-pack	PASS	p-	none		2588	10	212337539	(10s) cyc=2588 order=a366c7138a2b	default
+rv64uzbkb-p-packh	PASS	p-	none		2258	9	75116594	(9s) cyc=2258 order=5cfce9fa1ae5	default
+rv64uzbkb-p-packw	PASS	p-	none		2128	8	964113935	(8s) cyc=2128 order=90cee9cca8bf	default
+rv64uzbkx-p-xperm4	PASS	p-	none		2428	9	447819629	(9s) cyc=2428 order=ca97d79d1dcb	default
+rv64uzbkx-p-xperm8	PASS	p-	none		3276	11	153098895	(11s) cyc=3276 order=3949e856ef03	default
+rv64uzbs-p-bclr	PASS	p-	none		2474	9	3839288	(9s) cyc=2474 order=71082f38ee2b	default
+rv64uzbs-p-bclri	PASS	p-	none		1462	6	158828868	(6s) cyc=1462 order=a537def3568e	default
+rv64uzbs-p-bext	PASS	p-	none		2340	8	337968681	(8s) cyc=2340 order=7e250b73eeaa	default
+rv64uzbs-p-bexti	PASS	p-	none		1396	5	149263718	(5s) cyc=1396 order=58ce3627e156	default
+rv64uzbs-p-binv	PASS	p-	none		2308	8	947464011	(8s) cyc=2308 order=490c2ded04d3	default
+rv64uzbs-p-binvi	PASS	p-	none		1400	6	422955673	(6s) cyc=1400 order=61bd3f4c8bcb	default
+rv64uzbs-p-bset	PASS	p-	none		2478	9	908244101	(9s) cyc=2478 order=014fefc29719	default
+rv64uzbs-p-bseti	PASS	p-	none		1476	6	811196382	(6s) cyc=1476 order=57b662cde8df	default
+rv64uzfh-p-fadd	PASS	p-	none		1321	5	664025832	(5s) cyc=1321 order=426b9e71ab9c	default
+rv64uzfh-p-fclass	PASS	p-	none		866	4	295204673	(4s) cyc=866 order=7ed3830c6fec	default
+rv64uzfh-p-fcmp	PASS	p-	none		1055	5	159548716	(5s) cyc=1055 order=454261658461	default
+rv64uzfh-p-fcvt	PASS	p-	none		1189	5	750367074	(5s) cyc=1189 order=3669d3993253	default
+rv64uzfh-p-fcvt_w	PASS	p-	none		2340	10	26324245	(10s) cyc=2340 order=392c209dc20e	default
+rv64uzfh-p-fdiv	PASS	p-	none		1137	5	257397213	(5s) cyc=1137 order=b2b0737e796b	default
+rv64uzfh-p-fmadd	PASS	p-	none		1437	6	982832268	(6s) cyc=1437 order=7f0687b69e43	default
+rv64uzfh-p-fmin	PASS	p-	none		1777	8	75839008	(8s) cyc=1777 order=90cc4f94712f	default
+rv64uzfh-p-ldst	PASS	p-	none		830	4	833645225	(4s) cyc=830 order=c5247ae7aecb	default
+rv64uzfh-p-move	PASS	p-	none		1309	6	163031031	(6s) cyc=1309 order=669eb7ee8d2c	default
+rv64uzfh-p-recoding	PASS	p-	none		808	4	550705740	(4s) cyc=808 order=31f7221e5ffe	default
+rv64uziccid-p-ziccid	PASS	p-	none		7137	16	243999906	(16s) cyc=7137 order=c0660e928086	default
+rv64uzicond-p-czero_eqz	PASS	p-	none		2064	7	350830370	(7s) cyc=2064 order=e63eacbfe2d6	default
+rv64uzicond-p-czero_nez	PASS	p-	none		2064	6	255034168	(6s) cyc=2064 order=9c5a876aea1b	default
+rv64ua-v-amoadd_d	PASS	v-	15/18		21125	67	486970697	(67s) cyc=21125 order=06ec27cee451	default
+rv64ua-v-amoadd_w	PASS	v-	16/18		21089	60	126225488	(60s) cyc=21089 order=76a353051a64	default
+rv64ua-v-amoand_d	PASS	v-	17/18		21077	61	454408847	(61s) cyc=21077 order=2a8b190884d1	default
+rv64ua-v-amoand_w	PASS	v-	18/18		21099	60	897844895	(60s) cyc=21099 order=82932badb1b6	default
+rv64ua-v-amomax_d	PASS	v-	1/18		21075	58	139837563	(58s) cyc=21075 order=6a47479447c2	default
+rv64ua-v-amomax_w	PASS	v-	4/18		21075	62	635109697	(62s) cyc=21075 order=4fe7fdfbe174	default
+rv64ua-v-amomaxu_d	PASS	v-	2/18		21073	81	760344101	(81s) cyc=21073 order=03086b6cc05b	default
+rv64ua-v-amomaxu_w	PASS	v-	3/18		21077	58	227864924	(58s) cyc=21077 order=0578e870d4d0	default
+rv64ua-v-amomin_d	PASS	v-	5/18		21073	59	316540026	(59s) cyc=21073 order=704a883ab19a	default
+rv64ua-v-amomin_w	PASS	v-	8/18		21119	60	794313580	(60s) cyc=21119 order=ca748b7020df	default
+rv64ua-v-amominu_d	PASS	v-	6/18		21100	61	995371725	(61s) cyc=21100 order=b13a08b885fb	default
+rv64ua-v-amominu_w	PASS	v-	7/18		21102	60	336327243	(60s) cyc=21102 order=7e594f725a3a	default
+rv64ua-v-amoor_d	PASS	v-	9/18		21038	59	248720427	(59s) cyc=21038 order=991c3a1ed439	default
+rv64ua-v-amoor_w	PASS	v-	10/18		21040	58	671200888	(58s) cyc=21040 order=29cc7cfeb5b7	default
+rv64ua-v-amoswap_d	PASS	v-	11/18		21075	64	930635962	(64s) cyc=21075 order=4ffff424e0c0	default
+rv64ua-v-amoswap_w	PASS	v-	12/18		21101	91	280407242	(91s) cyc=21101 order=8a0e1b12a901	default
+rv64ua-v-amoxor_d	PASS	v-	13/18		21061	59	288864220	(59s) cyc=21061 order=54e912c9702c	default
+rv64ua-v-amoxor_w	PASS	v-	14/18		21023	61	785911160	(61s) cyc=21023 order=cf537ae607ed	default
+rv64ua-v-lrsc	PASS	v-	15/18		36160	98	186565556	(98s) cyc=36160 order=cbc99c359686	default
+rv64uc-v-rvc	PASS	v-	14/18		29243	86	231973117	(86s) cyc=29243 order=a4078b057d14	default
+rv64ud-v-fadd	PASS	v-	9/18		20567	60	656203175	(60s) cyc=20567 order=dc97f7f34839	default
+rv64ud-v-fclass	PASS	v-	10/18		11971	34	567987883	(34s) cyc=11971 order=90bd8f455178	default
+rv64ud-v-fcmp	PASS	v-	11/18		20734	65	373497052	(65s) cyc=20734 order=12758eddf3c7	default
+rv64ud-v-fcvt	PASS	v-	12/18		20357	90	503932228	(90s) cyc=20357 order=b769a5cf93f0	default
+rv64ud-v-fcvt_w	PASS	v-	13/18		29880	82	905537527	(82s) cyc=29880 order=0cd71f288818	default
+rv64ud-v-fdiv	PASS	v-	14/18		20438	62	68745789	(62s) cyc=20438 order=40372f1ae070	default
+rv64ud-v-fmadd	PASS	v-	15/18		20700	65	27877400	(65s) cyc=20700 order=34c6029bed76	default
+rv64ud-v-fmin	PASS	v-	16/18		21023	61	282010641	(61s) cyc=21023 order=f6ec12515649	default
+rv64ud-v-ldst	PASS	v-	17/18		21028	52	539643963	(52s) cyc=21028 order=d6ab052b5247	default
+rv64ud-v-move	PASS	v-	18/18		21597	63	343285839	(63s) cyc=21597 order=c4a0d53d54f9	default
+rv64ud-v-recoding	PASS	v-	1/18		21021	57	216345476	(57s) cyc=21021 order=158330c36449	default
+rv64ud-v-structural	PASS	v-	2/18		12413	50	949734623	(50s) cyc=12413 order=d2c12ed61f8d	default
+rv64uf-v-fadd	PASS	v-	16/18		20567	60	339378068	(60s) cyc=20567 order=c596938eb112	default
+rv64uf-v-fclass	PASS	v-	17/18		11955	35	720259204	(35s) cyc=11955 order=3076cc8c3790	default
+rv64uf-v-fcmp	PASS	v-	18/18		20734	60	686545432	(60s) cyc=20734 order=52df8320d304	default
+rv64uf-v-fcvt	PASS	v-	1/18		20188	58	956493098	(58s) cyc=20188 order=7c5d76edd443	default
+rv64uf-v-fcvt_w	PASS	v-	2/18		29628	108	483413179	(108s) cyc=29628 order=dad1605083b1	default
+rv64uf-v-fdiv	PASS	v-	3/18		20378	57	738535636	(57s) cyc=20378 order=8629c575cfaf	default
+rv64uf-v-fmadd	PASS	v-	4/18		20698	61	946872469	(61s) cyc=20698 order=19818cdc56fd	default
+rv64uf-v-fmin	PASS	v-	5/18		21023	62	753315327	(62s) cyc=21023 order=fb8d737d631b	default
+rv64uf-v-ldst	PASS	v-	6/18		21113	59	168858184	(59s) cyc=21113 order=54fda964aa68	default
+rv64uf-v-move	PASS	v-	7/18		12400	37	958106947	(37s) cyc=12400 order=8b0d702dca50	default
+rv64uf-v-recoding	PASS	v-	8/18		19984	58	483603829	(58s) cyc=19984 order=e749daef43e7	default
+rv64ui-v-add	PASS	v-	1/18		13275	41	626026162	(41s) cyc=13275 order=1872e0d4a96b	default
+rv64ui-v-addi	PASS	v-	2/18		12416	51	869187242	(51s) cyc=12416 order=1a3c0bcb2d50	default
+rv64ui-v-addiw	PASS	v-	3/18		12418	38	843972468	(38s) cyc=12418 order=973f1e5eaa97	default
+rv64ui-v-addw	PASS	v-	4/18		13267	42	800617232	(42s) cyc=13267 order=3b653d0503f8	default
+rv64ui-v-and	PASS	v-	7/18		13517	42	718316847	(42s) cyc=13517 order=5c43d63373ff	default
+rv64ui-v-andi	PASS	v-	8/18		12479	38	632947161	(38s) cyc=12479 order=aa08d930da50	default
+rv64ui-v-auipc	PASS	v-	12/18		11836	56	250871885	(56s) cyc=11836 order=5d3e75657699	default
+rv64ui-v-beq	PASS	v-	13/18		12899	40	904093516	(40s) cyc=12899 order=23eeb2e2d887	default
+rv64ui-v-bge	PASS	v-	14/18		13032	41	754403534	(41s) cyc=13032 order=b9c287062c68	default
+rv64ui-v-bgeu	PASS	v-	15/18		13306	46	160908681	(46s) cyc=13306 order=702dd5c0ec67	default
+rv64ui-v-blt	PASS	v-	16/18		12899	39	919272704	(39s) cyc=12899 order=e1161042cd9f	default
+rv64ui-v-bltu	PASS	v-	17/18		13158	41	80633721	(41s) cyc=13158 order=3c98ca1b03bf	default
+rv64ui-v-bne	PASS	v-	18/18		12907	39	870058891	(39s) cyc=12907 order=453837cfc3b4	default
+rv64ui-v-fence_i	PASS	v-	17/18		21910	64	61909368	(64s) cyc=21910 order=b34e2e7983fd	default
+rv64ui-v-jal	PASS	v-	1/18		11837	36	309269333	(36s) cyc=11837 order=241f95273931	default
+rv64ui-v-jalr	PASS	v-	2/18		12267	50	181384776	(50s) cyc=12267 order=2dbb3cb9b86e	default
+rv64ui-v-lb	PASS	v-	3/18		20682	60	561389619	(60s) cyc=20682 order=c264183c624a	default
+rv64ui-v-lbu	PASS	v-	4/18		20682	64	322745505	(64s) cyc=20682 order=d6dfd826d553	default
+rv64ui-v-ld	PASS	v-	9/18		21149	62	958238100	(62s) cyc=21149 order=7b57d439ee79	default
+rv64ui-v-ld_st	PASS	v-	14/18		40093	117	645649708	(117s) cyc=40093 order=26d3a8ab3053	default
+rv64ui-v-lh	PASS	v-	5/18		20735	62	259975216	(62s) cyc=20735 order=e34d1cc07e06	default
+rv64ui-v-lhu	PASS	v-	6/18		20770	62	244076329	(62s) cyc=20770 order=c2c25e365a6c	default
+rv64ui-v-lui	PASS	v-	11/18		11888	39	418606290	(39s) cyc=11888 order=21e9bafb5be9	default
+rv64ui-v-lw	PASS	v-	7/18		20716	63	391126375	(63s) cyc=20716 order=dd5de905b5f8	default
+rv64ui-v-lwu	PASS	v-	8/18		20802	61	408822665	(61s) cyc=20802 order=6a547d5501bc	default
+rv64ui-v-ma_data	PASS	v-	18/18		43080	121	326970932	(121s) cyc=43080 order=a6090acb867a	default
+rv64ui-v-or	PASS	v-	9/18		13590	41	322008225	(41s) cyc=13590 order=821d8da91089	default
+rv64ui-v-ori	PASS	v-	10/18		12423	39	978772236	(39s) cyc=12423 order=fd84f0024eec	default
+rv64ui-v-sb	PASS	v-	10/18		22052	64	252933224	(64s) cyc=22052 order=d7bfad5386e7	default
+rv64ui-v-sd	PASS	v-	13/18		30542	88	793965316	(88s) cyc=30542 order=6dcc149da04f	default
+rv64ui-v-sh	PASS	v-	11/18		22148	69	873447189	(69s) cyc=22148 order=f9cc1c86623d	default
+rv64ui-v-simple	PASS	v-	16/18		11775	35	914978305	(35s) cyc=11775 order=e1565797c2b3	default
+rv64ui-v-sll	PASS	v-	17/18		21453	64	516041565	(64s) cyc=21453 order=e084b92ab0a7	default
+rv64ui-v-slli	PASS	v-	18/18		12470	37	44653089	(37s) cyc=12470 order=c0fbe077fde4	default
+rv64ui-v-slliw	PASS	v-	1/18		12472	39	437511776	(39s) cyc=12472 order=300ea1b5cb81	default
+rv64ui-v-sllw	PASS	v-	2/18		21447	85	337390711	(85s) cyc=21447 order=495c2cc873ee	default
+rv64ui-v-slt	PASS	v-	13/18		13255	41	225733384	(41s) cyc=13255 order=e81604f5e9c9	default
+rv64ui-v-slti	PASS	v-	14/18		12406	39	756221174	(39s) cyc=12406 order=be4bd3fd635b	default
+rv64ui-v-sltiu	PASS	v-	16/18		12406	37	293911225	(37s) cyc=12406 order=4bb00702e831	default
+rv64ui-v-sltu	PASS	v-	15/18		13287	46	183278740	(46s) cyc=13287 order=7db501e18484	default
+rv64ui-v-sra	PASS	v-	7/18		13353	41	361123449	(41s) cyc=13353 order=b6e56b5fb708	default
+rv64ui-v-srai	PASS	v-	8/18		12464	38	288181162	(38s) cyc=12464 order=6e82ccc0344f	default
+rv64ui-v-sraiw	PASS	v-	9/18		12570	38	132343681	(38s) cyc=12570 order=8dff580360dd	default
+rv64ui-v-sraw	PASS	v-	10/18		21433	63	273565605	(63s) cyc=21433 order=9f04c2dd3c06	default
+rv64ui-v-srl	PASS	v-	3/18		21514	63	276540256	(63s) cyc=21514 order=cafd9f78dc21	default
+rv64ui-v-srli	PASS	v-	4/18		12535	39	161047696	(39s) cyc=12535 order=625630b30799	default
+rv64ui-v-srliw	PASS	v-	5/18		12500	38	651527692	(38s) cyc=12500 order=bce3a23ba68d	default
+rv64ui-v-srlw	PASS	v-	6/18		21497	64	408792145	(64s) cyc=21497 order=753366a1ff16	default
+rv64ui-v-st_ld	PASS	v-	15/18		30049	96	362569659	(96s) cyc=30049 order=dd7bd2cc4e25	default
+rv64ui-v-sub	PASS	v-	5/18		13261	41	779707137	(41s) cyc=13261 order=915766dadff5	default
+rv64ui-v-subw	PASS	v-	6/18		13253	41	703699858	(41s) cyc=13253 order=906364bd479c	default
+rv64ui-v-sw	PASS	v-	12/18		22152	100	153646021	(100s) cyc=22152 order=da2a85d5a427	default
+rv64ui-v-xor	PASS	v-	11/18		13589	45	332458870	(45s) cyc=13589 order=9a031cdbab2d	default
+rv64ui-v-xori	PASS	v-	12/18		12425	60	670277595	(60s) cyc=12425 order=c3d2b2b83125	default
+rv64um-v-div	PASS	v-	5/18		11995	37	862355299	(37s) cyc=11995 order=d321e6dc0d77	default
+rv64um-v-divu	PASS	v-	6/18		12029	37	964042009	(37s) cyc=12029 order=f1f02202affc	default
+rv64um-v-divuw	PASS	v-	11/18		12009	40	686861970	(40s) cyc=12009 order=f3b86e48ade9	default
+rv64um-v-divw	PASS	v-	10/18		11975	37	280032225	(37s) cyc=11975 order=002b74e1a5b4	default
+rv64um-v-mul	PASS	v-	1/18		13373	41	976077796	(41s) cyc=13373 order=6d7e73d14943	default
+rv64um-v-mulh	PASS	v-	2/18		13299	54	573743493	(54s) cyc=13299 order=e688024455f7	default
+rv64um-v-mulhsu	PASS	v-	3/18		13299	39	898234989	(39s) cyc=13299 order=3194e948f1cc	default
+rv64um-v-mulhu	PASS	v-	4/18		13359	42	236409596	(42s) cyc=13359 order=c5dafa04a360	default
+rv64um-v-mulw	PASS	v-	9/18		13153	40	641637699	(40s) cyc=13153 order=14b7f5c33d45	default
+rv64um-v-rem	PASS	v-	7/18		11973	37	942513000	(37s) cyc=11973 order=e2decfbae96c	default
+rv64um-v-remu	PASS	v-	8/18		11979	36	356359687	(36s) cyc=11979 order=12c580ffdbe8	default
+rv64um-v-remuw	PASS	v-	13/18		11965	37	247254519	(37s) cyc=11965 order=648762c51408	default
+rv64um-v-remw	PASS	v-	12/18		11975	58	43125544	(58s) cyc=11975 order=70e2eac47a2c	default
+rv64uzba-v-add_uw	PASS	v-	3/18		13321	39	630771059	(39s) cyc=13321 order=5e620e3e7ee1	default
+rv64uzba-v-sh1add	PASS	v-	4/18		13325	40	708390802	(40s) cyc=13325 order=af2444fd0ee8	default
+rv64uzba-v-sh1add_uw	PASS	v-	5/18		13333	39	697234174	(39s) cyc=13333 order=35251805de6e	default
+rv64uzba-v-sh2add	PASS	v-	6/18		13325	40	322710677	(40s) cyc=13325 order=e4b6ce63096a	default
+rv64uzba-v-sh2add_uw	PASS	v-	7/18		13333	39	442779016	(39s) cyc=13333 order=a5ad46d31c64	default
+rv64uzba-v-sh3add	PASS	v-	8/18		13325	39	91146324	(39s) cyc=13325 order=7f308852e5b7	default
+rv64uzba-v-sh3add_uw	PASS	v-	9/18		13333	39	657143215	(39s) cyc=13333 order=4e226fdafa6a	default
+rv64uzba-v-slli_uw	PASS	v-	10/18		12524	36	81952805	(36s) cyc=12524 order=690d26411bce	default
+rv64uzbb-v-andn	PASS	v-	11/18		13611	43	882141722	(43s) cyc=13611 order=c43605cd798a	default
+rv64uzbb-v-clz	PASS	v-	12/18		12340	55	309233107	(55s) cyc=12340 order=aba63870d1e5	default
+rv64uzbb-v-clzw	PASS	v-	13/18		12318	36	538376308	(36s) cyc=12318 order=bd8e026cb53a	default
+rv64uzbb-v-cpop	PASS	v-	14/18		12340	35	179514661	(35s) cyc=12340 order=ffea0d03c7af	default
+rv64uzbb-v-cpopw	PASS	v-	15/18		12318	40	403017343	(40s) cyc=12318 order=b71089f415f6	default
+rv64uzbb-v-ctz	PASS	v-	16/18		12340	36	596553629	(36s) cyc=12340 order=c94c663d71dc	default
+rv64uzbb-v-ctzw	PASS	v-	17/18		12316	36	368578641	(36s) cyc=12316 order=49d49d82a75d	default
+rv64uzbb-v-max	PASS	v-	18/18		13289	39	412545500	(39s) cyc=13289 order=3f10b14c6e4a	default
+rv64uzbb-v-maxu	PASS	v-	1/18		13349	39	421640782	(39s) cyc=13349 order=6ea0526cf736	default
+rv64uzbb-v-min	PASS	v-	2/18		13281	54	40225750	(54s) cyc=13281 order=bef25986f1ea	default
+rv64uzbb-v-minu	PASS	v-	3/18		13325	39	175334105	(39s) cyc=13325 order=5ef3f2544ad7	default
+rv64uzbb-v-orc_b	PASS	v-	4/18		12388	37	218130140	(37s) cyc=12388 order=157bfcb71787	default
+rv64uzbb-v-orn	PASS	v-	5/18		21656	58	168137249	(58s) cyc=21656 order=54f2411755a1	default
+rv64uzbb-v-rev8	PASS	v-	6/18		12437	37	177465008	(37s) cyc=12437 order=f1eae66a39c5	default
+rv64uzbb-v-rol	PASS	v-	7/18		21496	57	557259157	(57s) cyc=21496 order=813476056bec	default
+rv64uzbb-v-rolw	PASS	v-	8/18		21496	62	2467093	(62s) cyc=21496 order=12f8b38408ea	default
+rv64uzbb-v-ror	PASS	v-	9/18		21544	53	715776101	(53s) cyc=21544 order=0669655d7a9e	default
+rv64uzbb-v-rori	PASS	v-	10/18		12539	36	403900696	(36s) cyc=12539 order=3b827f97913b	default
+rv64uzbb-v-roriw	PASS	v-	11/18		12438	38	67946101	(38s) cyc=12438 order=f8e01e33a4bf	default
+rv64uzbb-v-rorw	PASS	v-	12/18		13413	54	159097762	(54s) cyc=13413 order=5992bd053bf8	default
+rv64uzbb-v-sext_b	PASS	v-	13/18		12340	36	328319650	(36s) cyc=12340 order=0927ff41d271	default
+rv64uzbb-v-sext_h	PASS	v-	14/18		12350	32	48964379	(32s) cyc=12350 order=709cce8d07fd	default
+rv64uzbb-v-xnor	PASS	v-	15/18		21665	60	955170673	(60s) cyc=21665 order=245403d29d5c	default
+rv64uzbb-v-zext_h	PASS	v-	16/18		12358	36	176297540	(36s) cyc=12358 order=6e5d773afb68	default
+rv64uzbc-v-clmul	PASS	v-	17/18		13377	40	676820220	(40s) cyc=13377 order=3aaf8aec3f00	default
+rv64uzbc-v-clmulh	PASS	v-	18/18		13385	27	184481706	(27s) cyc=13385 order=0f79566cf40d	default
+rv64uzbc-v-clmulr	PASS	v-	1/18		13381	31	536229040	(31s) cyc=13381 order=a8577cd1b7fb	default
+rv64uzbkb-v-brev8	PASS	v-	2/18		12400	47	335565490	(47s) cyc=12400 order=a6aa5b99d4d1	default
+rv64uzbkb-v-pack	PASS	v-	3/18		21990	42	983638706	(42s) cyc=21990 order=27fbe21cf756	default
+rv64uzbkb-v-packh	PASS	v-	4/18		13567	33	784129883	(33s) cyc=13567 order=ca128977776f	default
+rv64uzbkb-v-packw	PASS	v-	5/18		13352	33	947365616	(33s) cyc=13352 order=ca9c59fc5de4	default
+rv64uzbkx-v-xperm4	PASS	v-	6/18		21755	41	949667100	(41s) cyc=21755 order=8b7e3bfbb472	default
+rv64uzbkx-v-xperm8	PASS	v-	7/18		22652	55	752575937	(55s) cyc=22652 order=5259211051e2	default
+rv64uzbs-v-bclr	PASS	v-	8/18		21772	47	630336994	(47s) cyc=21772 order=e94ba4f9da8a	default
+rv64uzbs-v-bclri	PASS	v-	9/18		12610	36	745650749	(36s) cyc=12610 order=8b1abf351b06	default
+rv64uzbs-v-bext	PASS	v-	10/18		21554	50	4540779	(50s) cyc=21554 order=68ce8c726e63	default
+rv64uzbs-v-bexti	PASS	v-	11/18		12573	32	703785688	(32s) cyc=12573 order=97cbd695f835	default
+rv64uzbs-v-binv	PASS	v-	12/18		21468	68	675782341	(68s) cyc=21468 order=ebb7b3d6675c	default
+rv64uzbs-v-binvi	PASS	v-	13/18		12508	27	424869708	(27s) cyc=12508 order=bf0a918adccf	default
+rv64uzbs-v-bset	PASS	v-	14/18		21778	47	437682650	(47s) cyc=21778 order=d9c4af18c7de	default
+rv64uzbs-v-bseti	PASS	v-	15/18		12646	39	99673054	(39s) cyc=12646 order=6a8ee30faec8	default
+rv64uzfh-v-fadd	PASS	v-	16/18		20565	46	76209929	(46s) cyc=20565 order=cab32897b6c5	default
+rv64uzfh-v-fclass	PASS	v-	17/18		11957	33	908491694	(33s) cyc=11957 order=e7cf5ede7cea	default
+rv64uzfh-v-fcmp	PASS	v-	18/18		20282	46	720791266	(46s) cyc=20282 order=71f5751f2d87	default
+rv64uzfh-v-fcvt	PASS	v-	1/18		20317	39	440610114	(39s) cyc=20317 order=739abeabaebd	default
+rv64uzfh-v-fcvt_w	PASS	v-	2/18		29628	78	673969053	(78s) cyc=29628 order=0b2b9443e9e3	default
+rv64uzfh-v-fdiv	PASS	v-	3/18		20378	39	670602310	(39s) cyc=20378 order=5286b40d5324	default
+rv64uzfh-v-fmadd	PASS	v-	4/18		20700	40	947005919	(40s) cyc=20700 order=1e9de8079530	default
+rv64uzfh-v-fmin	PASS	v-	5/18		21021	46	677843101	(46s) cyc=21021 order=e19e74ef2909	default
+rv64uzfh-v-ldst	PASS	v-	6/18		21059	40	270725693	(40s) cyc=21059 order=c98f947ee567	default
+rv64uzfh-v-move	PASS	v-	7/18		12405	30	466822119	(30s) cyc=12405 order=2ff673f860cc	default
+rv64uzfh-v-recoding	PASS	v-	8/18		19986	46	489439574	(46s) cyc=19986 order=b35d6ad07a95	default
+rv64uziccid-v-ziccid	PASS	v-	11/18		158147	302	867062022	(302s) cyc=158147 order=e0a092dc3d29	default
+rv64uzicond-v-czero_eqz	PASS	v-	9/18		13237	31	616232238	(31s) cyc=13237 order=17d6398a6ce6	default
+rv64uzicond-v-czero_nez	PASS	v-	10/18		13304	27	528235978	(27s) cyc=13304 order=a8496288c171	default
