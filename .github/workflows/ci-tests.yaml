@@ -148,11 +148,107 @@ jobs:
                   retention-days: 7
                   if-no-files-found: error
 
+    # libstatic_isa.so is not in git either: it is the Codon-compiled
+    # static-ISA library the Python model loads through the ctypes seam
+    # (pymtl3/o3/interfaces/static_isa.py), and the seam does not degrade
+    # without it -- compute_or_fault asserts on the first executed
+    # instruction. pyo3-ci never provisioned it (setup-pyo3 builds the
+    # Spike fork for cosim but no Codon product), so the 2026-12-16
+    # cosim run 49727214636 went 370/370 ERROR without a single test
+    # reaching the co-simulation. One job compiles it from the checked-in
+    # static_isa.codon (build_static_isa.sh in the checked-out gem5
+    # tree, Codon pinned to 0.20.8) and hands it to the
+    # -p-/-v-/block-tests/arch-tests jobs as an artifact, mirroring
+    # gem5's own CI and the ELF flow above; the consumers drop it at
+    # the loader's default path, pymtl3/pyisa/out/riscv/, next to the
+    # checked-in abi.json. The script makes the product portable -- a
+    # bare codon build bakes an absolute RUNPATH to the build machine's
+    # Codon install and loads nowhere else (gem5 CI run 49430436260) --
+    # by bundling the Codon runtime closure beside the library,
+    # rewriting rpaths to $ORIGIN, and load-checking the result under
+    # consumer conditions, so the artifact below carries the whole
+    # product, not just the library.
+    pyo3-static-isa-build:
+        name: pyo3 / build Codon static-ISA library
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+        steps:
+            - uses: rain91508-cmd/pyo3-ci/.github/actions/setup-pyo3@main
+              with:
+                  gem5_ref: ${{ inputs.gem5_ref || 'pycpu' }}
+                  key_pull_repo: ${{ secrets.KEY_PULL_REPO }}
+
+            - name: Install Codon 0.20.8
+              run: |
+                  # Official exaloop/codon release, pinned to the version
+                  # the standing library is built with; build_static_isa.sh
+                  # enforces the same pin. The tarball's top-level
+                  # directory is stripped so bin/codon lands directly
+                  # under $RUNNER_TEMP/codon.
+                  mkdir -p "$RUNNER_TEMP/codon"
+                  curl -fsSL \
+                      https://github.com/exaloop/codon/releases/download/v0.20.8/codon-linux-x86_64.tar.gz \
+                      -o "$RUNNER_TEMP/codon.tar.gz"
+                  echo "523e59e9cd9dc55c08eccf478214968aa1c71f93455ae502c2658c08040e7672  $RUNNER_TEMP/codon.tar.gz" \
+                      | sha256sum -c -
+                  tar -xzf "$RUNNER_TEMP/codon.tar.gz" \
+                      -C "$RUNNER_TEMP/codon" --strip-components=1
+                  echo "$RUNNER_TEMP/codon/bin" >> "$GITHUB_PATH"
+                  "$RUNNER_TEMP/codon/bin/codon" --version
+
+            - name: Install patchelf
+              run: |
+                  # build_static_isa.sh rewrites the product's rpaths
+                  # to $ORIGIN with patchelf and refuses to run
+                  # without it.
+                  if ! command -v patchelf >/dev/null 2>&1; then
+                      sudo apt-get update
+                      sudo apt-get install -y patchelf
+                  fi
+                  patchelf --version
+
+            - name: Install Intel SDE 9.58.0 (AVX2 build mask)
+              run: |
+                  # Codon 0.20.8 derives its LLVM target from the
+                  # build host's CPU and its --mcpu flags are inert,
+                  # so a wide-vector build host (AMD Zen 4/5) yields a
+                  # product full of AVX-512 (zmm) code that crashes
+                  # test workers on AVX2-only runners (run
+                  # 49488934300). Intel SDE presents a Haswell CPUID
+                  # to the build, pinning the product to the AVX2
+                  # baseline from any build host (experiment verdict:
+                  # mask-takes, sde_experiment_record.md).
+                  # build_static_isa.sh wraps the codon invocation in
+                  # SDE when SDE_HOME is set and gates the shipped
+                  # product on a zero zmm count, so a masking failure
+                  # fails this job loudly instead of shipping.
+                  mkdir -p "$RUNNER_TEMP/sde"
+                  curl -fsSL \
+                      https://downloadmirror.intel.com/859732/sde-external-9.58.0-2025-06-16-lin.tar.xz \
+                      -o "$RUNNER_TEMP/sde.tar.xz"
+                  echo "f849acecad4c9b108259c643b2688fd65c35723cd23368abe5dd64b917cc18c0  $RUNNER_TEMP/sde.tar.xz" \
+                      | sha256sum -c -
+                  tar -xJf "$RUNNER_TEMP/sde.tar.xz" \
+                      -C "$RUNNER_TEMP/sde"
+                  echo "SDE_HOME=$RUNNER_TEMP/sde/sde-external-9.58.0-2025-06-16-lin" >> "$GITHUB_ENV"
+                  "$RUNNER_TEMP/sde/sde-external-9.58.0-2025-06-16-lin/sde64" --version
+
+            - name: Build libstatic_isa.so
+              working-directory: src/cpu/pyo3
+              run: ./build_static_isa.sh
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pyo3-static-isa
+                  path: src/cpu/pyo3/pymtl3/pyisa/out/riscv/*.so*
+                  retention-days: 7
+                  if-no-files-found: error
+
     pyo3-riscv-tests-p:
         name: pyo3 / riscv-tests -p- (machine mode) · ${{ inputs.sched_mode || 'pinned' }}
         runs-on: ubuntu-24.04
         timeout-minutes: ${{ inputs.enable_cosim == 'true' && 360 || 120 }}
-        needs: [pyo3-riscv-tests-build]
+        needs: [pyo3-riscv-tests-build, pyo3-static-isa-build]
         steps:
             - uses: rain91508-cmd/pyo3-ci/.github/actions/setup-pyo3@main
               with:
@@ -164,6 +260,13 @@ jobs:
               with:
                   name: pyo3-riscv-tests-isa
                   path: src/cpu/pyo3/riscv-tests/isa
+
+            # The loader's default path: pymtl3/pyisa/out/riscv/, where
+            # the checked-in abi.json already sits.
+            - uses: actions/download-artifact@v4
+              with:
+                  name: pyo3-static-isa
+                  path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
 
             # All 204 *-p-* ELFs: rv64ui/um/uc/ua/uf/ud/uz*, mi, si,
             # ssvnapot, mzicbo and hypervisor/svadu. One runner, all 4 cores.
@@ -219,7 +322,7 @@ jobs:
         name: pyo3 / riscv-tests -v- (Sv39) shard ${{ matrix.shard }}/18 · ${{ inputs.sched_mode || 'pinned' }}
         runs-on: ubuntu-24.04
         timeout-minutes: ${{ inputs.enable_cosim == 'true' && 480 || 240 }}
-        needs: [pyo3-riscv-tests-build]
+        needs: [pyo3-riscv-tests-build, pyo3-static-isa-build]
         strategy:
             fail-fast: false
             # 173 *-v-* ELFs split across 18 runners (~10 each). Each runner
@@ -237,6 +340,13 @@ jobs:
               with:
                   name: pyo3-riscv-tests-isa
                   path: src/cpu/pyo3/riscv-tests/isa
+
+            # The loader's default path: pymtl3/pyisa/out/riscv/, where
+            # the checked-in abi.json already sits.
+            - uses: actions/download-artifact@v4
+              with:
+                  name: pyo3-static-isa
+                  path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
 
             # Every 8th of the 173 *-v-* ELFs at the 200K-cycle cap.
             # Skipped in cosim mode: with enable_cosim=true the co-sim step
@@ -285,7 +395,7 @@ jobs:
         if: ${{ inputs.enable_cosim != 'true' }}
         runs-on: ubuntu-24.04
         timeout-minutes: 120
-        needs: [pyo3-riscv-tests-build]
+        needs: [pyo3-riscv-tests-build, pyo3-static-isa-build]
         steps:
             - uses: rain91508-cmd/pyo3-ci/.github/actions/setup-pyo3@main
               with:
@@ -296,6 +406,13 @@ jobs:
               with:
                   name: pyo3-riscv-tests-isa
                   path: src/cpu/pyo3/riscv-tests/isa
+
+            # The loader's default path: pymtl3/pyisa/out/riscv/, where
+            # the checked-in abi.json already sits.
+            - uses: actions/download-artifact@v4
+              with:
+                  name: pyo3-static-isa
+                  path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
 
             - name: Run every o3-block-tests suite
               working-directory: src/cpu/pyo3
@@ -511,7 +628,7 @@ jobs:
         # a CI runner, calibrated on run 46216290799), projecting the
         # longest shard at ~33 min against this 120 min job timeout.
         timeout-minutes: 120
-        needs: [pyo3-arch-tests-build, pyo3-arch-tests-plan]
+        needs: [pyo3-arch-tests-build, pyo3-arch-tests-plan, pyo3-static-isa-build]
         strategy:
             fail-fast: false
             matrix:
@@ -526,6 +643,13 @@ jobs:
               with:
                   name: pyo3-arch-tests-elfs
                   path: src/cpu/pyo3/riscv-arch-test/work/pyo3-o3cl-rv64/elfs
+
+            # The loader's default path: pymtl3/pyisa/out/riscv/, where
+            # the checked-in abi.json already sits.
+            - uses: actions/download-artifact@v4
+              with:
+                  name: pyo3-static-isa
+                  path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
 
             # One ACT4 ELF per worker process (same isolation as the -p-
             # suite). 300K-cycle cap and a 900s wall timeout per test --
