@@ -6,9 +6,9 @@
 | Run | [rain91508-cmd/pyo3-ci#49794997795](https://github.com/rain91508-cmd/pyo3-ci/actions/runs/49794997795) |
 | Commit | `4b8ddd0cb9` (pycpu) |
 | Triggered by | rain91508-cmd |
-| Base seed | 1797424739, 1797424744, 1797424746, 1797424749, 1797424751, 1797424757, 1797424763, 1797424770, 1797424791, 1797424794, 1797424801, 1797424826, 1797424827, 1797424829, 1797424847, 1797424878, 1797424883 |
+| Base seed | 1797424739, 1797424744, 1797424746, 1797424749, 1797424751, 1797424757, 1797424763, 1797424770, 1797424791, 1797424794, 1797424801, 1797424826, 1797424827, 1797424829, 1797424847, 1797424878, 1797424883, 1797437440 |
 | Testbench | default |
-| Generated | 2026-12-16 12:48 UTC |
+| Generated | 2026-12-16 16:14 UTC |
 
 ## Suites
 
@@ -20,6 +20,7 @@
 | cosim-v | 11/18 | default | 9 | 0 | 0+0 | 0 | 0 | 0 | 9 | PASS |
 | cosim-v | 12/18 | default | 9 | 0 | 0+0 | 0 | 0 | 0 | 9 | PASS |
 | cosim-v | 13/18 | default | 9 | 0 | 0+0 | 0 | 0 | 0 | 9 | PASS |
+| cosim-v | 14/18 | default | 9 | 0 | 0+0 | 0 | 0 | 0 | 9 | PASS |
 | cosim-v | 15/18 | default | 9 | 0 | 0+0 | 0 | 0 | 0 | 9 | PASS |
 | cosim-v | 16/18 | default | 9 | 0 | 0+0 | 0 | 0 | 0 | 9 | PASS |
 | cosim-v | 17/18 | default | 9 | 0 | 0+0 | 0 | 0 | 0 | 9 | PASS |
@@ -32,13 +33,13 @@
 | cosim-v | 7/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 8/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 9/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
-| **all** |  |  | 361 | 0 | 0+0 | 0 | 0 | 0 | 361 | PASS |
+| **all** |  |  | 370 | 0 | 0+0 | 0 | 0 | 0 | 370 | PASS |
 
 ## Failures
 
 None.
 
-## All 361 results
+## All 370 results
 
 <details>
 <summary>Full per-test table</summary>
@@ -256,6 +257,7 @@ None.
 | rv64ua-v-amominu_d | cosim-v | default | PASS | - | 133 |
 | rv64ua-v-amominu_w | cosim-v | default | PASS | - | 119 |
 | rv64ua-v-amoor_d | cosim-v | default | PASS | - | 84 |
+| rv64ua-v-amoor_w | cosim-v | default | PASS | - | 94 |
 | rv64ua-v-amoswap_d | cosim-v | default | PASS | - | 81 |
 | rv64ua-v-amoswap_w | cosim-v | default | PASS | - | 112 |
 | rv64ua-v-amoxor_d | cosim-v | default | PASS | - | 81 |
@@ -273,6 +275,7 @@ None.
 | rv64ud-v-ldst | cosim-v | default | PASS | - | 133 |
 | rv64ud-v-move | cosim-v | default | PASS | - | 138 |
 | rv64ud-v-recoding | cosim-v | default | PASS | - | 85 |
+| rv64ud-v-structural | cosim-v | default | PASS | - | 54 |
 | rv64uf-v-fadd | cosim-v | default | PASS | - | 86 |
 | rv64uf-v-fclass | cosim-v | default | PASS | - | 63 |
 | rv64uf-v-fcmp | cosim-v | default | PASS | - | 88 |
@@ -290,6 +293,7 @@ None.
 | rv64ui-v-addw | cosim-v | default | PASS | - | 79 |
 | rv64ui-v-and | cosim-v | default | PASS | - | 74 |
 | rv64ui-v-andi | cosim-v | default | PASS | - | 47 |
+| rv64ui-v-auipc | cosim-v | default | PASS | - | 53 |
 | rv64ui-v-beq | cosim-v | default | PASS | - | 47 |
 | rv64ui-v-bge | cosim-v | default | PASS | - | 66 |
 | rv64ui-v-bgeu | cosim-v | default | PASS | - | 49 |
@@ -307,6 +311,7 @@ None.
 | rv64ui-v-lhu | cosim-v | default | PASS | - | 142 |
 | rv64ui-v-lui | cosim-v | default | PASS | - | 66 |
 | rv64ui-v-lw | cosim-v | default | PASS | - | 90 |
+| rv64ui-v-lwu | cosim-v | default | PASS | - | 102 |
 | rv64ui-v-ma_data | cosim-v | default | PASS | - | 184 |
 | rv64ui-v-or | cosim-v | default | PASS | - | 69 |
 | rv64ui-v-ori | cosim-v | default | PASS | - | 46 |
@@ -324,6 +329,7 @@ None.
 | rv64ui-v-sltu | cosim-v | default | PASS | - | 76 |
 | rv64ui-v-sra | cosim-v | default | PASS | - | 71 |
 | rv64ui-v-srai | cosim-v | default | PASS | - | 46 |
+| rv64ui-v-sraiw | cosim-v | default | PASS | - | 54 |
 | rv64ui-v-sraw | cosim-v | default | PASS | - | 86 |
 | rv64ui-v-srl | cosim-v | default | PASS | - | 103 |
 | rv64ui-v-srli | cosim-v | default | PASS | - | 45 |
@@ -341,6 +347,7 @@ None.
 | rv64um-v-divw | cosim-v | default | PASS | - | 73 |
 | rv64um-v-mul | cosim-v | default | PASS | - | 70 |
 | rv64um-v-mulh | cosim-v | default | PASS | - | 49 |
+| rv64um-v-mulhsu | cosim-v | default | PASS | - | 54 |
 | rv64um-v-mulhu | cosim-v | default | PASS | - | 48 |
 | rv64um-v-mulw | cosim-v | default | PASS | - | 64 |
 | rv64um-v-rem | cosim-v | default | PASS | - | 44 |
@@ -358,6 +365,7 @@ None.
 | rv64uzbb-v-andn | cosim-v | default | PASS | - | 79 |
 | rv64uzbb-v-clz | cosim-v | default | PASS | - | 49 |
 | rv64uzbb-v-clzw | cosim-v | default | PASS | - | 46 |
+| rv64uzbb-v-cpop | cosim-v | default | PASS | - | 48 |
 | rv64uzbb-v-cpopw | cosim-v | default | PASS | - | 45 |
 | rv64uzbb-v-ctz | cosim-v | default | PASS | - | 61 |
 | rv64uzbb-v-ctzw | cosim-v | default | PASS | - | 43 |
@@ -375,6 +383,7 @@ None.
 | rv64uzbb-v-roriw | cosim-v | default | PASS | - | 70 |
 | rv64uzbb-v-rorw | cosim-v | default | PASS | - | 54 |
 | rv64uzbb-v-sext_b | cosim-v | default | PASS | - | 44 |
+| rv64uzbb-v-sext_h | cosim-v | default | PASS | - | 35 |
 | rv64uzbb-v-xnor | cosim-v | default | PASS | - | 66 |
 | rv64uzbb-v-zext_h | cosim-v | default | PASS | - | 55 |
 | rv64uzbc-v-clmul | cosim-v | default | PASS | - | 32 |
@@ -392,6 +401,7 @@ None.
 | rv64uzbs-v-bexti | cosim-v | default | PASS | - | 67 |
 | rv64uzbs-v-binv | cosim-v | default | PASS | - | 87 |
 | rv64uzbs-v-binvi | cosim-v | default | PASS | - | 45 |
+| rv64uzbs-v-bset | cosim-v | default | PASS | - | 73 |
 | rv64uzbs-v-bseti | cosim-v | default | PASS | - | 30 |
 | rv64uzfh-v-fadd | cosim-v | default | PASS | - | 85 |
 | rv64uzfh-v-fclass | cosim-v | default | PASS | - | 39 |
