@@ -1,371 +1,741 @@
 test	status	suite	shard	exit	cycles	wall_s	perm	detail	tb
-rv64mi-p-breakpoint	PASS	cosim-p	none			10	724436610	(10s) order=e0dfc3f5ade3 cosim-GREEN	default
-rv64mi-p-csr	PASS	cosim-p	none			11	402841037	(11s) order=e5f3fe79b142 cosim-GREEN	default
-rv64mi-p-illegal	PASS	cosim-p	none			12	421291019	(12s) order=7bdff7225cf4 cosim-GREEN	default
-rv64mi-p-instret_overflow	PASS	cosim-p	none			6	202751110	(6s) order=d22a4c3c034e cosim-GREEN	default
-rv64mi-p-ld-misaligned	PASS	cosim-p	none			5	289050163	(5s) order=accc6af0536f cosim-GREEN	default
-rv64mi-p-lh-misaligned	PASS	cosim-p	none			5	465999009	(5s) order=82e73742c206 cosim-GREEN	default
-rv64mi-p-lw-misaligned	PASS	cosim-p	none			4	18234783	(4s) order=6c86c8e04136 cosim-GREEN	default
-rv64mi-p-ma_addr	PASS	cosim-p	none			6	59099674	(6s) order=5238754a6404 cosim-GREEN	default
-rv64mi-p-ma_fetch	PASS	cosim-p	none			5	411620937	(5s) order=8134d362c385 cosim-GREEN	default
-rv64mi-p-mcsr	PASS	cosim-p	none			4	642727330	(4s) order=70bade92c4e9 cosim-GREEN	default
-rv64mi-p-pmpaddr	PASS	cosim-p	none			4	670476396	(4s) order=f4bf52074a4f cosim-GREEN	default
-rv64mi-p-sbreak	PASS	cosim-p	none			5	27228320	(5s) order=b1cbb2fc9cc8 cosim-GREEN	default
-rv64mi-p-scall	PASS	cosim-p	none			4	261521257	(4s) order=035a3a8bc0ef cosim-GREEN	default
-rv64mi-p-sd-misaligned	PASS	cosim-p	none			5	994871790	(5s) order=e302a03f6edc cosim-GREEN	default
-rv64mi-p-sh-misaligned	PASS	cosim-p	none			5	466592441	(5s) order=994dc8d4b409 cosim-GREEN	default
-rv64mi-p-sw-misaligned	PASS	cosim-p	none			4	312347579	(4s) order=04a33fd0211b cosim-GREEN	default
-rv64mi-p-zicntr	PASS	cosim-p	none			4	384449967	(4s) order=1e46868387c5 cosim-GREEN	default
-rv64mzicbo-p-zero	PASS	cosim-p	none			4	491065983	(4s) order=d5ac42270d7b cosim-GREEN	default
-rv64si-p-csr	PASS	cosim-p	none			7	380943594	(7s) order=5aecda527eaa cosim-GREEN	default
-rv64si-p-dirty	PASS	cosim-p	none			7	281720302	(7s) order=814131c335d1 cosim-GREEN	default
-rv64si-p-icache-alias	PASS	cosim-p	none			7	585691702	(7s) order=618dc23bc155 cosim-GREEN	default
-rv64si-p-ma_fetch	PASS	cosim-p	none			5	413534407	(5s) order=1ccca3507ad9 cosim-GREEN	default
-rv64si-p-sbreak	PASS	cosim-p	none			4	821041756	(4s) order=757f3ccc9553 cosim-GREEN	default
-rv64si-p-scall	PASS	cosim-p	none			5	831494229	(5s) order=3977e7849d39 cosim-GREEN	default
-rv64si-p-wfi	PASS	cosim-p	none			4	369852875	(4s) order=9c22c9d24c86 cosim-GREEN	default
-rv64ssvnapot-p-napot	PASS	cosim-p	none			7	65233937	(7s) order=2720ab06d5cd cosim-GREEN	default
-rv64ua-p-amoadd_d	PASS	cosim-p	none			5	271560102	(5s) order=a2c3085b7504 cosim-GREEN	default
-rv64ua-p-amoadd_w	PASS	cosim-p	none			5	909057759	(5s) order=ecfe272210fb cosim-GREEN	default
-rv64ua-p-amoand_d	PASS	cosim-p	none			4	766547885	(4s) order=e259ee853560 cosim-GREEN	default
-rv64ua-p-amoand_w	PASS	cosim-p	none			4	203838189	(4s) order=5fc0ddc411d7 cosim-GREEN	default
-rv64ua-p-amomax_d	PASS	cosim-p	none			4	55643155	(4s) order=b86a49bcff19 cosim-GREEN	default
-rv64ua-p-amomax_w	PASS	cosim-p	none			4	554158163	(4s) order=6a6af6fae943 cosim-GREEN	default
-rv64ua-p-amomaxu_d	PASS	cosim-p	none			4	500965901	(4s) order=39242915ee23 cosim-GREEN	default
-rv64ua-p-amomaxu_w	PASS	cosim-p	none			4	66900671	(4s) order=c547bb7087db cosim-GREEN	default
-rv64ua-p-amomin_d	PASS	cosim-p	none			4	895439370	(4s) order=ad8ae6e67103 cosim-GREEN	default
-rv64ua-p-amomin_w	PASS	cosim-p	none			4	385455818	(4s) order=e6d03264768b cosim-GREEN	default
-rv64ua-p-amominu_d	PASS	cosim-p	none			4	831182143	(4s) order=abaae78ade25 cosim-GREEN	default
-rv64ua-p-amominu_w	PASS	cosim-p	none			4	181134214	(4s) order=7170b4b21585 cosim-GREEN	default
-rv64ua-p-amoor_d	PASS	cosim-p	none			4	394641151	(4s) order=c14a6ca8ded7 cosim-GREEN	default
-rv64ua-p-amoor_w	PASS	cosim-p	none			5	886525382	(5s) order=e107d473d90a cosim-GREEN	default
-rv64ua-p-amoswap_d	PASS	cosim-p	none			5	318152372	(5s) order=9ca14daae0c1 cosim-GREEN	default
-rv64ua-p-amoswap_w	PASS	cosim-p	none			5	667250178	(5s) order=49f0a9a45433 cosim-GREEN	default
-rv64ua-p-amoxor_d	PASS	cosim-p	none			5	881005936	(5s) order=50be14f03bfc cosim-GREEN	default
-rv64ua-p-amoxor_w	PASS	cosim-p	none			4	365809968	(4s) order=ec380f148d16 cosim-GREEN	default
-rv64ua-p-lrsc	PASS	cosim-p	none			68	801262181	(68s) order=3189752f1e2a cosim-GREEN	default
-rv64uc-p-rvc	PASS	cosim-p	none			5	566258383	(5s) order=69dae7b1c395 cosim-GREEN	default
-rv64ud-p-fadd	PASS	cosim-p	none			6	399283139	(6s) order=90fd35b98078 cosim-GREEN	default
-rv64ud-p-fclass	PASS	cosim-p	none			5	141914719	(5s) order=abd9d8f983dc cosim-GREEN	default
-rv64ud-p-fcmp	PASS	cosim-p	none			8	831854342	(8s) order=3c0222de4da9 cosim-GREEN	default
-rv64ud-p-fcvt	PASS	cosim-p	none			7	93814558	(7s) order=cc2d002139ce cosim-GREEN	default
-rv64ud-p-fcvt_w	PASS	cosim-p	none			13	408557771	(13s) order=b808cc526c3a cosim-GREEN	default
-rv64ud-p-fdiv	PASS	cosim-p	none			6	805845712	(6s) order=19b197568186 cosim-GREEN	default
-rv64ud-p-fmadd	PASS	cosim-p	none			8	1770605	(8s) order=9eef780a515f cosim-GREEN	default
-rv64ud-p-fmin	PASS	cosim-p	none			9	769128418	(9s) order=7e4aa5f3f044 cosim-GREEN	default
-rv64ud-p-ldst	PASS	cosim-p	none			5	453773677	(5s) order=cc866a1a4d19 cosim-GREEN	default
-rv64ud-p-move	PASS	cosim-p	none			10	124649434	(10s) order=7d9938f50deb cosim-GREEN	default
-rv64ud-p-recoding	PASS	cosim-p	none			5	673237292	(5s) order=e847ab571ba5 cosim-GREEN	default
-rv64ud-p-structural	PASS	cosim-p	none			7	449202058	(7s) order=1273a2d13c23 cosim-GREEN	default
-rv64uf-p-fadd	PASS	cosim-p	none			7	858203237	(7s) order=38b856b56f7f cosim-GREEN	default
-rv64uf-p-fclass	PASS	cosim-p	none			5	372438230	(5s) order=777e6548a35b cosim-GREEN	default
-rv64uf-p-fcmp	PASS	cosim-p	none			7	356156458	(7s) order=90a123e59898 cosim-GREEN	default
-rv64uf-p-fcvt	PASS	cosim-p	none			5	765571595	(5s) order=33cb1cffd671 cosim-GREEN	default
-rv64uf-p-fcvt_w	PASS	cosim-p	none			11	101170802	(11s) order=832b841c9899 cosim-GREEN	default
-rv64uf-p-fdiv	PASS	cosim-p	none			6	256373593	(6s) order=9b6dff127b97 cosim-GREEN	default
-rv64uf-p-fmadd	PASS	cosim-p	none			7	83577254	(7s) order=566d903d7b69 cosim-GREEN	default
-rv64uf-p-fmin	PASS	cosim-p	none			9	457696070	(9s) order=dc25e6951c56 cosim-GREEN	default
-rv64uf-p-ldst	PASS	cosim-p	none			4	708241588	(4s) order=0100099de0d8 cosim-GREEN	default
-rv64uf-p-move	PASS	cosim-p	none			6	370733391	(6s) order=cdc25eb0c666 cosim-GREEN	default
-rv64uf-p-recoding	PASS	cosim-p	none			5	537743050	(5s) order=d8ecb4b4082b cosim-GREEN	default
-rv64ui-p-add	PASS	cosim-p	none			8	561876071	(8s) order=4f1e2b478f1e cosim-GREEN	default
-rv64ui-p-addi	PASS	cosim-p	none			5	248474422	(5s) order=d0d1ac66674c cosim-GREEN	default
-rv64ui-p-addiw	PASS	cosim-p	none			5	246104496	(5s) order=719fb35d50ad cosim-GREEN	default
-rv64ui-p-addw	PASS	cosim-p	none			7	247473253	(7s) order=b386679d739f cosim-GREEN	default
-rv64ui-p-and	PASS	cosim-p	none			8	374454645	(8s) order=c0c03d4dccf5 cosim-GREEN	default
-rv64ui-p-andi	PASS	cosim-p	none			5	219784586	(5s) order=6a0d957247e0 cosim-GREEN	default
-rv64ui-p-auipc	PASS	cosim-p	none			4	841900170	(4s) order=b44a8d77d8e5 cosim-GREEN	default
-rv64ui-p-beq	PASS	cosim-p	none			6	928725747	(6s) order=e17cf17c5518 cosim-GREEN	default
-rv64ui-p-bge	PASS	cosim-p	none			7	220125319	(7s) order=f70e83855364 cosim-GREEN	default
-rv64ui-p-bgeu	PASS	cosim-p	none			8	680148182	(8s) order=9911cb739385 cosim-GREEN	default
-rv64ui-p-blt	PASS	cosim-p	none			6	212514196	(6s) order=4c6e3c627e72 cosim-GREEN	default
-rv64ui-p-bltu	PASS	cosim-p	none			8	788884025	(8s) order=bbc82d5a419a cosim-GREEN	default
-rv64ui-p-bne	PASS	cosim-p	none			6	135146	(6s) order=6e30c3851380 cosim-GREEN	default
-rv64ui-p-fence_i	PASS	cosim-p	none			7	412416011	(7s) order=78ffa3d1ef9e cosim-GREEN	default
-rv64ui-p-jal	PASS	cosim-p	none			4	777813770	(4s) order=0aa32bb190a0 cosim-GREEN	default
-rv64ui-p-jalr	PASS	cosim-p	none			5	991950269	(5s) order=3fe49cde9343 cosim-GREEN	default
-rv64ui-p-lb	PASS	cosim-p	none			5	811866887	(5s) order=d84e774efacf cosim-GREEN	default
-rv64ui-p-lbu	PASS	cosim-p	none			6	470518736	(6s) order=829f65fc5318 cosim-GREEN	default
-rv64ui-p-ld	PASS	cosim-p	none			7	459895384	(7s) order=fb8a62714f78 cosim-GREEN	default
-rv64ui-p-ld_st	PASS	cosim-p	none			20	462167774	(20s) order=37370b45d079 cosim-GREEN	default
-rv64ui-p-lh	PASS	cosim-p	none			6	386756180	(6s) order=0e7cd79db6e4 cosim-GREEN	default
-rv64ui-p-lhu	PASS	cosim-p	none			6	656367270	(6s) order=3f9cd7beac49 cosim-GREEN	default
-rv64ui-p-lui	PASS	cosim-p	none			4	764885960	(4s) order=1246673397c6 cosim-GREEN	default
-rv64ui-p-lw	PASS	cosim-p	none			6	881491999	(6s) order=469780ad50af cosim-GREEN	default
-rv64ui-p-lwu	PASS	cosim-p	none			7	349976827	(7s) order=d1f0b88a9c6b cosim-GREEN	default
-rv64ui-p-ma_data	PASS	cosim-p	none			33	200538616	(33s) order=314c77f07b9c cosim-GREEN	default
-rv64ui-p-or	PASS	cosim-p	none			8	49362826	(8s) order=5b4cb52c6bd4 cosim-GREEN	default
-rv64ui-p-ori	PASS	cosim-p	none			6	184266193	(6s) order=81ed9d2313ba cosim-GREEN	default
-rv64ui-p-sb	PASS	cosim-p	none			8	984057044	(8s) order=6117bdf33d80 cosim-GREEN	default
-rv64ui-p-sd	PASS	cosim-p	none			8	757434653	(8s) order=3b2f1d35389f cosim-GREEN	default
-rv64ui-p-sh	PASS	cosim-p	none			8	626149767	(8s) order=0eb21d41b1dd cosim-GREEN	default
-rv64ui-p-simple	PASS	cosim-p	none			4	582003033	(4s) order=6bcd341b01c4 cosim-GREEN	default
-rv64ui-p-sll	PASS	cosim-p	none			8	278623326	(8s) order=6be7eb7e08cb cosim-GREEN	default
-rv64ui-p-slli	PASS	cosim-p	none			6	812799514	(6s) order=d24b0abf75fc cosim-GREEN	default
-rv64ui-p-slliw	PASS	cosim-p	none			6	576178172	(6s) order=8ed027a44b17 cosim-GREEN	default
-rv64ui-p-sllw	PASS	cosim-p	none			8	973925228	(8s) order=2ebab8ee5abd cosim-GREEN	default
-rv64ui-p-slt	PASS	cosim-p	none			8	860629135	(8s) order=adcebddd9c7b cosim-GREEN	default
-rv64ui-p-slti	PASS	cosim-p	none			6	556202466	(6s) order=6a79bd9138b7 cosim-GREEN	default
-rv64ui-p-sltiu	PASS	cosim-p	none			6	731480944	(6s) order=330e947f123a cosim-GREEN	default
-rv64ui-p-sltu	PASS	cosim-p	none			8	536825281	(8s) order=9ad04ac98b57 cosim-GREEN	default
-rv64ui-p-sra	PASS	cosim-p	none			8	435263697	(8s) order=2788d54d8b79 cosim-GREEN	default
-rv64ui-p-srai	PASS	cosim-p	none			6	702729067	(6s) order=6a8531b0862a cosim-GREEN	default
-rv64ui-p-sraiw	PASS	cosim-p	none			6	968412887	(6s) order=1f78c7836cf6 cosim-GREEN	default
-rv64ui-p-sraw	PASS	cosim-p	none			8	793161303	(8s) order=38acfb6e3609 cosim-GREEN	default
-rv64ui-p-srl	PASS	cosim-p	none			8	621231032	(8s) order=d742a1e1bd7e cosim-GREEN	default
-rv64ui-p-srli	PASS	cosim-p	none			6	572248332	(6s) order=34cdc6bce9da cosim-GREEN	default
-rv64ui-p-srliw	PASS	cosim-p	none			6	466973057	(6s) order=a9b5bf8bf7d3 cosim-GREEN	default
-rv64ui-p-srlw	PASS	cosim-p	none			8	921532598	(8s) order=36b959e3c8bb cosim-GREEN	default
-rv64ui-p-st_ld	PASS	cosim-p	none			7	591501344	(7s) order=28a340a16bf3 cosim-GREEN	default
-rv64ui-p-sub	PASS	cosim-p	none			8	194093207	(8s) order=0a363bd1f3b1 cosim-GREEN	default
-rv64ui-p-subw	PASS	cosim-p	none			8	147251054	(8s) order=8275fdd1a7e6 cosim-GREEN	default
-rv64ui-p-sw	PASS	cosim-p	none			8	246107485	(8s) order=56c88d88de93 cosim-GREEN	default
-rv64ui-p-xor	PASS	cosim-p	none			9	956633697	(9s) order=3cdb3ecdb6b3 cosim-GREEN	default
-rv64ui-p-xori	PASS	cosim-p	none			6	58560693	(6s) order=31f0c6951c31 cosim-GREEN	default
-rv64um-p-div	PASS	cosim-p	none			5	407452363	(5s) order=593f1a7a1063 cosim-GREEN	default
-rv64um-p-divu	PASS	cosim-p	none			4	505835484	(4s) order=5418d43b2b18 cosim-GREEN	default
-rv64um-p-divuw	PASS	cosim-p	none			4	333720444	(4s) order=b42851918039 cosim-GREEN	default
-rv64um-p-divw	PASS	cosim-p	none			5	193177554	(5s) order=64ad5b19da1b cosim-GREEN	default
-rv64um-p-mul	PASS	cosim-p	none			7	319456612	(7s) order=5dca429f13b2 cosim-GREEN	default
-rv64um-p-mulh	PASS	cosim-p	none			8	850265656	(8s) order=fb8a2e4cac0e cosim-GREEN	default
-rv64um-p-mulhsu	PASS	cosim-p	none			8	513695686	(8s) order=142c1e130565 cosim-GREEN	default
-rv64um-p-mulhu	PASS	cosim-p	none			8	776155142	(8s) order=ddb0c63faf70 cosim-GREEN	default
-rv64um-p-mulw	PASS	cosim-p	none			8	413784127	(8s) order=123280da0425 cosim-GREEN	default
-rv64um-p-rem	PASS	cosim-p	none			5	894331822	(5s) order=3fbd631864e1 cosim-GREEN	default
-rv64um-p-remu	PASS	cosim-p	none			5	106060062	(5s) order=c2bf5801c47d cosim-GREEN	default
-rv64um-p-remuw	PASS	cosim-p	none			4	775872933	(4s) order=7b81918868ca cosim-GREEN	default
-rv64um-p-remw	PASS	cosim-p	none			4	424755504	(4s) order=3f80f8d4e20a cosim-GREEN	default
-rv64uzba-p-add_uw	PASS	cosim-p	none			8	202599605	(8s) order=2f845f764be8 cosim-GREEN	default
-rv64uzba-p-sh1add	PASS	cosim-p	none			8	226321380	(8s) order=4efa2984a90c cosim-GREEN	default
-rv64uzba-p-sh1add_uw	PASS	cosim-p	none			8	69616529	(8s) order=962cbc053788 cosim-GREEN	default
-rv64uzba-p-sh2add	PASS	cosim-p	none			8	801021240	(8s) order=1e989961c764 cosim-GREEN	default
-rv64uzba-p-sh2add_uw	PASS	cosim-p	none			7	822650563	(7s) order=7dceacd1a2c0 cosim-GREEN	default
-rv64uzba-p-sh3add	PASS	cosim-p	none			7	610174140	(7s) order=44e4a3748e01 cosim-GREEN	default
-rv64uzba-p-sh3add_uw	PASS	cosim-p	none			8	499920886	(8s) order=18aa6de008a5 cosim-GREEN	default
-rv64uzba-p-slli_uw	PASS	cosim-p	none			6	158813057	(6s) order=b35378d96ecc cosim-GREEN	default
-rv64uzbb-p-andn	PASS	cosim-p	none			9	565953992	(9s) order=5f0bc4e18337 cosim-GREEN	default
-rv64uzbb-p-clz	PASS	cosim-p	none			6	775579662	(6s) order=b35df06cc036 cosim-GREEN	default
-rv64uzbb-p-clzw	PASS	cosim-p	none			5	322399436	(5s) order=eec87ea2fbbe cosim-GREEN	default
-rv64uzbb-p-cpop	PASS	cosim-p	none			6	21517194	(6s) order=2eb111022fbf cosim-GREEN	default
-rv64uzbb-p-cpopw	PASS	cosim-p	none			6	544757976	(6s) order=fec6c8cdbc25 cosim-GREEN	default
-rv64uzbb-p-ctz	PASS	cosim-p	none			6	461294662	(6s) order=6846ab57c1c4 cosim-GREEN	default
-rv64uzbb-p-ctzw	PASS	cosim-p	none			5	215857445	(5s) order=b21147fc73f8 cosim-GREEN	default
-rv64uzbb-p-max	PASS	cosim-p	none			7	351802402	(7s) order=8f4ecaf5ffd9 cosim-GREEN	default
-rv64uzbb-p-maxu	PASS	cosim-p	none			7	170241702	(7s) order=9323f5f41170 cosim-GREEN	default
-rv64uzbb-p-min	PASS	cosim-p	none			7	231681171	(7s) order=7caa0b8d37ae cosim-GREEN	default
-rv64uzbb-p-minu	PASS	cosim-p	none			8	552049036	(8s) order=ff0c1739fc69 cosim-GREEN	default
-rv64uzbb-p-orc_b	PASS	cosim-p	none			6	723901426	(6s) order=fae1ef3832e8 cosim-GREEN	default
-rv64uzbb-p-orn	PASS	cosim-p	none			8	732109744	(8s) order=b20bb9977543 cosim-GREEN	default
-rv64uzbb-p-rev8	PASS	cosim-p	none			6	884496983	(6s) order=86d65dcc45f1 cosim-GREEN	default
-rv64uzbb-p-rol	PASS	cosim-p	none			8	373443565	(8s) order=cbd8253fa05c cosim-GREEN	default
-rv64uzbb-p-rolw	PASS	cosim-p	none			8	313975382	(8s) order=4980e36b34a6 cosim-GREEN	default
-rv64uzbb-p-ror	PASS	cosim-p	none			8	118305744	(8s) order=922771a8edbb cosim-GREEN	default
-rv64uzbb-p-rori	PASS	cosim-p	none			7	785332394	(7s) order=13273b536b00 cosim-GREEN	default
-rv64uzbb-p-roriw	PASS	cosim-p	none			6	943182685	(6s) order=9bb1413b9f24 cosim-GREEN	default
-rv64uzbb-p-rorw	PASS	cosim-p	none			8	706421004	(8s) order=c3c69e9f1a50 cosim-GREEN	default
-rv64uzbb-p-sext_b	PASS	cosim-p	none			6	72855871	(6s) order=f1d404cfc87f cosim-GREEN	default
-rv64uzbb-p-sext_h	PASS	cosim-p	none			6	696077857	(6s) order=2156fbed5dd7 cosim-GREEN	default
-rv64uzbb-p-xnor	PASS	cosim-p	none			9	633048313	(9s) order=7d3737a1cbf2 cosim-GREEN	default
-rv64uzbb-p-zext_h	PASS	cosim-p	none			6	765936048	(6s) order=3812e932923f cosim-GREEN	default
-rv64uzbc-p-clmul	PASS	cosim-p	none			8	350749707	(8s) order=65f68b0a9bb2 cosim-GREEN	default
-rv64uzbc-p-clmulh	PASS	cosim-p	none			8	665725658	(8s) order=1dcda3e70019 cosim-GREEN	default
-rv64uzbc-p-clmulr	PASS	cosim-p	none			8	113156877	(8s) order=d3057e8f1cb4 cosim-GREEN	default
-rv64uzbkb-p-brev8	PASS	cosim-p	none			6	719971714	(6s) order=40501171b969 cosim-GREEN	default
-rv64uzbkb-p-pack	PASS	cosim-p	none			10	326842334	(10s) order=9d63d6192fea cosim-GREEN	default
-rv64uzbkb-p-packh	PASS	cosim-p	none			9	189621389	(9s) order=7e24fc58eb73 cosim-GREEN	default
-rv64uzbkb-p-packw	PASS	cosim-p	none			8	78618723	(8s) order=dbbb6911387a cosim-GREEN	default
-rv64uzbkx-p-xperm4	PASS	cosim-p	none			10	562324424	(10s) order=e88181ef39aa cosim-GREEN	default
-rv64uzbkx-p-xperm8	PASS	cosim-p	none			13	267603690	(13s) order=b3cc0b8941b8 cosim-GREEN	default
-rv64uzbs-p-bclr	PASS	cosim-p	none			10	118344083	(10s) order=1b7cd3a20f5e cosim-GREEN	default
-rv64uzbs-p-bclri	PASS	cosim-p	none			7	273333663	(7s) order=f5adbfd420eb cosim-GREEN	default
-rv64uzbs-p-bext	PASS	cosim-p	none			10	452473476	(10s) order=4ae6cae527fd cosim-GREEN	default
-rv64uzbs-p-bexti	PASS	cosim-p	none			7	263768513	(7s) order=50dc1389ec95 cosim-GREEN	default
-rv64uzbs-p-binv	PASS	cosim-p	none			9	61968799	(9s) order=758e25c1dc40 cosim-GREEN	default
-rv64uzbs-p-binvi	PASS	cosim-p	none			6	537460468	(6s) order=c6bb9be1ad06 cosim-GREEN	default
-rv64uzbs-p-bset	PASS	cosim-p	none			10	22748889	(10s) order=a5033e291bd7 cosim-GREEN	default
-rv64uzbs-p-bseti	PASS	cosim-p	none			7	925701177	(7s) order=c5326dbf1c2d cosim-GREEN	default
-rv64uzfh-p-fadd	PASS	cosim-p	none			9	778530627	(9s) order=b0c7e99a7105 cosim-GREEN	default
-rv64uzfh-p-fclass	PASS	cosim-p	none			5	409709468	(5s) order=376da6036700 cosim-GREEN	default
-rv64uzfh-p-fcmp	PASS	cosim-p	none			7	274053511	(7s) order=1b5a89ead819 cosim-GREEN	default
-rv64uzfh-p-fcvt	PASS	cosim-p	none			7	864871869	(7s) order=abe553754994 cosim-GREEN	default
-rv64uzfh-p-fcvt_w	PASS	cosim-p	none			13	140829040	(13s) order=3920ebc18963 cosim-GREEN	default
-rv64uzfh-p-fdiv	PASS	cosim-p	none			6	371902008	(6s) order=e140b3753988 cosim-GREEN	default
-rv64uzfh-p-fmadd	PASS	cosim-p	none			9	97337056	(9s) order=10113c1d3f2f cosim-GREEN	default
-rv64uzfh-p-fmin	PASS	cosim-p	none			10	190343803	(10s) order=ca58116922b6 cosim-GREEN	default
-rv64uzfh-p-ldst	PASS	cosim-p	none			6	948150020	(6s) order=057277da092f cosim-GREEN	default
-rv64uzfh-p-move	PASS	cosim-p	none			7	277535826	(7s) order=99ad16ceac58 cosim-GREEN	default
-rv64uzfh-p-recoding	PASS	cosim-p	none			6	665210535	(6s) order=e9e9c2daff6b cosim-GREEN	default
-rv64uzicond-p-czero_eqz	PASS	cosim-p	none			7	465335165	(7s) order=0cb3b15b3281 cosim-GREEN	default
-rv64uzicond-p-czero_nez	PASS	cosim-p	none			6	369538963	(6s) order=05f82ef8178a cosim-GREEN	default
-rv64ua-v-amoadd_d	PASS	cosim-v	1/18			138	689475756	(138s) order=1b4904d9fb0b cosim-GREEN	default
-rv64ua-v-amoadd_w	PASS	cosim-v	2/18			83	192730139	(83s) order=b09397417a73 cosim-GREEN	default
-rv64ua-v-amoand_d	PASS	cosim-v	3/18			79	517913489	(79s) order=d2a61643ca90 cosim-GREEN	default
-rv64ua-v-amoand_w	PASS	cosim-v	4/18			114	8349671	(114s) order=ddb3bac06f8b cosim-GREEN	default
-rv64ua-v-amomax_d	PASS	cosim-v	5/18			84	212342232	(84s) order=ea557a0d8aed cosim-GREEN	default
-rv64ua-v-amomax_w	PASS	cosim-v	6/18			81	693614324	(81s) order=bac9a169816b cosim-GREEN	default
-rv64ua-v-amomaxu_d	PASS	cosim-v	7/18			97	772848590	(97s) order=dcd34cadc21a cosim-GREEN	default
-rv64ua-v-amomaxu_w	PASS	cosim-v	8/18			93	314369635	(93s) order=284e5edf4fd7 cosim-GREEN	default
-rv64ua-v-amomin_d	PASS	cosim-v	9/18			157	513045067	(157s) order=d28bca0f26c9 cosim-GREEN	default
-rv64ua-v-amomin_w	PASS	cosim-v	10/18			125	941818474	(125s) order=33ab725a1c98 cosim-GREEN	default
-rv64ua-v-amominu_d	PASS	cosim-v	11/18			133	134876588	(133s) order=b276b92bd2e0 cosim-GREEN	default
-rv64ua-v-amominu_w	PASS	cosim-v	12/18			119	499832185	(119s) order=c4e0749e5004 cosim-GREEN	default
-rv64ua-v-amoor_d	PASS	cosim-v	13/18			84	332225129	(84s) order=67af6e8bd014 cosim-GREEN	default
-rv64ua-v-amoor_w	PASS	cosim-v	14/18			94	429743524	(94s) order=2229c8b4a507 cosim-GREEN	default
-rv64ua-v-amoswap_d	PASS	cosim-v	15/18			81	3140624	(81s) order=ebd347a87d87 cosim-GREEN	default
-rv64ua-v-amoswap_w	PASS	cosim-v	16/18			112	432912151	(112s) order=265778405796 cosim-GREEN	default
-rv64ua-v-amoxor_d	PASS	cosim-v	17/18			81	367368907	(81s) order=5df4b44e1333 cosim-GREEN	default
-rv64ua-v-amoxor_w	PASS	cosim-v	18/18			113	891415928	(113s) order=f7349a4ebbf1 cosim-GREEN	default
-rv64ua-v-lrsc	PASS	cosim-v	1/18			276	389070615	(276s) order=71fc0c235cf1 cosim-GREEN	default
-rv64uc-v-rvc	PASS	cosim-v	2/18			130	295477759	(130s) order=f5ff271cd5a6 cosim-GREEN	default
-rv64ud-v-fadd	PASS	cosim-v	3/18			87	720707820	(87s) order=3cea189b35f3 cosim-GREEN	default
-rv64ud-v-fclass	PASS	cosim-v	4/18			68	680492672	(68s) order=a4d96b6e4954 cosim-GREEN	default
-rv64ud-v-fcmp	PASS	cosim-v	5/18			90	451001736	(90s) order=f6413691d64d cosim-GREEN	default
-rv64ud-v-fcvt	PASS	cosim-v	6/18			86	566436867	(86s) order=8fa2da44a2c1 cosim-GREEN	default
-rv64ud-v-fcvt_w	PASS	cosim-v	7/18			163	28042339	(163s) order=5c011e6029ec cosim-GREEN	default
-rv64ud-v-fdiv	PASS	cosim-v	8/18			102	153250494	(102s) order=aa766c032095 cosim-GREEN	default
-rv64ud-v-fmadd	PASS	cosim-v	9/18			176	235382474	(176s) order=2a7a42e0d778 cosim-GREEN	default
-rv64ud-v-fmin	PASS	cosim-v	10/18			138	426515526	(138s) order=2f58fa4a5a71 cosim-GREEN	default
-rv64ud-v-ldst	PASS	cosim-v	11/18			133	685148851	(133s) order=9744eff7241a cosim-GREEN	default
-rv64ud-v-move	PASS	cosim-v	12/18			138	506790781	(138s) order=8dde67996751 cosim-GREEN	default
-rv64ud-v-recoding	PASS	cosim-v	13/18			85	300850181	(85s) order=f7c02ebee43c cosim-GREEN	default
-rv64ud-v-structural	PASS	cosim-v	14/18			54	601276938	(54s) order=472410d2425e cosim-GREEN	default
-rv64uf-v-fadd	PASS	cosim-v	15/18			86	402882710	(86s) order=1b51d946b46c cosim-GREEN	default
-rv64uf-v-fclass	PASS	cosim-v	16/18			63	868764101	(63s) order=dc0fdab1002a cosim-GREEN	default
-rv64uf-v-fcmp	PASS	cosim-v	17/18			88	760050104	(88s) order=7e788e116865 cosim-GREEN	default
-rv64uf-v-fcvt	PASS	cosim-v	18/18			126	68997880	(126s) order=ab4ac373b94c cosim-GREEN	default
-rv64uf-v-fcvt_w	PASS	cosim-v	1/18			252	572917899	(252s) order=15574135aaaa cosim-GREEN	default
-rv64uf-v-fdiv	PASS	cosim-v	2/18			88	804040284	(88s) order=621a3d45acc7 cosim-GREEN	default
-rv64uf-v-fmadd	PASS	cosim-v	3/18			87	10377104	(87s) order=ed823b7c9fc4 cosim-GREEN	default
-rv64uf-v-fmin	PASS	cosim-v	4/18			131	860820101	(131s) order=96b6d9eb056a cosim-GREEN	default
-rv64uf-v-ldst	PASS	cosim-v	5/18			84	233362829	(84s) order=1255055468fb cosim-GREEN	default
-rv64uf-v-move	PASS	cosim-v	6/18			47	13611558	(47s) order=3f122bd47d57 cosim-GREEN	default
-rv64uf-v-recoding	PASS	cosim-v	7/18			99	605108645	(99s) order=aaf0e850627a cosim-GREEN	default
-rv64ui-v-add	PASS	cosim-v	8/18			55	717530888	(55s) order=7fde29dba1e3 cosim-GREEN	default
-rv64ui-v-addi	PASS	cosim-v	9/18			88	963691977	(88s) order=bab971141117 cosim-GREEN	default
-rv64ui-v-addiw	PASS	cosim-v	10/18			71	987477350	(71s) order=f46a45245460 cosim-GREEN	default
-rv64ui-v-addw	PASS	cosim-v	11/18			79	946122120	(79s) order=bd9088160d61 cosim-GREEN	default
-rv64ui-v-and	PASS	cosim-v	12/18			74	881821789	(74s) order=35a17bdb7130 cosim-GREEN	default
-rv64ui-v-andi	PASS	cosim-v	13/18			47	716451863	(47s) order=d691d5fb23f0 cosim-GREEN	default
-rv64ui-v-auipc	PASS	cosim-v	14/18			53	14414536	(53s) order=4fba96b27207 cosim-GREEN	default
-rv64ui-v-beq	PASS	cosim-v	15/18			47	971598170	(47s) order=8905da67fdde cosim-GREEN	default
-rv64ui-v-bge	PASS	cosim-v	16/18			66	897908416	(66s) order=64e308d33db8 cosim-GREEN	default
-rv64ui-v-bgeu	PASS	cosim-v	17/18			49	242413377	(49s) order=8b75d366f5c5 cosim-GREEN	default
-rv64ui-v-blt	PASS	cosim-v	18/18			66	27777474	(66s) order=248a41858cd3 cosim-GREEN	default
-rv64ui-v-bltu	PASS	cosim-v	1/18			83	278138765	(83s) order=bc016be167b6 cosim-GREEN	default
-rv64ui-v-bne	PASS	cosim-v	2/18			49	935563539	(49s) order=cb249ac57116 cosim-GREEN	default
-rv64ui-v-fence_i	PASS	cosim-v	3/18			83	125414010	(83s) order=055695510ca1 cosim-GREEN	default
-rv64ui-v-jal	PASS	cosim-v	4/18			66	424774131	(66s) order=969d25f137e2 cosim-GREEN	default
-rv64ui-v-jalr	PASS	cosim-v	5/18			46	143889115	(46s) order=c1166105bbb6 cosim-GREEN	default
-rv64ui-v-lb	PASS	cosim-v	6/18			86	616894237	(86s) order=6882c23215ba cosim-GREEN	default
-rv64ui-v-lbu	PASS	cosim-v	7/18			102	443250318	(102s) order=915dac69bd76 cosim-GREEN	default
-rv64ui-v-ld	PASS	cosim-v	8/18			104	48742816	(104s) order=a44a772c0820 cosim-GREEN	default
-rv64ui-v-ld_st	PASS	cosim-v	9/18			368	843154752	(368s) order=1f28a46b6ad6 cosim-GREEN	default
-rv64ui-v-lh	PASS	cosim-v	10/18			133	400480089	(133s) order=b3a274914e6a cosim-GREEN	default
-rv64ui-v-lhu	PASS	cosim-v	11/18			142	383581199	(142s) order=2e091ca8e9de cosim-GREEN	default
-rv64ui-v-lui	PASS	cosim-v	12/18			66	592111262	(66s) order=dbc3b0f234a8 cosim-GREEN	default
-rv64ui-v-lw	PASS	cosim-v	13/18			90	470631065	(90s) order=9383923f9fce cosim-GREEN	default
-rv64ui-v-lwu	PASS	cosim-v	14/18			102	169365307	(102s) order=b20d9d177d72 cosim-GREEN	default
-rv64ui-v-ma_data	PASS	cosim-v	15/18			184	389475571	(184s) order=9ef53b4e2652 cosim-GREEN	default
-rv64ui-v-or	PASS	cosim-v	16/18			69	471513125	(69s) order=8c0b2d3097a0 cosim-GREEN	default
-rv64ui-v-ori	PASS	cosim-v	17/18			46	54276907	(46s) order=4930606dc50d cosim-GREEN	default
-rv64ui-v-sb	PASS	cosim-v	18/18			125	362438004	(125s) order=62919ac906af cosim-GREEN	default
-rv64ui-v-sd	PASS	cosim-v	1/18			219	993470366	(219s) order=bfc55262c899 cosim-GREEN	default
-rv64ui-v-sh	PASS	cosim-v	2/18			85	948951867	(85s) order=92bfd4b916c7 cosim-GREEN	default
-rv64ui-v-simple	PASS	cosim-v	3/18			41	976482941	(41s) order=2cb790173c55 cosim-GREEN	default
-rv64ui-v-sll	PASS	cosim-v	4/18			117	629546357	(117s) order=e7f011f4d3ce cosim-GREEN	default
-rv64ui-v-slli	PASS	cosim-v	5/18			46	112157743	(46s) order=b7b3ef1d5f84 cosim-GREEN	default
-rv64ui-v-slliw	PASS	cosim-v	6/18			46	498016409	(46s) order=6942735df8b4 cosim-GREEN	default
-rv64ui-v-sllw	PASS	cosim-v	7/18			102	349895200	(102s) order=84679b1752c7 cosim-GREEN	default
-rv64ui-v-slt	PASS	cosim-v	8/18			51	317238110	(51s) order=d6544a062bab cosim-GREEN	default
-rv64ui-v-slti	PASS	cosim-v	9/18			79	953726218	(79s) order=f322e2fb0f6e cosim-GREEN	default
-rv64ui-v-sltiu	PASS	cosim-v	10/18			68	438416110	(68s) order=6e33864ee090 cosim-GREEN	default
-rv64ui-v-sltu	PASS	cosim-v	11/18			76	333783643	(76s) order=ed66bc8f1eaa cosim-GREEN	default
-rv64ui-v-sra	PASS	cosim-v	12/18			71	524628391	(71s) order=823bba5b8568 cosim-GREEN	default
-rv64ui-v-srai	PASS	cosim-v	13/18			46	371685864	(46s) order=b5f1b507f138 cosim-GREEN	default
-rv64ui-v-sraiw	PASS	cosim-v	14/18			54	892886330	(54s) order=8cf0eae17d5e cosim-GREEN	default
-rv64ui-v-sraw	PASS	cosim-v	15/18			86	338070250	(86s) order=a1bb33fdf72b cosim-GREEN	default
-rv64ui-v-srl	PASS	cosim-v	16/18			103	422045144	(103s) order=a2d2d01be6b0 cosim-GREEN	default
-rv64ui-v-srli	PASS	cosim-v	17/18			45	237552377	(45s) order=c26e1c8586ad cosim-GREEN	default
-rv64ui-v-srliw	PASS	cosim-v	18/18			64	756032457	(64s) order=87666a46e55f cosim-GREEN	default
-rv64ui-v-srlw	PASS	cosim-v	1/18			140	600297171	(140s) order=470ab3b4d46d cosim-GREEN	default
-rv64ui-v-st_ld	PASS	cosim-v	2/18			120	436074331	(120s) order=fe4278c1b05c cosim-GREEN	default
-rv64ui-v-sub	PASS	cosim-v	3/18			47	837211761	(47s) order=fad55e627280 cosim-GREEN	default
-rv64ui-v-subw	PASS	cosim-v	4/18			59	811204632	(59s) order=b587a506bbc6 cosim-GREEN	default
-rv64ui-v-sw	PASS	cosim-v	5/18			76	228150696	(76s) order=513646b6d43c cosim-GREEN	default
-rv64ui-v-xor	PASS	cosim-v	6/18			48	397963518	(48s) order=fd2a10b54963 cosim-GREEN	default
-rv64ui-v-xori	PASS	cosim-v	7/18			54	794782420	(54s) order=752201a20433 cosim-GREEN	default
-rv64um-v-div	PASS	cosim-v	8/18			49	945860001	(49s) order=544bb2dec423 cosim-GREEN	default
-rv64um-v-divu	PASS	cosim-v	9/18			71	160547043	(71s) order=91edd5027063 cosim-GREEN	default
-rv64um-v-divuw	PASS	cosim-v	10/18			68	840366882	(68s) order=eba372e1021d cosim-GREEN	default
-rv64um-v-divw	PASS	cosim-v	11/18			73	424537110	(73s) order=9513f25f41d2 cosim-GREEN	default
-rv64um-v-mul	PASS	cosim-v	12/18			70	144582746	(70s) order=02d43ad1f75e cosim-GREEN	default
-rv64um-v-mulh	PASS	cosim-v	13/18			49	548247868	(49s) order=ec333d75392f cosim-GREEN	default
-rv64um-v-mulhsu	PASS	cosim-v	14/18			54	654777619	(54s) order=d3f58fc2a723 cosim-GREEN	default
-rv64um-v-mulhu	PASS	cosim-v	15/18			48	301914244	(48s) order=f1b9f22c629e cosim-GREEN	default
-rv64um-v-mulw	PASS	cosim-v	16/18			64	791142599	(64s) order=2d44afc9083c cosim-GREEN	default
-rv64um-v-rem	PASS	cosim-v	17/18			44	16017665	(44s) order=4780a66b44b0 cosim-GREEN	default
-rv64um-v-remu	PASS	cosim-v	18/18			60	467864473	(60s) order=fff83c8b3b04 cosim-GREEN	default
-rv64um-v-remuw	PASS	cosim-v	1/18			67	446759569	(67s) order=6069d856c417 cosim-GREEN	default
-rv64um-v-remw	PASS	cosim-v	2/18			45	115630213	(45s) order=d3f96d490cb3 cosim-GREEN	default
-rv64uzba-v-add_uw	PASS	cosim-v	3/18			46	691275692	(46s) order=fd0f4cf730f5 cosim-GREEN	default
-rv64uzba-v-sh1add	PASS	cosim-v	4/18			56	821895594	(56s) order=04e842fce975 cosim-GREEN	default
-rv64uzba-v-sh1add_uw	PASS	cosim-v	5/18			48	761738819	(48s) order=b3b16e55f6db cosim-GREEN	default
-rv64uzba-v-sh2add	PASS	cosim-v	6/18			46	375215286	(46s) order=52977e8b939f cosim-GREEN	default
-rv64uzba-v-sh2add_uw	PASS	cosim-v	7/18			56	560283820	(56s) order=cb602899daa3 cosim-GREEN	default
-rv64uzba-v-sh3add	PASS	cosim-v	8/18			51	181651047	(51s) order=a22eb1633c1f cosim-GREEN	default
-rv64uzba-v-sh3add_uw	PASS	cosim-v	9/18			75	860648277	(75s) order=72d52797365b cosim-GREEN	default
-rv64uzba-v-slli_uw	PASS	cosim-v	10/18			69	227457693	(69s) order=82a7f868e7d8 cosim-GREEN	default
-rv64uzbb-v-andn	PASS	cosim-v	11/18			79	34646624	(79s) order=1dbcdebf463c cosim-GREEN	default
-rv64uzbb-v-clz	PASS	cosim-v	12/18			49	479738070	(49s) order=746c2f19354f cosim-GREEN	default
-rv64uzbb-v-clzw	PASS	cosim-v	13/18			46	622881013	(46s) order=b23c6dcae2ee cosim-GREEN	default
-rv64uzbb-v-cpop	PASS	cosim-v	14/18			48	934057292	(48s) order=f0df9311ac06 cosim-GREEN	default
-rv64uzbb-v-cpopw	PASS	cosim-v	15/18			45	473522006	(45s) order=b62db3e78ef3 cosim-GREEN	default
-rv64uzbb-v-ctz	PASS	cosim-v	16/18			61	743058520	(61s) order=e68b657c17ea cosim-GREEN	default
-rv64uzbb-v-ctzw	PASS	cosim-v	17/18			43	445083322	(43s) order=0d0bfbdc7d55 cosim-GREEN	default
-rv64uzbb-v-max	PASS	cosim-v	18/18			61	520050274	(61s) order=76365dc3161c cosim-GREEN	default
-rv64uzbb-v-maxu	PASS	cosim-v	1/18			74	621145832	(74s) order=5c5cf0554f20 cosim-GREEN	default
-rv64uzbb-v-min	PASS	cosim-v	2/18			48	730083	(48s) order=15120d271bf5 cosim-GREEN	default
-rv64uzbb-v-minu	PASS	cosim-v	3/18			47	235838738	(47s) order=1f9badc1909c cosim-GREEN	default
-rv64uzbb-v-orc_b	PASS	cosim-v	4/18			56	331634932	(56s) order=2e879af23bcb cosim-GREEN	default
-rv64uzbb-v-orn	PASS	cosim-v	5/18			82	232641894	(82s) order=c88765c083df cosim-GREEN	default
-rv64uzbb-v-rev8	PASS	cosim-v	6/18			44	229969617	(44s) order=db665a33ecb4 cosim-GREEN	default
-rv64uzbb-v-rol	PASS	cosim-v	7/18			88	674763961	(88s) order=38866c5daf1e cosim-GREEN	default
-rv64uzbb-v-rolw	PASS	cosim-v	8/18			81	92971816	(81s) order=22467b8d8538 cosim-GREEN	default
-rv64uzbb-v-ror	PASS	cosim-v	9/18			144	919281163	(144s) order=e1194c90542b cosim-GREEN	default
-rv64uzbb-v-rori	PASS	cosim-v	10/18			67	549405584	(67s) order=040079865a27 cosim-GREEN	default
-rv64uzbb-v-roriw	PASS	cosim-v	11/18			70	220451010	(70s) order=8ac62a813ce4 cosim-GREEN	default
-rv64uzbb-v-rorw	PASS	cosim-v	12/18			54	329602725	(54s) order=67623d32a6ba cosim-GREEN	default
-rv64uzbb-v-sext_b	PASS	cosim-v	13/18			44	412824355	(44s) order=d914010bfa2d cosim-GREEN	default
-rv64uzbb-v-sext_h	PASS	cosim-v	14/18			35	803507010	(35s) order=f4487929bc32 cosim-GREEN	default
-rv64uzbb-v-xnor	PASS	cosim-v	15/18			66	25675329	(66s) order=98833b18a600 cosim-GREEN	default
-rv64uzbb-v-zext_h	PASS	cosim-v	16/18			55	322802431	(55s) order=43e4f8ee42d5 cosim-GREEN	default
-rv64uzbc-v-clmul	PASS	cosim-v	17/18			32	753324901	(32s) order=91ba2db5384a cosim-GREEN	default
-rv64uzbc-v-clmulh	PASS	cosim-v	18/18			57	291986480	(57s) order=43f179a62734 cosim-GREEN	default
-rv64uzbc-v-clmulr	PASS	cosim-v	1/18			65	735734090	(65s) order=ea3d2fec3af0 cosim-GREEN	default
-rv64uzbkb-v-brev8	PASS	cosim-v	2/18			46	296069823	(46s) order=78dc1cd5212c cosim-GREEN	default
-rv64uzbkb-v-pack	PASS	cosim-v	3/18			62	44143332	(62s) order=beb776752c71 cosim-GREEN	default
-rv64uzbkb-v-packh	PASS	cosim-v	4/18			55	897634675	(55s) order=01e885c6ede6 cosim-GREEN	default
-rv64uzbkb-v-packw	PASS	cosim-v	5/18			48	11870254	(48s) order=f4788e4fe4dd cosim-GREEN	default
-rv64uzbkx-v-xperm4	PASS	cosim-v	6/18			69	2171702	(69s) order=25e932cdf7ad cosim-GREEN	default
-rv64uzbkx-v-xperm8	PASS	cosim-v	7/18			83	870080741	(83s) order=eced19c78f6c cosim-GREEN	default
-rv64uzbs-v-bclr	PASS	cosim-v	8/18			93	720841717	(93s) order=9b5368863088 cosim-GREEN	default
-rv64uzbs-v-bclri	PASS	cosim-v	9/18			74	949155811	(74s) order=b59d2c5d316c cosim-GREEN	default
-rv64uzbs-v-bext	PASS	cosim-v	10/18			105	150045667	(105s) order=b558af1355fa cosim-GREEN	default
-rv64uzbs-v-bexti	PASS	cosim-v	11/18			67	856290597	(67s) order=dce1157a46c4 cosim-GREEN	default
-rv64uzbs-v-binv	PASS	cosim-v	12/18			87	846287304	(87s) order=7be623001661 cosim-GREEN	default
-rv64uzbs-v-binvi	PASS	cosim-v	13/18			45	509374413	(45s) order=be044255f53a cosim-GREEN	default
-rv64uzbs-v-bset	PASS	cosim-v	14/18			73	192225274	(73s) order=ae31d0dbbc29 cosim-GREEN	default
-rv64uzbs-v-bseti	PASS	cosim-v	15/18			30	170177717	(30s) order=85f2d07f803b cosim-GREEN	default
-rv64uzfh-v-fadd	PASS	cosim-v	16/18			85	222714820	(85s) order=2ce50d44eaa6 cosim-GREEN	default
-rv64uzfh-v-fclass	PASS	cosim-v	17/18			39	984996375	(39s) order=643204b60b29 cosim-GREEN	default
-rv64uzfh-v-fcmp	PASS	cosim-v	18/18			87	828296040	(87s) order=0527936b5fc1 cosim-GREEN	default
-rv64uzfh-v-fcvt	PASS	cosim-v	1/18			104	640115164	(104s) order=67b63fa643c3 cosim-GREEN	default
-rv64uzfh-v-fcvt_w	PASS	cosim-v	2/18			106	634473386	(106s) order=9241b0f6b5b5 cosim-GREEN	default
-rv64uzfh-v-fdiv	PASS	cosim-v	3/18			54	731106943	(54s) order=dd12d0369b48 cosim-GREEN	default
-rv64uzfh-v-fmadd	PASS	cosim-v	4/18			67	60510704	(67s) order=2934d99cd895 cosim-GREEN	default
-rv64uzfh-v-fmin	PASS	cosim-v	5/18			68	742347746	(68s) order=41c2bd675a8f cosim-GREEN	default
-rv64uzfh-v-ldst	PASS	cosim-v	6/18			53	323230302	(53s) order=013c05115234 cosim-GREEN	default
-rv64uzfh-v-move	PASS	cosim-v	7/18			54	584326923	(54s) order=9fc1d4cc51eb cosim-GREEN	default
-rv64uzfh-v-recoding	PASS	cosim-v	8/18			74	579944297	(74s) order=6ab97d789946 cosim-GREEN	default
-rv64uzicond-v-czero_eqz	PASS	cosim-v	9/18			77	819737300	(77s) order=9c8ba27cdb6f cosim-GREEN	default
-rv64uzicond-v-czero_nez	PASS	cosim-v	10/18			46	673740866	(46s) order=e60e433a5c2e cosim-GREEN	default
+rv64mi-p-breakpoint	PASS	cosim-compiled-p	none			1	43754818	(1s) cosim-GREEN	default
+rv64mi-p-csr	PASS	cosim-compiled-p	none			1	722159252	(1s) cosim-GREEN	default
+rv64mi-p-illegal	PASS	cosim-compiled-p	none			1	740609234	(1s) cosim-GREEN	default
+rv64mi-p-instret_overflow	PASS	cosim-compiled-p	none			1	522069325	(1s) cosim-GREEN	default
+rv64mi-p-ld-misaligned	PASS	cosim-compiled-p	none			1	608368378	(1s) cosim-GREEN	default
+rv64mi-p-lh-misaligned	PASS	cosim-compiled-p	none			1	785317224	(1s) cosim-GREEN	default
+rv64mi-p-lw-misaligned	PASS	cosim-compiled-p	none			1	337552998	(1s) cosim-GREEN	default
+rv64mi-p-ma_addr	PASS	cosim-compiled-p	none			1	378417889	(1s) cosim-GREEN	default
+rv64mi-p-ma_fetch	PASS	cosim-compiled-p	none			1	730939152	(1s) cosim-GREEN	default
+rv64mi-p-mcsr	PASS	cosim-compiled-p	none			1	962045545	(1s) cosim-GREEN	default
+rv64mi-p-pmpaddr	PASS	cosim-compiled-p	none			1	989794611	(1s) cosim-GREEN	default
+rv64mi-p-sbreak	PASS	cosim-compiled-p	none			1	346546535	(1s) cosim-GREEN	default
+rv64mi-p-scall	PASS	cosim-compiled-p	none			1	580839472	(1s) cosim-GREEN	default
+rv64mi-p-sd-misaligned	PASS	cosim-compiled-p	none			1	314189998	(1s) cosim-GREEN	default
+rv64mi-p-sh-misaligned	PASS	cosim-compiled-p	none			1	785910656	(1s) cosim-GREEN	default
+rv64mi-p-sw-misaligned	PASS	cosim-compiled-p	none			1	631665794	(1s) cosim-GREEN	default
+rv64mi-p-zicntr	PASS	cosim-compiled-p	none			1	703768182	(1s) cosim-GREEN	default
+rv64mzicbo-p-zero	PASS	cosim-compiled-p	none			1	810384198	(1s) cosim-GREEN	default
+rv64si-p-csr	PASS	cosim-compiled-p	none			1	700261809	(1s) cosim-GREEN	default
+rv64si-p-dirty	PASS	cosim-compiled-p	none			1	601038517	(1s) cosim-GREEN	default
+rv64si-p-icache-alias	PASS	cosim-compiled-p	none			1	905009917	(1s) cosim-GREEN	default
+rv64si-p-ma_fetch	PASS	cosim-compiled-p	none			0	732852622	(0s) cosim-GREEN	default
+rv64si-p-sbreak	PASS	cosim-compiled-p	none			1	140359964	(1s) cosim-GREEN	default
+rv64si-p-scall	PASS	cosim-compiled-p	none			1	150812437	(1s) cosim-GREEN	default
+rv64si-p-wfi	PASS	cosim-compiled-p	none			1	689171090	(1s) cosim-GREEN	default
+rv64ssvnapot-p-napot	PASS	cosim-compiled-p	none			1	384552152	(1s) cosim-GREEN	default
+rv64ua-p-amoadd_d	PASS	cosim-compiled-p	none			1	590878317	(1s) cosim-GREEN	default
+rv64ua-p-amoadd_w	PASS	cosim-compiled-p	none			1	228375967	(1s) cosim-GREEN	default
+rv64ua-p-amoand_d	PASS	cosim-compiled-p	none			1	85866093	(1s) cosim-GREEN	default
+rv64ua-p-amoand_w	PASS	cosim-compiled-p	none			1	523156404	(1s) cosim-GREEN	default
+rv64ua-p-amomax_d	PASS	cosim-compiled-p	none			1	374961370	(1s) cosim-GREEN	default
+rv64ua-p-amomax_w	PASS	cosim-compiled-p	none			1	873476378	(1s) cosim-GREEN	default
+rv64ua-p-amomaxu_d	PASS	cosim-compiled-p	none			1	820284116	(1s) cosim-GREEN	default
+rv64ua-p-amomaxu_w	PASS	cosim-compiled-p	none			1	386218886	(1s) cosim-GREEN	default
+rv64ua-p-amomin_d	PASS	cosim-compiled-p	none			1	214757578	(1s) cosim-GREEN	default
+rv64ua-p-amomin_w	PASS	cosim-compiled-p	none			1	704774033	(1s) cosim-GREEN	default
+rv64ua-p-amominu_d	PASS	cosim-compiled-p	none			1	150500351	(1s) cosim-GREEN	default
+rv64ua-p-amominu_w	PASS	cosim-compiled-p	none			1	500452429	(1s) cosim-GREEN	default
+rv64ua-p-amoor_d	PASS	cosim-compiled-p	none			1	713959366	(1s) cosim-GREEN	default
+rv64ua-p-amoor_w	PASS	cosim-compiled-p	none			1	205843590	(1s) cosim-GREEN	default
+rv64ua-p-amoswap_d	PASS	cosim-compiled-p	none			1	637470587	(1s) cosim-GREEN	default
+rv64ua-p-amoswap_w	PASS	cosim-compiled-p	none			1	986568393	(1s) cosim-GREEN	default
+rv64ua-p-amoxor_d	PASS	cosim-compiled-p	none			1	200324144	(1s) cosim-GREEN	default
+rv64ua-p-amoxor_w	PASS	cosim-compiled-p	none			1	685128183	(1s) cosim-GREEN	default
+rv64ua-p-lrsc	PASS	cosim-compiled-p	none			11	120580389	(11s) cosim-GREEN	default
+rv64uc-p-rvc	PASS	cosim-compiled-p	none			1	885576598	(1s) cosim-GREEN	default
+rv64ud-p-fadd	PASS	cosim-compiled-p	none			1	718601354	(1s) cosim-GREEN	default
+rv64ud-p-fclass	PASS	cosim-compiled-p	none			1	461232934	(1s) cosim-GREEN	default
+rv64ud-p-fcmp	PASS	cosim-compiled-p	none			1	151172550	(1s) cosim-GREEN	default
+rv64ud-p-fcvt	PASS	cosim-compiled-p	none			1	413132773	(1s) cosim-GREEN	default
+rv64ud-p-fcvt_w	PASS	cosim-compiled-p	none			2	727875986	(2s) cosim-GREEN	default
+rv64ud-p-fdiv	PASS	cosim-compiled-p	none			1	125163920	(1s) cosim-GREEN	default
+rv64ud-p-fmadd	PASS	cosim-compiled-p	none			1	321088820	(1s) cosim-GREEN	default
+rv64ud-p-fmin	PASS	cosim-compiled-p	none			1	88446626	(1s) cosim-GREEN	default
+rv64ud-p-ldst	PASS	cosim-compiled-p	none			1	773091892	(1s) cosim-GREEN	default
+rv64ud-p-move	PASS	cosim-compiled-p	none			2	443967649	(2s) cosim-GREEN	default
+rv64ud-p-recoding	PASS	cosim-compiled-p	none			1	992555507	(1s) cosim-GREEN	default
+rv64ud-p-structural	PASS	cosim-compiled-p	none			1	768520273	(1s) cosim-GREEN	default
+rv64uf-p-fadd	PASS	cosim-compiled-p	none			1	177521445	(1s) cosim-GREEN	default
+rv64uf-p-fclass	PASS	cosim-compiled-p	none			1	691756445	(1s) cosim-GREEN	default
+rv64uf-p-fcmp	PASS	cosim-compiled-p	none			2	675474673	(2s) cosim-GREEN	default
+rv64uf-p-fcvt	PASS	cosim-compiled-p	none			1	84889803	(1s) cosim-GREEN	default
+rv64uf-p-fcvt_w	PASS	cosim-compiled-p	none			2	420489017	(2s) cosim-GREEN	default
+rv64uf-p-fdiv	PASS	cosim-compiled-p	none			1	575691808	(1s) cosim-GREEN	default
+rv64uf-p-fmadd	PASS	cosim-compiled-p	none			1	402895469	(1s) cosim-GREEN	default
+rv64uf-p-fmin	PASS	cosim-compiled-p	none			1	777014285	(1s) cosim-GREEN	default
+rv64uf-p-ldst	PASS	cosim-compiled-p	none			1	27559796	(1s) cosim-GREEN	default
+rv64uf-p-move	PASS	cosim-compiled-p	none			1	690051606	(1s) cosim-GREEN	default
+rv64uf-p-recoding	PASS	cosim-compiled-p	none			1	857061265	(1s) cosim-GREEN	default
+rv64ui-p-add	PASS	cosim-compiled-p	none			1	881194286	(1s) cosim-GREEN	default
+rv64ui-p-addi	PASS	cosim-compiled-p	none			2	567792637	(2s) cosim-GREEN	default
+rv64ui-p-addiw	PASS	cosim-compiled-p	none			1	565422711	(1s) cosim-GREEN	default
+rv64ui-p-addw	PASS	cosim-compiled-p	none			1	566791468	(1s) cosim-GREEN	default
+rv64ui-p-and	PASS	cosim-compiled-p	none			2	693772860	(2s) cosim-GREEN	default
+rv64ui-p-andi	PASS	cosim-compiled-p	none			1	539102801	(1s) cosim-GREEN	default
+rv64ui-p-auipc	PASS	cosim-compiled-p	none			1	161218378	(1s) cosim-GREEN	default
+rv64ui-p-beq	PASS	cosim-compiled-p	none			1	248043955	(1s) cosim-GREEN	default
+rv64ui-p-bge	PASS	cosim-compiled-p	none			1	539443534	(1s) cosim-GREEN	default
+rv64ui-p-bgeu	PASS	cosim-compiled-p	none			1	999466397	(1s) cosim-GREEN	default
+rv64ui-p-blt	PASS	cosim-compiled-p	none			1	531832411	(1s) cosim-GREEN	default
+rv64ui-p-bltu	PASS	cosim-compiled-p	none			1	108202233	(1s) cosim-GREEN	default
+rv64ui-p-bne	PASS	cosim-compiled-p	none			1	319453361	(1s) cosim-GREEN	default
+rv64ui-p-fence_i	PASS	cosim-compiled-p	none			1	731734226	(1s) cosim-GREEN	default
+rv64ui-p-jal	PASS	cosim-compiled-p	none			1	97131978	(1s) cosim-GREEN	default
+rv64ui-p-jalr	PASS	cosim-compiled-p	none			1	311268477	(1s) cosim-GREEN	default
+rv64ui-p-lb	PASS	cosim-compiled-p	none			1	131185095	(1s) cosim-GREEN	default
+rv64ui-p-lbu	PASS	cosim-compiled-p	none			1	789836951	(1s) cosim-GREEN	default
+rv64ui-p-ld	PASS	cosim-compiled-p	none			2	779213599	(2s) cosim-GREEN	default
+rv64ui-p-ld_st	PASS	cosim-compiled-p	none			3	781485989	(3s) cosim-GREEN	default
+rv64ui-p-lh	PASS	cosim-compiled-p	none			1	706074395	(1s) cosim-GREEN	default
+rv64ui-p-lhu	PASS	cosim-compiled-p	none			1	975685485	(1s) cosim-GREEN	default
+rv64ui-p-lui	PASS	cosim-compiled-p	none			0	84204168	(0s) cosim-GREEN	default
+rv64ui-p-lw	PASS	cosim-compiled-p	none			1	200810207	(1s) cosim-GREEN	default
+rv64ui-p-lwu	PASS	cosim-compiled-p	none			1	669295042	(1s) cosim-GREEN	default
+rv64ui-p-ma_data	PASS	cosim-compiled-p	none			4	519856831	(4s) cosim-GREEN	default
+rv64ui-p-or	PASS	cosim-compiled-p	none			2	368681041	(2s) cosim-GREEN	default
+rv64ui-p-ori	PASS	cosim-compiled-p	none			1	503584408	(1s) cosim-GREEN	default
+rv64ui-p-sb	PASS	cosim-compiled-p	none			1	303375252	(1s) cosim-GREEN	default
+rv64ui-p-sd	PASS	cosim-compiled-p	none			2	76752861	(2s) cosim-GREEN	default
+rv64ui-p-sh	PASS	cosim-compiled-p	none			1	945467982	(1s) cosim-GREEN	default
+rv64ui-p-simple	PASS	cosim-compiled-p	none			1	901321248	(1s) cosim-GREEN	default
+rv64ui-p-sll	PASS	cosim-compiled-p	none			1	597941541	(1s) cosim-GREEN	default
+rv64ui-p-slli	PASS	cosim-compiled-p	none			1	132117722	(1s) cosim-GREEN	default
+rv64ui-p-slliw	PASS	cosim-compiled-p	none			1	895496387	(1s) cosim-GREEN	default
+rv64ui-p-sllw	PASS	cosim-compiled-p	none			2	293243436	(2s) cosim-GREEN	default
+rv64ui-p-slt	PASS	cosim-compiled-p	none			1	179947343	(1s) cosim-GREEN	default
+rv64ui-p-slti	PASS	cosim-compiled-p	none			1	875520681	(1s) cosim-GREEN	default
+rv64ui-p-sltiu	PASS	cosim-compiled-p	none			1	50799152	(1s) cosim-GREEN	default
+rv64ui-p-sltu	PASS	cosim-compiled-p	none			1	856143496	(1s) cosim-GREEN	default
+rv64ui-p-sra	PASS	cosim-compiled-p	none			1	754581912	(1s) cosim-GREEN	default
+rv64ui-p-srai	PASS	cosim-compiled-p	none			1	22047275	(1s) cosim-GREEN	default
+rv64ui-p-sraiw	PASS	cosim-compiled-p	none			1	287731095	(1s) cosim-GREEN	default
+rv64ui-p-sraw	PASS	cosim-compiled-p	none			1	112479511	(1s) cosim-GREEN	default
+rv64ui-p-srl	PASS	cosim-compiled-p	none			2	940549247	(2s) cosim-GREEN	default
+rv64ui-p-srli	PASS	cosim-compiled-p	none			1	891566547	(1s) cosim-GREEN	default
+rv64ui-p-srliw	PASS	cosim-compiled-p	none			1	786291272	(1s) cosim-GREEN	default
+rv64ui-p-srlw	PASS	cosim-compiled-p	none			2	240850806	(2s) cosim-GREEN	default
+rv64ui-p-st_ld	PASS	cosim-compiled-p	none			2	910819559	(2s) cosim-GREEN	default
+rv64ui-p-sub	PASS	cosim-compiled-p	none			2	513411422	(2s) cosim-GREEN	default
+rv64ui-p-subw	PASS	cosim-compiled-p	none			1	466569269	(1s) cosim-GREEN	default
+rv64ui-p-sw	PASS	cosim-compiled-p	none			1	565425700	(1s) cosim-GREEN	default
+rv64ui-p-xor	PASS	cosim-compiled-p	none			1	275951905	(1s) cosim-GREEN	default
+rv64ui-p-xori	PASS	cosim-compiled-p	none			1	377878908	(1s) cosim-GREEN	default
+rv64um-p-div	PASS	cosim-compiled-p	none			1	726770578	(1s) cosim-GREEN	default
+rv64um-p-divu	PASS	cosim-compiled-p	none			1	825153699	(1s) cosim-GREEN	default
+rv64um-p-divuw	PASS	cosim-compiled-p	none			1	653038659	(1s) cosim-GREEN	default
+rv64um-p-divw	PASS	cosim-compiled-p	none			1	512495769	(1s) cosim-GREEN	default
+rv64um-p-mul	PASS	cosim-compiled-p	none			2	638774827	(2s) cosim-GREEN	default
+rv64um-p-mulh	PASS	cosim-compiled-p	none			1	169583864	(1s) cosim-GREEN	default
+rv64um-p-mulhsu	PASS	cosim-compiled-p	none			1	833013901	(1s) cosim-GREEN	default
+rv64um-p-mulhu	PASS	cosim-compiled-p	none			2	95473350	(2s) cosim-GREEN	default
+rv64um-p-mulw	PASS	cosim-compiled-p	none			1	733102342	(1s) cosim-GREEN	default
+rv64um-p-rem	PASS	cosim-compiled-p	none			1	213650030	(1s) cosim-GREEN	default
+rv64um-p-remu	PASS	cosim-compiled-p	none			1	425378277	(1s) cosim-GREEN	default
+rv64um-p-remuw	PASS	cosim-compiled-p	none			1	95191141	(1s) cosim-GREEN	default
+rv64um-p-remw	PASS	cosim-compiled-p	none			1	744073719	(1s) cosim-GREEN	default
+rv64uzba-p-add_uw	PASS	cosim-compiled-p	none			1	521917820	(1s) cosim-GREEN	default
+rv64uzba-p-sh1add	PASS	cosim-compiled-p	none			1	545639595	(1s) cosim-GREEN	default
+rv64uzba-p-sh1add_uw	PASS	cosim-compiled-p	none			1	388934744	(1s) cosim-GREEN	default
+rv64uzba-p-sh2add	PASS	cosim-compiled-p	none			1	120339448	(1s) cosim-GREEN	default
+rv64uzba-p-sh2add_uw	PASS	cosim-compiled-p	none			2	141968771	(2s) cosim-GREEN	default
+rv64uzba-p-sh3add	PASS	cosim-compiled-p	none			2	929492355	(2s) cosim-GREEN	default
+rv64uzba-p-sh3add_uw	PASS	cosim-compiled-p	none			1	819239101	(1s) cosim-GREEN	default
+rv64uzba-p-slli_uw	PASS	cosim-compiled-p	none			1	478131272	(1s) cosim-GREEN	default
+rv64uzbb-p-andn	PASS	cosim-compiled-p	none			1	885272207	(1s) cosim-GREEN	default
+rv64uzbb-p-clz	PASS	cosim-compiled-p	none			1	94897870	(1s) cosim-GREEN	default
+rv64uzbb-p-clzw	PASS	cosim-compiled-p	none			1	641717651	(1s) cosim-GREEN	default
+rv64uzbb-p-cpop	PASS	cosim-compiled-p	none			1	340835409	(1s) cosim-GREEN	default
+rv64uzbb-p-cpopw	PASS	cosim-compiled-p	none			1	864076191	(1s) cosim-GREEN	default
+rv64uzbb-p-ctz	PASS	cosim-compiled-p	none			1	780612877	(1s) cosim-GREEN	default
+rv64uzbb-p-ctzw	PASS	cosim-compiled-p	none			1	535175660	(1s) cosim-GREEN	default
+rv64uzbb-p-max	PASS	cosim-compiled-p	none			2	671120617	(2s) cosim-GREEN	default
+rv64uzbb-p-maxu	PASS	cosim-compiled-p	none			1	489559917	(1s) cosim-GREEN	default
+rv64uzbb-p-min	PASS	cosim-compiled-p	none			1	550999386	(1s) cosim-GREEN	default
+rv64uzbb-p-minu	PASS	cosim-compiled-p	none			2	871367251	(2s) cosim-GREEN	default
+rv64uzbb-p-orc_b	PASS	cosim-compiled-p	none			1	43219634	(1s) cosim-GREEN	default
+rv64uzbb-p-orn	PASS	cosim-compiled-p	none			2	51427952	(2s) cosim-GREEN	default
+rv64uzbb-p-rev8	PASS	cosim-compiled-p	none			1	203815191	(1s) cosim-GREEN	default
+rv64uzbb-p-rol	PASS	cosim-compiled-p	none			1	692761780	(1s) cosim-GREEN	default
+rv64uzbb-p-rolw	PASS	cosim-compiled-p	none			1	633293597	(1s) cosim-GREEN	default
+rv64uzbb-p-ror	PASS	cosim-compiled-p	none			2	437623959	(2s) cosim-GREEN	default
+rv64uzbb-p-rori	PASS	cosim-compiled-p	none			1	104650602	(1s) cosim-GREEN	default
+rv64uzbb-p-roriw	PASS	cosim-compiled-p	none			1	262500893	(1s) cosim-GREEN	default
+rv64uzbb-p-rorw	PASS	cosim-compiled-p	none			1	25739212	(1s) cosim-GREEN	default
+rv64uzbb-p-sext_b	PASS	cosim-compiled-p	none			1	392174086	(1s) cosim-GREEN	default
+rv64uzbb-p-sext_h	PASS	cosim-compiled-p	none			1	15396065	(1s) cosim-GREEN	default
+rv64uzbb-p-xnor	PASS	cosim-compiled-p	none			1	952366528	(1s) cosim-GREEN	default
+rv64uzbb-p-zext_h	PASS	cosim-compiled-p	none			1	85254256	(1s) cosim-GREEN	default
+rv64uzbc-p-clmul	PASS	cosim-compiled-p	none			1	670067922	(1s) cosim-GREEN	default
+rv64uzbc-p-clmulh	PASS	cosim-compiled-p	none			1	985043873	(1s) cosim-GREEN	default
+rv64uzbc-p-clmulr	PASS	cosim-compiled-p	none			2	432475092	(2s) cosim-GREEN	default
+rv64uzbkb-p-brev8	PASS	cosim-compiled-p	none			2	39289922	(2s) cosim-GREEN	default
+rv64uzbkb-p-pack	PASS	cosim-compiled-p	none			1	646160549	(1s) cosim-GREEN	default
+rv64uzbkb-p-packh	PASS	cosim-compiled-p	none			1	508939604	(1s) cosim-GREEN	default
+rv64uzbkb-p-packw	PASS	cosim-compiled-p	none			1	397936938	(1s) cosim-GREEN	default
+rv64uzbkx-p-xperm4	PASS	cosim-compiled-p	none			1	881642639	(1s) cosim-GREEN	default
+rv64uzbkx-p-xperm8	PASS	cosim-compiled-p	none			2	586921905	(2s) cosim-GREEN	default
+rv64uzbs-p-bclr	PASS	cosim-compiled-p	none			2	437662298	(2s) cosim-GREEN	default
+rv64uzbs-p-bclri	PASS	cosim-compiled-p	none			1	592651878	(1s) cosim-GREEN	default
+rv64uzbs-p-bext	PASS	cosim-compiled-p	none			1	771791691	(1s) cosim-GREEN	default
+rv64uzbs-p-bexti	PASS	cosim-compiled-p	none			1	583086728	(1s) cosim-GREEN	default
+rv64uzbs-p-binv	PASS	cosim-compiled-p	none			1	381287014	(1s) cosim-GREEN	default
+rv64uzbs-p-binvi	PASS	cosim-compiled-p	none			1	856778683	(1s) cosim-GREEN	default
+rv64uzbs-p-bset	PASS	cosim-compiled-p	none			2	342067104	(2s) cosim-GREEN	default
+rv64uzbs-p-bseti	PASS	cosim-compiled-p	none			1	245019385	(1s) cosim-GREEN	default
+rv64uzfh-p-fadd	PASS	cosim-compiled-p	none			2	97848835	(2s) cosim-GREEN	default
+rv64uzfh-p-fclass	PASS	cosim-compiled-p	none			1	729027683	(1s) cosim-GREEN	default
+rv64uzfh-p-fcmp	PASS	cosim-compiled-p	none			1	593371726	(1s) cosim-GREEN	default
+rv64uzfh-p-fcvt	PASS	cosim-compiled-p	none			1	184190077	(1s) cosim-GREEN	default
+rv64uzfh-p-fcvt_w	PASS	cosim-compiled-p	none			2	460147255	(2s) cosim-GREEN	default
+rv64uzfh-p-fdiv	PASS	cosim-compiled-p	none			1	691220223	(1s) cosim-GREEN	default
+rv64uzfh-p-fmadd	PASS	cosim-compiled-p	none			1	416655271	(1s) cosim-GREEN	default
+rv64uzfh-p-fmin	PASS	cosim-compiled-p	none			2	509662018	(2s) cosim-GREEN	default
+rv64uzfh-p-ldst	PASS	cosim-compiled-p	none			1	267468228	(1s) cosim-GREEN	default
+rv64uzfh-p-move	PASS	cosim-compiled-p	none			1	596854041	(1s) cosim-GREEN	default
+rv64uzfh-p-recoding	PASS	cosim-compiled-p	none			1	984528750	(1s) cosim-GREEN	default
+rv64uzicond-p-czero_eqz	PASS	cosim-compiled-p	none			1	784653380	(1s) cosim-GREEN	default
+rv64uzicond-p-czero_nez	PASS	cosim-compiled-p	none			1	688857178	(1s) cosim-GREEN	default
+rv64ua-v-amoadd_d	FAIL	cosim-compiled-v	1/18			2	873793566	(2s): cosim-compiled-rv64ua-v-amoadd_d: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amoadd_w	FAIL	cosim-compiled-v	2/18			3	714048960	(3s): cosim-compiled-rv64ua-v-amoadd_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amoand_d	FAIL	cosim-compiled-v	3/18			2	912231929	(2s): cosim-compiled-rv64ua-v-amoand_d: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amoand_w	FAIL	cosim-compiled-v	4/18			3	480668345	(3s): cosim-compiled-rv64ua-v-amoand_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amomax_d	FAIL	cosim-compiled-v	5/18			2	683660903	(2s): cosim-compiled-rv64ua-v-amomax_d: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amomax_w	FAIL	cosim-compiled-v	6/18			2	970932413	(2s): cosim-compiled-rv64ua-v-amomax_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amomaxu_d	FAIL	cosim-compiled-v	7/18			2	124166894	(2s): cosim-compiled-rv64ua-v-amomaxu_d: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amomaxu_w	FAIL	cosim-compiled-v	8/18			2	665687946	(2s): cosim-compiled-rv64ua-v-amomaxu_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amomin_d	FAIL	cosim-compiled-v	9/18			3	841363309	(3s): cosim-compiled-rv64ua-v-amomin_d: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amomin_w	FAIL	cosim-compiled-v	10/18			1	121136262	(1s): cosim-compiled-rv64ua-v-amomin_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amominu_d	FAIL	cosim-compiled-v	11/18			2	271194254	(2s): cosim-compiled-rv64ua-v-amominu_d: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amominu_w	FAIL	cosim-compiled-v	12/18			2	689150010	(2s): cosim-compiled-rv64ua-v-amominu_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amoor_d	FAIL	cosim-compiled-v	13/18			2	528542975	(2s): cosim-compiled-rv64ua-v-amoor_d: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amoor_w	FAIL	cosim-compiled-v	14/18			2	993023562	(2s): cosim-compiled-rv64ua-v-amoor_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amoswap_d	FAIL	cosim-compiled-v	15/18			3	504459385	(3s): cosim-compiled-rv64ua-v-amoswap_d: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amoswap_w	FAIL	cosim-compiled-v	16/18			2	597229901	(2s): cosim-compiled-rv64ua-v-amoswap_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amoxor_d	FAIL	cosim-compiled-v	17/18			2	599686861	(2s): cosim-compiled-rv64ua-v-amoxor_d: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-amoxor_w	FAIL	cosim-compiled-v	18/18			2	185734061	(2s): cosim-compiled-rv64ua-v-amoxor_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ua-v-lrsc	FAIL	cosim-compiled-v	1/18			2	573388425	(2s): cosim-compiled-rv64ua-v-lrsc: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uc-v-rvc	FAIL	cosim-compiled-v	2/18			3	816796580	(3s): cosim-compiled-rv64uc-v-rvc: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x3014 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x3014 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-fadd	FAIL	cosim-compiled-v	3/18			2	115026253	(2s): cosim-compiled-rv64ud-v-fadd: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-fclass	FAIL	cosim-compiled-v	4/18			3	152811339	(3s): cosim-compiled-rv64ud-v-fclass: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-fcmp	FAIL	cosim-compiled-v	5/18			3	922320407	(3s): cosim-compiled-rv64ud-v-fcmp: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-fcvt	FAIL	cosim-compiled-v	6/18			2	843754956	(2s): cosim-compiled-rv64ud-v-fcvt: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-fcvt_w	FAIL	cosim-compiled-v	7/18			2	379360650	(2s): cosim-compiled-rv64ud-v-fcvt_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-fdiv	FAIL	cosim-compiled-v	8/18			2	504568805	(2s): cosim-compiled-rv64ud-v-fdiv: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-fmadd	FAIL	cosim-compiled-v	9/18			3	563700716	(3s): cosim-compiled-rv64ud-v-fmadd: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-fmin	FAIL	cosim-compiled-v	10/18			1	605833321	(1s): cosim-compiled-rv64ud-v-fmin: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-ldst	FAIL	cosim-compiled-v	11/18			2	821466517	(2s): cosim-compiled-rv64ud-v-ldst: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-move	FAIL	cosim-compiled-v	12/18			2	696108606	(2s): cosim-compiled-rv64ud-v-move: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-recoding	FAIL	cosim-compiled-v	13/18			2	497168027	(2s): cosim-compiled-rv64ud-v-recoding: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ud-v-structural	FAIL	cosim-compiled-v	14/18			2	164556969	(2s): cosim-compiled-rv64ud-v-structural: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a14 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a14 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-fadd	FAIL	cosim-compiled-v	15/18			3	904201471	(3s): cosim-compiled-rv64uf-v-fadd: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-fclass	FAIL	cosim-compiled-v	16/18			2	33081844	(2s): cosim-compiled-rv64uf-v-fclass: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-fcmp	FAIL	cosim-compiled-v	17/18			2	992368058	(2s): cosim-compiled-rv64uf-v-fcmp: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-fcvt	FAIL	cosim-compiled-v	18/18			2	363316020	(2s): cosim-compiled-rv64uf-v-fcvt: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-fcvt_w	FAIL	cosim-compiled-v	1/18			2	757235709	(2s): cosim-compiled-rv64uf-v-fcvt_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-fdiv	FAIL	cosim-compiled-v	2/18			3	325359098	(3s): cosim-compiled-rv64uf-v-fdiv: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-fmadd	FAIL	cosim-compiled-v	3/18			2	404695544	(2s): cosim-compiled-rv64uf-v-fmadd: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-fmin	FAIL	cosim-compiled-v	4/18			3	333138768	(3s): cosim-compiled-rv64uf-v-fmin: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-ldst	FAIL	cosim-compiled-v	5/18			2	704681500	(2s): cosim-compiled-rv64uf-v-ldst: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-move	FAIL	cosim-compiled-v	6/18			2	290929647	(2s): cosim-compiled-rv64uf-v-move: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uf-v-recoding	FAIL	cosim-compiled-v	7/18			2	956426956	(2s): cosim-compiled-rv64uf-v-recoding: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-add	FAIL	cosim-compiled-v	8/18			2	68849192	(2s): cosim-compiled-rv64ui-v-add: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-addi	FAIL	cosim-compiled-v	9/18			3	292010212	(3s): cosim-compiled-rv64ui-v-addi: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-addiw	FAIL	cosim-compiled-v	10/18			1	166795138	(1s): cosim-compiled-rv64ui-v-addiw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-addw	FAIL	cosim-compiled-v	11/18			2	82439779	(2s): cosim-compiled-rv64ui-v-addw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-and	FAIL	cosim-compiled-v	12/18			2	71139607	(2s): cosim-compiled-rv64ui-v-and: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-andi	FAIL	cosim-compiled-v	13/18			2	912769709	(2s): cosim-compiled-rv64ui-v-andi: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-auipc	FAIL	cosim-compiled-v	14/18			2	577694574	(2s): cosim-compiled-rv64ui-v-auipc: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a04 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a04 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-beq	FAIL	cosim-compiled-v	15/18			3	472916924	(3s): cosim-compiled-rv64ui-v-beq: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-bge	FAIL	cosim-compiled-v	16/18			2	62226159	(2s): cosim-compiled-rv64ui-v-bge: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29fc insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29fc insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-bgeu	FAIL	cosim-compiled-v	17/18			2	474731331	(2s): cosim-compiled-rv64ui-v-bgeu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-blt	FAIL	cosim-compiled-v	18/18			2	322095614	(2s): cosim-compiled-rv64ui-v-blt: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-bltu	FAIL	cosim-compiled-v	1/18			2	462456575	(2s): cosim-compiled-rv64ui-v-bltu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-bne	FAIL	cosim-compiled-v	2/18			3	456882353	(3s): cosim-compiled-rv64ui-v-bne: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-fence_i	FAIL	cosim-compiled-v	3/18			2	519732450	(2s): cosim-compiled-rv64ui-v-fence_i: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a14 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a14 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-jal	FAIL	cosim-compiled-v	4/18			3	897092805	(3s): cosim-compiled-rv64ui-v-jal: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-jalr	FAIL	cosim-compiled-v	5/18			2	615207786	(2s): cosim-compiled-rv64ui-v-jalr: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-lb	FAIL	cosim-compiled-v	6/18			2	894212326	(2s): cosim-compiled-rv64ui-v-lb: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-lbu	FAIL	cosim-compiled-v	7/18			2	794568629	(2s): cosim-compiled-rv64ui-v-lbu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-ld	FAIL	cosim-compiled-v	8/18			2	400061127	(2s): cosim-compiled-rv64ui-v-ld: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-ld_st	FAIL	cosim-compiled-v	9/18			3	171472987	(3s): cosim-compiled-rv64ui-v-ld_st: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-lh	FAIL	cosim-compiled-v	10/18			1	579797884	(1s): cosim-compiled-rv64ui-v-lh: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-lhu	FAIL	cosim-compiled-v	11/18			2	519898865	(2s): cosim-compiled-rv64ui-v-lhu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-lui	FAIL	cosim-compiled-v	12/18			2	781429087	(2s): cosim-compiled-rv64ui-v-lui: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-lw	FAIL	cosim-compiled-v	13/18			2	666948911	(2s): cosim-compiled-rv64ui-v-lw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-lwu	FAIL	cosim-compiled-v	14/18			2	732645345	(2s): cosim-compiled-rv64ui-v-lwu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-ma_data	FAIL	cosim-compiled-v	15/18			3	890794332	(3s): cosim-compiled-rv64ui-v-ma_data: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-or	FAIL	cosim-compiled-v	16/18			2	635830875	(2s): cosim-compiled-rv64ui-v-or: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-ori	FAIL	cosim-compiled-v	17/18			2	286594861	(2s): cosim-compiled-rv64ui-v-ori: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sb	FAIL	cosim-compiled-v	18/18			2	656756144	(2s): cosim-compiled-rv64ui-v-sb: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sd	FAIL	cosim-compiled-v	1/18			2	177788169	(2s): cosim-compiled-rv64ui-v-sd: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sh	FAIL	cosim-compiled-v	2/18			2	470270681	(2s): cosim-compiled-rv64ui-v-sh: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-simple	FAIL	cosim-compiled-v	3/18			2	370801374	(2s): cosim-compiled-rv64ui-v-simple: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sll	FAIL	cosim-compiled-v	4/18			2	101865024	(2s): cosim-compiled-rv64ui-v-sll: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-slli	FAIL	cosim-compiled-v	5/18			2	583476414	(2s): cosim-compiled-rv64ui-v-slli: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-slliw	FAIL	cosim-compiled-v	6/18			1	775334498	(1s): cosim-compiled-rv64ui-v-slliw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sllw	FAIL	cosim-compiled-v	7/18			3	701213511	(3s): cosim-compiled-rv64ui-v-sllw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-slt	FAIL	cosim-compiled-v	8/18			2	668556421	(2s): cosim-compiled-rv64ui-v-slt: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-slti	FAIL	cosim-compiled-v	9/18			2	282044453	(2s): cosim-compiled-rv64ui-v-slti: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sltiu	FAIL	cosim-compiled-v	10/18			2	617733905	(2s): cosim-compiled-rv64ui-v-sltiu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sltu	FAIL	cosim-compiled-v	11/18			2	470101309	(2s): cosim-compiled-rv64ui-v-sltu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sra	FAIL	cosim-compiled-v	12/18			1	713946216	(1s): cosim-compiled-rv64ui-v-sra: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-srai	FAIL	cosim-compiled-v	13/18			2	568003710	(2s): cosim-compiled-rv64ui-v-srai: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sraiw	FAIL	cosim-compiled-v	14/18			2	456166361	(2s): cosim-compiled-rv64ui-v-sraiw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sraw	FAIL	cosim-compiled-v	15/18			2	839389011	(2s): cosim-compiled-rv64ui-v-sraw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-srl	FAIL	cosim-compiled-v	16/18			2	586362894	(2s): cosim-compiled-rv64ui-v-srl: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-srli	FAIL	cosim-compiled-v	17/18			2	469870331	(2s): cosim-compiled-rv64ui-v-srli: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-srliw	FAIL	cosim-compiled-v	18/18			2	50350590	(2s): cosim-compiled-rv64ui-v-srliw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-srlw	FAIL	cosim-compiled-v	1/18			2	784614981	(2s): cosim-compiled-rv64ui-v-srlw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-st_ld	FAIL	cosim-compiled-v	2/18			2	957393152	(2s): cosim-compiled-rv64ui-v-st_ld: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sub	FAIL	cosim-compiled-v	3/18			2	231530194	(2s): cosim-compiled-rv64ui-v-sub: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-subw	FAIL	cosim-compiled-v	4/18			2	283523299	(2s): cosim-compiled-rv64ui-v-subw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-sw	FAIL	cosim-compiled-v	5/18			2	699469367	(2s): cosim-compiled-rv64ui-v-sw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-xor	FAIL	cosim-compiled-v	6/18			2	675281607	(2s): cosim-compiled-rv64ui-v-xor: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64ui-v-xori	FAIL	cosim-compiled-v	7/18			3	146100724	(3s): cosim-compiled-rv64ui-v-xori: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-div	FAIL	cosim-compiled-v	8/18			2	297178305	(2s): cosim-compiled-rv64um-v-div: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-divu	FAIL	cosim-compiled-v	9/18			2	488865285	(2s): cosim-compiled-rv64um-v-divu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-divuw	FAIL	cosim-compiled-v	10/18			2	19684670	(2s): cosim-compiled-rv64um-v-divuw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-divw	FAIL	cosim-compiled-v	11/18			2	560854776	(2s): cosim-compiled-rv64um-v-divw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-mul	FAIL	cosim-compiled-v	12/18			1	333900571	(1s): cosim-compiled-rv64um-v-mul: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-mulh	FAIL	cosim-compiled-v	13/18			2	744565714	(2s): cosim-compiled-rv64um-v-mulh: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-mulhsu	FAIL	cosim-compiled-v	14/18			2	218057650	(2s): cosim-compiled-rv64um-v-mulhsu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-mulhu	FAIL	cosim-compiled-v	15/18			2	803233005	(2s): cosim-compiled-rv64um-v-mulhu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-mulw	FAIL	cosim-compiled-v	16/18			2	955460349	(2s): cosim-compiled-rv64um-v-mulw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-rem	FAIL	cosim-compiled-v	17/18			2	248335619	(2s): cosim-compiled-rv64um-v-rem: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-remu	FAIL	cosim-compiled-v	18/18			2	762182613	(2s): cosim-compiled-rv64um-v-remu: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-remuw	FAIL	cosim-compiled-v	1/18			2	631077379	(2s): cosim-compiled-rv64um-v-remuw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64um-v-remw	FAIL	cosim-compiled-v	2/18			2	636949034	(2s): cosim-compiled-rv64um-v-remw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzba-v-add_uw	FAIL	cosim-compiled-v	3/18			2	85594125	(2s): cosim-compiled-rv64uzba-v-add_uw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29e4 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29e4 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzba-v-sh1add	FAIL	cosim-compiled-v	4/18			2	294214261	(2s): cosim-compiled-rv64uzba-v-sh1add: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29e4 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29e4 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzba-v-sh1add_uw	FAIL	cosim-compiled-v	5/18			2	233057483	(2s): cosim-compiled-rv64uzba-v-sh1add_uw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29e4 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29e4 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzba-v-sh2add	FAIL	cosim-compiled-v	6/18			2	652533375	(2s): cosim-compiled-rv64uzba-v-sh2add: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29e4 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29e4 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzba-v-sh2add_uw	FAIL	cosim-compiled-v	7/18			3	911602131	(3s): cosim-compiled-rv64uzba-v-sh2add_uw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29e4 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29e4 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzba-v-sh3add	FAIL	cosim-compiled-v	8/18			2	532969358	(2s): cosim-compiled-rv64uzba-v-sh3add: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29e4 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29e4 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzba-v-sh3add_uw	FAIL	cosim-compiled-v	9/18			2	188966512	(2s): cosim-compiled-rv64uzba-v-sh3add_uw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29e4 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29e4 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzba-v-slli_uw	FAIL	cosim-compiled-v	10/18			2	406775488	(2s): cosim-compiled-rv64uzba-v-slli_uw: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29e4 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29e4 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-andn	FAIL	cosim-compiled-v	11/18			2	170964290	(2s): cosim-compiled-rv64uzbb-v-andn: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-clz	FAIL	cosim-compiled-v	12/18			1	669055895	(1s): cosim-compiled-rv64uzbb-v-clz: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-clzw	FAIL	cosim-compiled-v	13/18			2	819198859	(2s): cosim-compiled-rv64uzbb-v-clzw: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-cpop	FAIL	cosim-compiled-v	14/18			2	497337323	(2s): cosim-compiled-rv64uzbb-v-cpop: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-cpopw	FAIL	cosim-compiled-v	15/18			2	974840767	(2s): cosim-compiled-rv64uzbb-v-cpopw: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-ctz	FAIL	cosim-compiled-v	16/18			2	907376270	(2s): cosim-compiled-rv64uzbb-v-ctz: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-ctzw	FAIL	cosim-compiled-v	17/18			2	677401276	(2s): cosim-compiled-rv64uzbb-v-ctzw: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-max	FAIL	cosim-compiled-v	18/18			2	814368414	(2s): cosim-compiled-rv64uzbb-v-max: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-maxu	FAIL	cosim-compiled-v	1/18			2	805463642	(2s): cosim-compiled-rv64uzbb-v-maxu: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-min	FAIL	cosim-compiled-v	2/18			2	522048904	(2s): cosim-compiled-rv64uzbb-v-min: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-minu	FAIL	cosim-compiled-v	3/18			2	630157178	(2s): cosim-compiled-rv64uzbb-v-minu: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-orc_b	FAIL	cosim-compiled-v	4/18			2	803953606	(2s): cosim-compiled-rv64uzbb-v-orc_b: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-orn	FAIL	cosim-compiled-v	5/18			2	703960565	(2s): cosim-compiled-rv64uzbb-v-orn: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-rev8	FAIL	cosim-compiled-v	6/18			2	507287706	(2s): cosim-compiled-rv64uzbb-v-rev8: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-rol	FAIL	cosim-compiled-v	7/18			3	26082265	(3s): cosim-compiled-rv64uzbb-v-rol: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-rolw	FAIL	cosim-compiled-v	8/18			2	444290127	(2s): cosim-compiled-rv64uzbb-v-rolw: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-ror	FAIL	cosim-compiled-v	9/18			2	247599398	(2s): cosim-compiled-rv64uzbb-v-ror: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-rori	FAIL	cosim-compiled-v	10/18			2	728723379	(2s): cosim-compiled-rv64uzbb-v-rori: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-roriw	FAIL	cosim-compiled-v	11/18			2	356768676	(2s): cosim-compiled-rv64uzbb-v-roriw: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-rorw	FAIL	cosim-compiled-v	12/18			2	518920550	(2s): cosim-compiled-rv64uzbb-v-rorw: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-sext_b	FAIL	cosim-compiled-v	13/18			2	609142201	(2s): cosim-compiled-rv64uzbb-v-sext_b: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-sext_h	FAIL	cosim-compiled-v	14/18			2	366787041	(2s): cosim-compiled-rv64uzbb-v-sext_h: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-xnor	FAIL	cosim-compiled-v	15/18			2	526994090	(2s): cosim-compiled-rv64uzbb-v-xnor: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbb-v-zext_h	FAIL	cosim-compiled-v	16/18			2	487120181	(2s): cosim-compiled-rv64uzbb-v-zext_h: MISMATCH at commit 1054 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbc-v-clmul	FAIL	cosim-compiled-v	17/18			2	985642855	(2s): cosim-compiled-rv64uzbc-v-clmul: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbc-v-clmulh	FAIL	cosim-compiled-v	18/18			2	586304620	(2s): cosim-compiled-rv64uzbc-v-clmulh: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbc-v-clmulr	FAIL	cosim-compiled-v	1/18			1	920051900	(1s): cosim-compiled-rv64uzbc-v-clmulr: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbkb-v-brev8	FAIL	cosim-compiled-v	2/18			2	817388644	(2s): cosim-compiled-rv64uzbkb-v-brev8: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29f8 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29f8 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbkb-v-pack	FAIL	cosim-compiled-v	3/18			2	438461772	(2s): cosim-compiled-rv64uzbkb-v-pack: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29f8 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29f8 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbkb-v-packh	FAIL	cosim-compiled-v	4/18			2	369953342	(2s): cosim-compiled-rv64uzbkb-v-packh: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29f8 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29f8 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbkb-v-packw	FAIL	cosim-compiled-v	5/18			2	483188925	(2s): cosim-compiled-rv64uzbkb-v-packw: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29f8 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29f8 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbkx-v-xperm4	FAIL	cosim-compiled-v	6/18			1	279489791	(1s): cosim-compiled-rv64uzbkx-v-xperm4: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbkx-v-xperm8	FAIL	cosim-compiled-v	7/18			1	221399045	(1s): cosim-compiled-rv64uzbkx-v-xperm8: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbs-v-bclr	FAIL	cosim-compiled-v	8/18			2	72160021	(2s): cosim-compiled-rv64uzbs-v-bclr: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29ec insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29ec insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbs-v-bclri	FAIL	cosim-compiled-v	9/18			2	277474046	(2s): cosim-compiled-rv64uzbs-v-bclri: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29ec insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29ec insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbs-v-bext	FAIL	cosim-compiled-v	10/18			1	329363462	(1s): cosim-compiled-rv64uzbs-v-bext: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29ec insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29ec insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbs-v-bexti	FAIL	cosim-compiled-v	11/18			1	992608263	(1s): cosim-compiled-rv64uzbs-v-bexti: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29ec insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29ec insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbs-v-binv	FAIL	cosim-compiled-v	12/18			2	35605122	(2s): cosim-compiled-rv64uzbs-v-binv: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29ec insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29ec insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbs-v-binvi	FAIL	cosim-compiled-v	13/18			1	705692259	(1s): cosim-compiled-rv64uzbs-v-binvi: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29ec insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29ec insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbs-v-bset	FAIL	cosim-compiled-v	14/18			1	755505312	(1s): cosim-compiled-rv64uzbs-v-bset: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29ec insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29ec insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzbs-v-bseti	FAIL	cosim-compiled-v	15/18			2	671496478	(2s): cosim-compiled-rv64uzbs-v-bseti: MISMATCH at commit 1052 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29ec insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29ec insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-fadd	FAIL	cosim-compiled-v	16/18			1	387032570	(1s): cosim-compiled-rv64uzfh-v-fadd: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-fclass	FAIL	cosim-compiled-v	17/18			1	217314322	(1s): cosim-compiled-rv64uzfh-v-fclass: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-fcmp	FAIL	cosim-compiled-v	18/18			1	122614173	(1s): cosim-compiled-rv64uzfh-v-fcmp: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-fcvt	FAIL	cosim-compiled-v	1/18			1	824432974	(1s): cosim-compiled-rv64uzfh-v-fcvt: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-fcvt_w	FAIL	cosim-compiled-v	2/18			2	155792200	(2s): cosim-compiled-rv64uzfh-v-fcvt_w: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-fdiv	FAIL	cosim-compiled-v	3/18			2	125425376	(2s): cosim-compiled-rv64uzfh-v-fdiv: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-fmadd	FAIL	cosim-compiled-v	4/18			2	532829378	(2s): cosim-compiled-rv64uzfh-v-fmadd: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-fmin	FAIL	cosim-compiled-v	5/18			2	213666410	(2s): cosim-compiled-rv64uzfh-v-fmin: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-ldst	FAIL	cosim-compiled-v	6/18			1	600548391	(1s): cosim-compiled-rv64uzfh-v-ldst: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-move	FAIL	cosim-compiled-v	7/18			1	935645234	(1s): cosim-compiled-rv64uzfh-v-move: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzfh-v-recoding	FAIL	cosim-compiled-v	8/18			2	931262608	(2s): cosim-compiled-rv64uzfh-v-recoding: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x2a00 insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x2a00 insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzicond-v-czero_eqz	FAIL	cosim-compiled-v	9/18			2	148055535	(2s): cosim-compiled-rv64uzicond-v-czero_eqz: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29fc insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29fc insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64uzicond-v-czero_nez	FAIL	cosim-compiled-v	10/18			1	853058661	(1s): cosim-compiled-rv64uzicond-v-czero_nez: MISMATCH at commit 1053 pc=0xffffffffffe00154 field=absorbed-record-not-NOP | [1] absorbed-record-not-NOP: CL CL never committed pc=0xffffffffffe00154; Spike retired pc=0x29fc insn=0x0 with a NON-EMPTY write set or a non-fall-through next pc — a lost CL commit cannot be laundered as a dropped NOP (D11) | Spike <StepRecord valid pc=0x29fc insn=0x0 len=0 priv=0 regs=6 stores=0 loads=0 TRAPPED absorbed=0>	default
+rv64mi-p-breakpoint	PASS	cosim-p	none			8	759753973	(8s) order=18d82cd5201c cosim-GREEN	default
+rv64mi-p-csr	PASS	cosim-p	none			9	438158400	(9s) order=3e9cfd2dbfe1 cosim-GREEN	default
+rv64mi-p-illegal	PASS	cosim-p	none			10	456608382	(10s) order=8c1d5fcfada2 cosim-GREEN	default
+rv64mi-p-instret_overflow	PASS	cosim-p	none			5	238068473	(5s) order=b6702dc1f780 cosim-GREEN	default
+rv64mi-p-ld-misaligned	PASS	cosim-p	none			4	324367526	(4s) order=e5df13637c0b cosim-GREEN	default
+rv64mi-p-lh-misaligned	PASS	cosim-p	none			4	501316372	(4s) order=12ed74340d15 cosim-GREEN	default
+rv64mi-p-lw-misaligned	PASS	cosim-p	none			4	53552146	(4s) order=bb4c6046b64d cosim-GREEN	default
+rv64mi-p-ma_addr	PASS	cosim-p	none			5	94417037	(5s) order=4fff51092f14 cosim-GREEN	default
+rv64mi-p-ma_fetch	PASS	cosim-p	none			4	446938300	(4s) order=647d3a36342f cosim-GREEN	default
+rv64mi-p-mcsr	PASS	cosim-p	none			4	678044693	(4s) order=656bd796f3ca cosim-GREEN	default
+rv64mi-p-pmpaddr	PASS	cosim-p	none			3	705793759	(3s) order=612ef996a9c1 cosim-GREEN	default
+rv64mi-p-sbreak	PASS	cosim-p	none			4	62545683	(4s) order=347870e460ed cosim-GREEN	default
+rv64mi-p-scall	PASS	cosim-p	none			4	296838620	(4s) order=d8f7bc789c3d cosim-GREEN	default
+rv64mi-p-sd-misaligned	PASS	cosim-p	none			4	30189146	(4s) order=dbf36759c49e cosim-GREEN	default
+rv64mi-p-sh-misaligned	PASS	cosim-p	none			4	501909804	(4s) order=6a8b6b5a8890 cosim-GREEN	default
+rv64mi-p-sw-misaligned	PASS	cosim-p	none			3	347664942	(3s) order=8d731b8748eb cosim-GREEN	default
+rv64mi-p-zicntr	PASS	cosim-p	none			4	419767330	(4s) order=03b01990a100 cosim-GREEN	default
+rv64mzicbo-p-zero	PASS	cosim-p	none			4	526383346	(4s) order=d6feb58ccaab cosim-GREEN	default
+rv64si-p-csr	PASS	cosim-p	none			6	416260957	(6s) order=813bc9dc9b6e cosim-GREEN	default
+rv64si-p-dirty	PASS	cosim-p	none			6	317037665	(6s) order=3c138c1d97f9 cosim-GREEN	default
+rv64si-p-icache-alias	PASS	cosim-p	none			6	621009065	(6s) order=bac8285527ad cosim-GREEN	default
+rv64si-p-ma_fetch	PASS	cosim-p	none			3	448851770	(3s) order=ce2d98fe11b7 cosim-GREEN	default
+rv64si-p-sbreak	PASS	cosim-p	none			4	856359119	(4s) order=6e89f74f86b7 cosim-GREEN	default
+rv64si-p-scall	PASS	cosim-p	none			4	866811592	(4s) order=ffe168c91af0 cosim-GREEN	default
+rv64si-p-wfi	PASS	cosim-p	none			3	405170238	(3s) order=9085bb2281cb cosim-GREEN	default
+rv64ssvnapot-p-napot	PASS	cosim-p	none			5	100551300	(5s) order=976f0735967e cosim-GREEN	default
+rv64ua-p-amoadd_d	PASS	cosim-p	none			3	306877465	(3s) order=9d3e0aad3bb4 cosim-GREEN	default
+rv64ua-p-amoadd_w	PASS	cosim-p	none			4	944375122	(4s) order=b05ecd4769c4 cosim-GREEN	default
+rv64ua-p-amoand_d	PASS	cosim-p	none			4	801865248	(4s) order=de93b795a33c cosim-GREEN	default
+rv64ua-p-amoand_w	PASS	cosim-p	none			4	239155552	(4s) order=abcd7fef57b7 cosim-GREEN	default
+rv64ua-p-amomax_d	PASS	cosim-p	none			4	90960518	(4s) order=a357f8166a56 cosim-GREEN	default
+rv64ua-p-amomax_w	PASS	cosim-p	none			3	589475526	(3s) order=a3fa6f148407 cosim-GREEN	default
+rv64ua-p-amomaxu_d	PASS	cosim-p	none			3	536283264	(3s) order=34ce71c18548 cosim-GREEN	default
+rv64ua-p-amomaxu_w	PASS	cosim-p	none			4	102218034	(4s) order=f63511fa2489 cosim-GREEN	default
+rv64ua-p-amomin_d	PASS	cosim-p	none			4	930756733	(4s) order=59bebcb86084 cosim-GREEN	default
+rv64ua-p-amomin_w	PASS	cosim-p	none			4	420773181	(4s) order=7a4c5ec7d916 cosim-GREEN	default
+rv64ua-p-amominu_d	PASS	cosim-p	none			4	866499506	(4s) order=fa62e88673a8 cosim-GREEN	default
+rv64ua-p-amominu_w	PASS	cosim-p	none			3	216451577	(3s) order=e9fb23a9fc9c cosim-GREEN	default
+rv64ua-p-amoor_d	PASS	cosim-p	none			3	429958514	(3s) order=c15a17253582 cosim-GREEN	default
+rv64ua-p-amoor_w	PASS	cosim-p	none			4	921842745	(4s) order=eeb5c409a4fe cosim-GREEN	default
+rv64ua-p-amoswap_d	PASS	cosim-p	none			4	353469735	(4s) order=c5d50727a84f cosim-GREEN	default
+rv64ua-p-amoswap_w	PASS	cosim-p	none			4	702567541	(4s) order=cccf3b8c6fcd cosim-GREEN	default
+rv64ua-p-amoxor_d	PASS	cosim-p	none			4	916323299	(4s) order=32b87a9053a9 cosim-GREEN	default
+rv64ua-p-amoxor_w	PASS	cosim-p	none			3	401127331	(3s) order=d772cc4cd3e6 cosim-GREEN	default
+rv64ua-p-lrsc	PASS	cosim-p	none			58	836579544	(58s) order=a9232b48d50c cosim-GREEN	default
+rv64uc-p-rvc	PASS	cosim-p	none			4	601575746	(4s) order=c55890eae0b0 cosim-GREEN	default
+rv64ud-p-fadd	PASS	cosim-p	none			6	434600502	(6s) order=0a20772d265d cosim-GREEN	default
+rv64ud-p-fclass	PASS	cosim-p	none			4	177232082	(4s) order=27fea41f394a cosim-GREEN	default
+rv64ud-p-fcmp	PASS	cosim-p	none			7	867171705	(7s) order=5f8b89c0cf15 cosim-GREEN	default
+rv64ud-p-fcvt	PASS	cosim-p	none			5	129131921	(5s) order=98e223afb43a cosim-GREEN	default
+rv64ud-p-fcvt_w	PASS	cosim-p	none			10	443875134	(10s) order=8ea26958d9f4 cosim-GREEN	default
+rv64ud-p-fdiv	PASS	cosim-p	none			5	841163075	(5s) order=f9ee5ec106ca cosim-GREEN	default
+rv64ud-p-fmadd	PASS	cosim-p	none			6	37087968	(6s) order=4099941e1f66 cosim-GREEN	default
+rv64ud-p-fmin	PASS	cosim-p	none			7	804445781	(7s) order=4219867ee73d cosim-GREEN	default
+rv64ud-p-ldst	PASS	cosim-p	none			4	489091040	(4s) order=413fdf4af74b cosim-GREEN	default
+rv64ud-p-move	PASS	cosim-p	none			9	159966797	(9s) order=a3c9f3942e8f cosim-GREEN	default
+rv64ud-p-recoding	PASS	cosim-p	none			4	708554655	(4s) order=6b66660cadcd cosim-GREEN	default
+rv64ud-p-structural	PASS	cosim-p	none			5	484519421	(5s) order=83ccfba4e29f cosim-GREEN	default
+rv64uf-p-fadd	PASS	cosim-p	none			5	893520600	(5s) order=19f14b8c86a6 cosim-GREEN	default
+rv64uf-p-fclass	PASS	cosim-p	none			4	407755593	(4s) order=9094585f825d cosim-GREEN	default
+rv64uf-p-fcmp	PASS	cosim-p	none			6	391473821	(6s) order=4ab049f60500 cosim-GREEN	default
+rv64uf-p-fcvt	PASS	cosim-p	none			4	800888958	(4s) order=7b068bc1a27d cosim-GREEN	default
+rv64uf-p-fcvt_w	PASS	cosim-p	none			9	136488165	(9s) order=ae82e0efe99a cosim-GREEN	default
+rv64uf-p-fdiv	PASS	cosim-p	none			5	291690956	(5s) order=076e5f53bb9a cosim-GREEN	default
+rv64uf-p-fmadd	PASS	cosim-p	none			6	118894617	(6s) order=d6f4bf85aaff cosim-GREEN	default
+rv64uf-p-fmin	PASS	cosim-p	none			7	493013433	(7s) order=017c18498f2a cosim-GREEN	default
+rv64uf-p-ldst	PASS	cosim-p	none			4	743558951	(4s) order=b96e2ac76967 cosim-GREEN	default
+rv64uf-p-move	PASS	cosim-p	none			6	406050754	(6s) order=21b5fb7b330e cosim-GREEN	default
+rv64uf-p-recoding	PASS	cosim-p	none			4	573060413	(4s) order=4d6d4b54409c cosim-GREEN	default
+rv64ui-p-add	PASS	cosim-p	none			6	597193434	(6s) order=f78d35f54b4f cosim-GREEN	default
+rv64ui-p-addi	PASS	cosim-p	none			5	283791785	(5s) order=0c6d2284591a cosim-GREEN	default
+rv64ui-p-addiw	PASS	cosim-p	none			4	281421859	(4s) order=e6ba3536f9f0 cosim-GREEN	default
+rv64ui-p-addw	PASS	cosim-p	none			6	282790616	(6s) order=13a20babdff8 cosim-GREEN	default
+rv64ui-p-and	PASS	cosim-p	none			6	409772008	(6s) order=826719fe3b45 cosim-GREEN	default
+rv64ui-p-andi	PASS	cosim-p	none			5	255101949	(5s) order=bdcf716ff43c cosim-GREEN	default
+rv64ui-p-auipc	PASS	cosim-p	none			3	877217533	(3s) order=141c769e3c01 cosim-GREEN	default
+rv64ui-p-beq	PASS	cosim-p	none			5	964043110	(5s) order=fca0eee1e0c0 cosim-GREEN	default
+rv64ui-p-bge	PASS	cosim-p	none			6	255442682	(6s) order=305da92ae033 cosim-GREEN	default
+rv64ui-p-bgeu	PASS	cosim-p	none			7	715465545	(7s) order=6d2df7c34a91 cosim-GREEN	default
+rv64ui-p-blt	PASS	cosim-p	none			6	247831559	(6s) order=5e55215b47c0 cosim-GREEN	default
+rv64ui-p-bltu	PASS	cosim-p	none			7	824201388	(7s) order=9e298baf1b20 cosim-GREEN	default
+rv64ui-p-bne	PASS	cosim-p	none			5	35452509	(5s) order=101e0d431e44 cosim-GREEN	default
+rv64ui-p-fence_i	PASS	cosim-p	none			6	447733374	(6s) order=932fe4d8c8fe cosim-GREEN	default
+rv64ui-p-jal	PASS	cosim-p	none			4	813131133	(4s) order=c4e952121be5 cosim-GREEN	default
+rv64ui-p-jalr	PASS	cosim-p	none			4	27267625	(4s) order=1c71bf92147b cosim-GREEN	default
+rv64ui-p-lb	PASS	cosim-p	none			5	847184250	(5s) order=d67393b61c0e cosim-GREEN	default
+rv64ui-p-lbu	PASS	cosim-p	none			5	505836099	(5s) order=752dfafafc2d cosim-GREEN	default
+rv64ui-p-ld	PASS	cosim-p	none			6	495212747	(6s) order=14391a0101ba cosim-GREEN	default
+rv64ui-p-ld_st	PASS	cosim-p	none			16	497485137	(16s) order=df6ca1e93844 cosim-GREEN	default
+rv64ui-p-lh	PASS	cosim-p	none			5	422073543	(5s) order=3d488ae1acd6 cosim-GREEN	default
+rv64ui-p-lhu	PASS	cosim-p	none			5	691684633	(5s) order=d035c3d8458c cosim-GREEN	default
+rv64ui-p-lui	PASS	cosim-p	none			3	800203323	(3s) order=3892d69426ae cosim-GREEN	default
+rv64ui-p-lw	PASS	cosim-p	none			5	916809362	(5s) order=bb00190f92e4 cosim-GREEN	default
+rv64ui-p-lwu	PASS	cosim-p	none			5	385294190	(5s) order=34056bd93425 cosim-GREEN	default
+rv64ui-p-ma_data	PASS	cosim-p	none			27	235855979	(27s) order=73a440ec1249 cosim-GREEN	default
+rv64ui-p-or	PASS	cosim-p	none			6	84680189	(6s) order=40d7be0bab3d cosim-GREEN	default
+rv64ui-p-ori	PASS	cosim-p	none			4	219583556	(4s) order=888b8903e2f8 cosim-GREEN	default
+rv64ui-p-sb	PASS	cosim-p	none			7	19374400	(7s) order=85fb33f72022 cosim-GREEN	default
+rv64ui-p-sd	PASS	cosim-p	none			7	792752016	(7s) order=85cef826ae03 cosim-GREEN	default
+rv64ui-p-sh	PASS	cosim-p	none			7	661467130	(7s) order=511116398a43 cosim-GREEN	default
+rv64ui-p-simple	PASS	cosim-p	none			3	617320396	(3s) order=12e7dea7f979 cosim-GREEN	default
+rv64ui-p-sll	PASS	cosim-p	none			6	313940689	(6s) order=ddf84daad47a cosim-GREEN	default
+rv64ui-p-slli	PASS	cosim-p	none			5	848116877	(5s) order=41dbf48a7a54 cosim-GREEN	default
+rv64ui-p-slliw	PASS	cosim-p	none			5	611495535	(5s) order=dea7a2cd165e cosim-GREEN	default
+rv64ui-p-sllw	PASS	cosim-p	none			6	9242584	(6s) order=798eb94c05da cosim-GREEN	default
+rv64ui-p-slt	PASS	cosim-p	none			6	895946498	(6s) order=a1e46c143a69 cosim-GREEN	default
+rv64ui-p-slti	PASS	cosim-p	none			5	591519829	(5s) order=2c0c9e14d17e cosim-GREEN	default
+rv64ui-p-sltiu	PASS	cosim-p	none			5	766798307	(5s) order=78589845b43e cosim-GREEN	default
+rv64ui-p-sltu	PASS	cosim-p	none			6	572142644	(6s) order=9657ce3bbea3 cosim-GREEN	default
+rv64ui-p-sra	PASS	cosim-p	none			7	470581060	(7s) order=0019a3c3f719 cosim-GREEN	default
+rv64ui-p-srai	PASS	cosim-p	none			5	738046430	(5s) order=ba31f1f175bb cosim-GREEN	default
+rv64ui-p-sraiw	PASS	cosim-p	none			4	3730243	(4s) order=5af59725a485 cosim-GREEN	default
+rv64ui-p-sraw	PASS	cosim-p	none			7	828478666	(7s) order=c16ba9cc1113 cosim-GREEN	default
+rv64ui-p-srl	PASS	cosim-p	none			7	656548395	(7s) order=65de4ad87d20 cosim-GREEN	default
+rv64ui-p-srli	PASS	cosim-p	none			4	607565695	(4s) order=39b22f9d244b cosim-GREEN	default
+rv64ui-p-srliw	PASS	cosim-p	none			4	502290420	(4s) order=6d2603a402e8 cosim-GREEN	default
+rv64ui-p-srlw	PASS	cosim-p	none			7	956849961	(7s) order=bc85b58f9161 cosim-GREEN	default
+rv64ui-p-st_ld	PASS	cosim-p	none			5	626818707	(5s) order=d60b68a6604f cosim-GREEN	default
+rv64ui-p-sub	PASS	cosim-p	none			6	229410570	(6s) order=5a7c3d467aed cosim-GREEN	default
+rv64ui-p-subw	PASS	cosim-p	none			6	182568417	(6s) order=60a48ddcfe0a cosim-GREEN	default
+rv64ui-p-sw	PASS	cosim-p	none			7	281424848	(7s) order=8089b0a5e654 cosim-GREEN	default
+rv64ui-p-xor	PASS	cosim-p	none			6	991951060	(6s) order=1e23a074dda0 cosim-GREEN	default
+rv64ui-p-xori	PASS	cosim-p	none			4	93878056	(4s) order=70d88d37863b cosim-GREEN	default
+rv64um-p-div	PASS	cosim-p	none			3	442769726	(3s) order=9d2edb41c9ce cosim-GREEN	default
+rv64um-p-divu	PASS	cosim-p	none			4	541152847	(4s) order=78c24da47a05 cosim-GREEN	default
+rv64um-p-divuw	PASS	cosim-p	none			4	369037807	(4s) order=825e86bd23e6 cosim-GREEN	default
+rv64um-p-divw	PASS	cosim-p	none			4	228494917	(4s) order=c2af217e88e3 cosim-GREEN	default
+rv64um-p-mul	PASS	cosim-p	none			7	354773975	(7s) order=e82227823e93 cosim-GREEN	default
+rv64um-p-mulh	PASS	cosim-p	none			6	885583019	(6s) order=ff09e4c7e6d3 cosim-GREEN	default
+rv64um-p-mulhsu	PASS	cosim-p	none			6	549013049	(6s) order=dd75b7e51c37 cosim-GREEN	default
+rv64um-p-mulhu	PASS	cosim-p	none			6	811472505	(6s) order=a50e59aa4715 cosim-GREEN	default
+rv64um-p-mulw	PASS	cosim-p	none			6	449101490	(6s) order=39d1c52fbaca cosim-GREEN	default
+rv64um-p-rem	PASS	cosim-p	none			4	929649185	(4s) order=af3f295cc7ff cosim-GREEN	default
+rv64um-p-remu	PASS	cosim-p	none			4	141377425	(4s) order=327033ebafa8 cosim-GREEN	default
+rv64um-p-remuw	PASS	cosim-p	none			3	811190296	(3s) order=cfee708c1962 cosim-GREEN	default
+rv64um-p-remw	PASS	cosim-p	none			3	460072867	(3s) order=6db2f329d885 cosim-GREEN	default
+rv64uzba-p-add_uw	PASS	cosim-p	none			6	237916968	(6s) order=7390a3b87996 cosim-GREEN	default
+rv64uzba-p-sh1add	PASS	cosim-p	none			6	261638743	(6s) order=760ae7bc330c cosim-GREEN	default
+rv64uzba-p-sh1add_uw	PASS	cosim-p	none			6	104933892	(6s) order=41b98fd1a465 cosim-GREEN	default
+rv64uzba-p-sh2add	PASS	cosim-p	none			6	836338603	(6s) order=564bcb3a5c2b cosim-GREEN	default
+rv64uzba-p-sh2add_uw	PASS	cosim-p	none			6	857967926	(6s) order=c1bf64b83eba cosim-GREEN	default
+rv64uzba-p-sh3add	PASS	cosim-p	none			6	645491503	(6s) order=ac78f3895bf6 cosim-GREEN	default
+rv64uzba-p-sh3add_uw	PASS	cosim-p	none			7	535238249	(7s) order=26dff5190d67 cosim-GREEN	default
+rv64uzba-p-slli_uw	PASS	cosim-p	none			5	194130420	(5s) order=d714dacc7031 cosim-GREEN	default
+rv64uzbb-p-andn	PASS	cosim-p	none			6	601271355	(6s) order=167bf8ba6a39 cosim-GREEN	default
+rv64uzbb-p-clz	PASS	cosim-p	none			5	810897025	(5s) order=92a2c825c085 cosim-GREEN	default
+rv64uzbb-p-clzw	PASS	cosim-p	none			4	357716799	(4s) order=1fc68e67b926 cosim-GREEN	default
+rv64uzbb-p-cpop	PASS	cosim-p	none			4	56834557	(4s) order=b94d656bd1be cosim-GREEN	default
+rv64uzbb-p-cpopw	PASS	cosim-p	none			4	580075339	(4s) order=43dd5119aea2 cosim-GREEN	default
+rv64uzbb-p-ctz	PASS	cosim-p	none			4	496612025	(4s) order=cea2f0983343 cosim-GREEN	default
+rv64uzbb-p-ctzw	PASS	cosim-p	none			5	251174808	(5s) order=b23ad5ed455a cosim-GREEN	default
+rv64uzbb-p-max	PASS	cosim-p	none			7	387119765	(7s) order=b4a387dab2f7 cosim-GREEN	default
+rv64uzbb-p-maxu	PASS	cosim-p	none			6	205559065	(6s) order=b1d27728c727 cosim-GREEN	default
+rv64uzbb-p-min	PASS	cosim-p	none			6	266998534	(6s) order=e65e0a1150c3 cosim-GREEN	default
+rv64uzbb-p-minu	PASS	cosim-p	none			6	587366399	(6s) order=5b9f8204d663 cosim-GREEN	default
+rv64uzbb-p-orc_b	PASS	cosim-p	none			4	759218789	(4s) order=bcced8dc6d8c cosim-GREEN	default
+rv64uzbb-p-orn	PASS	cosim-p	none			7	767427107	(7s) order=687cd0e48297 cosim-GREEN	default
+rv64uzbb-p-rev8	PASS	cosim-p	none			4	919814346	(4s) order=53a4316ca97f cosim-GREEN	default
+rv64uzbb-p-rol	PASS	cosim-p	none			6	408760928	(6s) order=43943f6fb9d7 cosim-GREEN	default
+rv64uzbb-p-rolw	PASS	cosim-p	none			7	349292745	(7s) order=68c0826a8155 cosim-GREEN	default
+rv64uzbb-p-ror	PASS	cosim-p	none			6	153623107	(6s) order=b2d60bf52585 cosim-GREEN	default
+rv64uzbb-p-rori	PASS	cosim-p	none			4	820649757	(4s) order=20fad8539710 cosim-GREEN	default
+rv64uzbb-p-roriw	PASS	cosim-p	none			5	978500048	(5s) order=fb69a0af2f71 cosim-GREEN	default
+rv64uzbb-p-rorw	PASS	cosim-p	none			6	741738367	(6s) order=1c29347cfec0 cosim-GREEN	default
+rv64uzbb-p-sext_b	PASS	cosim-p	none			5	108173234	(5s) order=210dbcdd2428 cosim-GREEN	default
+rv64uzbb-p-sext_h	PASS	cosim-p	none			5	731395220	(5s) order=da68f99013d6 cosim-GREEN	default
+rv64uzbb-p-xnor	PASS	cosim-p	none			7	668365676	(7s) order=9cc09dabd16c cosim-GREEN	default
+rv64uzbb-p-zext_h	PASS	cosim-p	none			4	801253411	(4s) order=76e8c3874668 cosim-GREEN	default
+rv64uzbc-p-clmul	PASS	cosim-p	none			6	386067070	(6s) order=37a62ede6dc0 cosim-GREEN	default
+rv64uzbc-p-clmulh	PASS	cosim-p	none			6	701043021	(6s) order=b4613cd32e7f cosim-GREEN	default
+rv64uzbc-p-clmulr	PASS	cosim-p	none			6	148474240	(6s) order=c5476c433dfe cosim-GREEN	default
+rv64uzbkb-p-brev8	PASS	cosim-p	none			4	755289077	(4s) order=abbf6837a21b cosim-GREEN	default
+rv64uzbkb-p-pack	PASS	cosim-p	none			7	362159697	(7s) order=937f26b80dbd cosim-GREEN	default
+rv64uzbkb-p-packh	PASS	cosim-p	none			6	224938752	(6s) order=1fea6d6d48c0 cosim-GREEN	default
+rv64uzbkb-p-packw	PASS	cosim-p	none			6	113936086	(6s) order=634cef8e5b7e cosim-GREEN	default
+rv64uzbkx-p-xperm4	PASS	cosim-p	none			7	597641787	(7s) order=04ca6ccd1941 cosim-GREEN	default
+rv64uzbkx-p-xperm8	PASS	cosim-p	none			9	302921053	(9s) order=13673fd4fd74 cosim-GREEN	default
+rv64uzbs-p-bclr	PASS	cosim-p	none			7	153661446	(7s) order=0358948bb8fd cosim-GREEN	default
+rv64uzbs-p-bclri	PASS	cosim-p	none			5	308651026	(5s) order=e01824bfefb6 cosim-GREEN	default
+rv64uzbs-p-bext	PASS	cosim-p	none			7	487790839	(7s) order=4d49ad8f40a3 cosim-GREEN	default
+rv64uzbs-p-bexti	PASS	cosim-p	none			5	299085876	(5s) order=b9ca81759a38 cosim-GREEN	default
+rv64uzbs-p-binv	PASS	cosim-p	none			6	97286162	(6s) order=bc6b6db6e5f2 cosim-GREEN	default
+rv64uzbs-p-binvi	PASS	cosim-p	none			5	572777831	(5s) order=6b4c0b9230ad cosim-GREEN	default
+rv64uzbs-p-bset	PASS	cosim-p	none			7	58066252	(7s) order=5cbd9fb31458 cosim-GREEN	default
+rv64uzbs-p-bseti	PASS	cosim-p	none			4	961018540	(4s) order=eb3945cda90d cosim-GREEN	default
+rv64uzfh-p-fadd	PASS	cosim-p	none			5	813847990	(5s) order=e04d5f99a165 cosim-GREEN	default
+rv64uzfh-p-fclass	PASS	cosim-p	none			4	445026831	(4s) order=dc55c399e302 cosim-GREEN	default
+rv64uzfh-p-fcmp	PASS	cosim-p	none			5	309370874	(5s) order=cc888c7c23f3 cosim-GREEN	default
+rv64uzfh-p-fcvt	PASS	cosim-p	none			5	900189232	(5s) order=b9bee4b9e661 cosim-GREEN	default
+rv64uzfh-p-fcvt_w	PASS	cosim-p	none			10	176146403	(10s) order=fe4310c55310 cosim-GREEN	default
+rv64uzfh-p-fdiv	PASS	cosim-p	none			5	407219371	(5s) order=d05ec59330fb cosim-GREEN	default
+rv64uzfh-p-fmadd	PASS	cosim-p	none			6	132654419	(6s) order=476376661357 cosim-GREEN	default
+rv64uzfh-p-fmin	PASS	cosim-p	none			7	225661166	(7s) order=1e29ff39f541 cosim-GREEN	default
+rv64uzfh-p-ldst	PASS	cosim-p	none			4	983467383	(4s) order=9c3fb2c4f261 cosim-GREEN	default
+rv64uzfh-p-move	PASS	cosim-p	none			5	312853189	(5s) order=494cef7f5648 cosim-GREEN	default
+rv64uzfh-p-recoding	PASS	cosim-p	none			3	700527898	(3s) order=cba65f5e6479 cosim-GREEN	default
+rv64uzicond-p-czero_eqz	PASS	cosim-p	none			5	500652528	(5s) order=51c8f88e6d00 cosim-GREEN	default
+rv64uzicond-p-czero_nez	PASS	cosim-p	none			5	404856326	(5s) order=144827aa302b cosim-GREEN	default
+rv64ua-v-amoadd_d	PASS	cosim-v	1/18			80	642792873	(80s) order=0c0793e59be2 cosim-GREEN	default
+rv64ua-v-amoadd_w	PASS	cosim-v	2/18			117	380047958	(117s) order=39aa33934600 cosim-GREEN	default
+rv64ua-v-amoand_d	PASS	cosim-v	3/18			107	642231119	(107s) order=238e57864459 cosim-GREEN	default
+rv64ua-v-amoand_w	PASS	cosim-v	4/18			148	179667442	(148s) order=0ae935a5ad2d cosim-GREEN	default
+rv64ua-v-amomax_d	PASS	cosim-v	5/18			118	407660075	(118s) order=324a80834c7a cosim-GREEN	default
+rv64ua-v-amomax_w	PASS	cosim-v	6/18			81	788931867	(81s) order=200347376c89 cosim-GREEN	default
+rv64ua-v-amomaxu_d	PASS	cosim-v	7/18			101	862166115	(101s) order=a85456f88c7c cosim-GREEN	default
+rv64ua-v-amomaxu_w	PASS	cosim-v	8/18			120	412687187	(120s) order=61eba98268fa cosim-GREEN	default
+rv64ua-v-amomin_d	PASS	cosim-v	9/18			124	566362484	(124s) order=058cc27cb1fb cosim-GREEN	default
+rv64ua-v-amomin_w	PASS	cosim-v	10/18			82	958135780	(82s) order=870a120558fb cosim-GREEN	default
+rv64ua-v-amominu_d	PASS	cosim-v	11/18			93	108193765	(93s) order=7f45ec893112 cosim-GREEN	default
+rv64ua-v-amominu_w	PASS	cosim-v	12/18			95	509149470	(95s) order=a12028eae0d2 cosim-GREEN	default
+rv64ua-v-amoor_d	PASS	cosim-v	13/18			95	377542522	(95s) order=fd7a0e1f9426 cosim-GREEN	default
+rv64ua-v-amoor_w	PASS	cosim-v	14/18			83	832023079	(83s) order=3c0f636a060d cosim-GREEN	default
+rv64ua-v-amoswap_d	PASS	cosim-v	15/18			132	186458431	(132s) order=18fb7083cc7b cosim-GREEN	default
+rv64ua-v-amoswap_w	PASS	cosim-v	16/18			95	423229379	(95s) order=30840e32a44a cosim-GREEN	default
+rv64ua-v-amoxor_d	PASS	cosim-v	17/18			80	468686468	(80s) order=a114a4e48a5b cosim-GREEN	default
+rv64ua-v-amoxor_w	PASS	cosim-v	18/18			81	22733572	(81s) order=06a77a40e3e7 cosim-GREEN	default
+rv64ua-v-lrsc	PASS	cosim-v	1/18			150	342387732	(150s) order=7e7793c49e1f cosim-GREEN	default
+rv64uc-v-rvc	PASS	cosim-v	2/18			181	482795578	(181s) order=1bde9764a164 cosim-GREEN	default
+rv64ud-v-fadd	PASS	cosim-v	3/18			120	845025450	(120s) order=f71a1e3fb721 cosim-GREEN	default
+rv64ud-v-fclass	PASS	cosim-v	4/18			83	851810443	(83s) order=3972e5e95333 cosim-GREEN	default
+rv64ud-v-fcmp	PASS	cosim-v	5/18			126	646319579	(126s) order=e358ef3bc3e7 cosim-GREEN	default
+rv64ud-v-fcvt	PASS	cosim-v	6/18			86	661754410	(86s) order=067a1831c545 cosim-GREEN	default
+rv64ud-v-fcvt_w	PASS	cosim-v	7/18			172	117359864	(172s) order=18412b88d35f cosim-GREEN	default
+rv64ud-v-fdiv	PASS	cosim-v	8/18			124	251568046	(124s) order=63da8b83afa1 cosim-GREEN	default
+rv64ud-v-fmadd	PASS	cosim-v	9/18			128	288699891	(128s) order=19fce5a334d2 cosim-GREEN	default
+rv64ud-v-fmin	PASS	cosim-v	10/18			88	442832832	(88s) order=6eb6463fcab2 cosim-GREEN	default
+rv64ud-v-ldst	PASS	cosim-v	11/18			94	658466028	(94s) order=c6ebce17aa00 cosim-GREEN	default
+rv64ud-v-move	PASS	cosim-v	12/18			110	516108066	(110s) order=bf954c7ebea9 cosim-GREEN	default
+rv64ud-v-recoding	PASS	cosim-v	13/18			96	346167574	(96s) order=c5fed442cd51 cosim-GREEN	default
+rv64ud-v-structural	PASS	cosim-v	14/18			49	3556486	(49s) order=b17a86e105b3 cosim-GREEN	default
+rv64uf-v-fadd	PASS	cosim-v	15/18			141	586200517	(141s) order=d896e6dd76a1 cosim-GREEN	default
+rv64uf-v-fclass	PASS	cosim-v	16/18			46	859081329	(46s) order=417ee862c00a cosim-GREEN	default
+rv64uf-v-fcmp	PASS	cosim-v	17/18			86	861367665	(86s) order=15662861b909 cosim-GREEN	default
+rv64uf-v-fcvt	PASS	cosim-v	18/18			87	200315531	(87s) order=9093c3743dfe cosim-GREEN	default
+rv64uf-v-fcvt_w	PASS	cosim-v	1/18			136	526235016	(136s) order=091820d79af9 cosim-GREEN	default
+rv64uf-v-fdiv	PASS	cosim-v	2/18			125	991358103	(125s) order=7c2c9d1fa612 cosim-GREEN	default
+rv64uf-v-fmadd	PASS	cosim-v	3/18			120	134694734	(120s) order=7d4613061945 cosim-GREEN	default
+rv64uf-v-fmin	PASS	cosim-v	4/18			160	32137865	(160s) order=62550d0813f0 cosim-GREEN	default
+rv64uf-v-ldst	PASS	cosim-v	5/18			118	428680672	(118s) order=6887be6be0a2 cosim-GREEN	default
+rv64uf-v-move	PASS	cosim-v	6/18			46	108929101	(46s) order=3abcd7ee4d24 cosim-GREEN	default
+rv64uf-v-recoding	PASS	cosim-v	7/18			104	694426170	(104s) order=c47ae90fc2f6 cosim-GREEN	default
+rv64ui-v-add	PASS	cosim-v	8/18			71	815848440	(71s) order=18a787d046aa cosim-GREEN	default
+rv64ui-v-addi	PASS	cosim-v	9/18			69	17009387	(69s) order=757376d2d432 cosim-GREEN	default
+rv64ui-v-addiw	PASS	cosim-v	10/18			46	3794649	(46s) order=a5d42e573d0b cosim-GREEN	default
+rv64ui-v-addw	PASS	cosim-v	11/18			50	919439297	(50s) order=dbc0022c5715 cosim-GREEN	default
+rv64ui-v-and	PASS	cosim-v	12/18			56	891139074	(56s) order=a445fc4f6ec3 cosim-GREEN	default
+rv64ui-v-andi	PASS	cosim-v	13/18			52	761769256	(52s) order=ced58fed3d71 cosim-GREEN	default
+rv64ui-v-auipc	PASS	cosim-v	14/18			45	416694091	(45s) order=cf874972454a cosim-GREEN	default
+rv64ui-v-beq	PASS	cosim-v	15/18			77	154915970	(77s) order=520e17bf4235 cosim-GREEN	default
+rv64ui-v-bge	PASS	cosim-v	16/18			52	888225644	(52s) order=bebe90502e9b cosim-GREEN	default
+rv64ui-v-bgeu	PASS	cosim-v	17/18			49	343730938	(49s) order=3150e45916a3 cosim-GREEN	default
+rv64ui-v-blt	PASS	cosim-v	18/18			47	159095125	(47s) order=20cea45c3f03 cosim-GREEN	default
+rv64ui-v-bltu	PASS	cosim-v	1/18			48	231455882	(48s) order=0ab0e3d33ca0 cosim-GREEN	default
+rv64ui-v-bne	PASS	cosim-v	2/18			70	122881351	(70s) order=62f1197940df cosim-GREEN	default
+rv64ui-v-fence_i	PASS	cosim-v	3/18			111	249731640	(111s) order=0b3339b07323 cosim-GREEN	default
+rv64ui-v-jal	PASS	cosim-v	4/18			79	596091902	(79s) order=119e686a2b62 cosim-GREEN	default
+rv64ui-v-jalr	PASS	cosim-v	5/18			65	339206958	(65s) order=b2f32f02ca67 cosim-GREEN	default
+rv64ui-v-lb	PASS	cosim-v	6/18			86	712211780	(86s) order=913e681bac89 cosim-GREEN	default
+rv64ui-v-lbu	PASS	cosim-v	7/18			107	532567843	(107s) order=ad7404d4d62d cosim-GREEN	default
+rv64ui-v-ld	PASS	cosim-v	8/18			130	147060368	(130s) order=c31e8a4c7de9 cosim-GREEN	default
+rv64ui-v-ld_st	PASS	cosim-v	9/18			274	896472169	(274s) order=27272ed2a484 cosim-GREEN	default
+rv64ui-v-lh	PASS	cosim-v	10/18			86	416797395	(86s) order=6616370b4dba cosim-GREEN	default
+rv64ui-v-lhu	PASS	cosim-v	11/18			106	356898376	(106s) order=004d86debb38 cosim-GREEN	default
+rv64ui-v-lui	PASS	cosim-v	12/18			52	601428547	(52s) order=817bc7a922ee cosim-GREEN	default
+rv64ui-v-lw	PASS	cosim-v	13/18			108	515948458	(108s) order=a63d99d9460a cosim-GREEN	default
+rv64ui-v-lwu	PASS	cosim-v	14/18			89	571644862	(89s) order=665940dff97b cosim-GREEN	default
+rv64ui-v-ma_data	PASS	cosim-v	15/18			285	572793378	(285s) order=e5ae808428bb cosim-GREEN	default
+rv64ui-v-or	PASS	cosim-v	16/18			53	461830353	(53s) order=93fb17722d80 cosim-GREEN	default
+rv64ui-v-ori	PASS	cosim-v	17/18			46	155594468	(46s) order=f9602bdf8e15 cosim-GREEN	default
+rv64ui-v-sb	PASS	cosim-v	18/18			85	493755655	(85s) order=a3c1915abf75 cosim-GREEN	default
+rv64ui-v-sd	PASS	cosim-v	1/18			126	946787483	(126s) order=9c8798443a37 cosim-GREEN	default
+rv64ui-v-sh	PASS	cosim-v	2/18			124	136269679	(124s) order=7aa9ff4e75f5 cosim-GREEN	default
+rv64ui-v-simple	PASS	cosim-v	3/18			64	100800564	(64s) order=968bbb5c0009 cosim-GREEN	default
+rv64ui-v-sll	PASS	cosim-v	4/18			145	800864128	(145s) order=f85154ff2b09 cosim-GREEN	default
+rv64ui-v-slli	PASS	cosim-v	5/18			63	307475586	(63s) order=1d9342f4e5fc cosim-GREEN	default
+rv64ui-v-slliw	PASS	cosim-v	6/18			46	593333952	(46s) order=c22318db0239 cosim-GREEN	default
+rv64ui-v-sllw	PASS	cosim-v	7/18			108	439212725	(108s) order=f6a8cb590511 cosim-GREEN	default
+rv64ui-v-slt	PASS	cosim-v	8/18			61	415555662	(61s) order=76840e7d8150 cosim-GREEN	default
+rv64ui-v-slti	PASS	cosim-v	9/18			67	7043628	(67s) order=f96df36364fb cosim-GREEN	default
+rv64ui-v-sltiu	PASS	cosim-v	10/18			45	454733416	(45s) order=7e9579232caf cosim-GREEN	default
+rv64ui-v-sltu	PASS	cosim-v	11/18			55	307100820	(55s) order=3bd9333df04e cosim-GREEN	default
+rv64ui-v-sra	PASS	cosim-v	12/18			53	533945676	(53s) order=fb982d0f3595 cosim-GREEN	default
+rv64ui-v-srai	PASS	cosim-v	13/18			49	417003257	(49s) order=206a28aca5bb cosim-GREEN	default
+rv64ui-v-sraiw	PASS	cosim-v	14/18			46	295165878	(46s) order=a243956edaed cosim-GREEN	default
+rv64ui-v-sraw	PASS	cosim-v	15/18			140	521388057	(140s) order=9a75cc9b3fb7 cosim-GREEN	default
+rv64ui-v-srl	PASS	cosim-v	16/18			99	412362372	(99s) order=fb43d08d4e52 cosim-GREEN	default
+rv64ui-v-srli	PASS	cosim-v	17/18			44	338869938	(44s) order=35e5bb6c4967 cosim-GREEN	default
+rv64ui-v-srliw	PASS	cosim-v	18/18			47	887350108	(47s) order=64b7d43ebc84 cosim-GREEN	default
+rv64ui-v-srlw	PASS	cosim-v	1/18			84	553614288	(84s) order=8bc632dcb759 cosim-GREEN	default
+rv64ui-v-st_ld	PASS	cosim-v	2/18			162	623392150	(162s) order=8470cc4969bc cosim-GREEN	default
+rv64ui-v-sub	PASS	cosim-v	3/18			70	961529391	(70s) order=b57ca448a64e cosim-GREEN	default
+rv64ui-v-subw	PASS	cosim-v	4/18			81	982522403	(81s) order=1d8ac248b7d3 cosim-GREEN	default
+rv64ui-v-sw	PASS	cosim-v	5/18			106	423468539	(106s) order=111ed83c418d cosim-GREEN	default
+rv64ui-v-xor	PASS	cosim-v	6/18			47	493281061	(47s) order=a7039fb91313 cosim-GREEN	default
+rv64ui-v-xori	PASS	cosim-v	7/18			57	884099945	(57s) order=7b9910460a27 cosim-GREEN	default
+rv64um-v-div	PASS	cosim-v	8/18			57	44177546	(57s) order=355be537df4e cosim-GREEN	default
+rv64um-v-divu	PASS	cosim-v	9/18			65	213864460	(65s) order=adf23825417d cosim-GREEN	default
+rv64um-v-divuw	PASS	cosim-v	10/18			43	856684188	(43s) order=cf1c9df6bc5b cosim-GREEN	default
+rv64um-v-divw	PASS	cosim-v	11/18			59	397854287	(59s) order=cae50be859f0 cosim-GREEN	default
+rv64um-v-mul	PASS	cosim-v	12/18			54	153900031	(54s) order=db2934f67872 cosim-GREEN	default
+rv64um-v-mulh	PASS	cosim-v	13/18			51	593565261	(51s) order=afbdf33412a3 cosim-GREEN	default
+rv64um-v-mulhsu	PASS	cosim-v	14/18			48	57057167	(48s) order=9525e0400307 cosim-GREEN	default
+rv64um-v-mulhu	PASS	cosim-v	15/18			76	485232051	(76s) order=d774adbb81f3 cosim-GREEN	default
+rv64um-v-mulw	PASS	cosim-v	16/18			53	781459827	(53s) order=b4e7decd7ee6 cosim-GREEN	default
+rv64um-v-rem	PASS	cosim-v	17/18			43	117335226	(43s) order=ecc3a50f9047 cosim-GREEN	default
+rv64um-v-remu	PASS	cosim-v	18/18			44	599182124	(44s) order=f3f17b654a4b cosim-GREEN	default
+rv64um-v-remuw	PASS	cosim-v	1/18			43	400076686	(43s) order=3fe8627dbbc4 cosim-GREEN	default
+rv64um-v-remw	PASS	cosim-v	2/18			63	302948032	(63s) order=c7b41949ec9f cosim-GREEN	default
+rv64uzba-v-add_uw	PASS	cosim-v	3/18			68	815593322	(68s) order=1b994634cc4d cosim-GREEN	default
+rv64uzba-v-sh1add	PASS	cosim-v	4/18			74	993213365	(74s) order=cd67421bd989 cosim-GREEN	default
+rv64uzba-v-sh1add_uw	PASS	cosim-v	5/18			66	957056662	(66s) order=f078b561c1f5 cosim-GREEN	default
+rv64uzba-v-sh2add	PASS	cosim-v	6/18			46	470532829	(46s) order=dd882d22c9f2 cosim-GREEN	default
+rv64uzba-v-sh2add_uw	PASS	cosim-v	7/18			59	649601345	(59s) order=b54e9b367b81 cosim-GREEN	default
+rv64uzba-v-sh3add	PASS	cosim-v	8/18			63	279968599	(63s) order=d40240b4c517 cosim-GREEN	default
+rv64uzba-v-sh3add_uw	PASS	cosim-v	9/18			69	913965694	(69s) order=61ac1e1536ee cosim-GREEN	default
+rv64uzba-v-slli_uw	PASS	cosim-v	10/18			44	243774999	(44s) order=94c8ec5e0516 cosim-GREEN	default
+rv64uzbb-v-andn	PASS	cosim-v	11/18			62	7963801	(62s) order=9a31afb02a28 cosim-GREEN	default
+rv64uzbb-v-clz	PASS	cosim-v	12/18			38	489055355	(38s) order=2f002e0ebcda cosim-GREEN	default
+rv64uzbb-v-clzw	PASS	cosim-v	13/18			47	668198406	(47s) order=9ba62ff1741c cosim-GREEN	default
+rv64uzbb-v-cpop	PASS	cosim-v	14/18			43	336336840	(43s) order=188b6f7ef1c5 cosim-GREEN	default
+rv64uzbb-v-cpopw	PASS	cosim-v	15/18			71	656839813	(71s) order=94281cf9c611 cosim-GREEN	default
+rv64uzbb-v-ctz	PASS	cosim-v	16/18			58	733375748	(58s) order=1cd0c1598914 cosim-GREEN	default
+rv64uzbb-v-ctzw	PASS	cosim-v	17/18			42	546400883	(42s) order=98ecb511edd5 cosim-GREEN	default
+rv64uzbb-v-max	PASS	cosim-v	18/18			45	651367925	(45s) order=a215293acf22 cosim-GREEN	default
+rv64uzbb-v-maxu	PASS	cosim-v	1/18			47	574462949	(47s) order=d1d9c7e1a950 cosim-GREEN	default
+rv64uzbb-v-min	PASS	cosim-v	2/18			69	188047902	(69s) order=50f481521f60 cosim-GREEN	default
+rv64uzbb-v-minu	PASS	cosim-v	3/18			72	360156368	(72s) order=4a1b049f2390 cosim-GREEN	default
+rv64uzbb-v-orc_b	PASS	cosim-v	4/18			68	502952703	(68s) order=70778e123436 cosim-GREEN	default
+rv64uzbb-v-orn	PASS	cosim-v	5/18			113	427959737	(113s) order=742101625937 cosim-GREEN	default
+rv64uzbb-v-rev8	PASS	cosim-v	6/18			45	325287160	(45s) order=a14d688fe825 cosim-GREEN	default
+rv64uzbb-v-rol	PASS	cosim-v	7/18			86	764081486	(86s) order=80238f910f94 cosim-GREEN	default
+rv64uzbb-v-rolw	PASS	cosim-v	8/18			105	191289368	(105s) order=62fb5c70781d cosim-GREEN	default
+rv64uzbb-v-ror	PASS	cosim-v	9/18			127	972598580	(127s) order=4f82324c15bd cosim-GREEN	default
+rv64uzbb-v-rori	PASS	cosim-v	10/18			45	565722890	(45s) order=4a6c8d9a1df4 cosim-GREEN	default
+rv64uzbb-v-roriw	PASS	cosim-v	11/18			54	193768187	(54s) order=e9c64fad5387 cosim-GREEN	default
+rv64uzbb-v-rorw	PASS	cosim-v	12/18			44	338920010	(44s) order=7979086c2aec cosim-GREEN	default
+rv64uzbb-v-sext_b	PASS	cosim-v	13/18			47	458141748	(47s) order=98cac31f22c5 cosim-GREEN	default
+rv64uzbb-v-sext_h	PASS	cosim-v	14/18			33	205786558	(33s) order=0128d0c9fe5d cosim-GREEN	default
+rv64uzbb-v-xnor	PASS	cosim-v	15/18			109	208993136	(109s) order=8ed37bbd9133 cosim-GREEN	default
+rv64uzbb-v-zext_h	PASS	cosim-v	16/18			37	313119659	(37s) order=7e818583dc7a cosim-GREEN	default
+rv64uzbc-v-clmul	PASS	cosim-v	17/18			33	854642462	(33s) order=bb4c9cd26af5 cosim-GREEN	default
+rv64uzbc-v-clmulh	PASS	cosim-v	18/18			46	423304131	(46s) order=f224ff9e14a0 cosim-GREEN	default
+rv64uzbc-v-clmulr	PASS	cosim-v	1/18			42	689051207	(42s) order=ba9d3f6b1c9d cosim-GREEN	default
+rv64uzbkb-v-brev8	PASS	cosim-v	2/18			63	483387642	(63s) order=9ad9ce4e421e cosim-GREEN	default
+rv64uzbkb-v-pack	PASS	cosim-v	3/18			98	168460962	(98s) order=e5101561e4f2 cosim-GREEN	default
+rv64uzbkb-v-packh	PASS	cosim-v	4/18			68	68952439	(68s) order=49b3d51c56df cosim-GREEN	default
+rv64uzbkb-v-packw	PASS	cosim-v	5/18			67	207188097	(67s) order=fb301e8c8cec cosim-GREEN	default
+rv64uzbkx-v-xperm4	PASS	cosim-v	6/18			71	97489245	(71s) order=d067d589cb32 cosim-GREEN	default
+rv64uzbkx-v-xperm8	PASS	cosim-v	7/18			95	959398266	(95s) order=a91cc7bf102f cosim-GREEN	default
+rv64uzbs-v-bclr	PASS	cosim-v	8/18			111	819159269	(111s) order=ddcd0b831439 cosim-GREEN	default
+rv64uzbs-v-bclri	PASS	cosim-v	9/18			67	2473221	(67s) order=2d2c33658c3b cosim-GREEN	default
+rv64uzbs-v-bext	PASS	cosim-v	10/18			71	166362973	(71s) order=dcf670bb548d cosim-GREEN	default
+rv64uzbs-v-bexti	PASS	cosim-v	11/18			56	829607774	(56s) order=2535462e59ae cosim-GREEN	default
+rv64uzbs-v-binv	PASS	cosim-v	12/18			69	855604589	(69s) order=01fc8ec4aba9 cosim-GREEN	default
+rv64uzbs-v-binvi	PASS	cosim-v	13/18			42	554691806	(42s) order=4220e5eb41af cosim-GREEN	default
+rv64uzbs-v-bset	PASS	cosim-v	14/18			70	594504829	(70s) order=37d7a7a25a38 cosim-GREEN	default
+rv64uzbs-v-bseti	PASS	cosim-v	15/18			71	353495524	(71s) order=e0aeadd5a0d9 cosim-GREEN	default
+rv64uzfh-v-fadd	PASS	cosim-v	16/18			67	213032048	(67s) order=624c0276ad50 cosim-GREEN	default
+rv64uzfh-v-fclass	PASS	cosim-v	17/18			38	86313929	(38s) order=96e7e73b8ca4 cosim-GREEN	default
+rv64uzfh-v-fcmp	PASS	cosim-v	18/18			68	959613691	(68s) order=e748b88f451d cosim-GREEN	default
+rv64uzfh-v-fcvt	PASS	cosim-v	1/18			56	593432281	(56s) order=14f1b7959b75 cosim-GREEN	default
+rv64uzfh-v-fcvt_w	PASS	cosim-v	2/18			139	821791205	(139s) order=46c699d8681b cosim-GREEN	default
+rv64uzfh-v-fdiv	PASS	cosim-v	3/18			80	855424573	(80s) order=5e9e77db0a24 cosim-GREEN	default
+rv64uzfh-v-fmadd	PASS	cosim-v	4/18			77	231828475	(77s) order=8039a605e253 cosim-GREEN	default
+rv64uzfh-v-fmin	PASS	cosim-v	5/18			89	937665589	(89s) order=1c4b11876945 cosim-GREEN	default
+rv64uzfh-v-ldst	PASS	cosim-v	6/18			53	418547845	(53s) order=7d1b8f46fe4b cosim-GREEN	default
+rv64uzfh-v-move	PASS	cosim-v	7/18			57	673644448	(57s) order=8e80c208fcfc cosim-GREEN	default
+rv64uzfh-v-recoding	PASS	cosim-v	8/18			74	678261849	(74s) order=1eaef243e63a cosim-GREEN	default
+rv64uzicond-v-czero_eqz	PASS	cosim-v	9/18			65	873054717	(65s) order=536fe230ce40 cosim-GREEN	default
+rv64uzicond-v-czero_nez	PASS	cosim-v	10/18			32	690058172	(32s) order=90a6c784b6d2 cosim-GREEN	default
