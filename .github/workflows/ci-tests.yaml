@@ -39,6 +39,30 @@ on:
                 options:
                     - 'false'
                     - 'true'
+            enable_compiled_cosim:
+                description: >-
+                    (cosim) ALSO co-sim with the Codon-compiled core as
+                    the DUT (the compiled-cosim landing: gen_engine's
+                    --aux-manifest hook arm + the aux observer in
+                    tools/codon_cl/aux/, driven by
+                    tools/cosim/cosim_compiled.py through run_cosim.py
+                    --dut compiled). Only takes effect together with
+                    enable_cosim=true: the compiled steps ride INSIDE
+                    the same -p-/-v- jobs, after the Python-DUT co-sim
+                    steps, and their rows are named cosim-compiled-*
+                    and are REPORT-ONLY (STOP-4 -- the Gate excludes
+                    them from its counts until full-cosim-p equivalence
+                    is promoted by a separate ruling). Adds one bake
+                    job (gen_engine generation with both manifests + a
+                    Codon 0.20.8 build under the SDE mask, made
+                    portable exactly like libstatic_isa.so) whose
+                    engine artifact the -p-/-v- jobs download.
+                required: false
+                default: 'false'
+                type: choice
+                options:
+                    - 'false'
+                    - 'true'
             cosim_max_cycles:
                 description: >-
                     (cosim) per-test cycle cap; lrsc/fence_i/ma_data and -v-
@@ -96,9 +120,11 @@ on:
                     - cachehier
 
 # The mode is part of the group: a report-only probe must not cancel a gating
-# pinned run of the same ref (cancel-in-progress is on). Same for the TB.
+# pinned run of the same ref (cancel-in-progress is on). Same for the TB, and
+# for the compiled-cosim option (its rows are report-only alongside the
+# gating cosim rows, so its dispatch must not cancel a plain cosim run).
 concurrency:
-    group: ${{ github.workflow }}-${{ inputs.gem5_ref || 'pycpu' }}-${{ inputs.sched_mode || 'pinned' }}-${{ inputs.testbench || 'default' }}
+    group: ${{ github.workflow }}-${{ inputs.gem5_ref || 'pycpu' }}-${{ inputs.sched_mode || 'pinned' }}-${{ inputs.testbench || 'default' }}-${{ inputs.enable_compiled_cosim || 'false' }}
     cancel-in-progress: true
 
 env:
@@ -244,11 +270,252 @@ jobs:
                   retention-days: 7
                   if-no-files-found: error
 
+    # The Codon-compiled core, baked for the compiled-DUT co-sim
+    # (enable_compiled_cosim). The engine is a Codon product like
+    # libstatic_isa.so, under the same two portability laws, so this
+    # job mirrors pyo3-static-isa-build's installs verbatim:
+    #   * its ISA baseline is decided by the BUILD host, so the Codon
+    #     build runs under the Intel SDE Haswell mask and the product
+    #     is gated on zero zmm instructions;
+    #   * a bare codon build bakes an absolute RUNPATH to the build
+    #     machine's Codon install, so the runtime closure is bundled
+    #     beside engine.so, every rpath is rewritten to $ORIGIN, and
+    #     the product is load-checked under consumer conditions.
+    # The bake itself is the compiled-cosim landing's recipe against
+    # the checked-out tree: gen_engine for O3CoreCL with BOTH
+    # manifests -- the tb-access backdoor and the cosim aux manifest
+    # -- then `codon build -release --lib`. engine.so carries a
+    # DT_NEEDED for libstatic_isa.so (the translator's extern seam),
+    # so the build links against the pyo3-static-isa artifact (hence
+    # the needs + download below); at run time the compiled driver
+    # resolves it through LD_LIBRARY_PATH, which its re-exec points
+    # at the same tree location the consumer jobs download that
+    # artifact to. fields.json travels with the engine: the driver
+    # requires its "aux" section, present only when the aux manifest
+    # was used, and the bake step asserts it here rather than letting
+    # every consumer test ERROR on it.
+    #
+    # The job itself is NEVER skipped: the -p-/-v- jobs need it, and
+    # a skipped needed job would skip them too. With the option off,
+    # every step is gated off and the job succeeds empty.
+    pyo3-compiled-core-build:
+        name: pyo3 / build Codon compiled core (cosim engine)
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+        needs: [pyo3-static-isa-build]
+        steps:
+            - name: Note - compiled cosim requested without cosim mode
+              if: ${{ inputs.enable_compiled_cosim == 'true' && inputs.enable_cosim != 'true' }}
+              run: |
+                  echo "::warning::enable_compiled_cosim=true but enable_cosim!=true: the engine is baked, but no compiled rows run -- the compiled steps ride the co-sim steps inside the -p-/-v- jobs, which only exist in cosim mode. Re-dispatch with enable_cosim=true to run them."
+
+            - uses: rain91508-cmd/pyo3-ci/.github/actions/setup-pyo3@main
+              if: ${{ inputs.enable_compiled_cosim == 'true' }}
+              with:
+                  gem5_ref: ${{ inputs.gem5_ref || 'pycpu' }}
+                  key_pull_repo: ${{ secrets.KEY_PULL_REPO }}
+
+            # Link-time home of -l static_isa: the same artifact the
+            # consumer jobs download, at the loader's default path.
+            - uses: actions/download-artifact@v4
+              if: ${{ inputs.enable_compiled_cosim == 'true' }}
+              with:
+                  name: pyo3-static-isa
+                  path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
+
+            - name: Install Codon 0.20.8
+              if: ${{ inputs.enable_compiled_cosim == 'true' }}
+              run: |
+                  # Official exaloop/codon release, pinned to the version
+                  # the standing library is built with; build_static_isa.sh
+                  # enforces the same pin. The tarball's top-level
+                  # directory is stripped so bin/codon lands directly
+                  # under $RUNNER_TEMP/codon.
+                  mkdir -p "$RUNNER_TEMP/codon"
+                  curl -fsSL \
+                      https://github.com/exaloop/codon/releases/download/v0.20.8/codon-linux-x86_64.tar.gz \
+                      -o "$RUNNER_TEMP/codon.tar.gz"
+                  echo "523e59e9cd9dc55c08eccf478214968aa1c71f93455ae502c2658c08040e7672  $RUNNER_TEMP/codon.tar.gz" \
+                      | sha256sum -c -
+                  tar -xzf "$RUNNER_TEMP/codon.tar.gz" \
+                      -C "$RUNNER_TEMP/codon" --strip-components=1
+                  echo "$RUNNER_TEMP/codon/bin" >> "$GITHUB_PATH"
+                  "$RUNNER_TEMP/codon/bin/codon" --version
+
+            - name: Install patchelf
+              if: ${{ inputs.enable_compiled_cosim == 'true' }}
+              run: |
+                  # build_static_isa.sh rewrites the product's rpaths
+                  # to $ORIGIN with patchelf and refuses to run
+                  # without it.
+                  if ! command -v patchelf >/dev/null 2>&1; then
+                      sudo apt-get update
+                      sudo apt-get install -y patchelf
+                  fi
+                  patchelf --version
+
+            - name: Install Intel SDE 9.58.0 (AVX2 build mask)
+              if: ${{ inputs.enable_compiled_cosim == 'true' }}
+              run: |
+                  # Codon 0.20.8 derives its LLVM target from the
+                  # build host's CPU and its --mcpu flags are inert,
+                  # so a wide-vector build host (AMD Zen 4/5) yields a
+                  # product full of AVX-512 (zmm) code that crashes
+                  # test workers on AVX2-only runners (run
+                  # 49488934300). Intel SDE presents a Haswell CPUID
+                  # to the build, pinning the product to the AVX2
+                  # baseline from any build host (experiment verdict:
+                  # mask-takes, sde_experiment_record.md).
+                  # build_static_isa.sh wraps the codon invocation in
+                  # SDE when SDE_HOME is set and gates the shipped
+                  # product on a zero zmm count, so a masking failure
+                  # fails this job loudly instead of shipping.
+                  mkdir -p "$RUNNER_TEMP/sde"
+                  curl -fsSL \
+                      https://downloadmirror.intel.com/859732/sde-external-9.58.0-2025-06-16-lin.tar.xz \
+                      -o "$RUNNER_TEMP/sde.tar.xz"
+                  echo "f849acecad4c9b108259c643b2688fd65c35723cd23368abe5dd64b917cc18c0  $RUNNER_TEMP/sde.tar.xz" \
+                      | sha256sum -c -
+                  tar -xJf "$RUNNER_TEMP/sde.tar.xz" \
+                      -C "$RUNNER_TEMP/sde"
+                  echo "SDE_HOME=$RUNNER_TEMP/sde/sde-external-9.58.0-2025-06-16-lin" >> "$GITHUB_ENV"
+                  "$RUNNER_TEMP/sde/sde-external-9.58.0-2025-06-16-lin/sde64" --version
+
+            - name: Bake the compiled core (gen_engine + Codon)
+              if: ${{ inputs.enable_compiled_cosim == 'true' }}
+              working-directory: src/cpu/pyo3
+              env:
+                  PYO3_BAKE_DIR: ${{ runner.temp }}/compiled-core
+              run: |
+                  set -euo pipefail
+                  mkdir -p "$PYO3_BAKE_DIR"
+                  export PYTHONPATH="$GITHUB_WORKSPACE/pymtl3_submodule:$GITHUB_WORKSPACE/src/cpu/pyo3/pymtl3"
+                  python3 "$GITHUB_WORKSPACE/pymtl3_submodule/tools/codon_cl/gen_engine.py" \
+                      --module o3.o3_core_cl --class O3CoreCL \
+                      --param cfg.initial_pc=2147483648 \
+                      --out "$PYO3_BAKE_DIR/engine.codon" \
+                      --fields "$PYO3_BAKE_DIR/fields.json" \
+                      --report "$PYO3_BAKE_DIR/report.txt" \
+                      --map "$PYO3_BAKE_DIR/map.json" \
+                      --backdoor-manifest tools/codon_cl/tb_access_manifest.json \
+                      --aux-manifest tools/codon_cl/aux/cosim_aux_manifest.json
+                  grep -q "0 problem(s)" "$PYO3_BAKE_DIR/report.txt" || {
+                      echo "::error::compiled-core generation was not clean:"
+                      tail -20 "$PYO3_BAKE_DIR/report.txt"
+                      exit 1
+                  }
+                  python3 -c 'import json, sys; m = json.load(open(sys.argv[1])); assert "aux" in m, "fields.json has no aux section -- the engine was not generated with the aux manifest"; print("fields.json aux section OK:", sorted(m["aux"]))' "$PYO3_BAKE_DIR/fields.json"
+                  grep -q "codon_cl: extern-link libstatic_isa.so" "$PYO3_BAKE_DIR/engine.codon" || {
+                      echo "::error::engine.codon lacks the libstatic_isa extern-link marker -- refusing to bake an engine without the seam link"
+                      exit 1
+                  }
+                  codon_abs="$(readlink -f "$(command -v codon)")"
+                  ( cd "$PYO3_BAKE_DIR" && \
+                      LIBRARY_PATH="$GITHUB_WORKSPACE/src/cpu/pyo3/pymtl3/pyisa/out/riscv" \
+                      "$SDE_HOME/sde64" -hsw -- "$codon_abs" \
+                      build -release --lib -o engine.so engine.codon -l static_isa )
+                  ls -la "$PYO3_BAKE_DIR"
+
+            - name: Make the engine portable (bundle runtime, $ORIGIN rpath, zmm gate, load check)
+              if: ${{ inputs.enable_compiled_cosim == 'true' }}
+              env:
+                  PYO3_BAKE_DIR: ${{ runner.temp }}/compiled-core
+              run: |
+                  set -euo pipefail
+                  # build_static_isa.sh's portability recipe, adapted:
+                  # that script is hardwired to libstatic_isa.so, so
+                  # the engine repeats it here -- bundle every library
+                  # engine.so resolves from the Codon tree, $ORIGIN on
+                  # the product and on the bundled libraries, the
+                  # unconditional zmm gate, and a load check under
+                  # consumer conditions (scrubbed environment;
+                  # libcodonrt.so resolves through the product's own
+                  # $ORIGIN, libstatic_isa.so through LD_LIBRARY_PATH
+                  # -- exactly the arrangement the compiled driver's
+                  # re-exec produces in the consumer jobs). The census
+                  # below runs a BARE ldd, on purpose (two dry-run
+                  # findings shaped this): libcodonrt.so must resolve
+                  # through engine.so's own baked RUNPATH into the
+                  # Codon tree so the census sees and bundles it --
+                  # an LD_LIBRARY_PATH pointing at the pyisa output
+                  # would shadow it with the static-ISA product's own
+                  # bundled copy and bundle nothing -- and
+                  # libstatic_isa.so is the one tolerated not-found:
+                  # it is not part of this product (it ships as the
+                  # pyo3-static-isa artifact) and resolves at run time
+                  # through the driver's arrangement, which the load
+                  # check at the end mirrors.
+                  eng="$PYO3_BAKE_DIR/engine.so"
+                  codon_root="$(dirname "$(dirname "$(readlink -f "$(command -v codon)")")")"
+                  nf="$(ldd "$eng" | grep 'not found' | awk '{print $1}' | sort -u | tr '\n' ' ')"
+                  echo "bare-ldd not-found set: ${nf:- (none)}"
+                  if [ "$nf" != "libstatic_isa.so " ]; then
+                      echo "::error::unexpected unresolvable dependencies (only libstatic_isa.so may be unresolved pre-bundle): $nf"
+                      exit 1
+                  fi
+                  bundled=""
+                  while read -r soname _arrow path _rest; do
+                      case "$path" in
+                          "$codon_root"/*)
+                              if [ "$soname" != "engine.so" ]; then
+                                  cp -L "$path" "$PYO3_BAKE_DIR/$soname"
+                                  bundled="$bundled $soname"
+                              fi
+                              ;;
+                      esac
+                  done < <(ldd "$eng")
+                  echo "bundled Codon runtime closure:${bundled:- (none)}"
+                  if [ -z "$bundled" ]; then
+                      echo "::error::no Codon runtime libraries resolved from $codon_root -- the engine would not be self-contained"
+                      exit 1
+                  fi
+                  patchelf --set-rpath '$ORIGIN' "$eng"
+                  for soname in $bundled; do
+                      patchelf --set-rpath '$ORIGIN' "$PYO3_BAKE_DIR/$soname"
+                  done
+                  echo "rpath of engine.so: $(patchelf --print-rpath "$eng")"
+                  n="$(objdump -d "$eng" | grep -c zmm || true)"
+                  echo "zmm gate: engine.so carries $n zmm instructions"
+                  if [ "$n" -ne 0 ]; then
+                      echo "::error::engine.so carries $n AVX-512 (zmm) instructions -- the SDE mask failed; the product's baseline is AVX2"
+                      exit 1
+                  fi
+                  env -i PATH=/usr/bin:/bin \
+                      LD_LIBRARY_PATH="$GITHUB_WORKSPACE/src/cpu/pyo3/pymtl3/pyisa/out/riscv" \
+                      "$(command -v python3)" - "$eng" <<'PYEOF'
+                  import ctypes, sys
+                  eng = ctypes.CDLL(sys.argv[1])
+                  for name in ("eng_create", "eng_reset", "eng_tick_ff",
+                               "eng_tick_update", "eng_aux_drain", "eng_aux_word"):
+                      getattr(eng, name)
+                  eng.eng_create.restype = ctypes.c_int64
+                  h = eng.eng_create()
+                  # The handle is a zero-based instance index
+                  # (engine.codon: eng_create returns len(INSTS) - 1),
+                  # so 0 is a valid handle -- the check is that the
+                  # call completes, not that it returns nonzero. (An
+                  # earlier draft of this check asserted nonzero and
+                  # failed on a healthy engine; the dry run caught it.)
+                  assert h >= 0, f"eng_create returned {h}"
+                  print("load check OK: engine.so loads under consumer "
+                        "conditions; eng_create ->", h)
+                  PYEOF
+
+            - uses: actions/upload-artifact@v4
+              if: ${{ inputs.enable_compiled_cosim == 'true' }}
+              with:
+                  name: pyo3-compiled-core
+                  path: |
+                      ${{ runner.temp }}/compiled-core/*.so*
+                      ${{ runner.temp }}/compiled-core/fields.json
+                  retention-days: 7
+                  if-no-files-found: error
+
     pyo3-riscv-tests-p:
         name: pyo3 / riscv-tests -p- (machine mode) · ${{ inputs.sched_mode || 'pinned' }}
         runs-on: ubuntu-24.04
         timeout-minutes: ${{ inputs.enable_cosim == 'true' && 360 || 120 }}
-        needs: [pyo3-riscv-tests-build, pyo3-static-isa-build]
+        needs: [pyo3-riscv-tests-build, pyo3-static-isa-build, pyo3-compiled-core-build]
         steps:
             - uses: rain91508-cmd/pyo3-ci/.github/actions/setup-pyo3@main
               with:
@@ -310,6 +577,35 @@ jobs:
                   PYO3_RESULTS_FILE: ${{ github.workspace }}/results/cosim-p.txt
               run: ./run_cosim_all.sh -p 600 ${{ inputs.cosim_max_cycles || '20000' }}
 
+            - uses: actions/download-artifact@v4
+              if: ${{ inputs.enable_cosim == 'true' && inputs.enable_compiled_cosim == 'true' }}
+              with:
+                  name: pyo3-compiled-core
+                  path: ${{ runner.temp }}/compiled-core
+
+            # Co-sim the SAME *-p-* ELFs with the Codon-compiled core
+            # as the DUT, after the Python-DUT pass above:
+            # run_cosim_all.sh's COSIM_DUT knob selects run_cosim.py
+            # --dut compiled, and the engine directory rides
+            # PYO3_COSIM_ENGINE_DIR (run_cosim.py's own env name for
+            # --engine-dir). The suite=cosim-compiled-p rows are
+            # REPORT-ONLY (STOP-4): the Gate step excludes them from
+            # its counts and echoes them separately, until
+            # full-cosim-p equivalence is promoted by a separate
+            # ruling. The step rides the same env law as the Python
+            # co-sim step (choices through env, never inline).
+            - name: Co-sim the -p- tests with the compiled core (report-only)
+              if: ${{ inputs.enable_cosim == 'true' && inputs.enable_compiled_cosim == 'true' }}
+              working-directory: src/cpu/pyo3
+              env:
+                  COSIM_MAX_JOBS: '4'
+                  COSIM_DUT: compiled
+                  PYO3_COSIM_ENGINE_DIR: ${{ runner.temp }}/compiled-core
+                  PYO3_SCHED_MODE: ${{ inputs.sched_mode || 'pinned' }}
+                  PYO3_SUITE_NAME: ${{ inputs.sched_mode == 'nondet' && 'cosim-compiled-p-nondet' || 'cosim-compiled-p' }}
+                  PYO3_RESULTS_FILE: ${{ github.workspace }}/results/cosim-compiled-p.txt
+              run: ./run_cosim_all.sh -p 600 ${{ inputs.cosim_max_cycles || '20000' }}
+
             - name: Upload the -p- results
               if: always()
               uses: actions/upload-artifact@v4
@@ -322,7 +618,7 @@ jobs:
         name: pyo3 / riscv-tests -v- (Sv39) shard ${{ matrix.shard }}/18 · ${{ inputs.sched_mode || 'pinned' }}
         runs-on: ubuntu-24.04
         timeout-minutes: ${{ inputs.enable_cosim == 'true' && 480 || 240 }}
-        needs: [pyo3-riscv-tests-build, pyo3-static-isa-build]
+        needs: [pyo3-riscv-tests-build, pyo3-static-isa-build, pyo3-compiled-core-build]
         strategy:
             fail-fast: false
             # 173 *-v-* ELFs split across 18 runners (~10 each). Each runner
@@ -377,6 +673,34 @@ jobs:
                   PYO3_SCHED_MODE: ${{ inputs.sched_mode || 'pinned' }}
                   PYO3_SUITE_NAME: ${{ inputs.sched_mode == 'nondet' && 'cosim-v-nondet' || 'cosim-v' }}
                   PYO3_RESULTS_FILE: ${{ github.workspace }}/results/cosim-v-${{ matrix.shard }}.txt
+              run: ./run_cosim_all.sh -v 1500 ${{ inputs.cosim_max_cycles || '20000' }}
+
+            - uses: actions/download-artifact@v4
+              if: ${{ inputs.enable_cosim == 'true' && inputs.enable_compiled_cosim == 'true' }}
+              with:
+                  name: pyo3-compiled-core
+                  path: ${{ runner.temp }}/compiled-core
+
+            # Co-sim THIS SHARD's *-v-* ELFs with the compiled core as
+            # the DUT (same split and knobs as the -p- job's compiled
+            # step; suite=cosim-compiled-v, REPORT-ONLY per STOP-4).
+            # NOTE: no compiled-core run with paging enabled exists
+            # yet -- the compiled MMU/DTLB path under satp!=0 is
+            # unproven (the pricing's STOP-5), so these rows are
+            # expected to be the first evidence either way; they
+            # cannot fail the run.
+            - name: Co-sim the -v- tests with the compiled core (report-only)
+              if: ${{ inputs.enable_cosim == 'true' && inputs.enable_compiled_cosim == 'true' }}
+              working-directory: src/cpu/pyo3
+              env:
+                  PYO3_SHARD: ${{ matrix.shard }}/18
+                  COSIM_MAX_JOBS: '4'
+                  COSIM_TEST_TIMEOUT: '1500'
+                  COSIM_DUT: compiled
+                  PYO3_COSIM_ENGINE_DIR: ${{ runner.temp }}/compiled-core
+                  PYO3_SCHED_MODE: ${{ inputs.sched_mode || 'pinned' }}
+                  PYO3_SUITE_NAME: ${{ inputs.sched_mode == 'nondet' && 'cosim-compiled-v-nondet' || 'cosim-compiled-v' }}
+                  PYO3_RESULTS_FILE: ${{ github.workspace }}/results/cosim-compiled-v-${{ matrix.shard }}.txt
               run: ./run_cosim_all.sh -v 1500 ${{ inputs.cosim_max_cycles || '20000' }}
 
             - name: Upload the -v- results
@@ -900,11 +1224,25 @@ jobs:
                           echo "::error::no results.tsv -- the co-sim produced no per-test results, so the run cannot be judged."
                           exit 1
                       fi
-                      total=$(awk -F'\t' 'NR>1 && $3 ~ /^cosim/ {n++} END {print n+0}' \
+                      total=$(awk -F'\t' 'NR>1 && $3 ~ /^cosim/ && $3 !~ /^cosim-compiled/ {n++} END {print n+0}' \
                           "$GITHUB_WORKSPACE/pyo3-ci-results.tsv")
-                      bad=$(awk -F'\t' 'NR>1 && $3 ~ /^cosim/ && $2 != "PASS" {n++} END {print n+0}' \
+                      bad=$(awk -F'\t' 'NR>1 && $3 ~ /^cosim/ && $3 !~ /^cosim-compiled/ && $2 != "PASS" {n++} END {print n+0}' \
                           "$GITHUB_WORKSPACE/pyo3-ci-results.tsv")
                       echo "co-sim non-passing: $bad of $total tests"
+                      # cosim-compiled-* rows are REPORT-ONLY (STOP-4):
+                      # the compiled DUT's rows ride alongside the
+                      # Python DUT's verdict, never inside it, until
+                      # full-cosim-p equivalence is promoted by a
+                      # separate ruling. Counted and echoed separately,
+                      # the way the arch-test-* rows are handled in
+                      # functional mode below.
+                      ctotal=$(awk -F'\t' 'NR>1 && $3 ~ /^cosim-compiled/ {n++} END {print n+0}' \
+                          "$GITHUB_WORKSPACE/pyo3-ci-results.tsv")
+                      cbad=$(awk -F'\t' 'NR>1 && $3 ~ /^cosim-compiled/ && $2 != "PASS" {n++} END {print n+0}' \
+                          "$GITHUB_WORKSPACE/pyo3-ci-results.tsv")
+                      if [ "${ctotal:-0}" -gt 0 ]; then
+                          echo "::warning title=pyo3 compiled-core co-sim (report-only)::$cbad of $ctotal compiled-core co-sim tests did not reach GREEN -- see the cosim-compiled-* rows in the report; this does NOT gate"
+                      fi
                       if [ "$total" -eq 0 ]; then
                           echo "::error::enable_cosim=true but zero cosim-* rows reached the report -- nothing was judged."
                           exit 1
