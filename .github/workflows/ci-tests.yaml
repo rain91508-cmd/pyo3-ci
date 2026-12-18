@@ -806,7 +806,11 @@ jobs:
     # -----------------------------------------------------------------------
     pyo3-arch-tests-build:
         name: pyo3 / build arch-test ELFs (ACT4)
-        if: ${{ inputs.enable_cosim != 'true' }}
+        # Pure-cosim mode skips the ACT4 build -- UNLESS the compiled
+        # ACT4 co-sim leg (pyo3-arch-tests-cosim below) is on: it has
+        # no other source of ELFs. The functional ACT4 job keeps its
+        # own cosim skip either way.
+        if: ${{ inputs.enable_cosim != 'true' || inputs.enable_compiled_cosim == 'true' }}
         runs-on: ubuntu-24.04
         timeout-minutes: 120
         # Consumed by pyo3-arch-tests-plan to size the run-job matrix.
@@ -907,7 +911,9 @@ jobs:
     # on the build job's output -- no checkout needed.
     pyo3-arch-tests-plan:
         name: pyo3 / plan arch-test shards (ACT4)
-        if: ${{ inputs.enable_cosim != 'true' }}
+        # Same relaxation as the build job: the compiled ACT4 co-sim
+        # leg shards from this job's outputs.
+        if: ${{ inputs.enable_cosim != 'true' || inputs.enable_compiled_cosim == 'true' }}
         runs-on: ubuntu-24.04
         timeout-minutes: 10
         needs: [pyo3-arch-tests-build]
@@ -1022,6 +1028,90 @@ jobs:
                   retention-days: 14
 
     # -----------------------------------------------------------------------
+    # The ACT4 co-sim leg: the same arch-test ELFs under strict-lockstep
+    # Spike co-simulation with the Codon-compiled core as the DUT
+    # (run_cosim_all.sh -a in the gem5 tree). Rows are
+    # cosim-compiled-act4-* and REPORT-ONLY (STOP-4 / the ACT4-cosim
+    # ruling): the Gate step's ^cosim-compiled exclusion already covers
+    # the suite, and the run-integrity gate deliberately does not judge
+    # the arch groups. The leg exists only when BOTH cosim and compiled
+    # cosim are on (its Spike comes from the cosim build); that is also
+    # why the arch-ELF build and plan jobs above relax their pure-cosim
+    # skip when enable_compiled_cosim is on -- without the relaxation
+    # this job would have no ELFs and no shard plan.
+    # -----------------------------------------------------------------------
+    pyo3-arch-tests-cosim:
+        name: pyo3 / arch-test co-sim (ACT4, compiled core, report-only) shard ${{ matrix.shard }}/${{ needs.pyo3-arch-tests-plan.outputs.shard-count }}
+        if: ${{ inputs.enable_cosim == 'true' && inputs.enable_compiled_cosim == 'true' }}
+        runs-on: ubuntu-24.04
+        # Per host: ceil(601/20)=31 rv64i tests, nproc-wide in-host
+        # (4 vCPU runner). Sizing basis: the compiled co-sim FP rate
+        # (~13 s/1K commits, bound by the Python-side compare) over
+        # the rv64i population projects ~40-80 core-hours per dispatch,
+        # i.e. ~30-60 min per shard. The pathological all-wedged bound
+        # (every test running to its wall timeout) exceeds any job
+        # timeout and is not the sizing basis.
+        timeout-minutes: 240
+        needs: [pyo3-arch-tests-build, pyo3-arch-tests-plan, pyo3-static-isa-build, pyo3-compiled-core-build]
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: ${{ fromJSON(needs.pyo3-arch-tests-plan.outputs.shards) }}
+        steps:
+            - uses: rain91508-cmd/pyo3-ci/.github/actions/setup-pyo3@main
+              with:
+                  gem5_ref: ${{ inputs.gem5_ref || 'pycpu' }}
+                  key_pull_repo: ${{ secrets.KEY_PULL_REPO }}
+                  build_spike: ${{ inputs.enable_cosim }}
+
+            - uses: actions/download-artifact@v4
+              with:
+                  name: pyo3-arch-tests-elfs
+                  path: src/cpu/pyo3/riscv-arch-test/work/pyo3-o3cl-rv64/elfs
+
+            # The loader's default path: pymtl3/pyisa/out/riscv/, where
+            # the checked-in abi.json already sits.
+            - uses: actions/download-artifact@v4
+              with:
+                  name: pyo3-static-isa
+                  path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
+
+            - uses: actions/download-artifact@v4
+              with:
+                  name: pyo3-compiled-core
+                  path: ${{ runner.temp }}/compiled-core
+
+            # The whole rv64i population (601 ELFs; rv64e is out of
+            # scope -- the compiled engine is baked for the 32-register
+            # config and has no 16-register selection). The runner's -a
+            # mode discovers the ELFs under PYO3_ARCH_ELF_DIR's default
+            # (the download path above), applies the arch runner's caps
+            # (300K cycles; 1.5M for Zfh/Zfhmin/Zfa) and the LRSC
+            # granule parity itself; COSIM_DUT=compiled selects the
+            # compiled core and PYO3_COSIM_ENGINE_DIR the engine -- the
+            # same env law as the -p-/-v- compiled steps. The 1500s
+            # positional is the per-test wall timeout (the runner's
+            # ACT4 default; big suites get its longer one).
+            - name: Co-sim the ACT4 tests with the compiled core (report-only)
+              working-directory: src/cpu/pyo3
+              env:
+                  COSIM_MAX_JOBS: '4'
+                  COSIM_DUT: compiled
+                  PYO3_COSIM_ENGINE_DIR: ${{ runner.temp }}/compiled-core
+                  PYO3_SHARD: ${{ matrix.shard }}/${{ needs.pyo3-arch-tests-plan.outputs.shard-count }}
+                  PYO3_SUITE_NAME: cosim-compiled-act4
+                  PYO3_RESULTS_FILE: ${{ github.workspace }}/results/cosim-compiled-act4-${{ matrix.shard }}.txt
+              run: ./run_cosim_all.sh -a 1500 300000
+
+            - name: Upload the ACT4 co-sim results
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: pyo3-results-cosim-compiled-act4-${{ matrix.shard }}
+                  path: ${{ github.workspace }}/results
+                  retention-days: 14
+
+    # -----------------------------------------------------------------------
     # The report-and-gate job: aggregates every suite/shard result and publishes
     # the report to THIS (pyo3-ci) repo's rolling `pyo3-ci-report` pre-release.
     #
@@ -1048,6 +1138,7 @@ jobs:
             - pyo3-arch-tests-build
             - pyo3-arch-tests-plan
             - pyo3-arch-tests
+            - pyo3-arch-tests-cosim
         steps:
             - id: setup
               uses: rain91508-cmd/pyo3-ci/.github/actions/setup-pyo3@main
