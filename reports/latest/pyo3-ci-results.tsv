@@ -1,741 +1,1342 @@
 test	status	suite	shard	exit	cycles	wall_s	perm	detail	tb
-rv64mi-p-breakpoint	PASS	cosim-compiled-p	none			2	354833569	(2s) cosim-GREEN	default
-rv64mi-p-csr	PASS	cosim-compiled-p	none			2	33237996	(2s) cosim-GREEN	default
-rv64mi-p-illegal	PASS	cosim-compiled-p	none			3	51687978	(3s) cosim-GREEN	default
-rv64mi-p-instret_overflow	PASS	cosim-compiled-p	none			2	833148076	(2s) cosim-GREEN	default
-rv64mi-p-ld-misaligned	PASS	cosim-compiled-p	none			1	919447129	(1s) cosim-GREEN	default
-rv64mi-p-lh-misaligned	PASS	cosim-compiled-p	none			2	96395968	(2s) cosim-GREEN	default
-rv64mi-p-lw-misaligned	PASS	cosim-compiled-p	none			2	648631749	(2s) cosim-GREEN	default
-rv64mi-p-ma_addr	PASS	cosim-compiled-p	none			1	689496640	(1s) cosim-GREEN	default
-rv64mi-p-ma_fetch	PASS	cosim-compiled-p	none			2	42017896	(2s) cosim-GREEN	default
-rv64mi-p-mcsr	PASS	cosim-compiled-p	none			1	273124289	(1s) cosim-GREEN	default
-rv64mi-p-pmpaddr	PASS	cosim-compiled-p	none			1	300873355	(1s) cosim-GREEN	default
-rv64mi-p-sbreak	PASS	cosim-compiled-p	none			1	657625286	(1s) cosim-GREEN	default
-rv64mi-p-scall	PASS	cosim-compiled-p	none			1	891918223	(1s) cosim-GREEN	default
-rv64mi-p-sd-misaligned	PASS	cosim-compiled-p	none			2	625268749	(2s) cosim-GREEN	default
-rv64mi-p-sh-misaligned	PASS	cosim-compiled-p	none			2	96989400	(2s) cosim-GREEN	default
-rv64mi-p-sw-misaligned	PASS	cosim-compiled-p	none			2	942744545	(2s) cosim-GREEN	default
-rv64mi-p-zicntr	PASS	cosim-compiled-p	none			1	14846926	(1s) cosim-GREEN	default
-rv64mzicbo-p-zero	PASS	cosim-compiled-p	none			1	121462942	(1s) cosim-GREEN	default
-rv64si-p-csr	PASS	cosim-compiled-p	none			1	11340553	(1s) cosim-GREEN	default
-rv64si-p-dirty	PASS	cosim-compiled-p	none			1	912117268	(1s) cosim-GREEN	default
-rv64si-p-icache-alias	PASS	cosim-compiled-p	none			2	216088661	(2s) cosim-GREEN	default
-rv64si-p-ma_fetch	PASS	cosim-compiled-p	none			1	43931366	(1s) cosim-GREEN	default
-rv64si-p-sbreak	PASS	cosim-compiled-p	none			2	451438715	(2s) cosim-GREEN	default
-rv64si-p-scall	PASS	cosim-compiled-p	none			2	461891188	(2s) cosim-GREEN	default
-rv64si-p-wfi	PASS	cosim-compiled-p	none			1	249834	(1s) cosim-GREEN	default
-rv64ssvnapot-p-napot	PASS	cosim-compiled-p	none			2	695630903	(2s) cosim-GREEN	default
-rv64ua-p-amoadd_d	PASS	cosim-compiled-p	none			1	901957068	(1s) cosim-GREEN	default
-rv64ua-p-amoadd_w	PASS	cosim-compiled-p	none			1	539454718	(1s) cosim-GREEN	default
-rv64ua-p-amoand_d	PASS	cosim-compiled-p	none			1	396944844	(1s) cosim-GREEN	default
-rv64ua-p-amoand_w	PASS	cosim-compiled-p	none			1	834235155	(1s) cosim-GREEN	default
-rv64ua-p-amomax_d	PASS	cosim-compiled-p	none			1	686040121	(1s) cosim-GREEN	default
-rv64ua-p-amomax_w	PASS	cosim-compiled-p	none			2	184555122	(2s) cosim-GREEN	default
-rv64ua-p-amomaxu_d	PASS	cosim-compiled-p	none			1	131362860	(1s) cosim-GREEN	default
-rv64ua-p-amomaxu_w	PASS	cosim-compiled-p	none			2	697297637	(2s) cosim-GREEN	default
-rv64ua-p-amomin_d	PASS	cosim-compiled-p	none			2	525836329	(2s) cosim-GREEN	default
-rv64ua-p-amomin_w	PASS	cosim-compiled-p	none			1	15852777	(1s) cosim-GREEN	default
-rv64ua-p-amominu_d	PASS	cosim-compiled-p	none			1	461579102	(1s) cosim-GREEN	default
-rv64ua-p-amominu_w	PASS	cosim-compiled-p	none			1	811531180	(1s) cosim-GREEN	default
-rv64ua-p-amoor_d	PASS	cosim-compiled-p	none			1	25038110	(1s) cosim-GREEN	default
-rv64ua-p-amoor_w	PASS	cosim-compiled-p	none			2	516922341	(2s) cosim-GREEN	default
-rv64ua-p-amoswap_d	PASS	cosim-compiled-p	none			2	948549338	(2s) cosim-GREEN	default
-rv64ua-p-amoswap_w	PASS	cosim-compiled-p	none			1	297647137	(1s) cosim-GREEN	default
-rv64ua-p-amoxor_d	PASS	cosim-compiled-p	none			1	511402895	(1s) cosim-GREEN	default
-rv64ua-p-amoxor_w	PASS	cosim-compiled-p	none			1	996206934	(1s) cosim-GREEN	default
-rv64ua-p-lrsc	PASS	cosim-compiled-p	none			15	431659140	(15s) cosim-GREEN	default
-rv64uc-p-rvc	PASS	cosim-compiled-p	none			2	196655342	(2s) cosim-GREEN	default
-rv64ud-p-fadd	PASS	cosim-compiled-p	none			1	29680098	(1s) cosim-GREEN	default
-rv64ud-p-fclass	PASS	cosim-compiled-p	none			1	772311685	(1s) cosim-GREEN	default
-rv64ud-p-fcmp	PASS	cosim-compiled-p	none			2	462251301	(2s) cosim-GREEN	default
-rv64ud-p-fcvt	PASS	cosim-compiled-p	none			2	724211524	(2s) cosim-GREEN	default
-rv64ud-p-fcvt_w	PASS	cosim-compiled-p	none			3	38954730	(3s) cosim-GREEN	default
-rv64ud-p-fdiv	PASS	cosim-compiled-p	none			1	436242671	(1s) cosim-GREEN	default
-rv64ud-p-fmadd	PASS	cosim-compiled-p	none			1	632167571	(1s) cosim-GREEN	default
-rv64ud-p-fmin	PASS	cosim-compiled-p	none			2	399525377	(2s) cosim-GREEN	default
-rv64ud-p-ldst	PASS	cosim-compiled-p	none			2	84170636	(2s) cosim-GREEN	default
-rv64ud-p-move	PASS	cosim-compiled-p	none			3	755046400	(3s) cosim-GREEN	default
-rv64ud-p-recoding	PASS	cosim-compiled-p	none			1	303634251	(1s) cosim-GREEN	default
-rv64ud-p-structural	PASS	cosim-compiled-p	none			2	79599017	(2s) cosim-GREEN	default
-rv64uf-p-fadd	PASS	cosim-compiled-p	none			1	488600196	(1s) cosim-GREEN	default
-rv64uf-p-fclass	PASS	cosim-compiled-p	none			1	2835189	(1s) cosim-GREEN	default
-rv64uf-p-fcmp	PASS	cosim-compiled-p	none			2	986553424	(2s) cosim-GREEN	default
-rv64uf-p-fcvt	PASS	cosim-compiled-p	none			2	395968554	(2s) cosim-GREEN	default
-rv64uf-p-fcvt_w	PASS	cosim-compiled-p	none			3	731567768	(3s) cosim-GREEN	default
-rv64uf-p-fdiv	PASS	cosim-compiled-p	none			1	886770559	(1s) cosim-GREEN	default
-rv64uf-p-fmadd	PASS	cosim-compiled-p	none			1	713974220	(1s) cosim-GREEN	default
-rv64uf-p-fmin	PASS	cosim-compiled-p	none			2	88093029	(2s) cosim-GREEN	default
-rv64uf-p-ldst	PASS	cosim-compiled-p	none			1	338638547	(1s) cosim-GREEN	default
-rv64uf-p-move	PASS	cosim-compiled-p	none			1	1130350	(1s) cosim-GREEN	default
-rv64uf-p-recoding	PASS	cosim-compiled-p	none			2	168140009	(2s) cosim-GREEN	default
-rv64ui-p-add	PASS	cosim-compiled-p	none			2	192273030	(2s) cosim-GREEN	default
-rv64ui-p-addi	PASS	cosim-compiled-p	none			2	878871388	(2s) cosim-GREEN	default
-rv64ui-p-addiw	PASS	cosim-compiled-p	none			1	876501462	(1s) cosim-GREEN	default
-rv64ui-p-addw	PASS	cosim-compiled-p	none			2	877870219	(2s) cosim-GREEN	default
-rv64ui-p-and	PASS	cosim-compiled-p	none			2	4851604	(2s) cosim-GREEN	default
-rv64ui-p-andi	PASS	cosim-compiled-p	none			1	850181552	(1s) cosim-GREEN	default
-rv64ui-p-auipc	PASS	cosim-compiled-p	none			1	472297129	(1s) cosim-GREEN	default
-rv64ui-p-beq	PASS	cosim-compiled-p	none			2	559122706	(2s) cosim-GREEN	default
-rv64ui-p-bge	PASS	cosim-compiled-p	none			2	850522285	(2s) cosim-GREEN	default
-rv64ui-p-bgeu	PASS	cosim-compiled-p	none			2	310545141	(2s) cosim-GREEN	default
-rv64ui-p-blt	PASS	cosim-compiled-p	none			1	842911162	(1s) cosim-GREEN	default
-rv64ui-p-bltu	PASS	cosim-compiled-p	none			2	419280984	(2s) cosim-GREEN	default
-rv64ui-p-bne	PASS	cosim-compiled-p	none			2	630532112	(2s) cosim-GREEN	default
-rv64ui-p-fence_i	PASS	cosim-compiled-p	none			2	42812970	(2s) cosim-GREEN	default
-rv64ui-p-jal	PASS	cosim-compiled-p	none			2	408210729	(2s) cosim-GREEN	default
-rv64ui-p-jalr	PASS	cosim-compiled-p	none			1	622347228	(1s) cosim-GREEN	default
-rv64ui-p-lb	PASS	cosim-compiled-p	none			1	442263846	(1s) cosim-GREEN	default
-rv64ui-p-lbu	PASS	cosim-compiled-p	none			1	100915695	(1s) cosim-GREEN	default
-rv64ui-p-ld	PASS	cosim-compiled-p	none			2	90292343	(2s) cosim-GREEN	default
-rv64ui-p-ld_st	PASS	cosim-compiled-p	none			4	92564733	(4s) cosim-GREEN	default
-rv64ui-p-lh	PASS	cosim-compiled-p	none			2	17153139	(2s) cosim-GREEN	default
-rv64ui-p-lhu	PASS	cosim-compiled-p	none			1	286764229	(1s) cosim-GREEN	default
-rv64ui-p-lui	PASS	cosim-compiled-p	none			1	395282919	(1s) cosim-GREEN	default
-rv64ui-p-lw	PASS	cosim-compiled-p	none			2	511888958	(2s) cosim-GREEN	default
-rv64ui-p-lwu	PASS	cosim-compiled-p	none			2	980373793	(2s) cosim-GREEN	default
-rv64ui-p-ma_data	PASS	cosim-compiled-p	none			6	830935582	(6s) cosim-GREEN	default
-rv64ui-p-or	PASS	cosim-compiled-p	none			1	679759792	(1s) cosim-GREEN	default
-rv64ui-p-ori	PASS	cosim-compiled-p	none			1	814663159	(1s) cosim-GREEN	default
-rv64ui-p-sb	PASS	cosim-compiled-p	none			2	614454003	(2s) cosim-GREEN	default
-rv64ui-p-sd	PASS	cosim-compiled-p	none			2	387831612	(2s) cosim-GREEN	default
-rv64ui-p-sh	PASS	cosim-compiled-p	none			1	256546726	(1s) cosim-GREEN	default
-rv64ui-p-simple	PASS	cosim-compiled-p	none			1	212399992	(1s) cosim-GREEN	default
-rv64ui-p-sll	PASS	cosim-compiled-p	none			2	909020292	(2s) cosim-GREEN	default
-rv64ui-p-slli	PASS	cosim-compiled-p	none			2	443196473	(2s) cosim-GREEN	default
-rv64ui-p-slliw	PASS	cosim-compiled-p	none			2	206575131	(2s) cosim-GREEN	default
-rv64ui-p-sllw	PASS	cosim-compiled-p	none			2	604322187	(2s) cosim-GREEN	default
-rv64ui-p-slt	PASS	cosim-compiled-p	none			2	491026094	(2s) cosim-GREEN	default
-rv64ui-p-slti	PASS	cosim-compiled-p	none			1	186599425	(1s) cosim-GREEN	default
-rv64ui-p-sltiu	PASS	cosim-compiled-p	none			1	361877903	(1s) cosim-GREEN	default
-rv64ui-p-sltu	PASS	cosim-compiled-p	none			1	167222240	(1s) cosim-GREEN	default
-rv64ui-p-sra	PASS	cosim-compiled-p	none			2	65660656	(2s) cosim-GREEN	default
-rv64ui-p-srai	PASS	cosim-compiled-p	none			2	333126026	(2s) cosim-GREEN	default
-rv64ui-p-sraiw	PASS	cosim-compiled-p	none			1	598809846	(1s) cosim-GREEN	default
-rv64ui-p-sraw	PASS	cosim-compiled-p	none			2	423558262	(2s) cosim-GREEN	default
-rv64ui-p-srl	PASS	cosim-compiled-p	none			2	251627991	(2s) cosim-GREEN	default
-rv64ui-p-srli	PASS	cosim-compiled-p	none			1	202645291	(1s) cosim-GREEN	default
-rv64ui-p-srliw	PASS	cosim-compiled-p	none			2	97370016	(2s) cosim-GREEN	default
-rv64ui-p-srlw	PASS	cosim-compiled-p	none			2	551929557	(2s) cosim-GREEN	default
-rv64ui-p-st_ld	PASS	cosim-compiled-p	none			1	221898303	(1s) cosim-GREEN	default
-rv64ui-p-sub	PASS	cosim-compiled-p	none			2	824490173	(2s) cosim-GREEN	default
-rv64ui-p-subw	PASS	cosim-compiled-p	none			2	777648020	(2s) cosim-GREEN	default
-rv64ui-p-sw	PASS	cosim-compiled-p	none			2	876504451	(2s) cosim-GREEN	default
-rv64ui-p-xor	PASS	cosim-compiled-p	none			2	587030656	(2s) cosim-GREEN	default
-rv64ui-p-xori	PASS	cosim-compiled-p	none			1	688957659	(1s) cosim-GREEN	default
-rv64um-p-div	PASS	cosim-compiled-p	none			1	37849322	(1s) cosim-GREEN	default
-rv64um-p-divu	PASS	cosim-compiled-p	none			1	136232443	(1s) cosim-GREEN	default
-rv64um-p-divuw	PASS	cosim-compiled-p	none			1	964117410	(1s) cosim-GREEN	default
-rv64um-p-divw	PASS	cosim-compiled-p	none			1	823574520	(1s) cosim-GREEN	default
-rv64um-p-mul	PASS	cosim-compiled-p	none			2	949853578	(2s) cosim-GREEN	default
-rv64um-p-mulh	PASS	cosim-compiled-p	none			2	480662615	(2s) cosim-GREEN	default
-rv64um-p-mulhsu	PASS	cosim-compiled-p	none			2	144092645	(2s) cosim-GREEN	default
-rv64um-p-mulhu	PASS	cosim-compiled-p	none			2	406552101	(2s) cosim-GREEN	default
-rv64um-p-mulw	PASS	cosim-compiled-p	none			2	44181086	(2s) cosim-GREEN	default
-rv64um-p-rem	PASS	cosim-compiled-p	none			2	524728781	(2s) cosim-GREEN	default
-rv64um-p-remu	PASS	cosim-compiled-p	none			2	736457028	(2s) cosim-GREEN	default
-rv64um-p-remuw	PASS	cosim-compiled-p	none			2	406269892	(2s) cosim-GREEN	default
-rv64um-p-remw	PASS	cosim-compiled-p	none			1	55152463	(1s) cosim-GREEN	default
-rv64uzba-p-add_uw	PASS	cosim-compiled-p	none			1	832996571	(1s) cosim-GREEN	default
-rv64uzba-p-sh1add	PASS	cosim-compiled-p	none			1	856718346	(1s) cosim-GREEN	default
-rv64uzba-p-sh1add_uw	PASS	cosim-compiled-p	none			2	700013495	(2s) cosim-GREEN	default
-rv64uzba-p-sh2add	PASS	cosim-compiled-p	none			2	431418199	(2s) cosim-GREEN	default
-rv64uzba-p-sh2add_uw	PASS	cosim-compiled-p	none			2	453047522	(2s) cosim-GREEN	default
-rv64uzba-p-sh3add	PASS	cosim-compiled-p	none			1	240571099	(1s) cosim-GREEN	default
-rv64uzba-p-sh3add_uw	PASS	cosim-compiled-p	none			2	130317845	(2s) cosim-GREEN	default
-rv64uzba-p-slli_uw	PASS	cosim-compiled-p	none			2	789210023	(2s) cosim-GREEN	default
-rv64uzbb-p-andn	PASS	cosim-compiled-p	none			2	196350951	(2s) cosim-GREEN	default
-rv64uzbb-p-clz	PASS	cosim-compiled-p	none			2	405976621	(2s) cosim-GREEN	default
-rv64uzbb-p-clzw	PASS	cosim-compiled-p	none			1	952796402	(1s) cosim-GREEN	default
-rv64uzbb-p-cpop	PASS	cosim-compiled-p	none			1	651914160	(1s) cosim-GREEN	default
-rv64uzbb-p-cpopw	PASS	cosim-compiled-p	none			1	175154935	(1s) cosim-GREEN	default
-rv64uzbb-p-ctz	PASS	cosim-compiled-p	none			2	91691621	(2s) cosim-GREEN	default
-rv64uzbb-p-ctzw	PASS	cosim-compiled-p	none			2	846254411	(2s) cosim-GREEN	default
-rv64uzbb-p-max	PASS	cosim-compiled-p	none			2	982199368	(2s) cosim-GREEN	default
-rv64uzbb-p-maxu	PASS	cosim-compiled-p	none			2	800638668	(2s) cosim-GREEN	default
-rv64uzbb-p-min	PASS	cosim-compiled-p	none			1	862078137	(1s) cosim-GREEN	default
-rv64uzbb-p-minu	PASS	cosim-compiled-p	none			2	182445995	(2s) cosim-GREEN	default
-rv64uzbb-p-orc_b	PASS	cosim-compiled-p	none			2	354298385	(2s) cosim-GREEN	default
-rv64uzbb-p-orn	PASS	cosim-compiled-p	none			2	362506703	(2s) cosim-GREEN	default
-rv64uzbb-p-rev8	PASS	cosim-compiled-p	none			2	514893942	(2s) cosim-GREEN	default
-rv64uzbb-p-rol	PASS	cosim-compiled-p	none			2	3840524	(2s) cosim-GREEN	default
-rv64uzbb-p-rolw	PASS	cosim-compiled-p	none			1	944372348	(1s) cosim-GREEN	default
-rv64uzbb-p-ror	PASS	cosim-compiled-p	none			2	748702710	(2s) cosim-GREEN	default
-rv64uzbb-p-rori	PASS	cosim-compiled-p	none			2	415729353	(2s) cosim-GREEN	default
-rv64uzbb-p-roriw	PASS	cosim-compiled-p	none			2	573579644	(2s) cosim-GREEN	default
-rv64uzbb-p-rorw	PASS	cosim-compiled-p	none			1	336817963	(1s) cosim-GREEN	default
-rv64uzbb-p-sext_b	PASS	cosim-compiled-p	none			1	703252837	(1s) cosim-GREEN	default
-rv64uzbb-p-sext_h	PASS	cosim-compiled-p	none			1	326474816	(1s) cosim-GREEN	default
-rv64uzbb-p-xnor	PASS	cosim-compiled-p	none			2	263445272	(2s) cosim-GREEN	default
-rv64uzbb-p-zext_h	PASS	cosim-compiled-p	none			1	396333007	(1s) cosim-GREEN	default
-rv64uzbc-p-clmul	PASS	cosim-compiled-p	none			2	981146673	(2s) cosim-GREEN	default
-rv64uzbc-p-clmulh	PASS	cosim-compiled-p	none			2	296122617	(2s) cosim-GREEN	default
-rv64uzbc-p-clmulr	PASS	cosim-compiled-p	none			2	743553843	(2s) cosim-GREEN	default
-rv64uzbkb-p-brev8	PASS	cosim-compiled-p	none			1	350368673	(1s) cosim-GREEN	default
-rv64uzbkb-p-pack	PASS	cosim-compiled-p	none			2	957239300	(2s) cosim-GREEN	default
-rv64uzbkb-p-packh	PASS	cosim-compiled-p	none			2	820018355	(2s) cosim-GREEN	default
-rv64uzbkb-p-packw	PASS	cosim-compiled-p	none			2	709015689	(2s) cosim-GREEN	default
-rv64uzbkx-p-xperm4	PASS	cosim-compiled-p	none			2	192721383	(2s) cosim-GREEN	default
-rv64uzbkx-p-xperm8	PASS	cosim-compiled-p	none			2	898000656	(2s) cosim-GREEN	default
-rv64uzbs-p-bclr	PASS	cosim-compiled-p	none			2	748741049	(2s) cosim-GREEN	default
-rv64uzbs-p-bclri	PASS	cosim-compiled-p	none			2	903730629	(2s) cosim-GREEN	default
-rv64uzbs-p-bext	PASS	cosim-compiled-p	none			2	82870435	(2s) cosim-GREEN	default
-rv64uzbs-p-bexti	PASS	cosim-compiled-p	none			2	894165479	(2s) cosim-GREEN	default
-rv64uzbs-p-binv	PASS	cosim-compiled-p	none			2	692365765	(2s) cosim-GREEN	default
-rv64uzbs-p-binvi	PASS	cosim-compiled-p	none			2	167857427	(2s) cosim-GREEN	default
-rv64uzbs-p-bset	PASS	cosim-compiled-p	none			2	653145855	(2s) cosim-GREEN	default
-rv64uzbs-p-bseti	PASS	cosim-compiled-p	none			1	556098136	(1s) cosim-GREEN	default
-rv64uzfh-p-fadd	PASS	cosim-compiled-p	none			1	408927586	(1s) cosim-GREEN	default
-rv64uzfh-p-fclass	PASS	cosim-compiled-p	none			1	40106427	(1s) cosim-GREEN	default
-rv64uzfh-p-fcmp	PASS	cosim-compiled-p	none			1	904450477	(1s) cosim-GREEN	default
-rv64uzfh-p-fcvt	PASS	cosim-compiled-p	none			2	495268828	(2s) cosim-GREEN	default
-rv64uzfh-p-fcvt_w	PASS	cosim-compiled-p	none			3	771226006	(3s) cosim-GREEN	default
-rv64uzfh-p-fdiv	PASS	cosim-compiled-p	none			1	2298967	(1s) cosim-GREEN	default
-rv64uzfh-p-fmadd	PASS	cosim-compiled-p	none			2	727734022	(2s) cosim-GREEN	default
-rv64uzfh-p-fmin	PASS	cosim-compiled-p	none			2	820740769	(2s) cosim-GREEN	default
-rv64uzfh-p-ldst	PASS	cosim-compiled-p	none			1	578546979	(1s) cosim-GREEN	default
-rv64uzfh-p-move	PASS	cosim-compiled-p	none			1	907932792	(1s) cosim-GREEN	default
-rv64uzfh-p-recoding	PASS	cosim-compiled-p	none			2	295607494	(2s) cosim-GREEN	default
-rv64uzicond-p-czero_eqz	PASS	cosim-compiled-p	none			2	95732124	(2s) cosim-GREEN	default
-rv64uzicond-p-czero_nez	PASS	cosim-compiled-p	none			1	999935929	(1s) cosim-GREEN	default
-rv64ua-v-amoadd_d	PASS	cosim-compiled-v	1/18			23	142872184	(23s) cosim-GREEN	default
-rv64ua-v-amoadd_w	PASS	cosim-compiled-v	2/18			20	674126658	(20s) cosim-GREEN	default
-rv64ua-v-amoand_d	PASS	cosim-compiled-v	3/18			19	922309777	(19s) cosim-GREEN	default
-rv64ua-v-amoand_w	PASS	cosim-compiled-v	4/18			23	470746133	(23s) cosim-GREEN	default
-rv64ua-v-amomax_d	PASS	cosim-compiled-v	5/18			18	588738436	(18s) cosim-GREEN	default
-rv64ua-v-amomax_w	PASS	cosim-compiled-v	6/18			20	110010641	(20s) cosim-GREEN	default
-rv64ua-v-amomaxu_d	PASS	cosim-compiled-v	7/18			27	361245423	(27s) cosim-GREEN	default
-rv64ua-v-amomaxu_w	PASS	cosim-compiled-v	8/18			20	719765926	(20s) cosim-GREEN	default
-rv64ua-v-amomin_d	PASS	cosim-compiled-v	9/18			18	716440752	(18s) cosim-GREEN	default
-rv64ua-v-amomin_w	PASS	cosim-compiled-v	10/18			16	125214092	(16s) cosim-GREEN	default
-rv64ua-v-amominu_d	PASS	cosim-compiled-v	11/18			24	520272819	(24s) cosim-GREEN	default
-rv64ua-v-amominu_w	PASS	cosim-compiled-v	12/18			26	901228464	(26s) cosim-GREEN	default
-rv64ua-v-amoor_d	PASS	cosim-compiled-v	13/18			23	657621180	(23s) cosim-GREEN	default
-rv64ua-v-amoor_w	PASS	cosim-compiled-v	14/18			19	88101658	(19s) cosim-GREEN	default
-rv64ua-v-amoswap_d	PASS	cosim-compiled-v	15/18			17	367536792	(17s) cosim-GREEN	default
-rv64ua-v-amoswap_w	PASS	cosim-compiled-v	16/18			25	853308487	(25s) cosim-GREEN	default
-rv64ua-v-amoxor_d	PASS	cosim-compiled-v	17/18			19	661764865	(19s) cosim-GREEN	default
-rv64ua-v-amoxor_w	PASS	cosim-compiled-v	18/18			22	142811750	(22s) cosim-GREEN	default
-rv64ua-v-lrsc	PASS	cosim-compiled-v	1/18			52	842467050	(52s) cosim-GREEN	default
-rv64uc-v-rvc	PASS	cosim-compiled-v	2/18			40	776874278	(40s) cosim-GREEN	default
-rv64ud-v-fadd	PASS	cosim-compiled-v	3/18			23	125104101	(23s) cosim-GREEN	default
-rv64ud-v-fclass	PASS	cosim-compiled-v	4/18			12	142889127	(12s) cosim-GREEN	default
-rv64ud-v-fcmp	PASS	cosim-compiled-v	5/18			22	827397940	(22s) cosim-GREEN	default
-rv64ud-v-fcvt	PASS	cosim-compiled-v	6/18			24	982833191	(24s) cosim-GREEN	default
-rv64ud-v-fcvt_w	PASS	cosim-compiled-v	7/18			76	616439179	(76s) cosim-GREEN	default
-rv64ud-v-fdiv	PASS	cosim-compiled-v	8/18			25	558646785	(25s) cosim-GREEN	default
-rv64ud-v-fmadd	PASS	cosim-compiled-v	9/18			22	438778159	(22s) cosim-GREEN	default
-rv64ud-v-fmin	PASS	cosim-compiled-v	10/18			18	609911151	(18s) cosim-GREEN	default
-rv64ud-v-ldst	PASS	cosim-compiled-v	11/18			25	70545075	(25s) cosim-GREEN	default
-rv64ud-v-move	PASS	cosim-compiled-v	12/18			35	908187060	(35s) cosim-GREEN	default
-rv64ud-v-recoding	PASS	cosim-compiled-v	13/18			24	626246232	(24s) cosim-GREEN	default
-rv64ud-v-structural	PASS	cosim-compiled-v	14/18			10	259635072	(10s) cosim-GREEN	default
-rv64uf-v-fadd	PASS	cosim-compiled-v	15/18			22	767278878	(22s) cosim-GREEN	default
-rv64uf-v-fclass	PASS	cosim-compiled-v	16/18			13	289160430	(13s) cosim-GREEN	default
-rv64uf-v-fcmp	PASS	cosim-compiled-v	17/18			22	54446055	(22s) cosim-GREEN	default
-rv64uf-v-fcvt	PASS	cosim-compiled-v	18/18			28	320393709	(28s) cosim-GREEN	default
-rv64uf-v-fcvt_w	PASS	cosim-compiled-v	1/18			54	26314327	(54s) cosim-GREEN	default
-rv64uf-v-fdiv	PASS	cosim-compiled-v	2/18			25	285436796	(25s) cosim-GREEN	default
-rv64uf-v-fmadd	PASS	cosim-compiled-v	3/18			24	414773392	(24s) cosim-GREEN	default
-rv64uf-v-fmin	PASS	cosim-compiled-v	4/18			29	323216556	(29s) cosim-GREEN	default
-rv64uf-v-ldst	PASS	cosim-compiled-v	5/18			18	609759033	(18s) cosim-GREEN	default
-rv64uf-v-move	PASS	cosim-compiled-v	6/18			11	430007882	(11s) cosim-GREEN	default
-rv64uf-v-recoding	PASS	cosim-compiled-v	7/18			33	193505478	(33s) cosim-GREEN	default
-rv64ui-v-add	PASS	cosim-compiled-v	8/18			11	122927172	(11s) cosim-GREEN	default
-rv64ui-v-addi	PASS	cosim-compiled-v	9/18			9	167087655	(9s) cosim-GREEN	default
-rv64ui-v-addiw	PASS	cosim-compiled-v	10/18			8	170872968	(8s) cosim-GREEN	default
-rv64ui-v-addw	PASS	cosim-compiled-v	11/18			13	331518344	(13s) cosim-GREEN	default
-rv64ui-v-and	PASS	cosim-compiled-v	12/18			15	283218061	(15s) cosim-GREEN	default
-rv64ui-v-andi	PASS	cosim-compiled-v	13/18			10	41847907	(10s) cosim-GREEN	default
-rv64ui-v-auipc	PASS	cosim-compiled-v	14/18			9	672772677	(9s) cosim-GREEN	default
-rv64ui-v-beq	PASS	cosim-compiled-v	15/18			9	335994331	(9s) cosim-GREEN	default
-rv64ui-v-bge	PASS	cosim-compiled-v	16/18			14	318304745	(14s) cosim-GREEN	default
-rv64ui-v-bgeu	PASS	cosim-compiled-v	17/18			10	536809335	(10s) cosim-GREEN	default
-rv64ui-v-blt	PASS	cosim-compiled-v	18/18			10	279173303	(10s) cosim-GREEN	default
-rv64ui-v-bltu	PASS	cosim-compiled-v	1/18			13	731535200	(13s) cosim-GREEN	default
-rv64ui-v-bne	PASS	cosim-compiled-v	2/18			10	416960051	(10s) cosim-GREEN	default
-rv64ui-v-fence_i	PASS	cosim-compiled-v	3/18			20	529810298	(20s) cosim-GREEN	default
-rv64ui-v-jal	PASS	cosim-compiled-v	4/18			12	887170593	(12s) cosim-GREEN	default
-rv64ui-v-jalr	PASS	cosim-compiled-v	5/18			9	520285319	(9s) cosim-GREEN	default
-rv64ui-v-lb	PASS	cosim-compiled-v	6/18			24	33290554	(24s) cosim-GREEN	default
-rv64ui-v-lbu	PASS	cosim-compiled-v	7/18			35	31647151	(35s) cosim-GREEN	default
-rv64ui-v-ld	PASS	cosim-compiled-v	8/18			26	454139107	(26s) cosim-GREEN	default
-rv64ui-v-ld_st	PASS	cosim-compiled-v	9/18			52	46550430	(52s) cosim-GREEN	default
-rv64ui-v-lh	PASS	cosim-compiled-v	10/18			18	583875714	(18s) cosim-GREEN	default
-rv64ui-v-lhu	PASS	cosim-compiled-v	11/18			29	768977430	(29s) cosim-GREEN	default
-rv64ui-v-lui	PASS	cosim-compiled-v	12/18			13	993507541	(13s) cosim-GREEN	default
-rv64ui-v-lw	PASS	cosim-compiled-v	13/18			30	796027116	(30s) cosim-GREEN	default
-rv64ui-v-lwu	PASS	cosim-compiled-v	14/18			23	827723448	(23s) cosim-GREEN	default
-rv64ui-v-ma_data	PASS	cosim-compiled-v	15/18			56	753871739	(56s) cosim-GREEN	default
-rv64ui-v-or	PASS	cosim-compiled-v	16/18			14	891909461	(14s) cosim-GREEN	default
-rv64ui-v-ori	PASS	cosim-compiled-v	17/18			10	348672865	(10s) cosim-GREEN	default
-rv64ui-v-sb	PASS	cosim-compiled-v	18/18			24	613833833	(24s) cosim-GREEN	default
-rv64ui-v-sd	PASS	cosim-compiled-v	1/18			47	446866794	(47s) cosim-GREEN	default
-rv64ui-v-sh	PASS	cosim-compiled-v	2/18			21	430348379	(21s) cosim-GREEN	default
-rv64ui-v-simple	PASS	cosim-compiled-v	3/18			9	380879222	(9s) cosim-GREEN	default
-rv64ui-v-sll	PASS	cosim-compiled-v	4/18			28	91942812	(28s) cosim-GREEN	default
-rv64ui-v-slli	PASS	cosim-compiled-v	5/18			9	488553947	(9s) cosim-GREEN	default
-rv64ui-v-slliw	PASS	cosim-compiled-v	6/18			11	914412733	(11s) cosim-GREEN	default
-rv64ui-v-sllw	PASS	cosim-compiled-v	7/18			39	938292040	(39s) cosim-GREEN	default
-rv64ui-v-slt	PASS	cosim-compiled-v	8/18			11	722634401	(11s) cosim-GREEN	default
-rv64ui-v-slti	PASS	cosim-compiled-v	9/18			9	157121896	(9s) cosim-GREEN	default
-rv64ui-v-sltiu	PASS	cosim-compiled-v	10/18			7	621811735	(7s) cosim-GREEN	default
-rv64ui-v-sltu	PASS	cosim-compiled-v	11/18			14	719179874	(14s) cosim-GREEN	default
-rv64ui-v-sra	PASS	cosim-compiled-v	12/18			14	926024670	(14s) cosim-GREEN	default
-rv64ui-v-srai	PASS	cosim-compiled-v	13/18			10	697081915	(10s) cosim-GREEN	default
-rv64ui-v-sraiw	PASS	cosim-compiled-v	14/18			10	551244464	(10s) cosim-GREEN	default
-rv64ui-v-sraw	PASS	cosim-compiled-v	15/18			22	702466418	(22s) cosim-GREEN	default
-rv64ui-v-srl	PASS	cosim-compiled-v	16/18			26	842441480	(26s) cosim-GREEN	default
-rv64ui-v-srli	PASS	cosim-compiled-v	17/18			9	531948335	(9s) cosim-GREEN	default
-rv64ui-v-srliw	PASS	cosim-compiled-v	18/18			10	7428279	(10s) cosim-GREEN	default
-rv64ui-v-srlw	PASS	cosim-compiled-v	1/18			30	53693599	(30s) cosim-GREEN	default
-rv64ui-v-st_ld	PASS	cosim-compiled-v	2/18			33	917470850	(33s) cosim-GREEN	default
-rv64ui-v-sub	PASS	cosim-compiled-v	3/18			10	241608042	(10s) cosim-GREEN	default
-rv64ui-v-subw	PASS	cosim-compiled-v	4/18			13	273601087	(13s) cosim-GREEN	default
-rv64ui-v-sw	PASS	cosim-compiled-v	5/18			18	604546900	(18s) cosim-GREEN	default
-rv64ui-v-xor	PASS	cosim-compiled-v	6/18			11	814359842	(11s) cosim-GREEN	default
-rv64ui-v-xori	PASS	cosim-compiled-v	7/18			14	383179253	(14s) cosim-GREEN	default
-rv64um-v-div	PASS	cosim-compiled-v	8/18			10	351256285	(10s) cosim-GREEN	default
-rv64um-v-divu	PASS	cosim-compiled-v	9/18			9	363942728	(9s) cosim-GREEN	default
-rv64um-v-divuw	PASS	cosim-compiled-v	10/18			7	23762500	(7s) cosim-GREEN	default
-rv64um-v-divw	PASS	cosim-compiled-v	11/18			13	809933341	(13s) cosim-GREEN	default
-rv64um-v-mul	PASS	cosim-compiled-v	12/18			13	545979025	(13s) cosim-GREEN	default
-rv64um-v-mulh	PASS	cosim-compiled-v	13/18			11	873643919	(11s) cosim-GREEN	default
-rv64um-v-mulhsu	PASS	cosim-compiled-v	14/18			10	313135753	(10s) cosim-GREEN	default
-rv64um-v-mulhu	PASS	cosim-compiled-v	15/18			11	666310412	(11s) cosim-GREEN	default
-rv64um-v-mulw	PASS	cosim-compiled-v	16/18			14	211538928	(14s) cosim-GREEN	default
-rv64um-v-rem	PASS	cosim-compiled-v	17/18			10	310413623	(10s) cosim-GREEN	default
-rv64um-v-remu	PASS	cosim-compiled-v	18/18			9	719260302	(9s) cosim-GREEN	default
-rv64um-v-remuw	PASS	cosim-compiled-v	1/18			13	900156004	(13s) cosim-GREEN	default
-rv64um-v-remw	PASS	cosim-compiled-v	2/18			9	597026732	(9s) cosim-GREEN	default
-rv64uzba-v-add_uw	PASS	cosim-compiled-v	3/18			11	95671973	(11s) cosim-GREEN	default
-rv64uzba-v-sh1add	PASS	cosim-compiled-v	4/18			13	284292049	(13s) cosim-GREEN	default
-rv64uzba-v-sh1add_uw	PASS	cosim-compiled-v	5/18			10	138135016	(10s) cosim-GREEN	default
-rv64uzba-v-sh2add	PASS	cosim-compiled-v	6/18			11	791611610	(11s) cosim-GREEN	default
-rv64uzba-v-sh2add_uw	PASS	cosim-compiled-v	7/18			15	148680653	(15s) cosim-GREEN	default
-rv64uzba-v-sh3add	PASS	cosim-compiled-v	8/18			11	587047338	(11s) cosim-GREEN	default
-rv64uzba-v-sh3add_uw	PASS	cosim-compiled-v	9/18			10	64043955	(10s) cosim-GREEN	default
-rv64uzba-v-slli_uw	PASS	cosim-compiled-v	10/18			7	410853318	(7s) cosim-GREEN	default
-rv64uzbb-v-andn	PASS	cosim-compiled-v	11/18			13	420042855	(13s) cosim-GREEN	default
-rv64uzbb-v-clz	PASS	cosim-compiled-v	12/18			12	881134349	(12s) cosim-GREEN	default
-rv64uzbb-v-clzw	PASS	cosim-compiled-v	13/18			9	948277064	(9s) cosim-GREEN	default
-rv64uzbb-v-cpop	PASS	cosim-compiled-v	14/18			8	592415426	(8s) cosim-GREEN	default
-rv64uzbb-v-cpopw	PASS	cosim-compiled-v	15/18			9	837918174	(9s) cosim-GREEN	default
-rv64uzbb-v-ctz	PASS	cosim-compiled-v	16/18			13	163454849	(13s) cosim-GREEN	default
-rv64uzbb-v-ctzw	PASS	cosim-compiled-v	17/18			7	739479280	(7s) cosim-GREEN	default
-rv64uzbb-v-max	PASS	cosim-compiled-v	18/18			9	771446103	(9s) cosim-GREEN	default
-rv64uzbb-v-maxu	PASS	cosim-compiled-v	1/18			13	74542260	(13s) cosim-GREEN	default
-rv64uzbb-v-min	PASS	cosim-compiled-v	2/18			11	482126602	(11s) cosim-GREEN	default
-rv64uzbb-v-minu	PASS	cosim-compiled-v	3/18			11	640235026	(11s) cosim-GREEN	default
-rv64uzbb-v-orc_b	PASS	cosim-compiled-v	4/18			13	794031394	(13s) cosim-GREEN	default
-rv64uzbb-v-orn	PASS	cosim-compiled-v	5/18			21	609038098	(21s) cosim-GREEN	default
-rv64uzbb-v-rev8	PASS	cosim-compiled-v	6/18			11	646365941	(11s) cosim-GREEN	default
-rv64uzbb-v-rol	PASS	cosim-compiled-v	7/18			32	263160794	(32s) cosim-GREEN	default
-rv64uzbb-v-rolw	PASS	cosim-compiled-v	8/18			18	498368107	(18s) cosim-GREEN	default
-rv64uzbb-v-ror	PASS	cosim-compiled-v	9/18			20	122676841	(20s) cosim-GREEN	default
-rv64uzbb-v-rori	PASS	cosim-compiled-v	10/18			7	732801209	(7s) cosim-GREEN	default
-rv64uzbb-v-roriw	PASS	cosim-compiled-v	11/18			13	605847241	(13s) cosim-GREEN	default
-rv64uzbb-v-rorw	PASS	cosim-compiled-v	12/18			12	730999004	(12s) cosim-GREEN	default
-rv64uzbb-v-sext_b	PASS	cosim-compiled-v	13/18			9	738220406	(9s) cosim-GREEN	default
-rv64uzbb-v-sext_h	PASS	cosim-compiled-v	14/18			9	461865144	(9s) cosim-GREEN	default
-rv64uzbb-v-xnor	PASS	cosim-compiled-v	15/18			16	390071497	(16s) cosim-GREEN	default
-rv64uzbb-v-zext_h	PASS	cosim-compiled-v	16/18			9	743198767	(9s) cosim-GREEN	default
-rv64uzbc-v-clmul	PASS	cosim-compiled-v	17/18			9	47720852	(9s) cosim-GREEN	default
-rv64uzbc-v-clmulh	PASS	cosim-compiled-v	18/18			9	543382309	(9s) cosim-GREEN	default
-rv64uzbc-v-clmulr	PASS	cosim-compiled-v	1/18			13	189130518	(13s) cosim-GREEN	default
-rv64uzbkb-v-brev8	PASS	cosim-compiled-v	2/18			10	777466342	(10s) cosim-GREEN	default
-rv64uzbkb-v-pack	PASS	cosim-compiled-v	3/18			18	448539620	(18s) cosim-GREEN	default
-rv64uzbkb-v-packh	PASS	cosim-compiled-v	4/18			12	360031130	(12s) cosim-GREEN	default
-rv64uzbkb-v-packw	PASS	cosim-compiled-v	5/18			10	388266458	(10s) cosim-GREEN	default
-rv64uzbkx-v-xperm4	PASS	cosim-compiled-v	6/18			20	418568026	(20s) cosim-GREEN	default
-rv64uzbkx-v-xperm8	PASS	cosim-compiled-v	7/18			32	458477574	(32s) cosim-GREEN	default
-rv64uzbs-v-bclr	PASS	cosim-compiled-v	8/18			21	126238001	(21s) cosim-GREEN	default
-rv64uzbs-v-bclri	PASS	cosim-compiled-v	9/18			10	152551489	(10s) cosim-GREEN	default
-rv64uzbs-v-bext	PASS	cosim-compiled-v	10/18			14	333441292	(14s) cosim-GREEN	default
-rv64uzbs-v-bexti	PASS	cosim-compiled-v	11/18			12	241686821	(12s) cosim-GREEN	default
-rv64uzbs-v-binv	PASS	cosim-compiled-v	12/18			22	247683576	(22s) cosim-GREEN	default
-rv64uzbs-v-binvi	PASS	cosim-compiled-v	13/18			5	834770464	(5s) cosim-GREEN	default
-rv64uzbs-v-bset	PASS	cosim-compiled-v	14/18			17	850583415	(17s) cosim-GREEN	default
-rv64uzbs-v-bseti	PASS	cosim-compiled-v	15/18			10	534573885	(10s) cosim-GREEN	default
-rv64uzfh-v-fadd	PASS	cosim-compiled-v	16/18			19	643111156	(19s) cosim-GREEN	default
-rv64uzfh-v-fclass	PASS	cosim-compiled-v	17/18			8	279392326	(8s) cosim-GREEN	default
-rv64uzfh-v-fcmp	PASS	cosim-compiled-v	18/18			14	79691862	(14s) cosim-GREEN	default
-rv64uzfh-v-fcvt	PASS	cosim-compiled-v	1/18			20	93511592	(20s) cosim-GREEN	default
-rv64uzfh-v-fcvt_w	PASS	cosim-compiled-v	2/18			28	115869898	(28s) cosim-GREEN	default
-rv64uzfh-v-fdiv	PASS	cosim-compiled-v	3/18			16	135503224	(16s) cosim-GREEN	default
-rv64uzfh-v-fmadd	PASS	cosim-compiled-v	4/18			20	522907166	(20s) cosim-GREEN	default
-rv64uzfh-v-fmin	PASS	cosim-compiled-v	5/18			17	118743943	(17s) cosim-GREEN	default
-rv64uzfh-v-ldst	PASS	cosim-compiled-v	6/18			14	739626626	(14s) cosim-GREEN	default
-rv64uzfh-v-move	PASS	cosim-compiled-v	7/18			13	172723756	(13s) cosim-GREEN	default
-rv64uzfh-v-recoding	PASS	cosim-compiled-v	8/18			19	985340588	(19s) cosim-GREEN	default
-rv64uzicond-v-czero_eqz	PASS	cosim-compiled-v	9/18			9	23132978	(9s) cosim-GREEN	default
-rv64uzicond-v-czero_nez	PASS	cosim-compiled-v	10/18			5	857136491	(5s) cosim-GREEN	default
-rv64mi-p-breakpoint	PASS	cosim-p	none			12	948832358	(12s) order=73875a3b0464 cosim-GREEN	default
-rv64mi-p-csr	PASS	cosim-p	none			12	627236785	(12s) order=ec0d66b997fe cosim-GREEN	default
-rv64mi-p-illegal	PASS	cosim-p	none			13	645686767	(13s) order=41d6653df8de cosim-GREEN	default
-rv64mi-p-instret_overflow	PASS	cosim-p	none			7	427146858	(7s) order=daa5c846746d cosim-GREEN	default
-rv64mi-p-ld-misaligned	PASS	cosim-p	none			6	513445911	(6s) order=14566e25e546 cosim-GREEN	default
-rv64mi-p-lh-misaligned	PASS	cosim-p	none			5	690394757	(5s) order=726f3d297936 cosim-GREEN	default
-rv64mi-p-lw-misaligned	PASS	cosim-p	none			5	242630531	(5s) order=eaeaf1a0b27a cosim-GREEN	default
-rv64mi-p-ma_addr	PASS	cosim-p	none			7	283495422	(7s) order=d8ec62a85f11 cosim-GREEN	default
-rv64mi-p-ma_fetch	PASS	cosim-p	none			6	636016685	(6s) order=dc47be64add8 cosim-GREEN	default
-rv64mi-p-mcsr	PASS	cosim-p	none			6	867123078	(6s) order=d5fc36332999 cosim-GREEN	default
-rv64mi-p-pmpaddr	PASS	cosim-p	none			5	894872144	(5s) order=bbcb7aa78a79 cosim-GREEN	default
-rv64mi-p-sbreak	PASS	cosim-p	none			5	251624068	(5s) order=e469f735c8c0 cosim-GREEN	default
-rv64mi-p-scall	PASS	cosim-p	none			5	485917005	(5s) order=284b2db42037 cosim-GREEN	default
-rv64mi-p-sd-misaligned	PASS	cosim-p	none			6	219267531	(6s) order=8311bcfd2497 cosim-GREEN	default
-rv64mi-p-sh-misaligned	PASS	cosim-p	none			5	690988189	(5s) order=754fc358f702 cosim-GREEN	default
-rv64mi-p-sw-misaligned	PASS	cosim-p	none			5	536743327	(5s) order=3e6cf5c7a252 cosim-GREEN	default
-rv64mi-p-zicntr	PASS	cosim-p	none			6	608845715	(6s) order=43801e502a64 cosim-GREEN	default
-rv64mzicbo-p-zero	PASS	cosim-p	none			5	715461731	(5s) order=8c8a9f446b22 cosim-GREEN	default
-rv64si-p-csr	PASS	cosim-p	none			8	605339342	(8s) order=4e6005f11f73 cosim-GREEN	default
-rv64si-p-dirty	PASS	cosim-p	none			8	506116050	(8s) order=e7a29069ae23 cosim-GREEN	default
-rv64si-p-icache-alias	PASS	cosim-p	none			8	810087450	(8s) order=70dff9a288d6 cosim-GREEN	default
-rv64si-p-ma_fetch	PASS	cosim-p	none			6	637930155	(6s) order=fe61121b1a42 cosim-GREEN	default
-rv64si-p-sbreak	PASS	cosim-p	none			5	45437497	(5s) order=c03bb4d6e35f cosim-GREEN	default
-rv64si-p-scall	PASS	cosim-p	none			6	55889970	(6s) order=4a8ad7c09c87 cosim-GREEN	default
-rv64si-p-wfi	PASS	cosim-p	none			5	594248623	(5s) order=83576cae87aa cosim-GREEN	default
-rv64ssvnapot-p-napot	PASS	cosim-p	none			8	289629685	(8s) order=ab70895c3b63 cosim-GREEN	default
-rv64ua-p-amoadd_d	PASS	cosim-p	none			5	495955850	(5s) order=b6b7f3b9dbd5 cosim-GREEN	default
-rv64ua-p-amoadd_w	PASS	cosim-p	none			5	133453500	(5s) order=1014028e639d cosim-GREEN	default
-rv64ua-p-amoand_d	PASS	cosim-p	none			5	990943633	(5s) order=f72e26b99c7c cosim-GREEN	default
-rv64ua-p-amoand_w	PASS	cosim-p	none			5	428233937	(5s) order=700cd2b4668f cosim-GREEN	default
-rv64ua-p-amomax_d	PASS	cosim-p	none			5	280038903	(5s) order=debde0a8ede2 cosim-GREEN	default
-rv64ua-p-amomax_w	PASS	cosim-p	none			5	778553911	(5s) order=63c0f9edd69d cosim-GREEN	default
-rv64ua-p-amomaxu_d	PASS	cosim-p	none			5	725361649	(5s) order=2be066ef91df cosim-GREEN	default
-rv64ua-p-amomaxu_w	PASS	cosim-p	none			5	291296419	(5s) order=6ed51ba11b40 cosim-GREEN	default
-rv64ua-p-amomin_d	PASS	cosim-p	none			6	119835111	(6s) order=f58122675a8a cosim-GREEN	default
-rv64ua-p-amomin_w	PASS	cosim-p	none			6	609851566	(6s) order=bcd8925399ac cosim-GREEN	default
-rv64ua-p-amominu_d	PASS	cosim-p	none			6	55577884	(6s) order=d9f522706fbf cosim-GREEN	default
-rv64ua-p-amominu_w	PASS	cosim-p	none			5	405529962	(5s) order=f649fa7a0d2e cosim-GREEN	default
-rv64ua-p-amoor_d	PASS	cosim-p	none			5	619036899	(5s) order=e5406065ea78 cosim-GREEN	default
-rv64ua-p-amoor_w	PASS	cosim-p	none			5	110921123	(5s) order=04bb26ec4457 cosim-GREEN	default
-rv64ua-p-amoswap_d	PASS	cosim-p	none			5	542548120	(5s) order=76f80b898c54 cosim-GREEN	default
-rv64ua-p-amoswap_w	PASS	cosim-p	none			6	891645926	(6s) order=d3fff8af89d7 cosim-GREEN	default
-rv64ua-p-amoxor_d	PASS	cosim-p	none			5	105401677	(5s) order=a5264950ff46 cosim-GREEN	default
-rv64ua-p-amoxor_w	PASS	cosim-p	none			5	590205716	(5s) order=e0e8f0c15554 cosim-GREEN	default
-rv64ua-p-lrsc	PASS	cosim-p	none			84	25657922	(84s) order=7363dfd1d2f4 cosim-GREEN	default
-rv64uc-p-rvc	PASS	cosim-p	none			6	790654131	(6s) order=3d09090a99ea cosim-GREEN	default
-rv64ud-p-fadd	PASS	cosim-p	none			8	623678887	(8s) order=a751b3099d47 cosim-GREEN	default
-rv64ud-p-fclass	PASS	cosim-p	none			6	366310467	(6s) order=419da3a8a030 cosim-GREEN	default
-rv64ud-p-fcmp	PASS	cosim-p	none			9	56250083	(9s) order=3eb1279e6e57 cosim-GREEN	default
-rv64ud-p-fcvt	PASS	cosim-p	none			7	318210306	(7s) order=308f07020d10 cosim-GREEN	default
-rv64ud-p-fcvt_w	PASS	cosim-p	none			15	632953519	(15s) order=29801cb7387e cosim-GREEN	default
-rv64ud-p-fdiv	PASS	cosim-p	none			7	30241453	(7s) order=ecd560d66eb4 cosim-GREEN	default
-rv64ud-p-fmadd	PASS	cosim-p	none			9	226166353	(9s) order=259f207cb20b cosim-GREEN	default
-rv64ud-p-fmin	PASS	cosim-p	none			10	993524166	(10s) order=f5aefae12158 cosim-GREEN	default
-rv64ud-p-ldst	PASS	cosim-p	none			5	678169425	(5s) order=2ef572c216a5 cosim-GREEN	default
-rv64ud-p-move	PASS	cosim-p	none			13	349045182	(13s) order=f89bacf1b011 cosim-GREEN	default
-rv64ud-p-recoding	PASS	cosim-p	none			6	897633040	(6s) order=7831941cfca0 cosim-GREEN	default
-rv64ud-p-structural	PASS	cosim-p	none			8	673597806	(8s) order=7807a821c643 cosim-GREEN	default
-rv64uf-p-fadd	PASS	cosim-p	none			8	82598978	(8s) order=892a7336ebee cosim-GREEN	default
-rv64uf-p-fclass	PASS	cosim-p	none			5	596833978	(5s) order=8ae020e0543b cosim-GREEN	default
-rv64uf-p-fcmp	PASS	cosim-p	none			8	580552206	(8s) order=ca50fa20e643 cosim-GREEN	default
-rv64uf-p-fcvt	PASS	cosim-p	none			7	989967343	(7s) order=7b892f261490 cosim-GREEN	default
-rv64uf-p-fcvt_w	PASS	cosim-p	none			14	325566550	(14s) order=63ff744b89d5 cosim-GREEN	default
-rv64uf-p-fdiv	PASS	cosim-p	none			7	480769341	(7s) order=90881cfc528d cosim-GREEN	default
-rv64uf-p-fmadd	PASS	cosim-p	none			8	307973002	(8s) order=e4905f1b6dc9 cosim-GREEN	default
-rv64uf-p-fmin	PASS	cosim-p	none			11	682091818	(11s) order=21779062b560 cosim-GREEN	default
-rv64uf-p-ldst	PASS	cosim-p	none			5	932637336	(5s) order=e181f872c1f9 cosim-GREEN	default
-rv64uf-p-move	PASS	cosim-p	none			8	595129139	(8s) order=c1cf1ce25b70 cosim-GREEN	default
-rv64uf-p-recoding	PASS	cosim-p	none			6	762138798	(6s) order=6710cd06993c cosim-GREEN	default
-rv64ui-p-add	PASS	cosim-p	none			8	786271819	(8s) order=6e28447d1708 cosim-GREEN	default
-rv64ui-p-addi	PASS	cosim-p	none			6	472870170	(6s) order=aab06e8b1b7e cosim-GREEN	default
-rv64ui-p-addiw	PASS	cosim-p	none			6	470500244	(6s) order=8afb2dd49d37 cosim-GREEN	default
-rv64ui-p-addw	PASS	cosim-p	none			9	471869001	(9s) order=b03eddc43380 cosim-GREEN	default
-rv64ui-p-and	PASS	cosim-p	none			9	598850393	(9s) order=34ff4f7e9524 cosim-GREEN	default
-rv64ui-p-andi	PASS	cosim-p	none			7	444180334	(7s) order=e2ac06e37299 cosim-GREEN	default
-rv64ui-p-auipc	PASS	cosim-p	none			5	66295911	(5s) order=77abe21d9112 cosim-GREEN	default
-rv64ui-p-beq	PASS	cosim-p	none			8	153121488	(8s) order=208bfbf7a9c8 cosim-GREEN	default
-rv64ui-p-bge	PASS	cosim-p	none			8	444521067	(8s) order=2d348291d735 cosim-GREEN	default
-rv64ui-p-bgeu	PASS	cosim-p	none			10	904543930	(10s) order=2aa8101d7287 cosim-GREEN	default
-rv64ui-p-blt	PASS	cosim-p	none			8	436909944	(8s) order=a60d6d5b8c52 cosim-GREEN	default
-rv64ui-p-bltu	PASS	cosim-p	none			9	13279766	(9s) order=4ac3f2cee050 cosim-GREEN	default
-rv64ui-p-bne	PASS	cosim-p	none			8	224530894	(8s) order=24225787425a cosim-GREEN	default
-rv64ui-p-fence_i	PASS	cosim-p	none			9	636811759	(9s) order=a5cc5f568779 cosim-GREEN	default
-rv64ui-p-jal	PASS	cosim-p	none			4	2209511	(4s) order=d28d9304e8e6 cosim-GREEN	default
-rv64ui-p-jalr	PASS	cosim-p	none			6	216346010	(6s) order=94d5cfa369ff cosim-GREEN	default
-rv64ui-p-lb	PASS	cosim-p	none			7	36262628	(7s) order=85f8c53e3eb0 cosim-GREEN	default
-rv64ui-p-lbu	PASS	cosim-p	none			7	694914484	(7s) order=7c41dcceef11 cosim-GREEN	default
-rv64ui-p-ld	PASS	cosim-p	none			8	684291132	(8s) order=003d3be24648 cosim-GREEN	default
-rv64ui-p-ld_st	PASS	cosim-p	none			23	686563522	(23s) order=481586ad45f8 cosim-GREEN	default
-rv64ui-p-lh	PASS	cosim-p	none			7	611151928	(7s) order=6e436c95aabe cosim-GREEN	default
-rv64ui-p-lhu	PASS	cosim-p	none			7	880763018	(7s) order=9e2b4eef76ef cosim-GREEN	default
-rv64ui-p-lui	PASS	cosim-p	none			5	989281708	(5s) order=5b29184735e2 cosim-GREEN	default
-rv64ui-p-lw	PASS	cosim-p	none			7	105887740	(7s) order=a838e6615084 cosim-GREEN	default
-rv64ui-p-lwu	PASS	cosim-p	none			8	574372575	(8s) order=1999e40d6882 cosim-GREEN	default
-rv64ui-p-ma_data	PASS	cosim-p	none			38	424934364	(38s) order=71dadaab5136 cosim-GREEN	default
-rv64ui-p-or	PASS	cosim-p	none			10	273758574	(10s) order=d3db615381e0 cosim-GREEN	default
-rv64ui-p-ori	PASS	cosim-p	none			6	408661941	(6s) order=9a0b49f01a91 cosim-GREEN	default
-rv64ui-p-sb	PASS	cosim-p	none			9	208452785	(9s) order=b4a6b0fa590a cosim-GREEN	default
-rv64ui-p-sd	PASS	cosim-p	none			10	981830401	(10s) order=eedbcaafc34b cosim-GREEN	default
-rv64ui-p-sh	PASS	cosim-p	none			9	850545515	(9s) order=8f7c44d432e8 cosim-GREEN	default
-rv64ui-p-simple	PASS	cosim-p	none			5	806398781	(5s) order=9c852d2e1ef0 cosim-GREEN	default
-rv64ui-p-sll	PASS	cosim-p	none			9	503019074	(9s) order=d5eaad1c3691 cosim-GREEN	default
-rv64ui-p-slli	PASS	cosim-p	none			7	37195255	(7s) order=cfbd1cf79991 cosim-GREEN	default
-rv64ui-p-slliw	PASS	cosim-p	none			6	800573920	(6s) order=ef4cb4473004 cosim-GREEN	default
-rv64ui-p-sllw	PASS	cosim-p	none			9	198320969	(9s) order=3bb889ac5c8d cosim-GREEN	default
-rv64ui-p-slt	PASS	cosim-p	none			9	85024876	(9s) order=4d64680ffe0c cosim-GREEN	default
-rv64ui-p-slti	PASS	cosim-p	none			7	780598214	(7s) order=5d92acaa3f74 cosim-GREEN	default
-rv64ui-p-sltiu	PASS	cosim-p	none			7	955876692	(7s) order=d257763be741 cosim-GREEN	default
-rv64ui-p-sltu	PASS	cosim-p	none			8	761221029	(8s) order=402c3c03c167 cosim-GREEN	default
-rv64ui-p-sra	PASS	cosim-p	none			9	659659445	(9s) order=1a7bb34aebad cosim-GREEN	default
-rv64ui-p-srai	PASS	cosim-p	none			6	927124815	(6s) order=862ba7f83cbc cosim-GREEN	default
-rv64ui-p-sraiw	PASS	cosim-p	none			7	192808628	(7s) order=8dec029ba619 cosim-GREEN	default
-rv64ui-p-sraw	PASS	cosim-p	none			10	17557044	(10s) order=53536d570ea2 cosim-GREEN	default
-rv64ui-p-srl	PASS	cosim-p	none			9	845626780	(9s) order=6abe9c30b845 cosim-GREEN	default
-rv64ui-p-srli	PASS	cosim-p	none			7	796644080	(7s) order=f1baf61d615d cosim-GREEN	default
-rv64ui-p-srliw	PASS	cosim-p	none			7	691368805	(7s) order=79ab055c674a cosim-GREEN	default
-rv64ui-p-srlw	PASS	cosim-p	none			9	145928339	(9s) order=392169fd8e95 cosim-GREEN	default
-rv64ui-p-st_ld	PASS	cosim-p	none			8	815897092	(8s) order=a16c520125f8 cosim-GREEN	default
-rv64ui-p-sub	PASS	cosim-p	none			9	418488955	(9s) order=da71fc4724f9 cosim-GREEN	default
-rv64ui-p-subw	PASS	cosim-p	none			9	371646802	(9s) order=4db159f19782 cosim-GREEN	default
-rv64ui-p-sw	PASS	cosim-p	none			9	470503233	(9s) order=5529c41da3b9 cosim-GREEN	default
-rv64ui-p-xor	PASS	cosim-p	none			10	181029438	(10s) order=3ccfffff2208 cosim-GREEN	default
-rv64ui-p-xori	PASS	cosim-p	none			6	282956441	(6s) order=1e6dd73330c6 cosim-GREEN	default
-rv64um-p-div	PASS	cosim-p	none			5	631848111	(5s) order=910c14a81277 cosim-GREEN	default
-rv64um-p-divu	PASS	cosim-p	none			5	730231232	(5s) order=8c2ea7af15ab cosim-GREEN	default
-rv64um-p-divuw	PASS	cosim-p	none			5	558116192	(5s) order=6a09d99bd532 cosim-GREEN	default
-rv64um-p-divw	PASS	cosim-p	none			6	417573302	(6s) order=8ffdfb960e8f cosim-GREEN	default
-rv64um-p-mul	PASS	cosim-p	none			9	543852360	(9s) order=9f4b9bff68b8 cosim-GREEN	default
-rv64um-p-mulh	PASS	cosim-p	none			9	74661397	(9s) order=5221cefae592 cosim-GREEN	default
-rv64um-p-mulhsu	PASS	cosim-p	none			9	738091434	(9s) order=7ad0a0201157 cosim-GREEN	default
-rv64um-p-mulhu	PASS	cosim-p	none			9	550883	(9s) order=334e19c2b8c8 cosim-GREEN	default
-rv64um-p-mulw	PASS	cosim-p	none			8	638179875	(8s) order=fdfdda7335ab cosim-GREEN	default
-rv64um-p-rem	PASS	cosim-p	none			5	118727563	(5s) order=9bbc52b43a4d cosim-GREEN	default
-rv64um-p-remu	PASS	cosim-p	none			5	330455810	(5s) order=b204f3833827 cosim-GREEN	default
-rv64um-p-remuw	PASS	cosim-p	none			5	268674	(5s) order=c210b6e28ca1 cosim-GREEN	default
-rv64um-p-remw	PASS	cosim-p	none			6	649151252	(6s) order=e2d2824c0840 cosim-GREEN	default
-rv64uzba-p-add_uw	PASS	cosim-p	none			9	426995353	(9s) order=267fd6711c17 cosim-GREEN	default
-rv64uzba-p-sh1add	PASS	cosim-p	none			10	450717128	(10s) order=e969ce6380cc cosim-GREEN	default
-rv64uzba-p-sh1add_uw	PASS	cosim-p	none			9	294012277	(9s) order=691491015d8e cosim-GREEN	default
-rv64uzba-p-sh2add	PASS	cosim-p	none			9	25416981	(9s) order=31a742dd482c cosim-GREEN	default
-rv64uzba-p-sh2add_uw	PASS	cosim-p	none			9	47046304	(9s) order=d8dc03be55ba cosim-GREEN	default
-rv64uzba-p-sh3add	PASS	cosim-p	none			8	834569888	(8s) order=f588a23f35fb cosim-GREEN	default
-rv64uzba-p-sh3add_uw	PASS	cosim-p	none			9	724316634	(9s) order=78006e3a3690 cosim-GREEN	default
-rv64uzba-p-slli_uw	PASS	cosim-p	none			6	383208805	(6s) order=9c3e217a4b81 cosim-GREEN	default
-rv64uzbb-p-andn	PASS	cosim-p	none			9	790349740	(9s) order=5cd9ef43e447 cosim-GREEN	default
-rv64uzbb-p-clz	PASS	cosim-p	none			6	999975410	(6s) order=14bbca771c8a cosim-GREEN	default
-rv64uzbb-p-clzw	PASS	cosim-p	none			6	546795184	(6s) order=9155610570e7 cosim-GREEN	default
-rv64uzbb-p-cpop	PASS	cosim-p	none			6	245912942	(6s) order=6ea8407443ce cosim-GREEN	default
-rv64uzbb-p-cpopw	PASS	cosim-p	none			6	769153724	(6s) order=33b6ffcb2e88 cosim-GREEN	default
-rv64uzbb-p-ctz	PASS	cosim-p	none			6	685690410	(6s) order=a0ccc4d0182b cosim-GREEN	default
-rv64uzbb-p-ctzw	PASS	cosim-p	none			6	440253193	(6s) order=a28bc2defdf3 cosim-GREEN	default
-rv64uzbb-p-max	PASS	cosim-p	none			9	576198150	(9s) order=83438c937cb3 cosim-GREEN	default
-rv64uzbb-p-maxu	PASS	cosim-p	none			9	394637450	(9s) order=436e50c3f575 cosim-GREEN	default
-rv64uzbb-p-min	PASS	cosim-p	none			9	456076919	(9s) order=56c4af6c7b89 cosim-GREEN	default
-rv64uzbb-p-minu	PASS	cosim-p	none			9	776444784	(9s) order=658cd908f3a1 cosim-GREEN	default
-rv64uzbb-p-orc_b	PASS	cosim-p	none			7	948297174	(7s) order=1b175e71bf48 cosim-GREEN	default
-rv64uzbb-p-orn	PASS	cosim-p	none			10	956505492	(10s) order=279124bfa3c7 cosim-GREEN	default
-rv64uzbb-p-rev8	PASS	cosim-p	none			6	108892724	(6s) order=8112cb05f5b0 cosim-GREEN	default
-rv64uzbb-p-rol	PASS	cosim-p	none			9	597839313	(9s) order=e0278cc19d50 cosim-GREEN	default
-rv64uzbb-p-rolw	PASS	cosim-p	none			9	538371130	(9s) order=34b2565248fb cosim-GREEN	default
-rv64uzbb-p-ror	PASS	cosim-p	none			10	342701492	(10s) order=11742325db14 cosim-GREEN	default
-rv64uzbb-p-rori	PASS	cosim-p	none			7	9728135	(7s) order=4e589eb13060 cosim-GREEN	default
-rv64uzbb-p-roriw	PASS	cosim-p	none			6	167578426	(6s) order=464a8e6222ac cosim-GREEN	default
-rv64uzbb-p-rorw	PASS	cosim-p	none			10	930816752	(10s) order=c89f4d6b8082 cosim-GREEN	default
-rv64uzbb-p-sext_b	PASS	cosim-p	none			6	297251619	(6s) order=952be4e00dce cosim-GREEN	default
-rv64uzbb-p-sext_h	PASS	cosim-p	none			6	920473605	(6s) order=45382be588e0 cosim-GREEN	default
-rv64uzbb-p-xnor	PASS	cosim-p	none			9	857444061	(9s) order=1733674e3943 cosim-GREEN	default
-rv64uzbb-p-zext_h	PASS	cosim-p	none			6	990331796	(6s) order=52013824aec0 cosim-GREEN	default
-rv64uzbc-p-clmul	PASS	cosim-p	none			9	575145455	(9s) order=5983d9ef51a2 cosim-GREEN	default
-rv64uzbc-p-clmulh	PASS	cosim-p	none			10	890121406	(10s) order=38cb4e022c6d cosim-GREEN	default
-rv64uzbc-p-clmulr	PASS	cosim-p	none			10	337552625	(10s) order=c450a584a60b cosim-GREEN	default
-rv64uzbkb-p-brev8	PASS	cosim-p	none			7	944367462	(7s) order=2106e928bad9 cosim-GREEN	default
-rv64uzbkb-p-pack	PASS	cosim-p	none			11	551238082	(11s) order=dfb7469b1e7a cosim-GREEN	default
-rv64uzbkb-p-packh	PASS	cosim-p	none			9	414017137	(9s) order=8d69215009c9 cosim-GREEN	default
-rv64uzbkb-p-packw	PASS	cosim-p	none			9	303014471	(9s) order=d0d622f578ae cosim-GREEN	default
-rv64uzbkx-p-xperm4	PASS	cosim-p	none			10	786720172	(10s) order=90b550e6ac85 cosim-GREEN	default
-rv64uzbkx-p-xperm8	PASS	cosim-p	none			13	491999438	(13s) order=67315f66be54 cosim-GREEN	default
-rv64uzbs-p-bclr	PASS	cosim-p	none			10	342739831	(10s) order=d8c7a83bdf96 cosim-GREEN	default
-rv64uzbs-p-bclri	PASS	cosim-p	none			7	497729411	(7s) order=92fd2312c7cd cosim-GREEN	default
-rv64uzbs-p-bext	PASS	cosim-p	none			9	676869224	(9s) order=63f4058f235f cosim-GREEN	default
-rv64uzbs-p-bexti	PASS	cosim-p	none			7	488164261	(7s) order=aae82b812dd8 cosim-GREEN	default
-rv64uzbs-p-binv	PASS	cosim-p	none			10	286364547	(10s) order=368672ab912a cosim-GREEN	default
-rv64uzbs-p-binvi	PASS	cosim-p	none			6	761856216	(6s) order=231914d494b1 cosim-GREEN	default
-rv64uzbs-p-bset	PASS	cosim-p	none			10	247144637	(10s) order=7bb462a5e19e cosim-GREEN	default
-rv64uzbs-p-bseti	PASS	cosim-p	none			7	150096918	(7s) order=b4e85ebb9e18 cosim-GREEN	default
-rv64uzfh-p-fadd	PASS	cosim-p	none			9	2926368	(9s) order=4c5174b102a7 cosim-GREEN	default
-rv64uzfh-p-fclass	PASS	cosim-p	none			5	634105216	(5s) order=fb702969c33f cosim-GREEN	default
-rv64uzfh-p-fcmp	PASS	cosim-p	none			6	498449259	(6s) order=f85fee5a0819 cosim-GREEN	default
-rv64uzfh-p-fcvt	PASS	cosim-p	none			7	89267610	(7s) order=cf5c42ad9969 cosim-GREEN	default
-rv64uzfh-p-fcvt_w	PASS	cosim-p	none			14	365224788	(14s) order=f0f28c1def4b cosim-GREEN	default
-rv64uzfh-p-fdiv	PASS	cosim-p	none			7	596297756	(7s) order=e4ed4cfa2106 cosim-GREEN	default
-rv64uzfh-p-fmadd	PASS	cosim-p	none			9	321732804	(9s) order=24db4455a3bd cosim-GREEN	default
-rv64uzfh-p-fmin	PASS	cosim-p	none			10	414739551	(10s) order=b7f4c0e3b8e0 cosim-GREEN	default
-rv64uzfh-p-ldst	PASS	cosim-p	none			5	172545761	(5s) order=3a07813b2825 cosim-GREEN	default
-rv64uzfh-p-move	PASS	cosim-p	none			8	501931574	(8s) order=2c8d394b478e cosim-GREEN	default
-rv64uzfh-p-recoding	PASS	cosim-p	none			6	889606283	(6s) order=1ee802e1b815 cosim-GREEN	default
-rv64uzicond-p-czero_eqz	PASS	cosim-p	none			8	689730913	(8s) order=68d117428444 cosim-GREEN	default
-rv64uzicond-p-czero_nez	PASS	cosim-p	none			7	593934711	(7s) order=0a9dc52aa446 cosim-GREEN	default
-rv64ua-v-amoadd_d	PASS	cosim-v	1/18			111	814871207	(111s) order=df3cd8552865 cosim-GREEN	default
-rv64ua-v-amoadd_w	PASS	cosim-v	2/18			100	383125785	(100s) order=314436fba565 cosim-GREEN	default
-rv64ua-v-amoand_d	PASS	cosim-v	3/18			95	707309132	(95s) order=aab63f8dbfab cosim-GREEN	default
-rv64ua-v-amoand_w	PASS	cosim-v	4/18			111	220745383	(111s) order=d354ffe9a7d1 cosim-GREEN	default
-rv64ua-v-amomax_d	PASS	cosim-v	5/18			80	392737848	(80s) order=fd6e09f24f42 cosim-GREEN	default
-rv64ua-v-amomax_w	PASS	cosim-v	6/18			90	908010042	(90s) order=b2980dbc3fda cosim-GREEN	default
-rv64ua-v-amomaxu_d	PASS	cosim-v	7/18			142	995244332	(142s) order=85073cecca76 cosim-GREEN	default
-rv64ua-v-amomaxu_w	PASS	cosim-v	8/18			97	493765248	(97s) order=42a1da87552b cosim-GREEN	default
-rv64ua-v-amomin_d	PASS	cosim-v	9/18			78	540440224	(78s) order=f7ae76ddefb9 cosim-GREEN	default
-rv64ua-v-amomin_w	PASS	cosim-v	10/18			68	989213691	(68s) order=e4b3e869dd80 cosim-GREEN	default
-rv64ua-v-amominu_d	PASS	cosim-v	11/18			127	310272189	(127s) order=0e1f0a0369db cosim-GREEN	default
-rv64ua-v-amominu_w	PASS	cosim-v	12/18			122	672227777	(122s) order=af9d210983a6 cosim-GREEN	default
-rv64ua-v-amoor_d	PASS	cosim-v	13/18			109	480620649	(109s) order=6bc7ecd071aa cosim-GREEN	default
-rv64ua-v-amoor_w	PASS	cosim-v	14/18			88	924101173	(88s) order=973fdb4c2698 cosim-GREEN	default
-rv64ua-v-amoswap_d	PASS	cosim-v	15/18			80	179536228	(80s) order=94071bb62112 cosim-GREEN	default
-rv64ua-v-amoswap_w	PASS	cosim-v	16/18			117	632307824	(117s) order=f6bc499f7306 cosim-GREEN	default
-rv64ua-v-amoxor_d	PASS	cosim-v	17/18			79	530764472	(79s) order=85df1a9a440a cosim-GREEN	default
-rv64ua-v-amoxor_w	PASS	cosim-v	18/18			77	992811307	(77s) order=2c0b8a42ac0f cosim-GREEN	default
-rv64ua-v-lrsc	PASS	cosim-v	1/18			221	514466066	(221s) order=51278bae32ac cosim-GREEN	default
-rv64uc-v-rvc	PASS	cosim-v	2/18			161	485873405	(161s) order=2805942e6c56 cosim-GREEN	default
-rv64ud-v-fadd	PASS	cosim-v	3/18			101	910103463	(101s) order=2c42c76be13a cosim-GREEN	default
-rv64ud-v-fclass	PASS	cosim-v	4/18			62	892888384	(62s) order=5f4033a56d3c cosim-GREEN	default
-rv64ud-v-fcmp	PASS	cosim-v	5/18			85	631397352	(85s) order=912fb3c1baa8 cosim-GREEN	default
-rv64ud-v-fcvt	PASS	cosim-v	6/18			95	780832585	(95s) order=263a9dd47793 cosim-GREEN	default
-rv64ud-v-fcvt_w	PASS	cosim-v	7/18			254	250438081	(254s) order=b639e3bc32c3 cosim-GREEN	default
-rv64ud-v-fdiv	PASS	cosim-v	8/18			105	332646107	(105s) order=26c590dbc78a cosim-GREEN	default
-rv64ud-v-fmadd	PASS	cosim-v	9/18			85	262777631	(85s) order=da8da260c67b cosim-GREEN	default
-rv64ud-v-fmin	PASS	cosim-v	10/18			77	473910743	(77s) order=65b0b15cac11 cosim-GREEN	default
-rv64ud-v-ldst	PASS	cosim-v	11/18			126	860544452	(126s) order=f06e5def3c65 cosim-GREEN	default
-rv64ud-v-move	PASS	cosim-v	12/18			143	679186373	(143s) order=120c5830b8a9 cosim-GREEN	default
-rv64ud-v-recoding	PASS	cosim-v	13/18			115	449245701	(115s) order=c02f6bbc3ee1 cosim-GREEN	default
-rv64ud-v-structural	PASS	cosim-v	14/18			52	95634580	(52s) order=03fb47b3cb3f cosim-GREEN	default
-rv64uf-v-fadd	PASS	cosim-v	15/18			87	579278314	(87s) order=e647b01fd379 cosim-GREEN	default
-rv64uf-v-fclass	PASS	cosim-v	16/18			67	68159767	(67s) order=7afecfa880a8 cosim-GREEN	default
-rv64uf-v-fcmp	PASS	cosim-v	17/18			86	923445669	(86s) order=e9d3a0b3aa13 cosim-GREEN	default
-rv64uf-v-fcvt	PASS	cosim-v	18/18			83	170393259	(83s) order=e075fa6e447c cosim-GREEN	default
-rv64uf-v-fcvt_w	PASS	cosim-v	1/18			200	698313350	(200s) order=eb242002e5d4 cosim-GREEN	default
-rv64uf-v-fdiv	PASS	cosim-v	2/18			107	994435930	(107s) order=f8152ecb3d39 cosim-GREEN	default
-rv64uf-v-fmadd	PASS	cosim-v	3/18			103	199772747	(103s) order=94c45b5d71ed cosim-GREEN	default
-rv64uf-v-fmin	PASS	cosim-v	4/18			123	73215806	(123s) order=f1ec4128669e cosim-GREEN	default
-rv64uf-v-ldst	PASS	cosim-v	5/18			80	413758445	(80s) order=dd70f3a1490f cosim-GREEN	default
-rv64uf-v-move	PASS	cosim-v	6/18			52	228007276	(52s) order=70160b0e3a19 cosim-GREEN	default
-rv64uf-v-recoding	PASS	cosim-v	7/18			146	827504387	(146s) order=460e61936968 cosim-GREEN	default
-rv64ui-v-add	PASS	cosim-v	8/18			56	896926501	(56s) order=5003e6eb2027 cosim-GREEN	default
-rv64ui-v-addi	PASS	cosim-v	9/18			45	991087134	(45s) order=7dfe2a6449ba cosim-GREEN	default
-rv64ui-v-addiw	PASS	cosim-v	10/18			37	34872560	(37s) order=91f751c44169 cosim-GREEN	default
-rv64ui-v-addw	PASS	cosim-v	11/18			75	121517714	(75s) order=f0b84618b508 cosim-GREEN	default
-rv64ui-v-and	PASS	cosim-v	12/18			74	54217374	(74s) order=7d9aa7bc09ea cosim-GREEN	default
-rv64ui-v-andi	PASS	cosim-v	13/18			61	864847383	(61s) order=ed02e710cb8f cosim-GREEN	default
-rv64ui-v-auipc	PASS	cosim-v	14/18			50	508772185	(50s) order=97a95361fa37 cosim-GREEN	default
-rv64ui-v-beq	PASS	cosim-v	15/18			48	147993767	(48s) order=575a06e09289 cosim-GREEN	default
-rv64ui-v-bge	PASS	cosim-v	16/18			71	97304082	(71s) order=4a6e22579fb3 cosim-GREEN	default
-rv64ui-v-bgeu	PASS	cosim-v	17/18			48	405808942	(48s) order=5d331261b0a3 cosim-GREEN	default
-rv64ui-v-blt	PASS	cosim-v	18/18			43	129172853	(43s) order=99d19d5e328f cosim-GREEN	default
-rv64ui-v-bltu	PASS	cosim-v	1/18			67	403534216	(67s) order=42537d3dae7d cosim-GREEN	default
-rv64ui-v-bne	PASS	cosim-v	2/18			57	125959178	(57s) order=2cd68d34fe1d cosim-GREEN	default
-rv64ui-v-fence_i	PASS	cosim-v	3/18			97	314809653	(97s) order=be1c7583fdd9 cosim-GREEN	default
-rv64ui-v-jal	PASS	cosim-v	4/18			62	637169843	(62s) order=36853beb8c0c cosim-GREEN	default
-rv64ui-v-jalr	PASS	cosim-v	5/18			45	324284731	(45s) order=c50dd87107f1 cosim-GREEN	default
-rv64ui-v-lb	PASS	cosim-v	6/18			95	831289955	(95s) order=4f5e035ac389 cosim-GREEN	default
-rv64ui-v-lbu	PASS	cosim-v	7/18			150	665646060	(150s) order=95d674d2924b cosim-GREEN	default
-rv64ui-v-ld	PASS	cosim-v	8/18			109	228138429	(109s) order=601c968eac52 cosim-GREEN	default
-rv64ui-v-ld_st	PASS	cosim-v	9/18			175	870549909	(175s) order=643ac779b371 cosim-GREEN	default
-rv64ui-v-lh	PASS	cosim-v	10/18			73	447875306	(73s) order=03764b94abf4 cosim-GREEN	default
-rv64ui-v-lhu	PASS	cosim-v	11/18			136	558976800	(136s) order=d86cac3b60bd cosim-GREEN	default
-rv64ui-v-lui	PASS	cosim-v	12/18			69	764506854	(69s) order=7f8882ab63c8 cosim-GREEN	default
-rv64ui-v-lw	PASS	cosim-v	13/18			123	619026585	(123s) order=86bce081d9ec cosim-GREEN	default
-rv64ui-v-lwu	PASS	cosim-v	14/18			98	663722956	(98s) order=24eecc8aebb9 cosim-GREEN	default
-rv64ui-v-ma_data	PASS	cosim-v	15/18			187	565871175	(187s) order=3dd796aa2c10 cosim-GREEN	default
-rv64ui-v-or	PASS	cosim-v	16/18			73	670908798	(73s) order=6f2afd811a24 cosim-GREEN	default
-rv64ui-v-ori	PASS	cosim-v	17/18			45	217672472	(45s) order=adf7ff976590 cosim-GREEN	default
-rv64ui-v-sb	PASS	cosim-v	18/18			80	463833383	(80s) order=1ce2b2a983ac cosim-GREEN	default
-rv64ui-v-sd	PASS	cosim-v	1/18			184	118865810	(184s) order=39949a6ba9d1 cosim-GREEN	default
-rv64ui-v-sh	PASS	cosim-v	2/18			102	139347506	(102s) order=4cae2640ec7c cosim-GREEN	default
-rv64ui-v-simple	PASS	cosim-v	3/18			49	165878577	(49s) order=55829c57ed9e cosim-GREEN	default
-rv64ui-v-sll	PASS	cosim-v	4/18			118	841942069	(118s) order=019733c326c5 cosim-GREEN	default
-rv64ui-v-slli	PASS	cosim-v	5/18			45	292553359	(45s) order=714689deb758 cosim-GREEN	default
-rv64ui-v-slliw	PASS	cosim-v	6/18			50	712412127	(50s) order=d7f40b333146 cosim-GREEN	default
-rv64ui-v-sllw	PASS	cosim-v	7/18			150	572290942	(150s) order=cdf56954c45b cosim-GREEN	default
-rv64ui-v-slt	PASS	cosim-v	8/18			54	496633723	(54s) order=5e37dd1e3ed3 cosim-GREEN	default
-rv64ui-v-slti	PASS	cosim-v	9/18			44	981121375	(44s) order=1ed6285a7c6b cosim-GREEN	default
-rv64ui-v-sltiu	PASS	cosim-v	10/18			38	485811327	(38s) order=e9cf457bdb4c cosim-GREEN	default
-rv64ui-v-sltu	PASS	cosim-v	11/18			71	509179244	(71s) order=fa6457e1e222 cosim-GREEN	default
-rv64ui-v-sra	PASS	cosim-v	12/18			70	697023983	(70s) order=e87dba8d15ae cosim-GREEN	default
-rv64ui-v-srai	PASS	cosim-v	13/18			58	520081384	(58s) order=774d5fefd5ce cosim-GREEN	default
-rv64ui-v-sraiw	PASS	cosim-v	14/18			49	387243972	(49s) order=947ee35a4659 cosim-GREEN	default
-rv64ui-v-sraw	PASS	cosim-v	15/18			85	514465854	(85s) order=fec9613f2f3a cosim-GREEN	default
-rv64ui-v-srl	PASS	cosim-v	16/18			102	621440817	(102s) order=e84e298afb78 cosim-GREEN	default
-rv64ui-v-srli	PASS	cosim-v	17/18			45	400947942	(45s) order=eb1f65cd1da7 cosim-GREEN	default
-rv64ui-v-srliw	PASS	cosim-v	18/18			40	857427836	(40s) order=ee5ed0cd7866 cosim-GREEN	default
-rv64ui-v-srlw	PASS	cosim-v	1/18			124	725692622	(124s) order=637c8332a45d cosim-GREEN	default
-rv64ui-v-st_ld	PASS	cosim-v	2/18			149	626469977	(149s) order=93083caee1f8 cosim-GREEN	default
-rv64ui-v-sub	PASS	cosim-v	3/18			54	26607397	(54s) order=a69085a36cec cosim-GREEN	default
-rv64ui-v-subw	PASS	cosim-v	4/18			65	23600337	(65s) order=4d25c37cc6ed cosim-GREEN	default
-rv64ui-v-sw	PASS	cosim-v	5/18			80	408546312	(80s) order=a3584e30050d cosim-GREEN	default
-rv64ui-v-xor	PASS	cosim-v	6/18			54	612359236	(54s) order=86551c92434a cosim-GREEN	default
-rv64ui-v-xori	PASS	cosim-v	7/18			79	17178155	(79s) order=b872f0072891 cosim-GREEN	default
-rv64um-v-div	PASS	cosim-v	8/18			53	125255607	(53s) order=be70190848e3 cosim-GREEN	default
-rv64um-v-divu	PASS	cosim-v	9/18			43	187942200	(43s) order=c237310c9644 cosim-GREEN	default
-rv64um-v-divuw	PASS	cosim-v	10/18			35	887762099	(35s) order=2ea6e8dc8ba6 cosim-GREEN	default
-rv64um-v-divw	PASS	cosim-v	11/18			66	599932711	(66s) order=3210dc2d0efd cosim-GREEN	default
-rv64um-v-mul	PASS	cosim-v	12/18			70	316978338	(70s) order=818d3d28179f cosim-GREEN	default
-rv64um-v-mulh	PASS	cosim-v	13/18			58	696643388	(58s) order=928173984605 cosim-GREEN	default
-rv64um-v-mulhsu	PASS	cosim-v	14/18			52	149135261	(52s) order=83df32577ac3 cosim-GREEN	default
-rv64um-v-mulhu	PASS	cosim-v	15/18			47	478309848	(47s) order=5e5b6bb7681b cosim-GREEN	default
-rv64um-v-mulw	PASS	cosim-v	16/18			66	990538272	(66s) order=cd0f9ef1c3f3 cosim-GREEN	default
-rv64um-v-rem	PASS	cosim-v	17/18			44	179413230	(44s) order=56e570d7ef15 cosim-GREEN	default
-rv64um-v-remu	PASS	cosim-v	18/18			42	569259852	(42s) order=916646e2f668 cosim-GREEN	default
-rv64um-v-remuw	PASS	cosim-v	1/18			61	572155020	(61s) order=cae238ab8893 cosim-GREEN	default
-rv64um-v-remw	PASS	cosim-v	2/18			53	306025859	(53s) order=98c58419c549 cosim-GREEN	default
-rv64uzba-v-add_uw	PASS	cosim-v	3/18			53	880671335	(53s) order=49c51dfe3323 cosim-GREEN	default
-rv64uzba-v-sh1add	PASS	cosim-v	4/18			63	34291299	(63s) order=b1c5f7427690 cosim-GREEN	default
-rv64uzba-v-sh1add_uw	PASS	cosim-v	5/18			46	942134435	(46s) order=96db10364dba cosim-GREEN	default
-rv64uzba-v-sh2add	PASS	cosim-v	6/18			52	589611004	(52s) order=b1efca04303c cosim-GREEN	default
-rv64uzba-v-sh2add_uw	PASS	cosim-v	7/18			80	782679562	(80s) order=f4ff59016dfb cosim-GREEN	default
-rv64uzba-v-sh3add	PASS	cosim-v	8/18			56	361046660	(56s) order=3b89754b2de8 cosim-GREEN	default
-rv64uzba-v-sh3add_uw	PASS	cosim-v	9/18			45	888043434	(45s) order=6e31c45dad3c cosim-GREEN	default
-rv64uzba-v-slli_uw	PASS	cosim-v	10/18			36	274852910	(36s) order=3840bb82b737 cosim-GREEN	default
-rv64uzbb-v-andn	PASS	cosim-v	11/18			72	210042225	(72s) order=78add9f06829 cosim-GREEN	default
-rv64uzbb-v-clz	PASS	cosim-v	12/18			49	652133662	(49s) order=52e1ef9f9dbf cosim-GREEN	default
-rv64uzbb-v-clzw	PASS	cosim-v	13/18			55	771276533	(55s) order=33bafa8864b1 cosim-GREEN	default
-rv64uzbb-v-cpop	PASS	cosim-v	14/18			49	428414934	(49s) order=d15a7608b6df cosim-GREEN	default
-rv64uzbb-v-cpopw	PASS	cosim-v	15/18			43	649917610	(43s) order=c767d4fac458 cosim-GREEN	default
-rv64uzbb-v-ctz	PASS	cosim-v	16/18			63	942454193	(63s) order=ca9f51845e2f cosim-GREEN	default
-rv64uzbb-v-ctzw	PASS	cosim-v	17/18			43	608478887	(43s) order=590aad52a497 cosim-GREEN	default
-rv64uzbb-v-max	PASS	cosim-v	18/18			44	621445653	(44s) order=25e107ba304e cosim-GREEN	default
-rv64uzbb-v-maxu	PASS	cosim-v	1/18			65	746541283	(65s) order=f6d024e3c1cd cosim-GREEN	default
-rv64uzbb-v-min	PASS	cosim-v	2/18			56	191125729	(56s) order=202feb3830ea cosim-GREEN	default
-rv64uzbb-v-minu	PASS	cosim-v	3/18			54	425234381	(54s) order=abb1d4b79457 cosim-GREEN	default
-rv64uzbb-v-orc_b	PASS	cosim-v	4/18			60	544030644	(60s) order=8bea2a5e11fa cosim-GREEN	default
-rv64uzbb-v-orn	PASS	cosim-v	5/18			73	413037510	(73s) order=74207bb34f2c cosim-GREEN	default
-rv64uzbb-v-rev8	PASS	cosim-v	6/18			50	444365335	(50s) order=7d63564376bc cosim-GREEN	default
-rv64uzbb-v-rol	PASS	cosim-v	7/18			127	897159703	(127s) order=418d5d22f605 cosim-GREEN	default
-rv64uzbb-v-rolw	PASS	cosim-v	8/18			86	272367429	(86s) order=fc31cb926113 cosim-GREEN	default
-rv64uzbb-v-ror	PASS	cosim-v	9/18			84	946676320	(84s) order=dc8dc9e9301d cosim-GREEN	default
-rv64uzbb-v-rori	PASS	cosim-v	10/18			35	596800801	(35s) order=b6d9bb75b5e4 cosim-GREEN	default
-rv64uzbb-v-roriw	PASS	cosim-v	11/18			64	395846611	(64s) order=fae4e06defb7 cosim-GREEN	default
-rv64uzbb-v-rorw	PASS	cosim-v	12/18			54	501998317	(54s) order=27eb3a355ee6 cosim-GREEN	default
-rv64uzbb-v-sext_b	PASS	cosim-v	13/18			54	561219875	(54s) order=9ee2d621722b cosim-GREEN	default
-rv64uzbb-v-sext_h	PASS	cosim-v	14/18			45	297864652	(45s) order=5d18fe34f446 cosim-GREEN	default
-rv64uzbb-v-xnor	PASS	cosim-v	15/18			58	202070933	(58s) order=cab4d5d8b29f cosim-GREEN	default
-rv64uzbb-v-zext_h	PASS	cosim-v	16/18			58	522198104	(58s) order=94c739335d14 cosim-GREEN	default
-rv64uzbc-v-clmul	PASS	cosim-v	17/18			33	916720466	(33s) order=b41946cf6866 cosim-GREEN	default
-rv64uzbc-v-clmulh	PASS	cosim-v	18/18			44	393381859	(44s) order=2ba523db6277 cosim-GREEN	default
-rv64uzbc-v-clmulr	PASS	cosim-v	1/18			60	861129541	(60s) order=2ff84fd3ba05 cosim-GREEN	default
-rv64uzbkb-v-brev8	PASS	cosim-v	2/18			54	486465469	(54s) order=deb3b6605fce cosim-GREEN	default
-rv64uzbkb-v-pack	PASS	cosim-v	3/18			69	233538975	(69s) order=e15e6cd5311c cosim-GREEN	default
-rv64uzbkb-v-packh	PASS	cosim-v	4/18			61	110030380	(61s) order=582b1579401c cosim-GREEN	default
-rv64uzbkb-v-packw	PASS	cosim-v	5/18			46	192265870	(46s) order=ed9c19cf718c cosim-GREEN	default
-rv64uzbkx-v-xperm4	PASS	cosim-v	6/18			78	216567420	(78s) order=afe83995ff9d cosim-GREEN	default
-rv64uzbkx-v-xperm8	PASS	cosim-v	7/18			134	92476476	(134s) order=2c74f2846a80 cosim-GREEN	default
-rv64uzbs-v-bclr	PASS	cosim-v	8/18			99	900237330	(99s) order=d97a9d8ad918 cosim-GREEN	default
-rv64uzbs-v-bclri	PASS	cosim-v	9/18			44	976550968	(44s) order=71bd3bd61e7a cosim-GREEN	default
-rv64uzbs-v-bext	PASS	cosim-v	10/18			56	197440884	(56s) order=a37c96d7ee38 cosim-GREEN	default
-rv64uzbs-v-bexti	PASS	cosim-v	11/18			62	31686191	(62s) order=3057e3013354 cosim-GREEN	default
-rv64uzbs-v-binv	PASS	cosim-v	12/18			85	18682889	(85s) order=09887a5123f6 cosim-GREEN	default
-rv64uzbs-v-binvi	PASS	cosim-v	13/18			53	657769933	(53s) order=91e5910fa6df cosim-GREEN	default
-rv64uzbs-v-bset	PASS	cosim-v	14/18			64	686582923	(64s) order=f74c6ed5a137 cosim-GREEN	default
-rv64uzbs-v-bseti	PASS	cosim-v	15/18			44	346573321	(44s) order=090bace213c4 cosim-GREEN	default
-rv64uzfh-v-fadd	PASS	cosim-v	16/18			84	422110493	(84s) order=8f2b5e40965d cosim-GREEN	default
-rv64uzfh-v-fclass	PASS	cosim-v	17/18			38	148391933	(38s) order=68b80c3694a5 cosim-GREEN	default
-rv64uzfh-v-fcmp	PASS	cosim-v	18/18			66	929691419	(66s) order=36eb0876bc1f cosim-GREEN	default
-rv64uzfh-v-fcvt	PASS	cosim-v	1/18			76	765510615	(76s) order=6aa8a90c1a07 cosim-GREEN	default
-rv64uzfh-v-fcvt_w	PASS	cosim-v	2/18			128	824869032	(128s) order=74b57b5ce23f cosim-GREEN	default
-rv64uzfh-v-fdiv	PASS	cosim-v	3/18			63	920502586	(63s) order=b7a292c336e1 cosim-GREEN	default
-rv64uzfh-v-fmadd	PASS	cosim-v	4/18			74	272906416	(74s) order=b70569442c3d cosim-GREEN	default
-rv64uzfh-v-fmin	PASS	cosim-v	5/18			67	922743362	(67s) order=a394d87784cb cosim-GREEN	default
-rv64uzfh-v-ldst	PASS	cosim-v	6/18			56	537626020	(56s) order=d59d71a5cfbd cosim-GREEN	default
-rv64uzfh-v-move	PASS	cosim-v	7/18			78	806722665	(78s) order=de6cec4d5a92 cosim-GREEN	default
-rv64uzfh-v-recoding	PASS	cosim-v	8/18			75	759339910	(75s) order=0805eb5610f1 cosim-GREEN	default
-rv64uzicond-v-czero_eqz	PASS	cosim-v	9/18			45	847132457	(45s) order=43d06e7df816 cosim-GREEN	default
-rv64uzicond-v-czero_nez	PASS	cosim-v	10/18			26	721136083	(26s) order=cd162389ecf7 cosim-GREEN	default
+act4-D-fadd.d-00	PASS	cosim-compiled-act4	1/20			274	204846791	(274s) cosim-GREEN	default
+act4-D-fadd.d-01	PASS	cosim-compiled-act4	2/20			258	824930372	(258s) cosim-GREEN	default
+act4-D-fadd.d-02	PASS	cosim-compiled-act4	3/20			300	855543685	(300s) cosim-GREEN	default
+act4-D-fadd.d-03	PASS	cosim-compiled-act4	4/20			479	300691937	(479s) cosim-GREEN	default
+act4-D-fadd.d-04	PASS	cosim-compiled-act4	5/20			437	782149984	(437s) cosim-GREEN	default
+act4-D-fadd.s-00	PASS	cosim-compiled-act4	6/20			22	282408563	(22s) cosim-GREEN	default
+act4-D-fclass.d-00	PASS	cosim-compiled-act4	7/20			37	173265433	(37s) cosim-GREEN	default
+act4-D-fclass.s-00	PASS	cosim-compiled-act4	8/20			26	589479394	(26s) cosim-GREEN	default
+act4-D-fcvt.d.l-00	PASS	cosim-compiled-act4	9/20			35	611997278	(35s) cosim-GREEN	default
+act4-D-fcvt.d.lu-00	PASS	cosim-compiled-act4	10/20			35	449284897	(35s) cosim-GREEN	default
+act4-D-fcvt.d.s-00	PASS	cosim-compiled-act4	11/20			40	290577042	(40s) cosim-GREEN	default
+act4-D-fcvt.d.w-00	PASS	cosim-compiled-act4	12/20			34	720139077	(34s) cosim-GREEN	default
+act4-D-fcvt.d.wu-00	PASS	cosim-compiled-act4	13/20			67	533679582	(67s) cosim-GREEN	default
+act4-D-fcvt.l.d-00	PASS	cosim-compiled-act4	14/20			48	378118991	(48s) cosim-GREEN	default
+act4-D-fcvt.l.s-00	PASS	cosim-compiled-act4	15/20			28	563988770	(28s) cosim-GREEN	default
+act4-D-fcvt.lu.d-00	PASS	cosim-compiled-act4	16/20			70	208797411	(70s) cosim-GREEN	default
+act4-D-fcvt.lu.s-00	PASS	cosim-compiled-act4	17/20			22	918716598	(22s) cosim-GREEN	default
+act4-D-fcvt.s.d-00	PASS	cosim-compiled-act4	18/20			60	388513093	(60s) cosim-GREEN	default
+act4-D-fcvt.s.l-00	PASS	cosim-compiled-act4	19/20			21	254625606	(21s) cosim-GREEN	default
+act4-D-fcvt.s.lu-00	PASS	cosim-compiled-act4	20/20			19	239104103	(19s) cosim-GREEN	default
+act4-D-fcvt.s.w-00	PASS	cosim-compiled-act4	1/20			20	444942176	(20s) cosim-GREEN	default
+act4-D-fcvt.s.wu-00	PASS	cosim-compiled-act4	2/20			21	134085771	(21s) cosim-GREEN	default
+act4-D-fcvt.w.d-00	PASS	cosim-compiled-act4	3/20			47	26646905	(47s) cosim-GREEN	default
+act4-D-fcvt.w.s-00	PASS	cosim-compiled-act4	4/20			28	708728057	(28s) cosim-GREEN	default
+act4-D-fcvt.wu.d-00	PASS	cosim-compiled-act4	5/20			74	652820904	(74s) cosim-GREEN	default
+act4-D-fcvt.wu.s-00	PASS	cosim-compiled-act4	6/20			22	554959943	(22s) cosim-GREEN	default
+act4-D-fdiv.d-00	PASS	cosim-compiled-act4	7/20			528	258438252	(528s) cosim-GREEN	default
+act4-D-fdiv.d-01	PASS	cosim-compiled-act4	8/20			521	84728334	(521s) cosim-GREEN	default
+act4-D-fdiv.d-02	PASS	cosim-compiled-act4	9/20			244	758819585	(244s) cosim-GREEN	default
+act4-D-fdiv.d-03	PASS	cosim-compiled-act4	10/20			251	619910456	(251s) cosim-GREEN	default
+act4-D-fdiv.d-04	PASS	cosim-compiled-act4	11/20			228	234425198	(228s) cosim-GREEN	default
+act4-D-fdiv.s-00	PASS	cosim-compiled-act4	12/20			22	700130131	(22s) cosim-GREEN	default
+act4-D-feq.d-00	PASS	cosim-compiled-act4	13/20			335	455093706	(335s) cosim-GREEN	default
+act4-D-feq.s-00	PASS	cosim-compiled-act4	14/20			21	656998495	(21s) cosim-GREEN	default
+act4-D-fld-00	PASS	cosim-compiled-act4	15/20			42	152157892	(42s) cosim-GREEN	default
+act4-D-fle.d-00	PASS	cosim-compiled-act4	16/20			293	815416943	(293s) cosim-GREEN	default
+act4-D-fle.s-00	PASS	cosim-compiled-act4	17/20			20	211801638	(20s) cosim-GREEN	default
+act4-D-flt.d-00	PASS	cosim-compiled-act4	18/20			148	71055175	(148s) cosim-GREEN	default
+act4-D-flt.s-00	PASS	cosim-compiled-act4	19/20			21	114201927	(21s) cosim-GREEN	default
+act4-D-flw-00	PASS	cosim-compiled-act4	20/20			13	746668608	(13s) cosim-GREEN	default
+act4-D-fmadd.d-00	PASS	cosim-compiled-act4	1/20			318	537360817	(318s) cosim-GREEN	default
+act4-D-fmadd.d-01	PASS	cosim-compiled-act4	2/20			298	769236384	(298s) cosim-GREEN	default
+act4-D-fmadd.d-02	PASS	cosim-compiled-act4	3/20			346	181770340	(346s) cosim-GREEN	default
+act4-D-fmadd.d-03	PASS	cosim-compiled-act4	4/20			555	234516281	(555s) cosim-GREEN	default
+act4-D-fmadd.d-04	PASS	cosim-compiled-act4	5/20			545	262147317	(545s) cosim-GREEN	default
+act4-D-fmadd.d-05	PASS	cosim-compiled-act4	6/20			269	680533994	(269s) cosim-GREEN	default
+act4-D-fmadd.d-06	PASS	cosim-compiled-act4	7/20			626	643747343	(626s) cosim-GREEN	default
+act4-D-fmadd.d-07	PASS	cosim-compiled-act4	8/20			596	863010352	(596s) cosim-GREEN	default
+act4-D-fmadd.d-08	PASS	cosim-compiled-act4	9/20			273	965372160	(273s) cosim-GREEN	default
+act4-D-fmadd.d-09	PASS	cosim-compiled-act4	10/20			184	144402237	(184s) cosim-GREEN	default
+act4-D-fmadd.s-00	PASS	cosim-compiled-act4	11/20			26	967328110	(26s) cosim-GREEN	default
+act4-D-fmax.d-00	PASS	cosim-compiled-act4	12/20			504	751233681	(504s) cosim-GREEN	default
+act4-D-fmax.d-01	PASS	cosim-compiled-act4	13/20			31	396300773	(31s) cosim-GREEN	default
+act4-D-fmax.s-00	PASS	cosim-compiled-act4	14/20			23	517834297	(23s) cosim-GREEN	default
+act4-D-fmin.d-00	PASS	cosim-compiled-act4	15/20			517	365367049	(517s) cosim-GREEN	default
+act4-D-fmin.d-01	PASS	cosim-compiled-act4	16/20			25	952188829	(25s) cosim-GREEN	default
+act4-D-fmin.s-00	PASS	cosim-compiled-act4	17/20			21	363837229	(21s) cosim-GREEN	default
+act4-D-fmsub.d-00	PASS	cosim-compiled-act4	18/20			265	125093313	(265s) cosim-GREEN	default
+act4-D-fmsub.d-01	PASS	cosim-compiled-act4	19/20			562	663016315	(562s) cosim-GREEN	default
+act4-D-fmsub.d-02	PASS	cosim-compiled-act4	20/20			610	790666436	(610s) cosim-GREEN	default
+act4-D-fmsub.d-03	PASS	cosim-compiled-act4	1/20			321	337393151	(321s) cosim-GREEN	default
+act4-D-fmsub.d-04	PASS	cosim-compiled-act4	2/20			300	541800342	(300s) cosim-GREEN	default
+act4-D-fmsub.d-05	PASS	cosim-compiled-act4	3/20			350	665238637	(350s) cosim-GREEN	default
+act4-D-fmsub.d-06	PASS	cosim-compiled-act4	4/20			554	931566915	(554s) cosim-GREEN	default
+act4-D-fmsub.d-07	PASS	cosim-compiled-act4	5/20			540	884811418	(540s) cosim-GREEN	default
+act4-D-fmsub.d-08	PASS	cosim-compiled-act4	6/20			265	280973602	(265s) cosim-GREEN	default
+act4-D-fmsub.d-09	PASS	cosim-compiled-act4	7/20			394	311956709	(394s) cosim-GREEN	default
+act4-D-fmsub.s-00	PASS	cosim-compiled-act4	8/20			33	512754447	(33s) cosim-GREEN	default
+act4-D-fmul.d-00	PASS	cosim-compiled-act4	9/20			239	903391712	(239s) cosim-GREEN	default
+act4-D-fmul.d-01	PASS	cosim-compiled-act4	10/20			252	617163293	(252s) cosim-GREEN	default
+act4-D-fmul.d-02	PASS	cosim-compiled-act4	11/20			248	63927823	(248s) cosim-GREEN	default
+act4-D-fmul.d-03	PASS	cosim-compiled-act4	12/20			533	539830731	(533s) cosim-GREEN	default
+act4-D-fmul.d-04	PASS	cosim-compiled-act4	13/20			508	597957869	(508s) cosim-GREEN	default
+act4-D-fmul.s-00	PASS	cosim-compiled-act4	14/20			23	653133026	(23s) cosim-GREEN	default
+act4-D-fmv.d.x-00	PASS	cosim-compiled-act4	15/20			46	266183447	(46s) cosim-GREEN	default
+act4-D-fmv.w.x-00	PASS	cosim-compiled-act4	16/20			27	118892429	(27s) cosim-GREEN	default
+act4-D-fmv.x.d-00	PASS	cosim-compiled-act4	17/20			28	74337720	(28s) cosim-GREEN	default
+act4-D-fmv.x.w-00	PASS	cosim-compiled-act4	18/20			20	348690413	(20s) cosim-GREEN	default
+act4-D-fnmadd.d-00	PASS	cosim-compiled-act4	19/20			548	455446785	(548s) cosim-GREEN	default
+act4-D-fnmadd.d-01	PASS	cosim-compiled-act4	20/20			630	978573611	(630s) cosim-GREEN	default
+act4-D-fnmadd.d-02	PASS	cosim-compiled-act4	1/20			335	912521115	(335s) cosim-GREEN	default
+act4-D-fnmadd.d-03	PASS	cosim-compiled-act4	2/20			295	601777521	(295s) cosim-GREEN	default
+act4-D-fnmadd.d-04	PASS	cosim-compiled-act4	3/20			357	361724661	(357s) cosim-GREEN	default
+act4-D-fnmadd.d-05	PASS	cosim-compiled-act4	4/20			563	19334835	(563s) cosim-GREEN	default
+act4-D-fnmadd.d-06	PASS	cosim-compiled-act4	5/20			547	355606317	(547s) cosim-GREEN	default
+act4-D-fnmadd.d-07	PASS	cosim-compiled-act4	6/20			272	526341101	(272s) cosim-GREEN	default
+act4-D-fnmadd.d-08	PASS	cosim-compiled-act4	7/20			624	541999726	(624s) cosim-GREEN	default
+act4-D-fnmadd.d-09	PASS	cosim-compiled-act4	8/20			393	592969692	(393s) cosim-GREEN	default
+act4-D-fnmadd.s-00	PASS	cosim-compiled-act4	9/20			26	577769229	(26s) cosim-GREEN	default
+act4-D-fnmsub.d-00	PASS	cosim-compiled-act4	10/20			283	733837179	(283s) cosim-GREEN	default
+act4-D-fnmsub.d-01	PASS	cosim-compiled-act4	11/20			278	391912156	(278s) cosim-GREEN	default
+act4-D-fnmsub.d-02	PASS	cosim-compiled-act4	12/20			619	584787256	(619s) cosim-GREEN	default
+act4-D-fnmsub.d-03	PASS	cosim-compiled-act4	13/20			634	618062658	(634s) cosim-GREEN	default
+act4-D-fnmsub.d-04	PASS	cosim-compiled-act4	14/20			278	100037746	(278s) cosim-GREEN	default
+act4-D-fnmsub.d-05	PASS	cosim-compiled-act4	15/20			633	401594612	(633s) cosim-GREEN	default
+act4-D-fnmsub.d-06	PASS	cosim-compiled-act4	16/20			611	554792364	(611s) cosim-GREEN	default
+act4-D-fnmsub.d-07	PASS	cosim-compiled-act4	17/20			273	702548036	(273s) cosim-GREEN	default
+act4-D-fnmsub.d-08	PASS	cosim-compiled-act4	18/20			273	122390814	(273s) cosim-GREEN	default
+act4-D-fnmsub.d-09	PASS	cosim-compiled-act4	19/20			353	47406679	(353s) cosim-GREEN	default
+act4-D-fnmsub.s-00	PASS	cosim-compiled-act4	20/20			27	959855069	(27s) cosim-GREEN	default
+act4-D-fsd-00	PASS	cosim-compiled-act4	1/20			30	396800494	(30s) cosim-GREEN	default
+act4-D-fsgnj.d-00	PASS	cosim-compiled-act4	2/20			237	603105860	(237s) cosim-GREEN	default
+act4-D-fsgnj.s-00	PASS	cosim-compiled-act4	3/20			22	385524339	(22s) cosim-GREEN	default
+act4-D-fsgnjn.d-00	PASS	cosim-compiled-act4	4/20			479	495224470	(479s) cosim-GREEN	default
+act4-D-fsgnjn.s-00	PASS	cosim-compiled-act4	5/20			31	691614482	(31s) cosim-GREEN	default
+act4-D-fsgnjx.d-00	PASS	cosim-compiled-act4	6/20			241	409584063	(241s) cosim-GREEN	default
+act4-D-fsgnjx.s-00	PASS	cosim-compiled-act4	7/20			25	320490075	(25s) cosim-GREEN	default
+act4-D-fsqrt.d-00	PASS	cosim-compiled-act4	8/20			39	817451294	(39s) cosim-GREEN	default
+act4-D-fsqrt.s-00	PASS	cosim-compiled-act4	9/20			21	205869518	(21s) cosim-GREEN	default
+act4-D-fsub.d-00	PASS	cosim-compiled-act4	10/20			257	992451896	(257s) cosim-GREEN	default
+act4-D-fsub.d-01	PASS	cosim-compiled-act4	11/20			244	288483613	(244s) cosim-GREEN	default
+act4-D-fsub.d-02	PASS	cosim-compiled-act4	12/20			538	527531799	(538s) cosim-GREEN	default
+act4-D-fsub.d-03	PASS	cosim-compiled-act4	13/20			537	788567389	(537s) cosim-GREEN	default
+act4-D-fsub.d-04	PASS	cosim-compiled-act4	14/20			227	488676157	(227s) cosim-GREEN	default
+act4-D-fsub.s-00	PASS	cosim-compiled-act4	15/20			30	814834576	(30s) cosim-GREEN	default
+act4-D-fsw-00	PASS	cosim-compiled-act4	16/20			21	921102909	(21s) cosim-GREEN	default
+act4-F-fadd.s-00	PASS	cosim-compiled-act4	17/20			230	222103175	(230s) cosim-GREEN	default
+act4-F-fadd.s-01	PASS	cosim-compiled-act4	18/20			237	2859501	(237s) cosim-GREEN	default
+act4-F-fadd.s-02	PASS	cosim-compiled-act4	19/20			489	524925252	(489s) cosim-GREEN	default
+act4-F-fadd.s-03	PASS	cosim-compiled-act4	20/20			544	657681640	(544s) cosim-GREEN	default
+act4-F-fadd.s-04	PASS	cosim-compiled-act4	1/20			251	986610050	(251s) cosim-GREEN	default
+act4-F-fclass.s-00	PASS	cosim-compiled-act4	2/20			27	13166662	(27s) cosim-GREEN	default
+act4-F-fcvt.l.s-00	PASS	cosim-compiled-act4	3/20			47	386880243	(47s) cosim-GREEN	default
+act4-F-fcvt.lu.s-00	PASS	cosim-compiled-act4	4/20			61	115509805	(61s) cosim-GREEN	default
+act4-F-fcvt.s.l-00	PASS	cosim-compiled-act4	5/20			44	846650938	(44s) cosim-GREEN	default
+act4-F-fcvt.s.lu-00	PASS	cosim-compiled-act4	6/20			33	890393185	(33s) cosim-GREEN	default
+act4-F-fcvt.s.w-00	PASS	cosim-compiled-act4	7/20			34	954217964	(34s) cosim-GREEN	default
+act4-F-fcvt.s.wu-00	PASS	cosim-compiled-act4	8/20			38	571588372	(38s) cosim-GREEN	default
+act4-F-fcvt.w.s-00	PASS	cosim-compiled-act4	9/20			45	734548659	(45s) cosim-GREEN	default
+act4-F-fcvt.wu.s-00	PASS	cosim-compiled-act4	10/20			48	993905275	(48s) cosim-GREEN	default
+act4-F-fdiv.s-00	PASS	cosim-compiled-act4	11/20			251	986454050	(251s) cosim-GREEN	default
+act4-F-fdiv.s-01	PASS	cosim-compiled-act4	12/20			511	560067594	(511s) cosim-GREEN	default
+act4-F-fdiv.s-02	PASS	cosim-compiled-act4	13/20			518	292578424	(518s) cosim-GREEN	default
+act4-F-fdiv.s-03	PASS	cosim-compiled-act4	14/20			242	547323068	(242s) cosim-GREEN	default
+act4-F-fdiv.s-04	PASS	cosim-compiled-act4	15/20			492	996661048	(492s) cosim-GREEN	default
+act4-F-feq.s-00	PASS	cosim-compiled-act4	16/20			288	731567118	(288s) cosim-GREEN	default
+act4-F-fle.s-00	PASS	cosim-compiled-act4	17/20			142	849539097	(142s) cosim-GREEN	default
+act4-F-flt.s-00	PASS	cosim-compiled-act4	18/20			147	175101606	(147s) cosim-GREEN	default
+act4-F-flw-00	PASS	cosim-compiled-act4	19/20			26	558135682	(26s) cosim-GREEN	default
+act4-F-fmadd.s-00	PASS	cosim-compiled-act4	20/20			609	550238299	(609s) cosim-GREEN	default
+act4-F-fmadd.s-01	PASS	cosim-compiled-act4	1/20			324	802030689	(324s) cosim-GREEN	default
+act4-F-fmadd.s-02	PASS	cosim-compiled-act4	2/20			274	794182847	(274s) cosim-GREEN	default
+act4-F-fmadd.s-03	PASS	cosim-compiled-act4	3/20			327	360105229	(327s) cosim-GREEN	default
+act4-F-fmadd.s-04	PASS	cosim-compiled-act4	4/20			551	557445610	(551s) cosim-GREEN	default
+act4-F-fmadd.s-05	PASS	cosim-compiled-act4	5/20			535	215755237	(535s) cosim-GREEN	default
+act4-F-fmadd.s-06	PASS	cosim-compiled-act4	6/20			253	685192507	(253s) cosim-GREEN	default
+act4-F-fmadd.s-07	PASS	cosim-compiled-act4	7/20			592	502631700	(592s) cosim-GREEN	default
+act4-F-fmadd.s-08	PASS	cosim-compiled-act4	8/20			591	130763940	(591s) cosim-GREEN	default
+act4-F-fmadd.s-09	PASS	cosim-compiled-act4	9/20			179	565553161	(179s) cosim-GREEN	default
+act4-F-fmax.s-00	PASS	cosim-compiled-act4	10/20			242	856094126	(242s) cosim-GREEN	default
+act4-F-fmax.s-01	PASS	cosim-compiled-act4	11/20			18	152191139	(18s) cosim-GREEN	default
+act4-F-fmin.s-00	PASS	cosim-compiled-act4	12/20			459	248989286	(459s) cosim-GREEN	default
+act4-F-fmin.s-01	PASS	cosim-compiled-act4	13/20			21	972268491	(21s) cosim-GREEN	default
+act4-F-fmsub.s-00	PASS	cosim-compiled-act4	14/20			265	60412318	(265s) cosim-GREEN	default
+act4-F-fmsub.s-01	PASS	cosim-compiled-act4	15/20			619	758088199	(619s) cosim-GREEN	default
+act4-F-fmsub.s-02	PASS	cosim-compiled-act4	16/20			607	601492695	(607s) cosim-GREEN	default
+act4-F-fmsub.s-03	PASS	cosim-compiled-act4	17/20			265	145367375	(265s) cosim-GREEN	default
+act4-F-fmsub.s-04	PASS	cosim-compiled-act4	18/20			261	641648339	(261s) cosim-GREEN	default
+act4-F-fmsub.s-05	PASS	cosim-compiled-act4	19/20			555	323843184	(555s) cosim-GREEN	default
+act4-F-fmsub.s-06	PASS	cosim-compiled-act4	20/20			596	690538916	(596s) cosim-GREEN	default
+act4-F-fmsub.s-07	PASS	cosim-compiled-act4	1/20			323	795928344	(323s) cosim-GREEN	default
+act4-F-fmsub.s-08	PASS	cosim-compiled-act4	2/20			270	894777802	(270s) cosim-GREEN	default
+act4-F-fmsub.s-09	PASS	cosim-compiled-act4	3/20			204	230678596	(204s) cosim-GREEN	default
+act4-F-fmul.s-00	PASS	cosim-compiled-act4	4/20			468	703570816	(468s) cosim-GREEN	default
+act4-F-fmul.s-01	PASS	cosim-compiled-act4	5/20			478	362961931	(478s) cosim-GREEN	default
+act4-F-fmul.s-02	PASS	cosim-compiled-act4	6/20			230	842138339	(230s) cosim-GREEN	default
+act4-F-fmul.s-03	PASS	cosim-compiled-act4	7/20			507	656333612	(507s) cosim-GREEN	default
+act4-F-fmul.s-04	PASS	cosim-compiled-act4	8/20			485	293808048	(485s) cosim-GREEN	default
+act4-F-fmv.w.x-00	PASS	cosim-compiled-act4	9/20			30	686455966	(30s) cosim-GREEN	default
+act4-F-fmv.x.w-00	PASS	cosim-compiled-act4	10/20			28	722813004	(28s) cosim-GREEN	default
+act4-F-fnmadd.s-00	PASS	cosim-compiled-act4	11/20			288	312117690	(288s) cosim-GREEN	default
+act4-F-fnmadd.s-01	PASS	cosim-compiled-act4	12/20			577	182828582	(577s) cosim-GREEN	default
+act4-F-fnmadd.s-02	PASS	cosim-compiled-act4	13/20			610	833237508	(610s) cosim-GREEN	default
+act4-F-fnmadd.s-03	PASS	cosim-compiled-act4	14/20			265	790819588	(265s) cosim-GREEN	default
+act4-F-fnmadd.s-04	PASS	cosim-compiled-act4	15/20			637	456034834	(637s) cosim-GREEN	default
+act4-F-fnmadd.s-05	PASS	cosim-compiled-act4	16/20			605	291261644	(605s) cosim-GREEN	default
+act4-F-fnmadd.s-06	PASS	cosim-compiled-act4	17/20			282	51957567	(282s) cosim-GREEN	default
+act4-F-fnmadd.s-07	PASS	cosim-compiled-act4	18/20			263	321056638	(263s) cosim-GREEN	default
+act4-F-fnmadd.s-08	PASS	cosim-compiled-act4	19/20			583	993096000	(583s) cosim-GREEN	default
+act4-F-fnmadd.s-09	PASS	cosim-compiled-act4	20/20			399	129030885	(399s) cosim-GREEN	default
+act4-F-fnmsub.s-00	PASS	cosim-compiled-act4	1/20			319	552259313	(319s) cosim-GREEN	default
+act4-F-fnmsub.s-01	PASS	cosim-compiled-act4	2/20			267	490085468	(267s) cosim-GREEN	default
+act4-F-fnmsub.s-02	PASS	cosim-compiled-act4	3/20			334	897502157	(334s) cosim-GREEN	default
+act4-F-fnmsub.s-03	PASS	cosim-compiled-act4	4/20			558	246133215	(558s) cosim-GREEN	default
+act4-F-fnmsub.s-04	PASS	cosim-compiled-act4	5/20			547	281256759	(547s) cosim-GREEN	default
+act4-F-fnmsub.s-05	PASS	cosim-compiled-act4	6/20			261	405593512	(261s) cosim-GREEN	default
+act4-F-fnmsub.s-06	PASS	cosim-compiled-act4	7/20			597	355301487	(597s) cosim-GREEN	default
+act4-F-fnmsub.s-07	PASS	cosim-compiled-act4	8/20			640	870449108	(640s) cosim-GREEN	default
+act4-F-fnmsub.s-08	PASS	cosim-compiled-act4	9/20			279	963175104	(279s) cosim-GREEN	default
+act4-F-fnmsub.s-09	PASS	cosim-compiled-act4	10/20			190	435992961	(190s) cosim-GREEN	default
+act4-F-fsgnj.s-00	PASS	cosim-compiled-act4	11/20			251	639401664	(251s) cosim-GREEN	default
+act4-F-fsgnjn.s-00	PASS	cosim-compiled-act4	12/20			494	412739952	(494s) cosim-GREEN	default
+act4-F-fsgnjx.s-00	PASS	cosim-compiled-act4	13/20			532	278378669	(532s) cosim-GREEN	default
+act4-F-fsqrt.s-00	PASS	cosim-compiled-act4	14/20			58	817036453	(58s) cosim-GREEN	default
+act4-F-fsub.s-00	PASS	cosim-compiled-act4	15/20			535	954640772	(535s) cosim-GREEN	default
+act4-F-fsub.s-01	PASS	cosim-compiled-act4	16/20			508	710508900	(508s) cosim-GREEN	default
+act4-F-fsub.s-02	PASS	cosim-compiled-act4	17/20			248	337661150	(248s) cosim-GREEN	default
+act4-F-fsub.s-03	PASS	cosim-compiled-act4	18/20			233	117467092	(233s) cosim-GREEN	default
+act4-F-fsub.s-04	PASS	cosim-compiled-act4	19/20			449	664226029	(449s) cosim-GREEN	default
+act4-F-fsw-00	PASS	cosim-compiled-act4	20/20			29	292150001	(29s) cosim-GREEN	default
+act4-I-add-00	PASS	cosim-compiled-act4	1/20			42	895385481	(42s) cosim-GREEN	default
+act4-I-addi-00	PASS	cosim-compiled-act4	2/20			29	646449716	(29s) cosim-GREEN	default
+act4-I-addiw-00	PASS	cosim-compiled-act4	3/20			33	619453328	(33s) cosim-GREEN	default
+act4-I-addw-00	PASS	cosim-compiled-act4	4/20			53	441300584	(53s) cosim-GREEN	default
+act4-I-and-00	PASS	cosim-compiled-act4	5/20			66	898144559	(66s) cosim-GREEN	default
+act4-I-andi-00	PASS	cosim-compiled-act4	6/20			29	68724566	(29s) cosim-GREEN	default
+act4-I-auipc-00	PASS	cosim-compiled-act4	7/20			17	382592231	(17s) cosim-GREEN	default
+act4-I-beq-00	PASS	cosim-compiled-act4	8/20			43	352754057	(43s) cosim-GREEN	default
+act4-I-bge-00	PASS	cosim-compiled-act4	9/20			40	135997901	(40s) cosim-GREEN	default
+act4-I-bgeu-00	PASS	cosim-compiled-act4	10/20			41	399891994	(41s) cosim-GREEN	default
+act4-I-blt-00	PASS	cosim-compiled-act4	11/20			41	79864481	(41s) cosim-GREEN	default
+act4-I-bltu-00	PASS	cosim-compiled-act4	12/20			37	461417060	(37s) cosim-GREEN	default
+act4-I-bne-00	PASS	cosim-compiled-act4	13/20			59	699053038	(59s) cosim-GREEN	default
+act4-I-fence-00	PASS	cosim-compiled-act4	14/20			17	826133210	(17s) cosim-GREEN	default
+act4-I-jal-00	FAIL	cosim-compiled-act4	15/20			4	478882571	(4s): cosim-compiled-act4-I-jal-00: MISMATCH at commit 637 pc=0x80018000 field=absorb-runaway | [1] absorb-runaway: CL >4000 Spike steps absorbed without reaching pc=0x80018000 | Spike <StepRecord valid pc=0x80017ecc insn=0x13 len=4 priv=3 regs=0 stores=0 loads=0 retired absorbed=0>	default
+act4-I-jalr-00	PASS	cosim-compiled-act4	16/20			32	739294380	(32s) cosim-GREEN	default
+act4-I-lb-00	PASS	cosim-compiled-act4	17/20			17	72613132	(17s) cosim-GREEN	default
+act4-I-lbu-00	PASS	cosim-compiled-act4	18/20			19	233647954	(19s) cosim-GREEN	default
+act4-I-ld-00	PASS	cosim-compiled-act4	19/20			20	706015533	(20s) cosim-GREEN	default
+act4-I-lh-00	PASS	cosim-compiled-act4	20/20			16	743670667	(16s) cosim-GREEN	default
+act4-I-lhu-00	PASS	cosim-compiled-act4	1/20			18	521096669	(18s) cosim-GREEN	default
+act4-I-lui-00	PASS	cosim-compiled-act4	2/20			16	347105625	(16s) cosim-GREEN	default
+act4-I-lw-00	PASS	cosim-compiled-act4	3/20			19	392824079	(19s) cosim-GREEN	default
+act4-I-lwu-00	PASS	cosim-compiled-act4	4/20			22	558771338	(22s) cosim-GREEN	default
+act4-I-nop-00	PASS	cosim-compiled-act4	5/20			20	480256247	(20s) cosim-GREEN	default
+act4-I-or-00	PASS	cosim-compiled-act4	6/20			40	518338409	(40s) cosim-GREEN	default
+act4-I-ori-00	PASS	cosim-compiled-act4	7/20			27	417186690	(27s) cosim-GREEN	default
+act4-I-sb-00	PASS	cosim-compiled-act4	8/20			22	162161043	(22s) cosim-GREEN	default
+act4-I-sd-00	PASS	cosim-compiled-act4	9/20			20	519981531	(20s) cosim-GREEN	default
+act4-I-sh-00	PASS	cosim-compiled-act4	10/20			21	525777626	(21s) cosim-GREEN	default
+act4-I-sll-00	PASS	cosim-compiled-act4	11/20			42	801903864	(42s) cosim-GREEN	default
+act4-I-slli-00	PASS	cosim-compiled-act4	12/20			22	446686777	(22s) cosim-GREEN	default
+act4-I-slliw-00	PASS	cosim-compiled-act4	13/20			32	562698268	(32s) cosim-GREEN	default
+act4-I-sllw-00	PASS	cosim-compiled-act4	14/20			45	868092294	(45s) cosim-GREEN	default
+act4-I-slt-00	PASS	cosim-compiled-act4	15/20			56	562696905	(56s) cosim-GREEN	default
+act4-I-slti-00	PASS	cosim-compiled-act4	16/20			41	915767010	(41s) cosim-GREEN	default
+act4-I-sltiu-00	PASS	cosim-compiled-act4	17/20			30	679569086	(30s) cosim-GREEN	default
+act4-I-sltu-00	PASS	cosim-compiled-act4	18/20			43	69978111	(43s) cosim-GREEN	default
+act4-I-sra-00	PASS	cosim-compiled-act4	19/20			55	551983768	(55s) cosim-GREEN	default
+act4-I-srai-00	PASS	cosim-compiled-act4	20/20			26	173216555	(26s) cosim-GREEN	default
+act4-I-sraiw-00	PASS	cosim-compiled-act4	1/20			22	802819690	(22s) cosim-GREEN	default
+act4-I-sraw-00	PASS	cosim-compiled-act4	2/20			43	765483764	(43s) cosim-GREEN	default
+act4-I-srl-00	PASS	cosim-compiled-act4	3/20			42	250082013	(42s) cosim-GREEN	default
+act4-I-srli-00	PASS	cosim-compiled-act4	4/20			31	894794825	(31s) cosim-GREEN	default
+act4-I-srliw-00	PASS	cosim-compiled-act4	5/20			32	465236298	(32s) cosim-GREEN	default
+act4-I-srlw-00	PASS	cosim-compiled-act4	6/20			43	457156899	(43s) cosim-GREEN	default
+act4-I-sub-00	PASS	cosim-compiled-act4	7/20			43	571283298	(43s) cosim-GREEN	default
+act4-I-subw-00	PASS	cosim-compiled-act4	8/20			52	594678856	(52s) cosim-GREEN	default
+act4-I-sw-00	PASS	cosim-compiled-act4	9/20			20	472324415	(20s) cosim-GREEN	default
+act4-I-xor-00	PASS	cosim-compiled-act4	10/20			42	852790060	(42s) cosim-GREEN	default
+act4-I-xori-00	PASS	cosim-compiled-act4	11/20			30	944782972	(30s) cosim-GREEN	default
+act4-M-div-00	PASS	cosim-compiled-act4	12/20			38	860374261	(38s) cosim-GREEN	default
+act4-M-divu-00	PASS	cosim-compiled-act4	13/20			60	570899178	(60s) cosim-GREEN	default
+act4-M-divuw-00	PASS	cosim-compiled-act4	14/20			44	72405036	(44s) cosim-GREEN	default
+act4-M-divw-00	PASS	cosim-compiled-act4	15/20			58	599958622	(58s) cosim-GREEN	default
+act4-M-mul-00	PASS	cosim-compiled-act4	16/20			62	684122692	(62s) cosim-GREEN	default
+act4-M-mulh-00	PASS	cosim-compiled-act4	17/20			42	631622253	(42s) cosim-GREEN	default
+act4-M-mulhsu-00	PASS	cosim-compiled-act4	18/20			46	954753624	(46s) cosim-GREEN	default
+act4-M-mulhu-00	PASS	cosim-compiled-act4	19/20			62	39557555	(62s) cosim-GREEN	default
+act4-M-mulw-00	PASS	cosim-compiled-act4	20/20			53	699693856	(53s) cosim-GREEN	default
+act4-M-rem-00	PASS	cosim-compiled-act4	1/20			43	563381927	(43s) cosim-GREEN	default
+act4-M-remu-00	PASS	cosim-compiled-act4	2/20			43	233229300	(43s) cosim-GREEN	default
+act4-M-remuw-00	PASS	cosim-compiled-act4	3/20			42	422069781	(42s) cosim-GREEN	default
+act4-M-remw-00	PASS	cosim-compiled-act4	4/20			52	759162509	(52s) cosim-GREEN	default
+act4-Zaamo-amoadd.d-00	PASS	cosim-compiled-act4	5/20			73	325507616	(73s) cosim-GREEN	default
+act4-Zaamo-amoadd.w-00	FAIL	cosim-compiled-act4	6/20		9211	5	638047294	(5s): cosim-compiled-act4-Zaamo-amoadd.w-00: MISMATCH at commit 2041 pc=0x0 field=store-stream: wrong data/PA | [1] store-stream: wrong data/PA: CL CL lane pa=0x0 byte=0x3d (kind=store frag_pa=0x0 size=4 data=0x9b06aa3d cyc=9211 idx=15 frag1=False) | Spike Spike lane pa=0x8000c000 byte=0x3d (commit=2039 va=0x8000c000 pa=0x8000c000 size=4 data=0x9b06aa3d)   (first differing byte lane of the two ordered store streams (M7))	default
+act4-Zaamo-amoand.d-00	PASS	cosim-compiled-act4	7/20			55	604187564	(55s) cosim-GREEN	default
+act4-Zaamo-amoand.w-00	PASS	cosim-compiled-act4	8/20			62	876275156	(62s) cosim-GREEN	default
+act4-Zaamo-amomax.d-00	PASS	cosim-compiled-act4	9/20			61	765421290	(61s) cosim-GREEN	default
+act4-Zaamo-amomax.w-00	PASS	cosim-compiled-act4	10/20			60	307478512	(60s) cosim-GREEN	default
+act4-Zaamo-amomaxu.d-00	PASS	cosim-compiled-act4	11/20			61	195550513	(61s) cosim-GREEN	default
+act4-Zaamo-amomaxu.w-00	PASS	cosim-compiled-act4	12/20			70	488329710	(70s) cosim-GREEN	default
+act4-Zaamo-amomin.d-00	PASS	cosim-compiled-act4	13/20			97	933259364	(97s) cosim-GREEN	default
+act4-Zaamo-amomin.w-00	PASS	cosim-compiled-act4	14/20			60	796364195	(60s) cosim-GREEN	default
+act4-Zaamo-amominu.d-00	PASS	cosim-compiled-act4	15/20			79	766524014	(79s) cosim-GREEN	default
+act4-Zaamo-amominu.w-00	PASS	cosim-compiled-act4	16/20			88	496065871	(88s) cosim-GREEN	default
+act4-Zaamo-amoor.d-00	PASS	cosim-compiled-act4	17/20			46	583243938	(46s) cosim-GREEN	default
+act4-Zaamo-amoor.w-00	PASS	cosim-compiled-act4	18/20			47	904808722	(47s) cosim-GREEN	default
+act4-Zaamo-amoswap.d-00	PASS	cosim-compiled-act4	19/20			74	117752442	(74s) cosim-GREEN	default
+act4-Zaamo-amoswap.w-00	PASS	cosim-compiled-act4	20/20			66	236259551	(66s) cosim-GREEN	default
+act4-Zaamo-amoxor.d-00	FAIL	cosim-compiled-act4	1/20		10201	6	300797257	(6s): cosim-compiled-act4-Zaamo-amoxor.d-00: MISMATCH at commit 2280 pc=0x0 field=store-stream: wrong data/PA | [1] store-stream: wrong data/PA: CL CL lane pa=0x0 byte=0x8f (kind=store frag_pa=0x0 size=8 data=0x5b7350198e58d48f cyc=10201 idx=15 frag1=False) | Spike Spike lane pa=0x8000c000 byte=0x8f (commit=2278 va=0x8000c000 pa=0x8000c000 size=8 data=0x5b7350198e58d48f)   (first differing byte lane of the two ordered store streams (M7))	default
+act4-Zaamo-amoxor.w-00	PASS	cosim-compiled-act4	2/20			51	84844670	(51s) cosim-GREEN	default
+act4-Zalrsc-lr.d-00	PASS	cosim-compiled-act4	3/20			23	327426464	(23s) cosim-GREEN	default
+act4-Zalrsc-lr.w-00	PASS	cosim-compiled-act4	4/20			28	700909212	(28s) cosim-GREEN	default
+act4-Zalrsc-sc.d-00	FAIL	cosim-compiled-act4	5/20			2	848288428	(2s): cosim-compiled-act4-Zalrsc-sc.d-00: MISMATCH at commit 182 pc=0x80001020 field=x17 | [1] x17: CL 0x0000000000000001 | Spike 0x0000000000000000   (raw 64-bit compare (D10) — a NaN-boxing difference is a CL finding, not a mask)	default
+act4-Zalrsc-sc.w-00	FAIL	cosim-compiled-act4	6/20			1	819238343	(1s): cosim-compiled-act4-Zalrsc-sc.w-00: MISMATCH at commit 182 pc=0x80001020 field=x26 | [1] x26: CL 0x0000000000000001 | Spike 0x0000000000000000   (raw 64-bit compare (D10) — a NaN-boxing difference is a CL finding, not a mask)	default
+act4-Zba-add.uw-00	PASS	cosim-compiled-act4	7/20			58	812367813	(58s) cosim-GREEN	default
+act4-Zba-sh1add-00	PASS	cosim-compiled-act4	8/20			67	816681318	(67s) cosim-GREEN	default
+act4-Zba-sh1add.uw-00	PASS	cosim-compiled-act4	9/20			55	628537770	(55s) cosim-GREEN	default
+act4-Zba-sh2add-00	PASS	cosim-compiled-act4	10/20			49	358229331	(49s) cosim-GREEN	default
+act4-Zba-sh2add.uw-00	PASS	cosim-compiled-act4	11/20			55	569228098	(55s) cosim-GREEN	default
+act4-Zba-sh3add-00	PASS	cosim-compiled-act4	12/20			49	626529008	(49s) cosim-GREEN	default
+act4-Zba-sh3add.uw-00	PASS	cosim-compiled-act4	13/20			75	301748186	(75s) cosim-GREEN	default
+act4-Zba-slli.uw-00	PASS	cosim-compiled-act4	14/20			32	302051405	(32s) cosim-GREEN	default
+act4-Zbb-andn-00	PASS	cosim-compiled-act4	15/20			63	395355469	(63s) cosim-GREEN	default
+act4-Zbb-clz-00	PASS	cosim-compiled-act4	16/20			28	784445351	(28s) cosim-GREEN	default
+act4-Zbb-clzw-00	PASS	cosim-compiled-act4	17/20			21	875881054	(21s) cosim-GREEN	default
+act4-Zbb-cpop-00	PASS	cosim-compiled-act4	18/20			23	193041842	(23s) cosim-GREEN	default
+act4-Zbb-cpopw-00	PASS	cosim-compiled-act4	19/20			20	883311805	(20s) cosim-GREEN	default
+act4-Zbb-ctz-00	PASS	cosim-compiled-act4	20/20			20	265352441	(20s) cosim-GREEN	default
+act4-Zbb-ctzw-00	PASS	cosim-compiled-act4	1/20			21	114576263	(21s) cosim-GREEN	default
+act4-Zbb-max-00	PASS	cosim-compiled-act4	2/20			44	960869848	(44s) cosim-GREEN	default
+act4-Zbb-maxu-00	PASS	cosim-compiled-act4	3/20			45	357912764	(45s) cosim-GREEN	default
+act4-Zbb-min-00	PASS	cosim-compiled-act4	4/20			60	861001777	(60s) cosim-GREEN	default
+act4-Zbb-minu-00	PASS	cosim-compiled-act4	5/20			67	48368048	(67s) cosim-GREEN	default
+act4-Zbb-orc.b-00	PASS	cosim-compiled-act4	6/20			21	641148794	(21s) cosim-GREEN	default
+act4-Zbb-orn-00	PASS	cosim-compiled-act4	7/20			51	716319568	(51s) cosim-GREEN	default
+act4-Zbb-rev8-00	PASS	cosim-compiled-act4	8/20			24	896960256	(24s) cosim-GREEN	default
+act4-Zbb-rol-00	PASS	cosim-compiled-act4	9/20			45	639623454	(45s) cosim-GREEN	default
+act4-Zbb-rolw-00	PASS	cosim-compiled-act4	10/20			47	967322545	(47s) cosim-GREEN	default
+act4-Zbb-ror-00	PASS	cosim-compiled-act4	11/20			45	524985274	(45s) cosim-GREEN	default
+act4-Zbb-rori-00	PASS	cosim-compiled-act4	12/20			29	210053653	(29s) cosim-GREEN	default
+act4-Zbb-roriw-00	PASS	cosim-compiled-act4	13/20			33	195563775	(33s) cosim-GREEN	default
+act4-Zbb-rorw-00	PASS	cosim-compiled-act4	14/20			46	305723247	(46s) cosim-GREEN	default
+act4-Zbb-sext.b-00	PASS	cosim-compiled-act4	15/20			24	393188209	(24s) cosim-GREEN	default
+act4-Zbb-sext.h-00	PASS	cosim-compiled-act4	16/20			28	374160365	(28s) cosim-GREEN	default
+act4-Zbb-xnor-00	PASS	cosim-compiled-act4	17/20			45	504788792	(45s) cosim-GREEN	default
+act4-Zbb-zext.h-00	PASS	cosim-compiled-act4	18/20			23	190373388	(23s) cosim-GREEN	default
+act4-Zbc-clmul-00	PASS	cosim-compiled-act4	19/20			48	726830688	(48s) cosim-GREEN	default
+act4-Zbc-clmulh-00	PASS	cosim-compiled-act4	20/20			53	848019496	(53s) cosim-GREEN	default
+act4-Zbc-clmulr-00	PASS	cosim-compiled-act4	1/20			50	816017109	(50s) cosim-GREEN	default
+act4-Zbkb-andn-00	PASS	cosim-compiled-act4	2/20			49	924134274	(49s) cosim-GREEN	default
+act4-Zbkb-brev8-00	PASS	cosim-compiled-act4	3/20			22	483815638	(22s) cosim-GREEN	default
+act4-Zbkb-orn-00	PASS	cosim-compiled-act4	4/20			63	608845945	(63s) cosim-GREEN	default
+act4-Zbkb-pack-00	PASS	cosim-compiled-act4	5/20			67	204332536	(67s) cosim-GREEN	default
+act4-Zbkb-packh-00	PASS	cosim-compiled-act4	6/20			50	643377118	(50s) cosim-GREEN	default
+act4-Zbkb-packw-00	PASS	cosim-compiled-act4	7/20			52	339058549	(52s) cosim-GREEN	default
+act4-Zbkb-rev8-00	PASS	cosim-compiled-act4	8/20			25	351459024	(25s) cosim-GREEN	default
+act4-Zbkb-rol-00	PASS	cosim-compiled-act4	9/20			46	95520517	(46s) cosim-GREEN	default
+act4-Zbkb-rolw-00	PASS	cosim-compiled-act4	10/20			48	153387935	(48s) cosim-GREEN	default
+act4-Zbkb-ror-00	PASS	cosim-compiled-act4	11/20			47	63043514	(47s) cosim-GREEN	default
+act4-Zbkb-rori-00	PASS	cosim-compiled-act4	12/20			28	400346210	(28s) cosim-GREEN	default
+act4-Zbkb-roriw-00	PASS	cosim-compiled-act4	13/20			37	226562248	(37s) cosim-GREEN	default
+act4-Zbkb-rorw-00	PASS	cosim-compiled-act4	14/20			47	555173775	(47s) cosim-GREEN	default
+act4-Zbkb-xnor-00	PASS	cosim-compiled-act4	15/20			61	54339099	(61s) cosim-GREEN	default
+act4-Zbkc-clmul-00	PASS	cosim-compiled-act4	16/20			66	961568308	(66s) cosim-GREEN	default
+act4-Zbkc-clmulh-00	PASS	cosim-compiled-act4	17/20			49	385107220	(49s) cosim-GREEN	default
+act4-Zbkx-xperm4-00	PASS	cosim-compiled-act4	18/20			50	630404473	(50s) cosim-GREEN	default
+act4-Zbkx-xperm8-00	PASS	cosim-compiled-act4	19/20			51	169629408	(51s) cosim-GREEN	default
+act4-Zbs-bclr-00	PASS	cosim-compiled-act4	20/20			55	878999715	(55s) cosim-GREEN	default
+act4-Zbs-bclri-00	PASS	cosim-compiled-act4	1/20			30	371988059	(30s) cosim-GREEN	default
+act4-Zbs-bext-00	PASS	cosim-compiled-act4	2/20			45	479003781	(45s) cosim-GREEN	default
+act4-Zbs-bexti-00	PASS	cosim-compiled-act4	3/20			28	390032701	(28s) cosim-GREEN	default
+act4-Zbs-binv-00	PASS	cosim-compiled-act4	4/20			57	292274247	(57s) cosim-GREEN	default
+act4-Zbs-binvi-00	PASS	cosim-compiled-act4	5/20			39	386170521	(39s) cosim-GREEN	default
+act4-Zbs-bset-00	PASS	cosim-compiled-act4	6/20			45	879956668	(45s) cosim-GREEN	default
+act4-Zbs-bseti-00	PASS	cosim-compiled-act4	7/20			30	625401744	(30s) cosim-GREEN	default
+act4-Zca-c.add-00	PASS	cosim-compiled-act4	8/20			60	78514249	(60s) cosim-GREEN	default
+act4-Zca-c.addi-00	PASS	cosim-compiled-act4	9/20			29	372255116	(29s) cosim-GREEN	default
+act4-Zca-c.addi16sp-00	PASS	cosim-compiled-act4	10/20			26	171986223	(26s) cosim-GREEN	default
+act4-Zca-c.addi4spn-00	PASS	cosim-compiled-act4	11/20			33	208472997	(33s) cosim-GREEN	default
+act4-Zca-c.addiw-00	PASS	cosim-compiled-act4	12/20			29	924896001	(29s) cosim-GREEN	default
+act4-Zca-c.addw-00	PASS	cosim-compiled-act4	13/20			50	691885944	(50s) cosim-GREEN	default
+act4-Zca-c.and-00	PASS	cosim-compiled-act4	14/20			37	122641232	(37s) cosim-GREEN	default
+act4-Zca-c.andi-00	PASS	cosim-compiled-act4	15/20			29	505719323	(29s) cosim-GREEN	default
+act4-Zca-c.beqz-00	PASS	cosim-compiled-act4	16/20			24	848474094	(24s) cosim-GREEN	default
+act4-Zca-c.bnez-00	PASS	cosim-compiled-act4	17/20			20	94207161	(20s) cosim-GREEN	default
+act4-Zca-c.j-00	PASS	cosim-compiled-act4	18/20			17	159861341	(17s) cosim-GREEN	default
+act4-Zca-c.jalr-00	PASS	cosim-compiled-act4	19/20			20	814947848	(20s) cosim-GREEN	default
+act4-Zca-c.jr-00	PASS	cosim-compiled-act4	20/20			17	748859394	(17s) cosim-GREEN	default
+act4-Zca-c.ld-00	PASS	cosim-compiled-act4	1/20			20	915392282	(20s) cosim-GREEN	default
+act4-Zca-c.ldsp-00	PASS	cosim-compiled-act4	2/20			23	517455850	(23s) cosim-GREEN	default
+act4-Zca-c.li-00	PASS	cosim-compiled-act4	3/20			20	470747361	(20s) cosim-GREEN	default
+act4-Zca-c.lui-00	FAIL	cosim-compiled-act4	4/20			2	618091134	(2s): cosim-compiled-act4-Zca-c.lui-00: MISMATCH at commit 433 pc=0x8000169c field=absorbed-record-not-ADR0012-class | [1] absorbed-record-not-ADR0012-class: CL Spike retired pc=0x8000169a insn=0x7001 (len 2) with no architectural writes, but the encoding is outside ADR-0012's true-NOP whitelist (IntAlu/IntMult/IntDiv with rd=x0) — the CL cannot have dropped it | Spike <StepRecord valid pc=0x8000169a insn=0x7001 len=2 priv=3 regs=0 stores=0 loads=0 retired absorbed=0>	default
+act4-Zca-c.lw-00	PASS	cosim-compiled-act4	5/20			26	801025180	(26s) cosim-GREEN	default
+act4-Zca-c.lwsp-00	PASS	cosim-compiled-act4	6/20			23	572856254	(23s) cosim-GREEN	default
+act4-Zca-c.mv-00	PASS	cosim-compiled-act4	7/20			22	264515285	(22s) cosim-GREEN	default
+act4-Zca-c.nop-00	PASS	cosim-compiled-act4	8/20			24	223720611	(24s) cosim-GREEN	default
+act4-Zca-c.or-00	PASS	cosim-compiled-act4	9/20			36	834210495	(36s) cosim-GREEN	default
+act4-Zca-c.sd-00	PASS	cosim-compiled-act4	10/20			22	474316990	(22s) cosim-GREEN	default
+act4-Zca-c.sdsp-00	PASS	cosim-compiled-act4	11/20			28	501531190	(28s) cosim-GREEN	default
+act4-Zca-c.slli-00	PASS	cosim-compiled-act4	12/20			35	961946328	(35s) cosim-GREEN	default
+act4-Zca-c.srai-00	PASS	cosim-compiled-act4	13/20			37	304137384	(37s) cosim-GREEN	default
+act4-Zca-c.srli-00	PASS	cosim-compiled-act4	14/20			31	553668376	(31s) cosim-GREEN	default
+act4-Zca-c.sub-00	PASS	cosim-compiled-act4	15/20			45	624852776	(45s) cosim-GREEN	default
+act4-Zca-c.subw-00	PASS	cosim-compiled-act4	16/20			53	514106319	(53s) cosim-GREEN	default
+act4-Zca-c.sw-00	PASS	cosim-compiled-act4	17/20			21	831609553	(21s) cosim-GREEN	default
+act4-Zca-c.swsp-00	PASS	cosim-compiled-act4	18/20			27	142469247	(27s) cosim-GREEN	default
+act4-Zca-c.xor-00	PASS	cosim-compiled-act4	19/20			34	784847960	(34s) cosim-GREEN	default
+act4-Zcd-c.fld-00	PASS	cosim-compiled-act4	20/20			27	898598002	(27s) cosim-GREEN	default
+act4-Zcd-c.fldsp-00	PASS	cosim-compiled-act4	1/20			38	155216541	(38s) cosim-GREEN	default
+act4-Zcd-c.fsd-00	PASS	cosim-compiled-act4	2/20			24	481932856	(24s) cosim-GREEN	default
+act4-Zcd-c.fsdsp-00	PASS	cosim-compiled-act4	3/20			34	285901914	(34s) cosim-GREEN	default
+act4-Zfa-fleq.s-00	PASS	cosim-compiled-act4	4/20			277	508558928	(277s) cosim-GREEN	default
+act4-Zfa-fli.s-00	PASS	cosim-compiled-act4	5/20			34	345776894	(34s) cosim-GREEN	default
+act4-Zfa-fltq.s-00	PASS	cosim-compiled-act4	6/20			156	417057960	(156s) cosim-GREEN	default
+act4-Zfa-fmaxm.s-00	PASS	cosim-compiled-act4	7/20			527	174125131	(527s) cosim-GREEN	default
+act4-Zfa-fmaxm.s-01	PASS	cosim-compiled-act4	8/20			21	905077818	(21s) cosim-GREEN	default
+act4-Zfa-fminm.s-00	PASS	cosim-compiled-act4	9/20			237	10715618	(237s) cosim-GREEN	default
+act4-Zfa-fminm.s-01	PASS	cosim-compiled-act4	10/20			20	509829148	(20s) cosim-GREEN	default
+act4-Zfa-fround.s-00	PASS	cosim-compiled-act4	11/20			41	251521729	(41s) cosim-GREEN	default
+act4-Zfa-froundnx.s-00	PASS	cosim-compiled-act4	12/20			62	344101637	(62s) cosim-GREEN	default
+act4-ZfaD-fcvtmod.w.d-00	PASS	cosim-compiled-act4	13/20			46	221365555	(46s) cosim-GREEN	default
+act4-ZfaD-fleq.d-00	PASS	cosim-compiled-act4	14/20			157	416554531	(157s) cosim-GREEN	default
+act4-ZfaD-fleq.s-00	PASS	cosim-compiled-act4	15/20			28	987486708	(28s) cosim-GREEN	default
+act4-ZfaD-fli.d-00	PASS	cosim-compiled-act4	16/20			36	520667443	(36s) cosim-GREEN	default
+act4-ZfaD-fli.s-00	PASS	cosim-compiled-act4	17/20			19	429622022	(19s) cosim-GREEN	default
+act4-ZfaD-fltq.d-00	PASS	cosim-compiled-act4	18/20			168	385851660	(168s) cosim-GREEN	default
+act4-ZfaD-fltq.s-00	PASS	cosim-compiled-act4	19/20			22	775353093	(22s) cosim-GREEN	default
+act4-ZfaD-fmaxm.d-00	PASS	cosim-compiled-act4	20/20			524	880673475	(524s) cosim-GREEN	default
+act4-ZfaD-fmaxm.d-01	PASS	cosim-compiled-act4	1/20			22	348041220	(22s) cosim-GREEN	default
+act4-ZfaD-fmaxm.s-00	PASS	cosim-compiled-act4	2/20			25	152657911	(25s) cosim-GREEN	default
+act4-ZfaD-fminm.d-00	PASS	cosim-compiled-act4	3/20			273	916978922	(273s) cosim-GREEN	default
+act4-ZfaD-fminm.d-01	PASS	cosim-compiled-act4	4/20			27	507676864	(27s) cosim-GREEN	default
+act4-ZfaD-fminm.s-00	PASS	cosim-compiled-act4	5/20			34	201192464	(34s) cosim-GREEN	default
+act4-ZfaD-fround.d-00	PASS	cosim-compiled-act4	6/20			41	825664994	(41s) cosim-GREEN	default
+act4-ZfaD-fround.s-00	PASS	cosim-compiled-act4	7/20			27	342987360	(27s) cosim-GREEN	default
+act4-ZfaD-froundnx.d-00	PASS	cosim-compiled-act4	8/20			65	755693619	(65s) cosim-GREEN	default
+act4-ZfaD-froundnx.s-00	PASS	cosim-compiled-act4	9/20			27	998842600	(27s) cosim-GREEN	default
+act4-ZfaZfh-fleq.h-00	PASS	cosim-compiled-act4	10/20			173	10383733	(173s) cosim-GREEN	default
+act4-ZfaZfh-fli.h-00	PASS	cosim-compiled-act4	11/20			29	234721068	(29s) cosim-GREEN	default
+act4-ZfaZfh-fltq.h-00	PASS	cosim-compiled-act4	12/20			398	728942690	(398s) cosim-GREEN	default
+act4-ZfaZfh-fmaxm.h-00	PASS	cosim-compiled-act4	13/20			580	86516560	(580s) cosim-GREEN	default
+act4-ZfaZfh-fmaxm.h-01	PASS	cosim-compiled-act4	14/20			28	728452530	(28s) cosim-GREEN	default
+act4-ZfaZfh-fminm.h-00	PASS	cosim-compiled-act4	15/20			567	778554507	(567s) cosim-GREEN	default
+act4-ZfaZfh-fminm.h-01	PASS	cosim-compiled-act4	16/20			36	534554211	(36s) cosim-GREEN	default
+act4-ZfaZfh-fround.h-00	PASS	cosim-compiled-act4	17/20			48	26477873	(48s) cosim-GREEN	default
+act4-ZfaZfh-froundnx.h-00	PASS	cosim-compiled-act4	18/20			51	716121454	(51s) cosim-GREEN	default
+act4-ZfaZfhD-fleq.h-00	PASS	cosim-compiled-act4	19/20			27	274118484	(27s) cosim-GREEN	default
+act4-ZfaZfhD-fli.h-00	PASS	cosim-compiled-act4	20/20			20	73514384	(20s) cosim-GREEN	default
+act4-ZfaZfhD-fltq.h-00	PASS	cosim-compiled-act4	1/20			28	29291766	(28s) cosim-GREEN	default
+act4-ZfaZfhD-fmaxm.h-00	PASS	cosim-compiled-act4	2/20			29	523221471	(29s) cosim-GREEN	default
+act4-ZfaZfhD-fminm.h-00	PASS	cosim-compiled-act4	3/20			29	210232329	(29s) cosim-GREEN	default
+act4-ZfaZfhD-fround.h-00	PASS	cosim-compiled-act4	4/20			36	64562459	(36s) cosim-GREEN	default
+act4-ZfaZfhD-froundnx.h-00	PASS	cosim-compiled-act4	5/20			45	634934146	(45s) cosim-GREEN	default
+act4-Zfh-fadd.h-00	PASS	cosim-compiled-act4	6/20			249	185214295	(249s) cosim-GREEN	default
+act4-Zfh-fadd.h-01	PASS	cosim-compiled-act4	7/20			549	244394156	(549s) cosim-GREEN	default
+act4-Zfh-fadd.h-02	PASS	cosim-compiled-act4	8/20			569	304486832	(569s) cosim-GREEN	default
+act4-Zfh-fadd.h-03	PASS	cosim-compiled-act4	9/20			247	62472460	(247s) cosim-GREEN	default
+act4-Zfh-fadd.h-04	PASS	cosim-compiled-act4	10/20			233	753432195	(233s) cosim-GREEN	default
+act4-Zfh-fclass.h-00	PASS	cosim-compiled-act4	11/20			33	764715113	(33s) cosim-GREEN	default
+act4-Zfh-fcvt.h.l-00	PASS	cosim-compiled-act4	12/20			43	866483927	(43s) cosim-GREEN	default
+act4-Zfh-fcvt.h.lu-00	PASS	cosim-compiled-act4	13/20			46	43877533	(46s) cosim-GREEN	default
+act4-Zfh-fcvt.h.s-00	PASS	cosim-compiled-act4	14/20			64	290319240	(64s) cosim-GREEN	default
+act4-Zfh-fcvt.h.w-00	PASS	cosim-compiled-act4	15/20			39	548878283	(39s) cosim-GREEN	default
+act4-Zfh-fcvt.h.wu-00	PASS	cosim-compiled-act4	16/20			51	333993802	(51s) cosim-GREEN	default
+act4-Zfh-fcvt.l.h-00	PASS	cosim-compiled-act4	17/20			50	526971834	(50s) cosim-GREEN	default
+act4-Zfh-fcvt.lu.h-00	PASS	cosim-compiled-act4	18/20			53	440631585	(53s) cosim-GREEN	default
+act4-Zfh-fcvt.s.h-00	PASS	cosim-compiled-act4	19/20			40	294575041	(40s) cosim-GREEN	default
+act4-Zfh-fcvt.w.h-00	PASS	cosim-compiled-act4	20/20			54	805173866	(54s) cosim-GREEN	default
+act4-Zfh-fcvt.wu.h-00	PASS	cosim-compiled-act4	1/20			54	499617573	(54s) cosim-GREEN	default
+act4-Zfh-fdiv.h-00	PASS	cosim-compiled-act4	2/20			195	713852962	(195s) cosim-GREEN	default
+act4-Zfh-fdiv.h-01	PASS	cosim-compiled-act4	3/20			281	734042606	(281s) cosim-GREEN	default
+act4-Zfh-fdiv.h-02	PASS	cosim-compiled-act4	4/20			483	457639353	(483s) cosim-GREEN	default
+act4-Zfh-fdiv.h-03	PASS	cosim-compiled-act4	5/20			356	721894932	(356s) cosim-GREEN	default
+act4-Zfh-fdiv.h-04	PASS	cosim-compiled-act4	6/20			241	457378174	(241s) cosim-GREEN	default
+act4-Zfh-feq.h-00	PASS	cosim-compiled-act4	7/20			307	654467178	(307s) cosim-GREEN	default
+act4-Zfh-fle.h-00	PASS	cosim-compiled-act4	8/20			366	588756951	(366s) cosim-GREEN	default
+act4-Zfh-flh-00	PASS	cosim-compiled-act4	9/20			36	962932895	(36s) cosim-GREEN	default
+act4-Zfh-flt.h-00	PASS	cosim-compiled-act4	10/20			160	59979871	(160s) cosim-GREEN	default
+act4-Zfh-fmadd.h-00	PASS	cosim-compiled-act4	11/20			299	362224297	(299s) cosim-GREEN	default
+act4-Zfh-fmadd.h-01	PASS	cosim-compiled-act4	12/20			644	2979129	(644s) cosim-GREEN	default
+act4-Zfh-fmadd.h-02	PASS	cosim-compiled-act4	13/20			647	581821207	(647s) cosim-GREEN	default
+act4-Zfh-fmadd.h-03	PASS	cosim-compiled-act4	14/20			264	903576051	(264s) cosim-GREEN	default
+act4-Zfh-fmadd.h-04	PASS	cosim-compiled-act4	15/20			632	367712513	(632s) cosim-GREEN	default
+act4-Zfh-fmadd.h-05	PASS	cosim-compiled-act4	16/20			557	972984294	(557s) cosim-GREEN	default
+act4-Zfh-fmadd.h-06	PASS	cosim-compiled-act4	17/20			247	670500953	(247s) cosim-GREEN	default
+act4-Zfh-fmadd.h-07	PASS	cosim-compiled-act4	18/20			272	303773805	(272s) cosim-GREEN	default
+act4-Zfh-fmadd.h-08	PASS	cosim-compiled-act4	19/20			528	83779140	(528s) cosim-GREEN	default
+act4-Zfh-fmadd.h-09	PASS	cosim-compiled-act4	20/20			421	445475804	(421s) cosim-GREEN	default
+act4-Zfh-fmax.h-00	PASS	cosim-compiled-act4	1/20			188	919711415	(188s) cosim-GREEN	default
+act4-Zfh-fmax.h-01	PASS	cosim-compiled-act4	2/20			22	217613967	(22s) cosim-GREEN	default
+act4-Zfh-fmin.h-00	PASS	cosim-compiled-act4	3/20			258	818918987	(258s) cosim-GREEN	default
+act4-Zfh-fmin.h-01	PASS	cosim-compiled-act4	4/20			30	475710241	(30s) cosim-GREEN	default
+act4-Zfh-fmsub.h-00	PASS	cosim-compiled-act4	5/20			459	144575720	(459s) cosim-GREEN	default
+act4-Zfh-fmsub.h-01	PASS	cosim-compiled-act4	6/20			291	776375351	(291s) cosim-GREEN	default
+act4-Zfh-fmsub.h-02	PASS	cosim-compiled-act4	7/20			579	511746574	(579s) cosim-GREEN	default
+act4-Zfh-fmsub.h-03	PASS	cosim-compiled-act4	8/20			612	948616825	(612s) cosim-GREEN	default
+act4-Zfh-fmsub.h-04	PASS	cosim-compiled-act4	9/20			265	50142190	(265s) cosim-GREEN	default
+act4-Zfh-fmsub.h-05	PASS	cosim-compiled-act4	10/20			273	374460940	(273s) cosim-GREEN	default
+act4-Zfh-fmsub.h-06	PASS	cosim-compiled-act4	11/20			296	501507570	(296s) cosim-GREEN	default
+act4-Zfh-fmsub.h-07	PASS	cosim-compiled-act4	12/20			639	997892087	(639s) cosim-GREEN	default
+act4-Zfh-fmsub.h-08	PASS	cosim-compiled-act4	13/20			656	753128994	(656s) cosim-GREEN	default
+act4-Zfh-fmsub.h-09	PASS	cosim-compiled-act4	14/20			192	710776618	(192s) cosim-GREEN	default
+act4-Zfh-fmul.h-00	PASS	cosim-compiled-act4	15/20			536	27572909	(536s) cosim-GREEN	default
+act4-Zfh-fmul.h-01	PASS	cosim-compiled-act4	16/20			509	615377905	(509s) cosim-GREEN	default
+act4-Zfh-fmul.h-02	PASS	cosim-compiled-act4	17/20			226	627620345	(226s) cosim-GREEN	default
+act4-Zfh-fmul.h-03	PASS	cosim-compiled-act4	18/20			242	649428619	(242s) cosim-GREEN	default
+act4-Zfh-fmul.h-04	PASS	cosim-compiled-act4	19/20			398	841491805	(398s) cosim-GREEN	default
+act4-Zfh-fmv.h.x-00	PASS	cosim-compiled-act4	20/20			24	326572624	(24s) cosim-GREEN	default
+act4-Zfh-fmv.x.h-00	PASS	cosim-compiled-act4	1/20			32	283201218	(32s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-00	PASS	cosim-compiled-act4	2/20			240	522861538	(240s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-01	PASS	cosim-compiled-act4	3/20			292	940054573	(292s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-02	PASS	cosim-compiled-act4	4/20			487	220104566	(487s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-03	PASS	cosim-compiled-act4	5/20			451	877300320	(451s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-04	PASS	cosim-compiled-act4	6/20			266	299941436	(266s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-05	PASS	cosim-compiled-act4	7/20			505	263619535	(505s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-06	PASS	cosim-compiled-act4	8/20			521	714380893	(521s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-07	PASS	cosim-compiled-act4	9/20			246	787061350	(246s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-08	PASS	cosim-compiled-act4	10/20			227	133258467	(227s) cosim-GREEN	default
+act4-Zfh-fnmadd.h-09	PASS	cosim-compiled-act4	11/20			215	962608502	(215s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-00	PASS	cosim-compiled-act4	12/20			653	890497430	(653s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-01	PASS	cosim-compiled-act4	13/20			673	320743080	(673s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-02	PASS	cosim-compiled-act4	14/20			271	553092728	(271s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-03	PASS	cosim-compiled-act4	15/20			544	104267504	(544s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-04	PASS	cosim-compiled-act4	16/20			517	860502346	(517s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-05	PASS	cosim-compiled-act4	17/20			245	405228778	(245s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-06	PASS	cosim-compiled-act4	18/20			263	953290219	(263s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-07	PASS	cosim-compiled-act4	19/20			526	783952290	(526s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-08	PASS	cosim-compiled-act4	20/20			508	37994610	(508s) cosim-GREEN	default
+act4-Zfh-fnmsub.h-09	PASS	cosim-compiled-act4	1/20			181	505296978	(181s) cosim-GREEN	default
+act4-Zfh-fsgnj.h-00	PASS	cosim-compiled-act4	2/20			210	701487290	(210s) cosim-GREEN	default
+act4-Zfh-fsgnj.h-01	PASS	cosim-compiled-act4	3/20			24	331176216	(24s) cosim-GREEN	default
+act4-Zfh-fsgnjn.h-00	PASS	cosim-compiled-act4	4/20			428	474638298	(428s) cosim-GREEN	default
+act4-Zfh-fsgnjn.h-01	PASS	cosim-compiled-act4	5/20			36	281512887	(36s) cosim-GREEN	default
+act4-Zfh-fsgnjx.h-00	PASS	cosim-compiled-act4	6/20			204	388998929	(204s) cosim-GREEN	default
+act4-Zfh-fsgnjx.h-01	PASS	cosim-compiled-act4	7/20			27	910323965	(27s) cosim-GREEN	default
+act4-Zfh-fsh-00	PASS	cosim-compiled-act4	8/20			50	944322630	(50s) cosim-GREEN	default
+act4-Zfh-fsqrt.h-00	PASS	cosim-compiled-act4	9/20			41	768880531	(41s) cosim-GREEN	default
+act4-Zfh-fsub.h-00	PASS	cosim-compiled-act4	10/20			210	355001143	(210s) cosim-GREEN	default
+act4-Zfh-fsub.h-01	PASS	cosim-compiled-act4	11/20			267	948130087	(267s) cosim-GREEN	default
+act4-Zfh-fsub.h-02	PASS	cosim-compiled-act4	12/20			383	265072373	(383s) cosim-GREEN	default
+act4-Zfh-fsub.h-03	PASS	cosim-compiled-act4	13/20			411	229076343	(411s) cosim-GREEN	default
+act4-Zfh-fsub.h-04	PASS	cosim-compiled-act4	14/20			218	755297093	(218s) cosim-GREEN	default
+act4-ZfhD-fadd.h-00	PASS	cosim-compiled-act4	15/20			25	524309694	(25s) cosim-GREEN	default
+act4-ZfhD-fclass.h-00	PASS	cosim-compiled-act4	16/20			31	64622942	(31s) cosim-GREEN	default
+act4-ZfhD-fcvt.d.h-00	PASS	cosim-compiled-act4	17/20			42	276792051	(42s) cosim-GREEN	default
+act4-ZfhD-fcvt.h.d-00	PASS	cosim-compiled-act4	18/20			65	712722513	(65s) cosim-GREEN	default
+act4-ZfhD-fcvt.h.l-00	PASS	cosim-compiled-act4	19/20			22	536759378	(22s) cosim-GREEN	default
+act4-ZfhD-fcvt.h.lu-00	PASS	cosim-compiled-act4	20/20			24	67142146	(24s) cosim-GREEN	default
+act4-ZfhD-fcvt.h.s-00	PASS	cosim-compiled-act4	1/20			25	752996061	(25s) cosim-GREEN	default
+act4-ZfhD-fcvt.h.w-00	PASS	cosim-compiled-act4	2/20			23	535236610	(23s) cosim-GREEN	default
+act4-ZfhD-fcvt.h.wu-00	PASS	cosim-compiled-act4	3/20			23	548623636	(23s) cosim-GREEN	default
+act4-ZfhD-fcvt.l.h-00	PASS	cosim-compiled-act4	4/20			29	614657664	(29s) cosim-GREEN	default
+act4-ZfhD-fcvt.lu.h-00	PASS	cosim-compiled-act4	5/20			36	230037117	(36s) cosim-GREEN	default
+act4-ZfhD-fcvt.s.h-00	PASS	cosim-compiled-act4	6/20			25	370361063	(25s) cosim-GREEN	default
+act4-ZfhD-fcvt.w.h-00	PASS	cosim-compiled-act4	7/20			24	481880927	(24s) cosim-GREEN	default
+act4-ZfhD-fcvt.wu.h-00	PASS	cosim-compiled-act4	8/20			29	125444340	(29s) cosim-GREEN	default
+act4-ZfhD-fdiv.h-00	PASS	cosim-compiled-act4	9/20			24	508071540	(24s) cosim-GREEN	default
+act4-ZfhD-feq.h-00	PASS	cosim-compiled-act4	10/20			23	68710351	(23s) cosim-GREEN	default
+act4-ZfhD-fle.h-00	PASS	cosim-compiled-act4	11/20			23	154030754	(23s) cosim-GREEN	default
+act4-ZfhD-flh-00	PASS	cosim-compiled-act4	12/20			13	324976806	(13s) cosim-GREEN	default
+act4-ZfhD-flt.h-00	PASS	cosim-compiled-act4	13/20			28	514725532	(28s) cosim-GREEN	default
+act4-ZfhD-fmadd.h-00	PASS	cosim-compiled-act4	14/20			28	365379980	(28s) cosim-GREEN	default
+act4-ZfhD-fmax.h-00	PASS	cosim-compiled-act4	15/20			27	764975503	(27s) cosim-GREEN	default
+act4-ZfhD-fmin.h-00	PASS	cosim-compiled-act4	16/20			31	484127991	(31s) cosim-GREEN	default
+act4-ZfhD-fmsub.h-00	PASS	cosim-compiled-act4	17/20			27	574821820	(27s) cosim-GREEN	default
+act4-ZfhD-fmul.h-00	PASS	cosim-compiled-act4	18/20			24	403646261	(24s) cosim-GREEN	default
+act4-ZfhD-fmv.h.x-00	PASS	cosim-compiled-act4	19/20			21	983939456	(21s) cosim-GREEN	default
+act4-ZfhD-fmv.x.h-00	PASS	cosim-compiled-act4	20/20			22	54011555	(22s) cosim-GREEN	default
+act4-ZfhD-fnmadd.h-00	PASS	cosim-compiled-act4	1/20			30	295538191	(30s) cosim-GREEN	default
+act4-ZfhD-fnmsub.h-00	PASS	cosim-compiled-act4	2/20			28	809527714	(28s) cosim-GREEN	default
+act4-ZfhD-fsgnj.h-00	PASS	cosim-compiled-act4	3/20			26	524337309	(26s) cosim-GREEN	default
+act4-ZfhD-fsgnjn.h-00	PASS	cosim-compiled-act4	4/20			32	390226959	(32s) cosim-GREEN	default
+act4-ZfhD-fsgnjx.h-00	PASS	cosim-compiled-act4	5/20			36	666910613	(36s) cosim-GREEN	default
+act4-ZfhD-fsh-00	PASS	cosim-compiled-act4	6/20			20	723625707	(20s) cosim-GREEN	default
+act4-ZfhD-fsqrt.h-00	PASS	cosim-compiled-act4	7/20			25	904513576	(25s) cosim-GREEN	default
+act4-ZfhD-fsub.h-00	PASS	cosim-compiled-act4	8/20			27	109980770	(27s) cosim-GREEN	default
+act4-Zfhmin-fcvt.h.s-00	PASS	cosim-compiled-act4	9/20			46	989472659	(46s) cosim-GREEN	default
+act4-Zfhmin-fcvt.s.h-00	PASS	cosim-compiled-act4	10/20			46	456583298	(46s) cosim-GREEN	default
+act4-Zfhmin-flh-00	PASS	cosim-compiled-act4	11/20			38	307964700	(38s) cosim-GREEN	default
+act4-Zfhmin-fmv.h.x-00	PASS	cosim-compiled-act4	12/20			29	135653875	(29s) cosim-GREEN	default
+act4-Zfhmin-fmv.x.h-00	PASS	cosim-compiled-act4	13/20			47	403690594	(47s) cosim-GREEN	default
+act4-Zfhmin-fsh-00	PASS	cosim-compiled-act4	14/20			39	827267971	(39s) cosim-GREEN	default
+act4-ZfhminD-fcvt.d.h-00	PASS	cosim-compiled-act4	15/20			62	464297894	(62s) cosim-GREEN	default
+act4-ZfhminD-fcvt.h.d-00	PASS	cosim-compiled-act4	16/20			114	830536346	(114s) cosim-GREEN	default
+act4-ZfhminD-fcvt.h.s-00	PASS	cosim-compiled-act4	17/20			26	79437423	(26s) cosim-GREEN	default
+act4-ZfhminD-fcvt.s.h-00	PASS	cosim-compiled-act4	18/20			28	6005419	(28s) cosim-GREEN	default
+act4-ZfhminD-flh-00	PASS	cosim-compiled-act4	19/20			19	8362455	(19s) cosim-GREEN	default
+act4-ZfhminD-fmv.h.x-00	PASS	cosim-compiled-act4	20/20			24	662828907	(24s) cosim-GREEN	default
+act4-ZfhminD-fmv.x.h-00	PASS	cosim-compiled-act4	1/20			26	974785352	(26s) cosim-GREEN	default
+act4-ZfhminD-fsh-00	PASS	cosim-compiled-act4	2/20			23	77215889	(23s) cosim-GREEN	default
+act4-Zicboz-cbo.zero-00	PASS	cosim-compiled-act4	3/20			28	209692622	(28s) cosim-GREEN	default
+act4-Zicclsm-ld-00	PASS	cosim-compiled-act4	4/20			25	1387026	(25s) cosim-GREEN	default
+act4-Zicclsm-lh-00	PASS	cosim-compiled-act4	5/20			28	779026480	(28s) cosim-GREEN	default
+act4-Zicclsm-lhu-00	PASS	cosim-compiled-act4	6/20			21	977984184	(21s) cosim-GREEN	default
+act4-Zicclsm-lw-00	PASS	cosim-compiled-act4	7/20			21	557278074	(21s) cosim-GREEN	default
+act4-Zicclsm-lwu-00	PASS	cosim-compiled-act4	8/20			24	198491763	(24s) cosim-GREEN	default
+act4-Zicclsm-sd-00	PASS	cosim-compiled-act4	9/20			21	383501045	(21s) cosim-GREEN	default
+act4-Zicclsm-sh-00	PASS	cosim-compiled-act4	10/20			21	388316140	(21s) cosim-GREEN	default
+act4-Zicclsm-sw-00	PASS	cosim-compiled-act4	11/20			15	80725618	(15s) cosim-GREEN	default
+act4-ZicclsmD-fld-00	TIMEOUT	cosim-compiled-act4	12/20			41	144339420	(41s) (CL no-halt at cycle cap)	default
+act4-ZicclsmD-fsd-00	PASS	cosim-compiled-act4	13/20			25	606099591	(25s) cosim-GREEN	default
+act4-ZicclsmF-flw-00	TIMEOUT	cosim-compiled-act4	14/20			63	149865496	(63s) (CL no-halt at cycle cap)	default
+act4-ZicclsmF-fsw-00	PASS	cosim-compiled-act4	15/20			21	244992342	(21s) cosim-GREEN	default
+act4-ZicclsmZca-c.ld-00	PASS	cosim-compiled-act4	16/20			34	68188970	(34s) cosim-GREEN	default
+act4-ZicclsmZca-c.ldsp-00	PASS	cosim-compiled-act4	17/20			28	174928031	(28s) cosim-GREEN	default
+act4-ZicclsmZca-c.lw-00	PASS	cosim-compiled-act4	18/20			26	464640841	(26s) cosim-GREEN	default
+act4-ZicclsmZca-c.lwsp-00	PASS	cosim-compiled-act4	19/20			27	671820544	(27s) cosim-GREEN	default
+act4-ZicclsmZca-c.sd-00	PASS	cosim-compiled-act4	20/20			22	452371246	(22s) cosim-GREEN	default
+act4-ZicclsmZca-c.sdsp-00	PASS	cosim-compiled-act4	1/20			30	531138261	(30s) cosim-GREEN	default
+act4-ZicclsmZca-c.sw-00	PASS	cosim-compiled-act4	2/20			25	319024104	(25s) cosim-GREEN	default
+act4-ZicclsmZca-c.swsp-00	PASS	cosim-compiled-act4	3/20			23	698426759	(23s) cosim-GREEN	default
+act4-Zicntr-csrrc-00	FAIL	cosim-compiled-act4	4/20			1	785431229	(1s): cosim-compiled-act4-Zicntr-csrrc-00: MISMATCH at commit 174 pc=0x80001000 field=x14 | [1] x14: CL 0x0000000000000218 | Spike 0x00000000000000ad   (raw 64-bit compare (D10) — a NaN-boxing difference is a CL finding, not a mask)	default
+act4-Zicntr-csrrs-00	FAIL	cosim-compiled-act4	5/20			2	111639126	(2s): cosim-compiled-act4-Zicntr-csrrs-00: MISMATCH at commit 174 pc=0x80001000 field=x15 | [1] x15: CL 0x0000000000000218 | Spike 0x00000000000000ad   (raw 64-bit compare (D10) — a NaN-boxing difference is a CL finding, not a mask)	default
+act4-Zicond-czero.eqz-00	PASS	cosim-compiled-act4	6/20			41	153472475	(41s) cosim-GREEN	default
+act4-Zicond-czero.nez-00	PASS	cosim-compiled-act4	7/20			74	870710621	(74s) cosim-GREEN	default
+act4-Zicsr-csrrc-00	PASS	cosim-compiled-act4	8/20			38	945191937	(38s) cosim-GREEN	default
+act4-Zicsr-csrrci-00	PASS	cosim-compiled-act4	9/20			25	216500014	(25s) cosim-GREEN	default
+act4-Zicsr-csrrs-00	PASS	cosim-compiled-act4	10/20			33	739085651	(33s) cosim-GREEN	default
+act4-Zicsr-csrrsi-00	PASS	cosim-compiled-act4	11/20			22	760737617	(22s) cosim-GREEN	default
+act4-Zicsr-csrrw-00	PASS	cosim-compiled-act4	12/20			19	451073186	(19s) cosim-GREEN	default
+act4-Zicsr-csrrwi-00	PASS	cosim-compiled-act4	13/20			25	465180081	(25s) cosim-GREEN	default
+act4-Zifencei-fence.i-00	PASS	cosim-compiled-act4	14/20			26	35128749	(26s) cosim-GREEN	default
+act4-Zihpm-csrrc-00	PASS	cosim-compiled-act4	15/20			20	743618128	(20s) cosim-GREEN	default
+act4-Zihpm-csrrs-00	PASS	cosim-compiled-act4	16/20			25	890010307	(25s) cosim-GREEN	default
+act4-Zmmul-mul-00	PASS	cosim-compiled-act4	17/20			46	457450229	(46s) cosim-GREEN	default
+act4-Zmmul-mulh-00	PASS	cosim-compiled-act4	18/20			36	593239955	(36s) cosim-GREEN	default
+act4-Zmmul-mulhsu-00	PASS	cosim-compiled-act4	19/20			53	324903670	(53s) cosim-GREEN	default
+act4-Zmmul-mulhu-00	PASS	cosim-compiled-act4	20/20			57	734167770	(57s) cosim-GREEN	default
+act4-Zmmul-mulw-00	PASS	cosim-compiled-act4	1/20			49	949000962	(49s) cosim-GREEN	default
+rv64mi-p-breakpoint	PASS	cosim-compiled-p	none			2	196940843	(2s) cosim-GREEN	default
+rv64mi-p-csr	PASS	cosim-compiled-p	none			2	875345277	(2s) cosim-GREEN	default
+rv64mi-p-illegal	PASS	cosim-compiled-p	none			2	893795259	(2s) cosim-GREEN	default
+rv64mi-p-instret_overflow	PASS	cosim-compiled-p	none			1	675255350	(1s) cosim-GREEN	default
+rv64mi-p-ld-misaligned	PASS	cosim-compiled-p	none			1	761554403	(1s) cosim-GREEN	default
+rv64mi-p-lh-misaligned	PASS	cosim-compiled-p	none			1	938503249	(1s) cosim-GREEN	default
+rv64mi-p-lw-misaligned	PASS	cosim-compiled-p	none			1	490739023	(1s) cosim-GREEN	default
+rv64mi-p-ma_addr	PASS	cosim-compiled-p	none			1	531603914	(1s) cosim-GREEN	default
+rv64mi-p-ma_fetch	PASS	cosim-compiled-p	none			2	884125177	(2s) cosim-GREEN	default
+rv64mi-p-mcsr	PASS	cosim-compiled-p	none			1	115231563	(1s) cosim-GREEN	default
+rv64mi-p-pmpaddr	PASS	cosim-compiled-p	none			1	142980629	(1s) cosim-GREEN	default
+rv64mi-p-sbreak	PASS	cosim-compiled-p	none			1	499732560	(1s) cosim-GREEN	default
+rv64mi-p-scall	PASS	cosim-compiled-p	none			1	734025497	(1s) cosim-GREEN	default
+rv64mi-p-sd-misaligned	PASS	cosim-compiled-p	none			1	467376023	(1s) cosim-GREEN	default
+rv64mi-p-sh-misaligned	PASS	cosim-compiled-p	none			1	939096681	(1s) cosim-GREEN	default
+rv64mi-p-sw-misaligned	PASS	cosim-compiled-p	none			2	784851819	(2s) cosim-GREEN	default
+rv64mi-p-zicntr	PASS	cosim-compiled-p	none			1	856954207	(1s) cosim-GREEN	default
+rv64mzicbo-p-zero	PASS	cosim-compiled-p	none			1	963570223	(1s) cosim-GREEN	default
+rv64si-p-csr	PASS	cosim-compiled-p	none			2	853447834	(2s) cosim-GREEN	default
+rv64si-p-dirty	PASS	cosim-compiled-p	none			1	754224542	(1s) cosim-GREEN	default
+rv64si-p-icache-alias	PASS	cosim-compiled-p	none			1	58195935	(1s) cosim-GREEN	default
+rv64si-p-ma_fetch	PASS	cosim-compiled-p	none			2	886038647	(2s) cosim-GREEN	default
+rv64si-p-sbreak	PASS	cosim-compiled-p	none			1	293545989	(1s) cosim-GREEN	default
+rv64si-p-scall	PASS	cosim-compiled-p	none			1	303998462	(1s) cosim-GREEN	default
+rv64si-p-wfi	PASS	cosim-compiled-p	none			1	842357115	(1s) cosim-GREEN	default
+rv64ssvnapot-p-napot	PASS	cosim-compiled-p	none			1	537738177	(1s) cosim-GREEN	default
+rv64ua-p-amoadd_d	PASS	cosim-compiled-p	none			1	744064342	(1s) cosim-GREEN	default
+rv64ua-p-amoadd_w	PASS	cosim-compiled-p	none			1	381561992	(1s) cosim-GREEN	default
+rv64ua-p-amoand_d	PASS	cosim-compiled-p	none			1	239052118	(1s) cosim-GREEN	default
+rv64ua-p-amoand_w	PASS	cosim-compiled-p	none			1	676342429	(1s) cosim-GREEN	default
+rv64ua-p-amomax_d	PASS	cosim-compiled-p	none			1	528147395	(1s) cosim-GREEN	default
+rv64ua-p-amomax_w	PASS	cosim-compiled-p	none			1	26662396	(1s) cosim-GREEN	default
+rv64ua-p-amomaxu_d	PASS	cosim-compiled-p	none			2	973470141	(2s) cosim-GREEN	default
+rv64ua-p-amomaxu_w	PASS	cosim-compiled-p	none			1	539404911	(1s) cosim-GREEN	default
+rv64ua-p-amomin_d	PASS	cosim-compiled-p	none			1	367943603	(1s) cosim-GREEN	default
+rv64ua-p-amomin_w	PASS	cosim-compiled-p	none			1	857960058	(1s) cosim-GREEN	default
+rv64ua-p-amominu_d	PASS	cosim-compiled-p	none			1	303686376	(1s) cosim-GREEN	default
+rv64ua-p-amominu_w	PASS	cosim-compiled-p	none			1	653638454	(1s) cosim-GREEN	default
+rv64ua-p-amoor_d	PASS	cosim-compiled-p	none			1	867145391	(1s) cosim-GREEN	default
+rv64ua-p-amoor_w	PASS	cosim-compiled-p	none			1	359029615	(1s) cosim-GREEN	default
+rv64ua-p-amoswap_d	PASS	cosim-compiled-p	none			1	790656612	(1s) cosim-GREEN	default
+rv64ua-p-amoswap_w	PASS	cosim-compiled-p	none			1	139754411	(1s) cosim-GREEN	default
+rv64ua-p-amoxor_d	PASS	cosim-compiled-p	none			1	353510169	(1s) cosim-GREEN	default
+rv64ua-p-amoxor_w	PASS	cosim-compiled-p	none			1	838314208	(1s) cosim-GREEN	default
+rv64ua-p-lrsc	PASS	cosim-compiled-p	none			12	273766414	(12s) cosim-GREEN	default
+rv64uc-p-rvc	PASS	cosim-compiled-p	none			1	38762616	(1s) cosim-GREEN	default
+rv64ud-p-fadd	PASS	cosim-compiled-p	none			1	871787379	(1s) cosim-GREEN	default
+rv64ud-p-fclass	PASS	cosim-compiled-p	none			1	614418959	(1s) cosim-GREEN	default
+rv64ud-p-fcmp	PASS	cosim-compiled-p	none			2	304358575	(2s) cosim-GREEN	default
+rv64ud-p-fcvt	PASS	cosim-compiled-p	none			1	566318798	(1s) cosim-GREEN	default
+rv64ud-p-fcvt_w	PASS	cosim-compiled-p	none			2	881062011	(2s) cosim-GREEN	default
+rv64ud-p-fdiv	PASS	cosim-compiled-p	none			1	278349945	(1s) cosim-GREEN	default
+rv64ud-p-fmadd	PASS	cosim-compiled-p	none			2	474274845	(2s) cosim-GREEN	default
+rv64ud-p-fmin	PASS	cosim-compiled-p	none			2	241632651	(2s) cosim-GREEN	default
+rv64ud-p-ldst	PASS	cosim-compiled-p	none			1	926277917	(1s) cosim-GREEN	default
+rv64ud-p-move	PASS	cosim-compiled-p	none			1	597153674	(1s) cosim-GREEN	default
+rv64ud-p-recoding	PASS	cosim-compiled-p	none			1	145741525	(1s) cosim-GREEN	default
+rv64ud-p-structural	PASS	cosim-compiled-p	none			1	921706298	(1s) cosim-GREEN	default
+rv64uf-p-fadd	PASS	cosim-compiled-p	none			2	330707470	(2s) cosim-GREEN	default
+rv64uf-p-fclass	PASS	cosim-compiled-p	none			1	844942470	(1s) cosim-GREEN	default
+rv64uf-p-fcmp	PASS	cosim-compiled-p	none			1	828660698	(1s) cosim-GREEN	default
+rv64uf-p-fcvt	PASS	cosim-compiled-p	none			1	238075828	(1s) cosim-GREEN	default
+rv64uf-p-fcvt_w	PASS	cosim-compiled-p	none			2	573675042	(2s) cosim-GREEN	default
+rv64uf-p-fdiv	PASS	cosim-compiled-p	none			2	728877833	(2s) cosim-GREEN	default
+rv64uf-p-fmadd	PASS	cosim-compiled-p	none			1	556081494	(1s) cosim-GREEN	default
+rv64uf-p-fmin	PASS	cosim-compiled-p	none			1	930200310	(1s) cosim-GREEN	default
+rv64uf-p-ldst	PASS	cosim-compiled-p	none			1	180745821	(1s) cosim-GREEN	default
+rv64uf-p-move	PASS	cosim-compiled-p	none			1	843237631	(1s) cosim-GREEN	default
+rv64uf-p-recoding	PASS	cosim-compiled-p	none			1	10247283	(1s) cosim-GREEN	default
+rv64ui-p-add	PASS	cosim-compiled-p	none			2	34380304	(2s) cosim-GREEN	default
+rv64ui-p-addi	PASS	cosim-compiled-p	none			1	720978662	(1s) cosim-GREEN	default
+rv64ui-p-addiw	PASS	cosim-compiled-p	none			1	718608736	(1s) cosim-GREEN	default
+rv64ui-p-addw	PASS	cosim-compiled-p	none			2	719977493	(2s) cosim-GREEN	default
+rv64ui-p-and	PASS	cosim-compiled-p	none			1	846958885	(1s) cosim-GREEN	default
+rv64ui-p-andi	PASS	cosim-compiled-p	none			1	692288826	(1s) cosim-GREEN	default
+rv64ui-p-auipc	PASS	cosim-compiled-p	none			1	314404403	(1s) cosim-GREEN	default
+rv64ui-p-beq	PASS	cosim-compiled-p	none			1	401229980	(1s) cosim-GREEN	default
+rv64ui-p-bge	PASS	cosim-compiled-p	none			1	692629559	(1s) cosim-GREEN	default
+rv64ui-p-bgeu	PASS	cosim-compiled-p	none			2	152652415	(2s) cosim-GREEN	default
+rv64ui-p-blt	PASS	cosim-compiled-p	none			1	685018436	(1s) cosim-GREEN	default
+rv64ui-p-bltu	PASS	cosim-compiled-p	none			2	261388258	(2s) cosim-GREEN	default
+rv64ui-p-bne	PASS	cosim-compiled-p	none			2	472639386	(2s) cosim-GREEN	default
+rv64ui-p-fence_i	PASS	cosim-compiled-p	none			1	884920251	(1s) cosim-GREEN	default
+rv64ui-p-jal	PASS	cosim-compiled-p	none			1	250318003	(1s) cosim-GREEN	default
+rv64ui-p-jalr	PASS	cosim-compiled-p	none			1	464454502	(1s) cosim-GREEN	default
+rv64ui-p-lb	PASS	cosim-compiled-p	none			1	284371120	(1s) cosim-GREEN	default
+rv64ui-p-lbu	PASS	cosim-compiled-p	none			1	943022976	(1s) cosim-GREEN	default
+rv64ui-p-ld	PASS	cosim-compiled-p	none			2	932399624	(2s) cosim-GREEN	default
+rv64ui-p-ld_st	PASS	cosim-compiled-p	none			3	934672014	(3s) cosim-GREEN	default
+rv64ui-p-lh	PASS	cosim-compiled-p	none			1	859260420	(1s) cosim-GREEN	default
+rv64ui-p-lhu	PASS	cosim-compiled-p	none			1	128871503	(1s) cosim-GREEN	default
+rv64ui-p-lui	PASS	cosim-compiled-p	none			1	237390193	(1s) cosim-GREEN	default
+rv64ui-p-lw	PASS	cosim-compiled-p	none			2	353996232	(2s) cosim-GREEN	default
+rv64ui-p-lwu	PASS	cosim-compiled-p	none			2	822481067	(2s) cosim-GREEN	default
+rv64ui-p-ma_data	PASS	cosim-compiled-p	none			4	673042856	(4s) cosim-GREEN	default
+rv64ui-p-or	PASS	cosim-compiled-p	none			1	521867066	(1s) cosim-GREEN	default
+rv64ui-p-ori	PASS	cosim-compiled-p	none			1	656770433	(1s) cosim-GREEN	default
+rv64ui-p-sb	PASS	cosim-compiled-p	none			2	456561277	(2s) cosim-GREEN	default
+rv64ui-p-sd	PASS	cosim-compiled-p	none			2	229938886	(2s) cosim-GREEN	default
+rv64ui-p-sh	PASS	cosim-compiled-p	none			2	98654000	(2s) cosim-GREEN	default
+rv64ui-p-simple	PASS	cosim-compiled-p	none			1	54507266	(1s) cosim-GREEN	default
+rv64ui-p-sll	PASS	cosim-compiled-p	none			1	751127566	(1s) cosim-GREEN	default
+rv64ui-p-slli	PASS	cosim-compiled-p	none			1	285303747	(1s) cosim-GREEN	default
+rv64ui-p-slliw	PASS	cosim-compiled-p	none			1	48682405	(1s) cosim-GREEN	default
+rv64ui-p-sllw	PASS	cosim-compiled-p	none			2	446429461	(2s) cosim-GREEN	default
+rv64ui-p-slt	PASS	cosim-compiled-p	none			1	333133368	(1s) cosim-GREEN	default
+rv64ui-p-slti	PASS	cosim-compiled-p	none			1	28706699	(1s) cosim-GREEN	default
+rv64ui-p-sltiu	PASS	cosim-compiled-p	none			1	203985177	(1s) cosim-GREEN	default
+rv64ui-p-sltu	PASS	cosim-compiled-p	none			1	9329514	(1s) cosim-GREEN	default
+rv64ui-p-sra	PASS	cosim-compiled-p	none			2	907767937	(2s) cosim-GREEN	default
+rv64ui-p-srai	PASS	cosim-compiled-p	none			2	175233300	(2s) cosim-GREEN	default
+rv64ui-p-sraiw	PASS	cosim-compiled-p	none			2	440917120	(2s) cosim-GREEN	default
+rv64ui-p-sraw	PASS	cosim-compiled-p	none			2	265665536	(2s) cosim-GREEN	default
+rv64ui-p-srl	PASS	cosim-compiled-p	none			1	93735265	(1s) cosim-GREEN	default
+rv64ui-p-srli	PASS	cosim-compiled-p	none			1	44752565	(1s) cosim-GREEN	default
+rv64ui-p-srliw	PASS	cosim-compiled-p	none			1	939477297	(1s) cosim-GREEN	default
+rv64ui-p-srlw	PASS	cosim-compiled-p	none			1	394036831	(1s) cosim-GREEN	default
+rv64ui-p-st_ld	PASS	cosim-compiled-p	none			1	64005577	(1s) cosim-GREEN	default
+rv64ui-p-sub	PASS	cosim-compiled-p	none			1	666597447	(1s) cosim-GREEN	default
+rv64ui-p-subw	PASS	cosim-compiled-p	none			2	619755294	(2s) cosim-GREEN	default
+rv64ui-p-sw	PASS	cosim-compiled-p	none			2	718611725	(2s) cosim-GREEN	default
+rv64ui-p-xor	PASS	cosim-compiled-p	none			2	429137930	(2s) cosim-GREEN	default
+rv64ui-p-xori	PASS	cosim-compiled-p	none			2	531064933	(2s) cosim-GREEN	default
+rv64um-p-div	PASS	cosim-compiled-p	none			1	879956603	(1s) cosim-GREEN	default
+rv64um-p-divu	PASS	cosim-compiled-p	none			1	978339724	(1s) cosim-GREEN	default
+rv64um-p-divuw	PASS	cosim-compiled-p	none			1	806224684	(1s) cosim-GREEN	default
+rv64um-p-divw	PASS	cosim-compiled-p	none			1	665681794	(1s) cosim-GREEN	default
+rv64um-p-mul	PASS	cosim-compiled-p	none			1	791960852	(1s) cosim-GREEN	default
+rv64um-p-mulh	PASS	cosim-compiled-p	none			1	322769889	(1s) cosim-GREEN	default
+rv64um-p-mulhsu	PASS	cosim-compiled-p	none			1	986199926	(1s) cosim-GREEN	default
+rv64um-p-mulhu	PASS	cosim-compiled-p	none			1	248659375	(1s) cosim-GREEN	default
+rv64um-p-mulw	PASS	cosim-compiled-p	none			2	886288367	(2s) cosim-GREEN	default
+rv64um-p-rem	PASS	cosim-compiled-p	none			1	366836055	(1s) cosim-GREEN	default
+rv64um-p-remu	PASS	cosim-compiled-p	none			1	578564302	(1s) cosim-GREEN	default
+rv64um-p-remuw	PASS	cosim-compiled-p	none			1	248377166	(1s) cosim-GREEN	default
+rv64um-p-remw	PASS	cosim-compiled-p	none			1	897259744	(1s) cosim-GREEN	default
+rv64uzba-p-add_uw	PASS	cosim-compiled-p	none			2	675103845	(2s) cosim-GREEN	default
+rv64uzba-p-sh1add	PASS	cosim-compiled-p	none			2	698825620	(2s) cosim-GREEN	default
+rv64uzba-p-sh1add_uw	PASS	cosim-compiled-p	none			1	542120769	(1s) cosim-GREEN	default
+rv64uzba-p-sh2add	PASS	cosim-compiled-p	none			2	273525473	(2s) cosim-GREEN	default
+rv64uzba-p-sh2add_uw	PASS	cosim-compiled-p	none			1	295154796	(1s) cosim-GREEN	default
+rv64uzba-p-sh3add	PASS	cosim-compiled-p	none			2	82678373	(2s) cosim-GREEN	default
+rv64uzba-p-sh3add_uw	PASS	cosim-compiled-p	none			2	972425126	(2s) cosim-GREEN	default
+rv64uzba-p-slli_uw	PASS	cosim-compiled-p	none			1	631317297	(1s) cosim-GREEN	default
+rv64uzbb-p-andn	PASS	cosim-compiled-p	none			2	38458225	(2s) cosim-GREEN	default
+rv64uzbb-p-clz	PASS	cosim-compiled-p	none			1	248083895	(1s) cosim-GREEN	default
+rv64uzbb-p-clzw	PASS	cosim-compiled-p	none			1	794903676	(1s) cosim-GREEN	default
+rv64uzbb-p-cpop	PASS	cosim-compiled-p	none			1	494021434	(1s) cosim-GREEN	default
+rv64uzbb-p-cpopw	PASS	cosim-compiled-p	none			1	17262209	(1s) cosim-GREEN	default
+rv64uzbb-p-ctz	PASS	cosim-compiled-p	none			1	933798902	(1s) cosim-GREEN	default
+rv64uzbb-p-ctzw	PASS	cosim-compiled-p	none			1	688361685	(1s) cosim-GREEN	default
+rv64uzbb-p-max	PASS	cosim-compiled-p	none			1	824306642	(1s) cosim-GREEN	default
+rv64uzbb-p-maxu	PASS	cosim-compiled-p	none			2	642745942	(2s) cosim-GREEN	default
+rv64uzbb-p-min	PASS	cosim-compiled-p	none			2	704185411	(2s) cosim-GREEN	default
+rv64uzbb-p-minu	PASS	cosim-compiled-p	none			2	24553269	(2s) cosim-GREEN	default
+rv64uzbb-p-orc_b	PASS	cosim-compiled-p	none			1	196405659	(1s) cosim-GREEN	default
+rv64uzbb-p-orn	PASS	cosim-compiled-p	none			1	204613977	(1s) cosim-GREEN	default
+rv64uzbb-p-rev8	PASS	cosim-compiled-p	none			1	357001216	(1s) cosim-GREEN	default
+rv64uzbb-p-rol	PASS	cosim-compiled-p	none			1	845947805	(1s) cosim-GREEN	default
+rv64uzbb-p-rolw	PASS	cosim-compiled-p	none			1	786479622	(1s) cosim-GREEN	default
+rv64uzbb-p-ror	PASS	cosim-compiled-p	none			1	590809984	(1s) cosim-GREEN	default
+rv64uzbb-p-rori	PASS	cosim-compiled-p	none			1	257836627	(1s) cosim-GREEN	default
+rv64uzbb-p-roriw	PASS	cosim-compiled-p	none			1	415686918	(1s) cosim-GREEN	default
+rv64uzbb-p-rorw	PASS	cosim-compiled-p	none			2	178925237	(2s) cosim-GREEN	default
+rv64uzbb-p-sext_b	PASS	cosim-compiled-p	none			2	545360111	(2s) cosim-GREEN	default
+rv64uzbb-p-sext_h	PASS	cosim-compiled-p	none			2	168582090	(2s) cosim-GREEN	default
+rv64uzbb-p-xnor	PASS	cosim-compiled-p	none			2	105552546	(2s) cosim-GREEN	default
+rv64uzbb-p-zext_h	PASS	cosim-compiled-p	none			1	238440281	(1s) cosim-GREEN	default
+rv64uzbc-p-clmul	PASS	cosim-compiled-p	none			1	823253947	(1s) cosim-GREEN	default
+rv64uzbc-p-clmulh	PASS	cosim-compiled-p	none			1	138229891	(1s) cosim-GREEN	default
+rv64uzbc-p-clmulr	PASS	cosim-compiled-p	none			2	585661117	(2s) cosim-GREEN	default
+rv64uzbkb-p-brev8	PASS	cosim-compiled-p	none			1	192475947	(1s) cosim-GREEN	default
+rv64uzbkb-p-pack	PASS	cosim-compiled-p	none			2	799346574	(2s) cosim-GREEN	default
+rv64uzbkb-p-packh	PASS	cosim-compiled-p	none			2	662125629	(2s) cosim-GREEN	default
+rv64uzbkb-p-packw	PASS	cosim-compiled-p	none			2	551122963	(2s) cosim-GREEN	default
+rv64uzbkx-p-xperm4	PASS	cosim-compiled-p	none			1	34828657	(1s) cosim-GREEN	default
+rv64uzbkx-p-xperm8	PASS	cosim-compiled-p	none			2	740107930	(2s) cosim-GREEN	default
+rv64uzbs-p-bclr	PASS	cosim-compiled-p	none			1	590848323	(1s) cosim-GREEN	default
+rv64uzbs-p-bclri	PASS	cosim-compiled-p	none			1	745837903	(1s) cosim-GREEN	default
+rv64uzbs-p-bext	PASS	cosim-compiled-p	none			2	924977716	(2s) cosim-GREEN	default
+rv64uzbs-p-bexti	PASS	cosim-compiled-p	none			1	736272753	(1s) cosim-GREEN	default
+rv64uzbs-p-binv	PASS	cosim-compiled-p	none			2	534473039	(2s) cosim-GREEN	default
+rv64uzbs-p-binvi	PASS	cosim-compiled-p	none			1	9964701	(1s) cosim-GREEN	default
+rv64uzbs-p-bset	PASS	cosim-compiled-p	none			1	495253129	(1s) cosim-GREEN	default
+rv64uzbs-p-bseti	PASS	cosim-compiled-p	none			1	398205410	(1s) cosim-GREEN	default
+rv64uzfh-p-fadd	PASS	cosim-compiled-p	none			1	251034860	(1s) cosim-GREEN	default
+rv64uzfh-p-fclass	PASS	cosim-compiled-p	none			1	882213708	(1s) cosim-GREEN	default
+rv64uzfh-p-fcmp	PASS	cosim-compiled-p	none			1	746557751	(1s) cosim-GREEN	default
+rv64uzfh-p-fcvt	PASS	cosim-compiled-p	none			1	337376102	(1s) cosim-GREEN	default
+rv64uzfh-p-fcvt_w	PASS	cosim-compiled-p	none			2	613333280	(2s) cosim-GREEN	default
+rv64uzfh-p-fdiv	PASS	cosim-compiled-p	none			2	844406248	(2s) cosim-GREEN	default
+rv64uzfh-p-fmadd	PASS	cosim-compiled-p	none			1	569841296	(1s) cosim-GREEN	default
+rv64uzfh-p-fmin	PASS	cosim-compiled-p	none			2	662848043	(2s) cosim-GREEN	default
+rv64uzfh-p-ldst	PASS	cosim-compiled-p	none			1	420654253	(1s) cosim-GREEN	default
+rv64uzfh-p-move	PASS	cosim-compiled-p	none			1	750040066	(1s) cosim-GREEN	default
+rv64uzfh-p-recoding	PASS	cosim-compiled-p	none			1	137714768	(1s) cosim-GREEN	default
+rv64uzicond-p-czero_eqz	PASS	cosim-compiled-p	none			1	937839405	(1s) cosim-GREEN	default
+rv64uzicond-p-czero_nez	PASS	cosim-compiled-p	none			1	842043203	(1s) cosim-GREEN	default
+rv64ua-v-amoadd_d	PASS	cosim-compiled-v	1/18			19	987979474	(19s) cosim-GREEN	default
+rv64ua-v-amoadd_w	PASS	cosim-compiled-v	2/18			25	737234595	(25s) cosim-GREEN	default
+rv64ua-v-amoand_d	PASS	cosim-compiled-v	3/18			19	891417432	(19s) cosim-GREEN	default
+rv64ua-v-amoand_w	PASS	cosim-compiled-v	4/18			25	482853917	(25s) cosim-GREEN	default
+rv64ua-v-amomax_d	PASS	cosim-compiled-v	5/18			25	774846742	(25s) cosim-GREEN	default
+rv64ua-v-amomax_w	PASS	cosim-compiled-v	6/18			26	242118785	(26s) cosim-GREEN	default
+rv64ua-v-amomaxu_d	PASS	cosim-compiled-v	7/18			20	768354392	(20s) cosim-GREEN	default
+rv64ua-v-amomaxu_w	PASS	cosim-compiled-v	8/18			18	672873533	(18s) cosim-GREEN	default
+rv64ua-v-amomin_d	PASS	cosim-compiled-v	9/18			22	821548815	(22s) cosim-GREEN	default
+rv64ua-v-amomin_w	PASS	cosim-compiled-v	10/18			14	703323574	(14s) cosim-GREEN	default
+rv64ua-v-amominu_d	PASS	cosim-compiled-v	11/18			25	536380615	(25s) cosim-GREEN	default
+rv64ua-v-amominu_w	PASS	cosim-compiled-v	12/18			23	432337798	(23s) cosim-GREEN	default
+rv64ua-v-amoor_d	PASS	cosim-compiled-v	13/18			29	794729339	(29s) cosim-GREEN	default
+rv64ua-v-amoor_w	PASS	cosim-compiled-v	14/18			19	733211341	(19s) cosim-GREEN	default
+rv64ua-v-amoswap_d	PASS	cosim-compiled-v	15/18			18	363644528	(18s) cosim-GREEN	default
+rv64ua-v-amoswap_w	PASS	cosim-compiled-v	16/18			30	859416253	(30s) cosim-GREEN	default
+rv64ua-v-amoxor_d	PASS	cosim-compiled-v	17/18			25	516875171	(25s) cosim-GREEN	default
+rv64ua-v-amoxor_w	PASS	cosim-compiled-v	18/18			19	868921676	(19s) cosim-GREEN	default
+rv64ua-v-lrsc	PASS	cosim-compiled-v	1/18			43	687574333	(43s) cosim-GREEN	default
+rv64uc-v-rvc	PASS	cosim-compiled-v	2/18			51	839982215	(51s) cosim-GREEN	default
+rv64ud-v-fadd	PASS	cosim-compiled-v	3/18			23	94211756	(23s) cosim-GREEN	default
+rv64ud-v-fclass	PASS	cosim-compiled-v	4/18			13	154996911	(13s) cosim-GREEN	default
+rv64ud-v-fcmp	PASS	cosim-compiled-v	5/18			30	13506239	(30s) cosim-GREEN	default
+rv64ud-v-fcvt	PASS	cosim-compiled-v	6/18			30	114941328	(30s) cosim-GREEN	default
+rv64ud-v-fcvt_w	PASS	cosim-compiled-v	7/18			53	23548141	(53s) cosim-GREEN	default
+rv64ud-v-fdiv	PASS	cosim-compiled-v	8/18			24	511754392	(24s) cosim-GREEN	default
+rv64ud-v-fmadd	PASS	cosim-compiled-v	9/18			25	543886222	(25s) cosim-GREEN	default
+rv64ud-v-fmin	PASS	cosim-compiled-v	10/18			17	188020626	(17s) cosim-GREEN	default
+rv64ud-v-ldst	PASS	cosim-compiled-v	11/18			26	86652871	(26s) cosim-GREEN	default
+rv64ud-v-move	PASS	cosim-compiled-v	12/18			30	439296394	(30s) cosim-GREEN	default
+rv64ud-v-recoding	PASS	cosim-compiled-v	13/18			29	763354391	(29s) cosim-GREEN	default
+rv64ud-v-structural	PASS	cosim-compiled-v	14/18			10	904744755	(10s) cosim-GREEN	default
+rv64uf-v-fadd	PASS	cosim-compiled-v	15/18			22	763386614	(22s) cosim-GREEN	default
+rv64uf-v-fclass	PASS	cosim-compiled-v	16/18			14	295268196	(14s) cosim-GREEN	default
+rv64uf-v-fcmp	PASS	cosim-compiled-v	17/18			31	909556368	(31s) cosim-GREEN	default
+rv64uf-v-fcvt	PASS	cosim-compiled-v	18/18			21	46503628	(21s) cosim-GREEN	default
+rv64uf-v-fcvt_w	PASS	cosim-compiled-v	1/18			43	871421617	(43s) cosim-GREEN	default
+rv64uf-v-fdiv	PASS	cosim-compiled-v	2/18			28	348544733	(28s) cosim-GREEN	default
+rv64uf-v-fmadd	PASS	cosim-compiled-v	3/18			23	383881047	(23s) cosim-GREEN	default
+rv64uf-v-fmin	PASS	cosim-compiled-v	4/18			31	335324340	(31s) cosim-GREEN	default
+rv64uf-v-ldst	PASS	cosim-compiled-v	5/18			25	795867339	(25s) cosim-GREEN	default
+rv64uf-v-move	PASS	cosim-compiled-v	6/18			14	562116026	(14s) cosim-GREEN	default
+rv64uf-v-recoding	PASS	cosim-compiled-v	7/18			23	600614447	(23s) cosim-GREEN	default
+rv64ui-v-add	PASS	cosim-compiled-v	8/18			10	76034779	(10s) cosim-GREEN	default
+rv64ui-v-addi	PASS	cosim-compiled-v	9/18			11	272195718	(11s) cosim-GREEN	default
+rv64ui-v-addiw	PASS	cosim-compiled-v	10/18			7	748982450	(7s) cosim-GREEN	default
+rv64ui-v-addw	PASS	cosim-compiled-v	11/18			14	347626140	(14s) cosim-GREEN	default
+rv64ui-v-and	PASS	cosim-compiled-v	12/18			13	814327402	(13s) cosim-GREEN	default
+rv64ui-v-andi	PASS	cosim-compiled-v	13/18			14	178956066	(14s) cosim-GREEN	default
+rv64ui-v-auipc	PASS	cosim-compiled-v	14/18			9	317882353	(9s) cosim-GREEN	default
+rv64ui-v-beq	PASS	cosim-compiled-v	15/18			9	332102067	(9s) cosim-GREEN	default
+rv64ui-v-bge	PASS	cosim-compiled-v	16/18			15	324412511	(15s) cosim-GREEN	default
+rv64ui-v-bgeu	PASS	cosim-compiled-v	17/18			14	391919641	(14s) cosim-GREEN	default
+rv64ui-v-blt	PASS	cosim-compiled-v	18/18			9	5283222	(9s) cosim-GREEN	default
+rv64ui-v-bltu	PASS	cosim-compiled-v	1/18			10	576642483	(10s) cosim-GREEN	default
+rv64ui-v-bne	PASS	cosim-compiled-v	2/18			12	480067988	(12s) cosim-GREEN	default
+rv64ui-v-fence_i	PASS	cosim-compiled-v	3/18			19	498917953	(19s) cosim-GREEN	default
+rv64ui-v-jal	PASS	cosim-compiled-v	4/18			13	899278377	(13s) cosim-GREEN	default
+rv64ui-v-jalr	PASS	cosim-compiled-v	5/18			13	706393625	(13s) cosim-GREEN	default
+rv64ui-v-lb	PASS	cosim-compiled-v	6/18			30	165398698	(30s) cosim-GREEN	default
+rv64ui-v-lbu	PASS	cosim-compiled-v	7/18			24	438756120	(24s) cosim-GREEN	default
+rv64ui-v-ld	PASS	cosim-compiled-v	8/18			25	407246714	(25s) cosim-GREEN	default
+rv64ui-v-ld_st	PASS	cosim-compiled-v	9/18			60	151658493	(60s) cosim-GREEN	default
+rv64ui-v-lh	PASS	cosim-compiled-v	10/18			17	161985189	(17s) cosim-GREEN	default
+rv64ui-v-lhu	PASS	cosim-compiled-v	11/18			30	785085226	(30s) cosim-GREEN	default
+rv64ui-v-lui	PASS	cosim-compiled-v	12/18			11	524616875	(11s) cosim-GREEN	default
+rv64ui-v-lw	PASS	cosim-compiled-v	13/18			35	933135275	(35s) cosim-GREEN	default
+rv64ui-v-lwu	PASS	cosim-compiled-v	14/18			22	472833124	(22s) cosim-GREEN	default
+rv64ui-v-ma_data	PASS	cosim-compiled-v	15/18			57	749979475	(57s) cosim-GREEN	default
+rv64ui-v-or	PASS	cosim-compiled-v	16/18			16	898017227	(16s) cosim-GREEN	default
+rv64ui-v-ori	PASS	cosim-compiled-v	17/18			13	203783171	(13s) cosim-GREEN	default
+rv64ui-v-sb	PASS	cosim-compiled-v	18/18			20	339943752	(20s) cosim-GREEN	default
+rv64ui-v-sd	PASS	cosim-compiled-v	1/18			39	291974077	(39s) cosim-GREEN	default
+rv64ui-v-sh	PASS	cosim-compiled-v	2/18			28	493456316	(28s) cosim-GREEN	default
+rv64ui-v-simple	PASS	cosim-compiled-v	3/18			9	349986877	(9s) cosim-GREEN	default
+rv64ui-v-sll	PASS	cosim-compiled-v	4/18			30	104050596	(30s) cosim-GREEN	default
+rv64ui-v-slli	PASS	cosim-compiled-v	5/18			13	674662253	(13s) cosim-GREEN	default
+rv64ui-v-slliw	PASS	cosim-compiled-v	6/18			13	46520870	(13s) cosim-GREEN	default
+rv64ui-v-sllw	PASS	cosim-compiled-v	7/18			26	345401002	(26s) cosim-GREEN	default
+rv64ui-v-slt	PASS	cosim-compiled-v	8/18			10	675742008	(10s) cosim-GREEN	default
+rv64ui-v-slti	PASS	cosim-compiled-v	9/18			11	262229959	(11s) cosim-GREEN	default
+rv64ui-v-sltiu	PASS	cosim-compiled-v	10/18			8	199921210	(8s) cosim-GREEN	default
+rv64ui-v-sltu	PASS	cosim-compiled-v	11/18			14	735287670	(14s) cosim-GREEN	default
+rv64ui-v-sra	PASS	cosim-compiled-v	12/18			13	457134004	(13s) cosim-GREEN	default
+rv64ui-v-srai	PASS	cosim-compiled-v	13/18			14	834190074	(14s) cosim-GREEN	default
+rv64ui-v-sraiw	PASS	cosim-compiled-v	14/18			10	196354140	(10s) cosim-GREEN	default
+rv64ui-v-sraw	PASS	cosim-compiled-v	15/18			23	698574154	(23s) cosim-GREEN	default
+rv64ui-v-srl	PASS	cosim-compiled-v	16/18			31	848549246	(31s) cosim-GREEN	default
+rv64ui-v-srli	PASS	cosim-compiled-v	17/18			13	387058641	(13s) cosim-GREEN	default
+rv64ui-v-srliw	PASS	cosim-compiled-v	18/18			10	733538205	(10s) cosim-GREEN	default
+rv64ui-v-srlw	PASS	cosim-compiled-v	1/18			23	898800889	(23s) cosim-GREEN	default
+rv64ui-v-st_ld	PASS	cosim-compiled-v	2/18			40	980578787	(40s) cosim-GREEN	default
+rv64ui-v-sub	PASS	cosim-compiled-v	3/18			11	210715697	(11s) cosim-GREEN	default
+rv64ui-v-subw	PASS	cosim-compiled-v	4/18			14	285708871	(14s) cosim-GREEN	default
+rv64ui-v-sw	PASS	cosim-compiled-v	5/18			26	790655206	(26s) cosim-GREEN	default
+rv64ui-v-xor	PASS	cosim-compiled-v	6/18			14	946467986	(14s) cosim-GREEN	default
+rv64ui-v-xori	PASS	cosim-compiled-v	7/18			11	790288222	(11s) cosim-GREEN	default
+rv64um-v-div	PASS	cosim-compiled-v	8/18			9	304363892	(9s) cosim-GREEN	default
+rv64um-v-divu	PASS	cosim-compiled-v	9/18			10	469050791	(10s) cosim-GREEN	default
+rv64um-v-divuw	PASS	cosim-compiled-v	10/18			8	601871982	(8s) cosim-GREEN	default
+rv64um-v-divw	PASS	cosim-compiled-v	11/18			13	826041137	(13s) cosim-GREEN	default
+rv64um-v-mul	PASS	cosim-compiled-v	12/18			13	77088359	(13s) cosim-GREEN	default
+rv64um-v-mulh	PASS	cosim-compiled-v	13/18			14	10752071	(14s) cosim-GREEN	default
+rv64um-v-mulhsu	PASS	cosim-compiled-v	14/18			10	958245436	(10s) cosim-GREEN	default
+rv64um-v-mulhu	PASS	cosim-compiled-v	15/18			10	662418148	(10s) cosim-GREEN	default
+rv64um-v-mulw	PASS	cosim-compiled-v	16/18			15	217646694	(15s) cosim-GREEN	default
+rv64um-v-rem	PASS	cosim-compiled-v	17/18			13	165523929	(13s) cosim-GREEN	default
+rv64um-v-remu	PASS	cosim-compiled-v	18/18			9	445370221	(9s) cosim-GREEN	default
+rv64um-v-remuw	PASS	cosim-compiled-v	1/18			9	745263287	(9s) cosim-GREEN	default
+rv64um-v-remw	PASS	cosim-compiled-v	2/18			10	660134669	(10s) cosim-GREEN	default
+rv64uzba-v-add_uw	PASS	cosim-compiled-v	3/18			10	64779628	(10s) cosim-GREEN	default
+rv64uzba-v-sh1add	PASS	cosim-compiled-v	4/18			13	296399833	(13s) cosim-GREEN	default
+rv64uzba-v-sh1add_uw	PASS	cosim-compiled-v	5/18			14	324243322	(14s) cosim-GREEN	default
+rv64uzba-v-sh2add	PASS	cosim-compiled-v	6/18			14	923719754	(14s) cosim-GREEN	default
+rv64uzba-v-sh2add_uw	PASS	cosim-compiled-v	7/18			11	555789622	(11s) cosim-GREEN	default
+rv64uzba-v-sh3add	PASS	cosim-compiled-v	8/18			10	540154945	(10s) cosim-GREEN	default
+rv64uzba-v-sh3add_uw	PASS	cosim-compiled-v	9/18			12	169152018	(12s) cosim-GREEN	default
+rv64uzba-v-slli_uw	PASS	cosim-compiled-v	10/18			7	988962800	(7s) cosim-GREEN	default
+rv64uzbb-v-andn	PASS	cosim-compiled-v	11/18			14	436150651	(14s) cosim-GREEN	default
+rv64uzbb-v-clz	PASS	cosim-compiled-v	12/18			10	412243683	(10s) cosim-GREEN	default
+rv64uzbb-v-clzw	PASS	cosim-compiled-v	13/18			14	85385216	(14s) cosim-GREEN	default
+rv64uzbb-v-cpop	PASS	cosim-compiled-v	14/18			9	237525102	(9s) cosim-GREEN	default
+rv64uzbb-v-cpopw	PASS	cosim-compiled-v	15/18			10	834025910	(10s) cosim-GREEN	default
+rv64uzbb-v-ctz	PASS	cosim-compiled-v	16/18			15	169562615	(15s) cosim-GREEN	default
+rv64uzbb-v-ctzw	PASS	cosim-compiled-v	17/18			13	594589586	(13s) cosim-GREEN	default
+rv64uzbb-v-max	PASS	cosim-compiled-v	18/18			11	497556022	(11s) cosim-GREEN	default
+rv64uzbb-v-maxu	PASS	cosim-compiled-v	1/18			10	919649550	(10s) cosim-GREEN	default
+rv64uzbb-v-min	PASS	cosim-compiled-v	2/18			11	545234539	(11s) cosim-GREEN	default
+rv64uzbb-v-minu	PASS	cosim-compiled-v	3/18			11	609342681	(11s) cosim-GREEN	default
+rv64uzbb-v-orc_b	PASS	cosim-compiled-v	4/18			13	806139178	(13s) cosim-GREEN	default
+rv64uzbb-v-orn	PASS	cosim-compiled-v	5/18			28	795146404	(28s) cosim-GREEN	default
+rv64uzbb-v-rev8	PASS	cosim-compiled-v	6/18			13	778474085	(13s) cosim-GREEN	default
+rv64uzbb-v-rol	PASS	cosim-compiled-v	7/18			23	670269763	(23s) cosim-GREEN	default
+rv64uzbb-v-rolw	PASS	cosim-compiled-v	8/18			19	451475714	(19s) cosim-GREEN	default
+rv64uzbb-v-ror	PASS	cosim-compiled-v	9/18			23	227784904	(23s) cosim-GREEN	default
+rv64uzbb-v-rori	PASS	cosim-compiled-v	10/18			7	310910684	(7s) cosim-GREEN	default
+rv64uzbb-v-roriw	PASS	cosim-compiled-v	11/18			13	621955037	(13s) cosim-GREEN	default
+rv64uzbb-v-rorw	PASS	cosim-compiled-v	12/18			12	262108338	(12s) cosim-GREEN	default
+rv64uzbb-v-sext_b	PASS	cosim-compiled-v	13/18			14	875328565	(14s) cosim-GREEN	default
+rv64uzbb-v-sext_h	PASS	cosim-compiled-v	14/18			9	106974820	(9s) cosim-GREEN	default
+rv64uzbb-v-xnor	PASS	cosim-compiled-v	15/18			17	386179233	(17s) cosim-GREEN	default
+rv64uzbb-v-zext_h	PASS	cosim-compiled-v	16/18			9	749306533	(9s) cosim-GREEN	default
+rv64uzbc-v-clmul	PASS	cosim-compiled-v	17/18			10	902831165	(10s) cosim-GREEN	default
+rv64uzbc-v-clmulh	PASS	cosim-compiled-v	18/18			10	269492228	(10s) cosim-GREEN	default
+rv64uzbc-v-clmulr	PASS	cosim-compiled-v	1/18			11	34237801	(11s) cosim-GREEN	default
+rv64uzbkb-v-brev8	PASS	cosim-compiled-v	2/18			11	840574279	(11s) cosim-GREEN	default
+rv64uzbkb-v-pack	PASS	cosim-compiled-v	3/18			18	417647275	(18s) cosim-GREEN	default
+rv64uzbkb-v-packh	PASS	cosim-compiled-v	4/18			12	372138914	(12s) cosim-GREEN	default
+rv64uzbkb-v-packw	PASS	cosim-compiled-v	5/18			15	574374764	(15s) cosim-GREEN	default
+rv64uzbkx-v-xperm4	PASS	cosim-compiled-v	6/18			24	550676170	(24s) cosim-GREEN	default
+rv64uzbkx-v-xperm8	PASS	cosim-compiled-v	7/18			24	865586543	(24s) cosim-GREEN	default
+rv64uzbs-v-bclr	PASS	cosim-compiled-v	8/18			22	79345608	(22s) cosim-GREEN	default
+rv64uzbs-v-bclri	PASS	cosim-compiled-v	9/18			10	257659552	(10s) cosim-GREEN	default
+rv64uzbs-v-bext	PASS	cosim-compiled-v	10/18			14	911550774	(14s) cosim-GREEN	default
+rv64uzbs-v-bexti	PASS	cosim-compiled-v	11/18			12	257794617	(12s) cosim-GREEN	default
+rv64uzbs-v-binv	PASS	cosim-compiled-v	12/18			21	778792917	(21s) cosim-GREEN	default
+rv64uzbs-v-binvi	PASS	cosim-compiled-v	13/18			11	971878623	(11s) cosim-GREEN	default
+rv64uzbs-v-bset	PASS	cosim-compiled-v	14/18			16	495693091	(16s) cosim-GREEN	default
+rv64uzbs-v-bseti	PASS	cosim-compiled-v	15/18			10	530681621	(10s) cosim-GREEN	default
+rv64uzfh-v-fadd	PASS	cosim-compiled-v	16/18			23	649218922	(23s) cosim-GREEN	default
+rv64uzfh-v-fclass	PASS	cosim-compiled-v	17/18			12	134502632	(12s) cosim-GREEN	default
+rv64uzfh-v-fcmp	PASS	cosim-compiled-v	18/18			18	805801788	(18s) cosim-GREEN	default
+rv64uzfh-v-fcvt	PASS	cosim-compiled-v	1/18			16	938618882	(16s) cosim-GREEN	default
+rv64uzfh-v-fcvt_w	PASS	cosim-compiled-v	2/18			31	178977835	(31s) cosim-GREEN	default
+rv64uzfh-v-fdiv	PASS	cosim-compiled-v	3/18			16	104610879	(16s) cosim-GREEN	default
+rv64uzfh-v-fmadd	PASS	cosim-compiled-v	4/18			21	535014950	(21s) cosim-GREEN	default
+rv64uzfh-v-fmin	PASS	cosim-compiled-v	5/18			22	304852249	(22s) cosim-GREEN	default
+rv64uzfh-v-ldst	PASS	cosim-compiled-v	6/18			16	871734770	(16s) cosim-GREEN	default
+rv64uzfh-v-move	PASS	cosim-compiled-v	7/18			10	579832725	(10s) cosim-GREEN	default
+rv64uzfh-v-recoding	PASS	cosim-compiled-v	8/18			20	938448195	(20s) cosim-GREEN	default
+rv64uzicond-v-czero_eqz	PASS	cosim-compiled-v	9/18			10	128241041	(10s) cosim-GREEN	default
+rv64uzicond-v-czero_nez	PASS	cosim-compiled-v	10/18			5	435245966	(5s) cosim-GREEN	default
+rv64mi-p-breakpoint	PASS	cosim-p	none			9	873939881	(9s) order=2f816556f4b1 cosim-GREEN	default
+rv64mi-p-csr	PASS	cosim-p	none			9	552344308	(9s) order=32aae51f790d cosim-GREEN	default
+rv64mi-p-illegal	PASS	cosim-p	none			10	570794290	(10s) order=32cb9b10870a cosim-GREEN	default
+rv64mi-p-instret_overflow	PASS	cosim-p	none			5	352254381	(5s) order=096c558b0e47 cosim-GREEN	default
+rv64mi-p-ld-misaligned	PASS	cosim-p	none			5	438553434	(5s) order=7889f3dd9ff9 cosim-GREEN	default
+rv64mi-p-lh-misaligned	PASS	cosim-p	none			4	615502280	(4s) order=ac53f4967c80 cosim-GREEN	default
+rv64mi-p-lw-misaligned	PASS	cosim-p	none			4	167738054	(4s) order=b116ffa9452b cosim-GREEN	default
+rv64mi-p-ma_addr	PASS	cosim-p	none			5	208602945	(5s) order=e655913b33e1 cosim-GREEN	default
+rv64mi-p-ma_fetch	PASS	cosim-p	none			5	561124208	(5s) order=03ed7263bc8d cosim-GREEN	default
+rv64mi-p-mcsr	PASS	cosim-p	none			5	792230601	(5s) order=48fe47d89428 cosim-GREEN	default
+rv64mi-p-pmpaddr	PASS	cosim-p	none			4	819979667	(4s) order=694f74e36aff cosim-GREEN	default
+rv64mi-p-sbreak	PASS	cosim-p	none			5	176731591	(5s) order=e786eee83b80 cosim-GREEN	default
+rv64mi-p-scall	PASS	cosim-p	none			5	411024528	(5s) order=34183b8b4333 cosim-GREEN	default
+rv64mi-p-sd-misaligned	PASS	cosim-p	none			4	144375054	(4s) order=037328521859 cosim-GREEN	default
+rv64mi-p-sh-misaligned	PASS	cosim-p	none			4	616095712	(4s) order=b285ae066329 cosim-GREEN	default
+rv64mi-p-sw-misaligned	PASS	cosim-p	none			4	461850850	(4s) order=77a3502fb791 cosim-GREEN	default
+rv64mi-p-zicntr	PASS	cosim-p	none			4	533953238	(4s) order=a199ebbfe15f cosim-GREEN	default
+rv64mzicbo-p-zero	PASS	cosim-p	none			4	640569254	(4s) order=09170a94f444 cosim-GREEN	default
+rv64si-p-csr	PASS	cosim-p	none			7	530446865	(7s) order=8ba8e74d00f4 cosim-GREEN	default
+rv64si-p-dirty	PASS	cosim-p	none			6	431223573	(6s) order=3ccb599ee38a cosim-GREEN	default
+rv64si-p-icache-alias	PASS	cosim-p	none			7	735194973	(7s) order=98f70741072c cosim-GREEN	default
+rv64si-p-ma_fetch	PASS	cosim-p	none			5	563037678	(5s) order=d9ddf72a3820 cosim-GREEN	default
+rv64si-p-sbreak	PASS	cosim-p	none			4	970545027	(4s) order=260166486b68 cosim-GREEN	default
+rv64si-p-scall	PASS	cosim-p	none			4	980997500	(4s) order=6f0ae08d9db4 cosim-GREEN	default
+rv64si-p-wfi	PASS	cosim-p	none			4	519356146	(4s) order=03d2ddbbffee cosim-GREEN	default
+rv64ssvnapot-p-napot	PASS	cosim-p	none			6	214737208	(6s) order=0ac750915e94 cosim-GREEN	default
+rv64ua-p-amoadd_d	PASS	cosim-p	none			4	421063373	(4s) order=391be1518e37 cosim-GREEN	default
+rv64ua-p-amoadd_w	PASS	cosim-p	none			5	58561023	(5s) order=0390d531a689 cosim-GREEN	default
+rv64ua-p-amoand_d	PASS	cosim-p	none			4	916051156	(4s) order=9716bf5fead8 cosim-GREEN	default
+rv64ua-p-amoand_w	PASS	cosim-p	none			4	353341460	(4s) order=e428854442be cosim-GREEN	default
+rv64ua-p-amomax_d	PASS	cosim-p	none			4	205146426	(4s) order=70c52afc25c3 cosim-GREEN	default
+rv64ua-p-amomax_w	PASS	cosim-p	none			4	703661434	(4s) order=aaf14956e10c cosim-GREEN	default
+rv64ua-p-amomaxu_d	PASS	cosim-p	none			4	650469172	(4s) order=5491a201e585 cosim-GREEN	default
+rv64ua-p-amomaxu_w	PASS	cosim-p	none			4	216403942	(4s) order=47b473ab97ba cosim-GREEN	default
+rv64ua-p-amomin_d	PASS	cosim-p	none			4	44942634	(4s) order=b5abb576ae1b cosim-GREEN	default
+rv64ua-p-amomin_w	PASS	cosim-p	none			4	534959089	(4s) order=29a1b67ae385 cosim-GREEN	default
+rv64ua-p-amominu_d	PASS	cosim-p	none			4	980685414	(4s) order=70110275f6d4 cosim-GREEN	default
+rv64ua-p-amominu_w	PASS	cosim-p	none			4	330637485	(4s) order=633e9f57ab5b cosim-GREEN	default
+rv64ua-p-amoor_d	PASS	cosim-p	none			4	544144422	(4s) order=d66b2dfb76cd cosim-GREEN	default
+rv64ua-p-amoor_w	PASS	cosim-p	none			4	36028646	(4s) order=43effcd2008d cosim-GREEN	default
+rv64ua-p-amoswap_d	PASS	cosim-p	none			4	467655643	(4s) order=b2500b8dc7fb cosim-GREEN	default
+rv64ua-p-amoswap_w	PASS	cosim-p	none			4	816753449	(4s) order=270b3106477e cosim-GREEN	default
+rv64ua-p-amoxor_d	PASS	cosim-p	none			5	30509200	(5s) order=16cc2f10c20f cosim-GREEN	default
+rv64ua-p-amoxor_w	PASS	cosim-p	none			5	515313239	(5s) order=181cf809e213 cosim-GREEN	default
+rv64ua-p-lrsc	PASS	cosim-p	none			65	950765452	(65s) order=b97f3bd16bf5 cosim-GREEN	default
+rv64uc-p-rvc	PASS	cosim-p	none			5	715761654	(5s) order=e1cacd06c643 cosim-GREEN	default
+rv64ud-p-fadd	PASS	cosim-p	none			6	548786410	(6s) order=15f7f6df76f9 cosim-GREEN	default
+rv64ud-p-fclass	PASS	cosim-p	none			4	291417990	(4s) order=90669f2fd730 cosim-GREEN	default
+rv64ud-p-fcmp	PASS	cosim-p	none			7	981357613	(7s) order=b951ca2d9f5a cosim-GREEN	default
+rv64ud-p-fcvt	PASS	cosim-p	none			6	243317829	(6s) order=a3f9211776d6 cosim-GREEN	default
+rv64ud-p-fcvt_w	PASS	cosim-p	none			12	558061042	(12s) order=e68f0b7a5e35 cosim-GREEN	default
+rv64ud-p-fdiv	PASS	cosim-p	none			6	955348983	(6s) order=a64283091d1f cosim-GREEN	default
+rv64ud-p-fmadd	PASS	cosim-p	none			7	151273876	(7s) order=bea004ee1576 cosim-GREEN	default
+rv64ud-p-fmin	PASS	cosim-p	none			8	918631689	(8s) order=d3063744a33b cosim-GREEN	default
+rv64ud-p-ldst	PASS	cosim-p	none			4	603276948	(4s) order=7d2d30f23248 cosim-GREEN	default
+rv64ud-p-move	PASS	cosim-p	none			10	274152705	(10s) order=7c5853e3b1ba cosim-GREEN	default
+rv64ud-p-recoding	PASS	cosim-p	none			5	822740563	(5s) order=aefe3189d62c cosim-GREEN	default
+rv64ud-p-structural	PASS	cosim-p	none			6	598705329	(6s) order=2b5ba6f1a112 cosim-GREEN	default
+rv64uf-p-fadd	PASS	cosim-p	none			6	7706501	(6s) order=07b478acb555 cosim-GREEN	default
+rv64uf-p-fclass	PASS	cosim-p	none			4	521941501	(4s) order=a260f78be441 cosim-GREEN	default
+rv64uf-p-fcmp	PASS	cosim-p	none			7	505659729	(7s) order=a424407b7a6a cosim-GREEN	default
+rv64uf-p-fcvt	PASS	cosim-p	none			5	915074866	(5s) order=7b947df67348 cosim-GREEN	default
+rv64uf-p-fcvt_w	PASS	cosim-p	none			10	250674073	(10s) order=f55ab91f2a37 cosim-GREEN	default
+rv64uf-p-fdiv	PASS	cosim-p	none			6	405876864	(6s) order=731742744cbd cosim-GREEN	default
+rv64uf-p-fmadd	PASS	cosim-p	none			7	233080525	(7s) order=97d60ba43dc4 cosim-GREEN	default
+rv64uf-p-fmin	PASS	cosim-p	none			8	607199341	(8s) order=90c48f809955 cosim-GREEN	default
+rv64uf-p-ldst	PASS	cosim-p	none			4	857744859	(4s) order=318942956c85 cosim-GREEN	default
+rv64uf-p-move	PASS	cosim-p	none			6	520236662	(6s) order=47d086d3a8d1 cosim-GREEN	default
+rv64uf-p-recoding	PASS	cosim-p	none			5	687246321	(5s) order=cf0113adb674 cosim-GREEN	default
+rv64ui-p-add	PASS	cosim-p	none			7	711379342	(7s) order=a6c1f6204e5a cosim-GREEN	default
+rv64ui-p-addi	PASS	cosim-p	none			5	397977693	(5s) order=a9e542ea6f5b cosim-GREEN	default
+rv64ui-p-addiw	PASS	cosim-p	none			5	395607767	(5s) order=25388429e23e cosim-GREEN	default
+rv64ui-p-addw	PASS	cosim-p	none			7	396976524	(7s) order=ba10fa6a47bb cosim-GREEN	default
+rv64ui-p-and	PASS	cosim-p	none			7	523957916	(7s) order=424f2cf58488 cosim-GREEN	default
+rv64ui-p-andi	PASS	cosim-p	none			5	369287857	(5s) order=19974aa77a10 cosim-GREEN	default
+rv64ui-p-auipc	PASS	cosim-p	none			4	991403441	(4s) order=f7f23c3dd9bd cosim-GREEN	default
+rv64ui-p-beq	PASS	cosim-p	none			7	78229011	(7s) order=0dc18061dda2 cosim-GREEN	default
+rv64ui-p-bge	PASS	cosim-p	none			6	369628590	(6s) order=aadb945a496c cosim-GREEN	default
+rv64ui-p-bgeu	PASS	cosim-p	none			8	829651453	(8s) order=f33aadc5b014 cosim-GREEN	default
+rv64ui-p-blt	PASS	cosim-p	none			6	362017467	(6s) order=b26e9c615413 cosim-GREEN	default
+rv64ui-p-bltu	PASS	cosim-p	none			7	938387296	(7s) order=1940c151a92d cosim-GREEN	default
+rv64ui-p-bne	PASS	cosim-p	none			6	149638417	(6s) order=ec974897aa57 cosim-GREEN	default
+rv64ui-p-fence_i	PASS	cosim-p	none			7	561919282	(7s) order=2df970b5cb74 cosim-GREEN	default
+rv64ui-p-jal	PASS	cosim-p	none			4	927317041	(4s) order=7e07029cf4c2 cosim-GREEN	default
+rv64ui-p-jalr	PASS	cosim-p	none			5	141453533	(5s) order=4c5567ef90e0 cosim-GREEN	default
+rv64ui-p-lb	PASS	cosim-p	none			5	961370158	(5s) order=3753f4426e58 cosim-GREEN	default
+rv64ui-p-lbu	PASS	cosim-p	none			6	620022007	(6s) order=1ff55f410fb3 cosim-GREEN	default
+rv64ui-p-ld	PASS	cosim-p	none			6	609398655	(6s) order=2fd4db706651 cosim-GREEN	default
+rv64ui-p-ld_st	PASS	cosim-p	none			18	611671045	(18s) order=e262ab733b5c cosim-GREEN	default
+rv64ui-p-lh	PASS	cosim-p	none			6	536259451	(6s) order=d0f7296fc3a4 cosim-GREEN	default
+rv64ui-p-lhu	PASS	cosim-p	none			5	805870541	(5s) order=0e64f84e2ebd cosim-GREEN	default
+rv64ui-p-lui	PASS	cosim-p	none			3	914389231	(3s) order=46708a29a29e cosim-GREEN	default
+rv64ui-p-lw	PASS	cosim-p	none			6	30995263	(6s) order=80e997a8734f cosim-GREEN	default
+rv64ui-p-lwu	PASS	cosim-p	none			6	499480098	(6s) order=8863a2dac432 cosim-GREEN	default
+rv64ui-p-ma_data	PASS	cosim-p	none			31	350041887	(31s) order=ee944671238d cosim-GREEN	default
+rv64ui-p-or	PASS	cosim-p	none			7	198866097	(7s) order=2d72d1f26149 cosim-GREEN	default
+rv64ui-p-ori	PASS	cosim-p	none			5	333769464	(5s) order=ce64c1498a35 cosim-GREEN	default
+rv64ui-p-sb	PASS	cosim-p	none			7	133560308	(7s) order=fdce4a85e131 cosim-GREEN	default
+rv64ui-p-sd	PASS	cosim-p	none			8	906937924	(8s) order=1c2142b7f24b cosim-GREEN	default
+rv64ui-p-sh	PASS	cosim-p	none			8	775653038	(8s) order=a5b8405bca42 cosim-GREEN	default
+rv64ui-p-simple	PASS	cosim-p	none			4	731506304	(4s) order=e8a0d1907e70 cosim-GREEN	default
+rv64ui-p-sll	PASS	cosim-p	none			8	428126597	(8s) order=0cd5021ccbc0 cosim-GREEN	default
+rv64ui-p-slli	PASS	cosim-p	none			5	962302785	(5s) order=6c4219debe2e cosim-GREEN	default
+rv64ui-p-slliw	PASS	cosim-p	none			5	725681443	(5s) order=fa37ebe4f8c8 cosim-GREEN	default
+rv64ui-p-sllw	PASS	cosim-p	none			7	123428492	(7s) order=a66342886feb cosim-GREEN	default
+rv64ui-p-slt	PASS	cosim-p	none			7	10132399	(7s) order=3c5d14344ad1 cosim-GREEN	default
+rv64ui-p-slti	PASS	cosim-p	none			5	705705737	(5s) order=8b9e00d8203b cosim-GREEN	default
+rv64ui-p-sltiu	PASS	cosim-p	none			5	880984215	(5s) order=c3afae786696 cosim-GREEN	default
+rv64ui-p-sltu	PASS	cosim-p	none			7	686328552	(7s) order=b504d65ce0d2 cosim-GREEN	default
+rv64ui-p-sra	PASS	cosim-p	none			7	584766968	(7s) order=179d477ce2ab cosim-GREEN	default
+rv64ui-p-srai	PASS	cosim-p	none			5	852232338	(5s) order=0230e1af94e1 cosim-GREEN	default
+rv64ui-p-sraiw	PASS	cosim-p	none			5	117916151	(5s) order=61a669d2d553 cosim-GREEN	default
+rv64ui-p-sraw	PASS	cosim-p	none			7	942664574	(7s) order=8bb621718f0d cosim-GREEN	default
+rv64ui-p-srl	PASS	cosim-p	none			8	770734303	(8s) order=53883b18ade2 cosim-GREEN	default
+rv64ui-p-srli	PASS	cosim-p	none			6	721751603	(6s) order=f8009a79b086 cosim-GREEN	default
+rv64ui-p-srliw	PASS	cosim-p	none			6	616476328	(6s) order=20234ef38a93 cosim-GREEN	default
+rv64ui-p-srlw	PASS	cosim-p	none			7	71035862	(7s) order=24ef58fb45f2 cosim-GREEN	default
+rv64ui-p-st_ld	PASS	cosim-p	none			6	741004615	(6s) order=807e93836bbd cosim-GREEN	default
+rv64ui-p-sub	PASS	cosim-p	none			7	343596478	(7s) order=e1b44fda9248 cosim-GREEN	default
+rv64ui-p-subw	PASS	cosim-p	none			7	296754325	(7s) order=2cd8c5d70d4c cosim-GREEN	default
+rv64ui-p-sw	PASS	cosim-p	none			8	395610756	(8s) order=e4ea8b32a31c cosim-GREEN	default
+rv64ui-p-xor	PASS	cosim-p	none			7	106136961	(7s) order=fef15bd4a401 cosim-GREEN	default
+rv64ui-p-xori	PASS	cosim-p	none			5	208063964	(5s) order=83f703a65b5b cosim-GREEN	default
+rv64um-p-div	PASS	cosim-p	none			4	556955634	(4s) order=4abbaea8e4d4 cosim-GREEN	default
+rv64um-p-divu	PASS	cosim-p	none			4	655338755	(4s) order=a123ff21d35e cosim-GREEN	default
+rv64um-p-divuw	PASS	cosim-p	none			4	483223715	(4s) order=c34879720fb7 cosim-GREEN	default
+rv64um-p-divw	PASS	cosim-p	none			4	342680825	(4s) order=2ea43f35d77a cosim-GREEN	default
+rv64um-p-mul	PASS	cosim-p	none			7	468959883	(7s) order=1ec2a8285e81 cosim-GREEN	default
+rv64um-p-mulh	PASS	cosim-p	none			7	999768927	(7s) order=c8439f0da5aa cosim-GREEN	default
+rv64um-p-mulhsu	PASS	cosim-p	none			7	663198957	(7s) order=88a2a63bfe7b cosim-GREEN	default
+rv64um-p-mulhu	PASS	cosim-p	none			7	925658413	(7s) order=b21dea81ff70 cosim-GREEN	default
+rv64um-p-mulw	PASS	cosim-p	none			7	563287398	(7s) order=a881727874ef cosim-GREEN	default
+rv64um-p-rem	PASS	cosim-p	none			4	43835086	(4s) order=cfec6b889117 cosim-GREEN	default
+rv64um-p-remu	PASS	cosim-p	none			4	255563333	(4s) order=23d6cc7c00b0 cosim-GREEN	default
+rv64um-p-remuw	PASS	cosim-p	none			4	925376204	(4s) order=a070beb8e743 cosim-GREEN	default
+rv64um-p-remw	PASS	cosim-p	none			4	574258775	(4s) order=36b442142eb2 cosim-GREEN	default
+rv64uzba-p-add_uw	PASS	cosim-p	none			7	352102876	(7s) order=8e00bee211ff cosim-GREEN	default
+rv64uzba-p-sh1add	PASS	cosim-p	none			7	375824651	(7s) order=dccda6aab52a cosim-GREEN	default
+rv64uzba-p-sh1add_uw	PASS	cosim-p	none			7	219119800	(7s) order=ee557bf87d9b cosim-GREEN	default
+rv64uzba-p-sh2add	PASS	cosim-p	none			7	950524511	(7s) order=8a2d31fff79c cosim-GREEN	default
+rv64uzba-p-sh2add_uw	PASS	cosim-p	none			7	972153834	(7s) order=afc69e0b2902 cosim-GREEN	default
+rv64uzba-p-sh3add	PASS	cosim-p	none			8	759677411	(8s) order=e3ea508b3117 cosim-GREEN	default
+rv64uzba-p-sh3add_uw	PASS	cosim-p	none			7	649424157	(7s) order=4823875f5c50 cosim-GREEN	default
+rv64uzba-p-slli_uw	PASS	cosim-p	none			6	308316328	(6s) order=450a9caf8b95 cosim-GREEN	default
+rv64uzbb-p-andn	PASS	cosim-p	none			8	715457263	(8s) order=33f691907453 cosim-GREEN	default
+rv64uzbb-p-clz	PASS	cosim-p	none			5	925082933	(5s) order=37b8103f8be2 cosim-GREEN	default
+rv64uzbb-p-clzw	PASS	cosim-p	none			5	471902707	(5s) order=f01c099caf77 cosim-GREEN	default
+rv64uzbb-p-cpop	PASS	cosim-p	none			5	171020465	(5s) order=af8a89e6f318 cosim-GREEN	default
+rv64uzbb-p-cpopw	PASS	cosim-p	none			5	694261247	(5s) order=39099be5a423 cosim-GREEN	default
+rv64uzbb-p-ctz	PASS	cosim-p	none			5	610797933	(5s) order=bc497e8a7119 cosim-GREEN	default
+rv64uzbb-p-ctzw	PASS	cosim-p	none			5	365360716	(5s) order=59494cc64107 cosim-GREEN	default
+rv64uzbb-p-max	PASS	cosim-p	none			8	501305673	(8s) order=6405c0af4b05 cosim-GREEN	default
+rv64uzbb-p-maxu	PASS	cosim-p	none			7	319744973	(7s) order=1e777992ccc4 cosim-GREEN	default
+rv64uzbb-p-min	PASS	cosim-p	none			8	381184442	(8s) order=cd6337e8d6f7 cosim-GREEN	default
+rv64uzbb-p-minu	PASS	cosim-p	none			7	701552307	(7s) order=dfdb2cf4c6de cosim-GREEN	default
+rv64uzbb-p-orc_b	PASS	cosim-p	none			5	873404697	(5s) order=41147fd770fc cosim-GREEN	default
+rv64uzbb-p-orn	PASS	cosim-p	none			8	881613015	(8s) order=667b0c2b1d44 cosim-GREEN	default
+rv64uzbb-p-rev8	PASS	cosim-p	none			5	34000247	(5s) order=80b44db5fa3f cosim-GREEN	default
+rv64uzbb-p-rol	PASS	cosim-p	none			7	522946836	(7s) order=e6dd1e998429 cosim-GREEN	default
+rv64uzbb-p-rolw	PASS	cosim-p	none			7	463478653	(7s) order=8061ecd09b90 cosim-GREEN	default
+rv64uzbb-p-ror	PASS	cosim-p	none			7	267809015	(7s) order=c97896c977a4 cosim-GREEN	default
+rv64uzbb-p-rori	PASS	cosim-p	none			5	934835665	(5s) order=bf6dbfcd8599 cosim-GREEN	default
+rv64uzbb-p-roriw	PASS	cosim-p	none			6	92685949	(6s) order=9d4e56ed2ee1 cosim-GREEN	default
+rv64uzbb-p-rorw	PASS	cosim-p	none			7	855924275	(7s) order=a4d81971ceeb cosim-GREEN	default
+rv64uzbb-p-sext_b	PASS	cosim-p	none			5	222359142	(5s) order=18dc84ff6541 cosim-GREEN	default
+rv64uzbb-p-sext_h	PASS	cosim-p	none			5	845581128	(5s) order=a5957cf70dea cosim-GREEN	default
+rv64uzbb-p-xnor	PASS	cosim-p	none			7	782551584	(7s) order=86db23042479 cosim-GREEN	default
+rv64uzbb-p-zext_h	PASS	cosim-p	none			6	915439319	(6s) order=68eaa6f122f2 cosim-GREEN	default
+rv64uzbc-p-clmul	PASS	cosim-p	none			8	500252978	(8s) order=6af261c4320f cosim-GREEN	default
+rv64uzbc-p-clmulh	PASS	cosim-p	none			8	815228929	(8s) order=8f14366228e9 cosim-GREEN	default
+rv64uzbc-p-clmulr	PASS	cosim-p	none			7	262660148	(7s) order=d842da023c60 cosim-GREEN	default
+rv64uzbkb-p-brev8	PASS	cosim-p	none			6	869474985	(6s) order=caa6256c2e11 cosim-GREEN	default
+rv64uzbkb-p-pack	PASS	cosim-p	none			8	476345605	(8s) order=89787c134855 cosim-GREEN	default
+rv64uzbkb-p-packh	PASS	cosim-p	none			7	339124660	(7s) order=1939028dfc36 cosim-GREEN	default
+rv64uzbkb-p-packw	PASS	cosim-p	none			7	228121994	(7s) order=506362314c57 cosim-GREEN	default
+rv64uzbkx-p-xperm4	PASS	cosim-p	none			8	711827695	(8s) order=eb11e9b21311 cosim-GREEN	default
+rv64uzbkx-p-xperm8	PASS	cosim-p	none			10	417106961	(10s) order=cfe3be8a1834 cosim-GREEN	default
+rv64uzbs-p-bclr	PASS	cosim-p	none			8	267847354	(8s) order=0c9106d5c8b9 cosim-GREEN	default
+rv64uzbs-p-bclri	PASS	cosim-p	none			6	422836934	(6s) order=4be1c2815f97 cosim-GREEN	default
+rv64uzbs-p-bext	PASS	cosim-p	none			8	601976747	(8s) order=b516b6b3e26c cosim-GREEN	default
+rv64uzbs-p-bexti	PASS	cosim-p	none			5	413271784	(5s) order=6565d4aa9577 cosim-GREEN	default
+rv64uzbs-p-binv	PASS	cosim-p	none			8	211472070	(8s) order=dfe709c74c15 cosim-GREEN	default
+rv64uzbs-p-binvi	PASS	cosim-p	none			6	686963739	(6s) order=ec3bf3110631 cosim-GREEN	default
+rv64uzbs-p-bset	PASS	cosim-p	none			8	172252160	(8s) order=e7ff1b58fab8 cosim-GREEN	default
+rv64uzbs-p-bseti	PASS	cosim-p	none			6	75204441	(6s) order=ab405170e370 cosim-GREEN	default
+rv64uzfh-p-fadd	PASS	cosim-p	none			6	928033898	(6s) order=3fcfefedee43 cosim-GREEN	default
+rv64uzfh-p-fclass	PASS	cosim-p	none			4	559212739	(4s) order=10fcf3c5e4e0 cosim-GREEN	default
+rv64uzfh-p-fcmp	PASS	cosim-p	none			5	423556782	(5s) order=8bc1c22c0086 cosim-GREEN	default
+rv64uzfh-p-fcvt	PASS	cosim-p	none			6	14375133	(6s) order=9389180b9617 cosim-GREEN	default
+rv64uzfh-p-fcvt_w	PASS	cosim-p	none			11	290332311	(11s) order=3a2482fc0359 cosim-GREEN	default
+rv64uzfh-p-fdiv	PASS	cosim-p	none			6	521405279	(6s) order=20b484512712 cosim-GREEN	default
+rv64uzfh-p-fmadd	PASS	cosim-p	none			7	246840327	(7s) order=ff6d0ef4aaaa cosim-GREEN	default
+rv64uzfh-p-fmin	PASS	cosim-p	none			8	339847074	(8s) order=8ea0abead787 cosim-GREEN	default
+rv64uzfh-p-ldst	PASS	cosim-p	none			4	97653284	(4s) order=f5710f775380 cosim-GREEN	default
+rv64uzfh-p-move	PASS	cosim-p	none			6	427039097	(6s) order=4f50a4a1f96b cosim-GREEN	default
+rv64uzfh-p-recoding	PASS	cosim-p	none			5	814713806	(5s) order=7d57b13e86d9 cosim-GREEN	default
+rv64uzicond-p-czero_eqz	PASS	cosim-p	none			6	614838436	(6s) order=263432ab80ad cosim-GREEN	default
+rv64uzicond-p-czero_nez	PASS	cosim-p	none			5	519042234	(5s) order=f6eb5a143a8d cosim-GREEN	default
+rv64ua-v-amoadd_d	PASS	cosim-v	1/18			91	729978700	(91s) order=facf13ea03f7 cosim-GREEN	default
+rv64ua-v-amoadd_w	PASS	cosim-v	2/18			104	406233602	(104s) order=3c724fa8c76c cosim-GREEN	default
+rv64ua-v-amoand_d	PASS	cosim-v	3/18			84	700416859	(84s) order=bc09a6876133 cosim-GREEN	default
+rv64ua-v-amoand_w	PASS	cosim-v	4/18			116	223853140	(116s) order=8bd9f592d71d cosim-GREEN	default
+rv64ua-v-amomax_d	PASS	cosim-v	5/18			123	487845881	(123s) order=db7860d6043b cosim-GREEN	default
+rv64ua-v-amomax_w	PASS	cosim-v	6/18			118	982118012	(118s) order=83d792655325 cosim-GREEN	default
+rv64ua-v-amomaxu_d	PASS	cosim-v	7/18			97	515353633	(97s) order=dc955b2e982a cosim-GREEN	default
+rv64ua-v-amomaxu_w	PASS	cosim-v	8/18			108	450872867	(108s) order=61bfd7dcf8d8 cosim-GREEN	default
+rv64ua-v-amomin_d	PASS	cosim-v	9/18			103	577548083	(103s) order=ab2bc66f31a7 cosim-GREEN	default
+rv64ua-v-amomin_w	PASS	cosim-v	10/18			69	571323178	(69s) order=3ddd4e0117ae cosim-GREEN	default
+rv64ua-v-amominu_d	PASS	cosim-v	11/18			118	336380015	(118s) order=075dd37e2bab cosim-GREEN	default
+rv64ua-v-amominu_w	PASS	cosim-v	12/18			101	233337201	(101s) order=9ee40be72c3d cosim-GREEN	default
+rv64ua-v-amoor_d	PASS	cosim-v	13/18			123	593728736	(123s) order=1618282cc329 cosim-GREEN	default
+rv64ua-v-amoor_w	PASS	cosim-v	14/18			79	579210879	(79s) order=248e2b9a5f81 cosim-GREEN	default
+rv64ua-v-amoswap_d	PASS	cosim-v	15/18			80	163643928	(80s) order=db93598a0aec cosim-GREEN	default
+rv64ua-v-amoswap_w	PASS	cosim-v	16/18			132	621415539	(132s) order=050ef4ab3972 cosim-GREEN	default
+rv64ua-v-amoxor_d	PASS	cosim-v	17/18			122	320874583	(122s) order=651c9df34252 cosim-GREEN	default
+rv64ua-v-amoxor_w	PASS	cosim-v	18/18			80	710921202	(80s) order=5dcd06537a4c cosim-GREEN	default
+rv64ua-v-lrsc	PASS	cosim-v	1/18			173	429573559	(173s) order=cc4f78419d57 cosim-GREEN	default
+rv64uc-v-rvc	PASS	cosim-v	2/18			178	508981222	(178s) order=d415fce044ad cosim-GREEN	default
+rv64ud-v-fadd	PASS	cosim-v	3/18			90	903211190	(90s) order=e07e7d799154 cosim-GREEN	default
+rv64ud-v-fclass	PASS	cosim-v	4/18			65	895996141	(65s) order=7359cb70011a cosim-GREEN	default
+rv64ud-v-fcmp	PASS	cosim-v	5/18			136	726505385	(136s) order=772958554bab cosim-GREEN	default
+rv64ud-v-fcvt	PASS	cosim-v	6/18			130	854940555	(130s) order=33174eb337ca cosim-GREEN	default
+rv64ud-v-fcvt_w	PASS	cosim-v	7/18			178	770547389	(178s) order=e02d72f156aa cosim-GREEN	default
+rv64ud-v-fdiv	PASS	cosim-v	8/18			116	289753726	(116s) order=234f3e1c3357 cosim-GREEN	default
+rv64ud-v-fmadd	PASS	cosim-v	9/18			111	299885490	(111s) order=cbbc2829b443 cosim-GREEN	default
+rv64ud-v-fmin	PASS	cosim-v	10/18			73	56020230	(73s) order=46d7a152082b cosim-GREEN	default
+rv64ud-v-ldst	PASS	cosim-v	11/18			120	886652278	(120s) order=bfb4537c2369 cosim-GREEN	default
+rv64ud-v-move	PASS	cosim-v	12/18			115	240295797	(115s) order=3a8040068b5a cosim-GREEN	default
+rv64ud-v-recoding	PASS	cosim-v	13/18			124	562353788	(124s) order=7d4752e25344 cosim-GREEN	default
+rv64ud-v-structural	PASS	cosim-v	14/18			47	750744293	(47s) order=7fc54eeeaa19 cosim-GREEN	default
+rv64uf-v-fadd	PASS	cosim-v	15/18			87	563386014	(87s) order=8ed2c7c6ed76 cosim-GREEN	default
+rv64uf-v-fclass	PASS	cosim-v	16/18			75	57267482	(75s) order=fee6c04f5201 cosim-GREEN	default
+rv64uf-v-fcmp	PASS	cosim-v	17/18			132	713555780	(132s) order=4b027fa3a86a cosim-GREEN	default
+rv64uf-v-fcvt	PASS	cosim-v	18/18			85	888503161	(85s) order=2c66ce28553f cosim-GREEN	default
+rv64uf-v-fcvt_w	PASS	cosim-v	1/18			158	613420843	(158s) order=baf74d429740 cosim-GREEN	default
+rv64uf-v-fdiv	PASS	cosim-v	2/18			114	17543740	(114s) order=888f713df5db cosim-GREEN	default
+rv64uf-v-fmadd	PASS	cosim-v	3/18			90	192880474	(90s) order=b414f570f189 cosim-GREEN	default
+rv64uf-v-fmin	PASS	cosim-v	4/18			128	76323563	(128s) order=5f26eeef688e cosim-GREEN	default
+rv64uf-v-ldst	PASS	cosim-v	5/18			124	508866478	(124s) order=d4ce6854af76 cosim-GREEN	default
+rv64uf-v-move	PASS	cosim-v	6/18			69	302115246	(69s) order=3fac84b91724 cosim-GREEN	default
+rv64uf-v-recoding	PASS	cosim-v	7/18			104	347613688	(104s) order=97f8614e03c2 cosim-GREEN	default
+rv64ui-v-add	PASS	cosim-v	8/18			70	854034120	(70s) order=4f117467728d cosim-GREEN	default
+rv64ui-v-addi	PASS	cosim-v	9/18			59	28194986	(59s) order=4e97d1823351 cosim-GREEN	default
+rv64ui-v-addiw	PASS	cosim-v	10/18			37	616982054	(37s) order=131750621823 cosim-GREEN	default
+rv64ui-v-addw	PASS	cosim-v	11/18			73	147625540	(73s) order=d092f10f57f2 cosim-GREEN	default
+rv64ui-v-and	PASS	cosim-v	12/18			61	615326805	(61s) order=b4c0653d9c9f cosim-GREEN	default
+rv64ui-v-andi	PASS	cosim-v	13/18			69	977955470	(69s) order=653aafed6c6b cosim-GREEN	default
+rv64ui-v-auipc	PASS	cosim-v	14/18			43	163881891	(43s) order=1fce88a7297c cosim-GREEN	default
+rv64ui-v-beq	PASS	cosim-v	15/18			47	132101467	(47s) order=91b9277a1984 cosim-GREEN	default
+rv64ui-v-bge	PASS	cosim-v	16/18			78	86411797	(78s) order=b35e9aa115b1 cosim-GREEN	default
+rv64ui-v-bgeu	PASS	cosim-v	17/18			75	195919053	(75s) order=db2cdaa40edc cosim-GREEN	default
+rv64ui-v-blt	PASS	cosim-v	18/18			47	847282755	(47s) order=084b412341df cosim-GREEN	default
+rv64ui-v-bltu	PASS	cosim-v	1/18			53	318641709	(53s) order=2aaae09fb6e9 cosim-GREEN	default
+rv64ui-v-bne	PASS	cosim-v	2/18			61	149066995	(61s) order=57cc7ecefddb cosim-GREEN	default
+rv64ui-v-fence_i	PASS	cosim-v	3/18			86	307917380	(86s) order=d565a027ff39 cosim-GREEN	default
+rv64ui-v-jal	PASS	cosim-v	4/18			64	640277600	(64s) order=5760debf90fc cosim-GREEN	default
+rv64ui-v-jalr	PASS	cosim-v	5/18			70	419392764	(70s) order=02325876fce9 cosim-GREEN	default
+rv64ui-v-lb	PASS	cosim-v	6/18			126	905397925	(126s) order=706d76982cbe cosim-GREEN	default
+rv64ui-v-lbu	PASS	cosim-v	7/18			109	185755361	(109s) order=1e1ee5a2af83 cosim-GREEN	default
+rv64ui-v-ld	PASS	cosim-v	8/18			118	185246048	(118s) order=b54619e5940f cosim-GREEN	default
+rv64ui-v-ld_st	PASS	cosim-v	9/18			243	907657768	(243s) order=d90e8e56786d cosim-GREEN	default
+rv64ui-v-lh	PASS	cosim-v	10/18			73	29984793	(73s) order=3113314b3bd2 cosim-GREEN	default
+rv64ui-v-lhu	PASS	cosim-v	11/18			130	585084626	(130s) order=32a0a338ef40 cosim-GREEN	default
+rv64ui-v-lui	PASS	cosim-v	12/18			56	325616278	(56s) order=c898791b09aa cosim-GREEN	default
+rv64ui-v-lw	PASS	cosim-v	13/18			134	732134672	(134s) order=88f5c1cf62f6 cosim-GREEN	default
+rv64ui-v-lwu	PASS	cosim-v	14/18			84	318832662	(84s) order=f809e54aa081 cosim-GREEN	default
+rv64ui-v-ma_data	PASS	cosim-v	15/18			172	549978875	(172s) order=f332c1663d38 cosim-GREEN	default
+rv64ui-v-or	PASS	cosim-v	16/18			81	660016513	(81s) order=80d296383a8a cosim-GREEN	default
+rv64ui-v-ori	PASS	cosim-v	17/18			70	7782583	(70s) order=c4d040ef06d8 cosim-GREEN	default
+rv64ui-v-sb	PASS	cosim-v	18/18			86	181943278	(86s) order=ee6a44322be2 cosim-GREEN	default
+rv64ui-v-sd	PASS	cosim-v	1/18			140	33973303	(140s) order=52c770466d18 cosim-GREEN	default
+rv64ui-v-sh	PASS	cosim-v	2/18			114	162455323	(114s) order=5031202b91a1 cosim-GREEN	default
+rv64ui-v-simple	PASS	cosim-v	3/18			43	158986304	(43s) order=8bd960b3834a cosim-GREEN	default
+rv64ui-v-sll	PASS	cosim-v	4/18			122	845049826	(122s) order=000f5c381eb7 cosim-GREEN	default
+rv64ui-v-slli	PASS	cosim-v	5/18			66	387661392	(66s) order=06880f4519d0 cosim-GREEN	default
+rv64ui-v-slliw	PASS	cosim-v	6/18			66	786520097	(66s) order=63a0021b02c4 cosim-GREEN	default
+rv64ui-v-sllw	PASS	cosim-v	7/18			105	92400243	(105s) order=57954c3ecd28 cosim-GREEN	default
+rv64ui-v-slt	PASS	cosim-v	8/18			46	453741342	(46s) order=66700e4559db cosim-GREEN	default
+rv64ui-v-slti	PASS	cosim-v	9/18			51	18229227	(51s) order=4a4bc1fc9c81 cosim-GREEN	default
+rv64ui-v-sltiu	PASS	cosim-v	10/18			35	67920814	(35s) order=374f72765be0 cosim-GREEN	default
+rv64ui-v-sltu	PASS	cosim-v	11/18			68	535287070	(68s) order=25486d446cbd cosim-GREEN	default
+rv64ui-v-sra	PASS	cosim-v	12/18			60	258133407	(60s) order=bc1a2da57f2e cosim-GREEN	default
+rv64ui-v-srai	PASS	cosim-v	13/18			66	633189471	(66s) order=2af4289849e0 cosim-GREEN	default
+rv64ui-v-sraiw	PASS	cosim-v	14/18			44	42353678	(44s) order=d68fa6598a4c cosim-GREEN	default
+rv64ui-v-sraw	PASS	cosim-v	15/18			86	498573554	(86s) order=f62983ee893f cosim-GREEN	default
+rv64ui-v-srl	PASS	cosim-v	16/18			129	610548532	(129s) order=be8cfdef2c56 cosim-GREEN	default
+rv64ui-v-srli	PASS	cosim-v	17/18			67	191058053	(67s) order=13c0d3c5e967 cosim-GREEN	default
+rv64ui-v-srliw	PASS	cosim-v	18/18			45	575537731	(45s) order=d09b3ae8eff9 cosim-GREEN	default
+rv64ui-v-srlw	PASS	cosim-v	1/18			93	640800115	(93s) order=350de6a9227f cosim-GREEN	default
+rv64ui-v-st_ld	PASS	cosim-v	2/18			174	649577794	(174s) order=f4af79c041b6 cosim-GREEN	default
+rv64ui-v-sub	PASS	cosim-v	3/18			47	19715124	(47s) order=5a7101a2d440 cosim-GREEN	default
+rv64ui-v-subw	PASS	cosim-v	4/18			66	26708094	(66s) order=116cc98d9479 cosim-GREEN	default
+rv64ui-v-sw	PASS	cosim-v	5/18			120	503654345	(120s) order=eab5ea0c4d36 cosim-GREEN	default
+rv64ui-v-xor	PASS	cosim-v	6/18			69	686467206	(69s) order=82e5bf019cc0 cosim-GREEN	default
+rv64ui-v-xori	PASS	cosim-v	7/18			53	537287463	(53s) order=c2d378f17364 cosim-GREEN	default
+rv64um-v-div	PASS	cosim-v	8/18			46	82363226	(46s) order=0d68b50cd2b1 cosim-GREEN	default
+rv64um-v-divu	PASS	cosim-v	9/18			54	225050059	(54s) order=ea838f3f35c6 cosim-GREEN	default
+rv64um-v-divuw	PASS	cosim-v	10/18			35	469871586	(35s) order=96bf07251804 cosim-GREEN	default
+rv64um-v-divw	PASS	cosim-v	11/18			63	626040537	(63s) order=e6834b9b5b57 cosim-GREEN	default
+rv64um-v-mul	PASS	cosim-v	12/18			60	878087769	(60s) order=62b87213667b cosim-GREEN	default
+rv64um-v-mulh	PASS	cosim-v	13/18			70	809751475	(70s) order=245fb78861f7 cosim-GREEN	default
+rv64um-v-mulhsu	PASS	cosim-v	14/18			45	804244974	(45s) order=48716e16bde8 cosim-GREEN	default
+rv64um-v-mulhu	PASS	cosim-v	15/18			47	462417548	(47s) order=dee0497d4147 cosim-GREEN	default
+rv64um-v-mulw	PASS	cosim-v	16/18			76	979645987	(76s) order=0b72b60501da cosim-GREEN	default
+rv64um-v-rem	PASS	cosim-v	17/18			65	969523348	(65s) order=7bc7d5edad91 cosim-GREEN	default
+rv64um-v-remu	PASS	cosim-v	18/18			44	287369747	(44s) order=0362c434012c cosim-GREEN	default
+rv64um-v-remuw	PASS	cosim-v	1/18			43	487262513	(43s) order=1ad5444dbbe4 cosim-GREEN	default
+rv64um-v-remw	PASS	cosim-v	2/18			65	329133676	(65s) order=af1f977822b1 cosim-GREEN	default
+rv64uzba-v-add_uw	PASS	cosim-v	3/18			47	873779062	(47s) order=69cfc32bbf33 cosim-GREEN	default
+rv64uzba-v-sh1add	PASS	cosim-v	4/18			66	37399056	(66s) order=ae779fba892b cosim-GREEN	default
+rv64uzba-v-sh1add_uw	PASS	cosim-v	5/18			69	37242461	(69s) order=059f8896a685 cosim-GREEN	default
+rv64uzba-v-sh2add	PASS	cosim-v	6/18			68	663718974	(68s) order=67bcf251daee cosim-GREEN	default
+rv64uzba-v-sh2add_uw	PASS	cosim-v	7/18			55	302788863	(55s) order=eb7ff2a0081a cosim-GREEN	default
+rv64uzba-v-sh3add	PASS	cosim-v	8/18			52	318154279	(52s) order=09255cd35799 cosim-GREEN	default
+rv64uzba-v-sh3add_uw	PASS	cosim-v	9/18			56	925151293	(56s) order=99aaf7a034a6 cosim-GREEN	default
+rv64uzba-v-slli_uw	PASS	cosim-v	10/18			35	856962404	(35s) order=347bb06ccb5a cosim-GREEN	default
+rv64uzbb-v-andn	PASS	cosim-v	11/18			67	236150051	(67s) order=e4d935e098f3 cosim-GREEN	default
+rv64uzbb-v-clz	PASS	cosim-v	12/18			56	213243086	(56s) order=cf778887c1bd cosim-GREEN	default
+rv64uzbb-v-clzw	PASS	cosim-v	13/18			66	884384620	(66s) order=da024a668167 cosim-GREEN	default
+rv64uzbb-v-cpop	PASS	cosim-v	14/18			33	83524640	(33s) order=8957beb99e75 cosim-GREEN	default
+rv64uzbb-v-cpopw	PASS	cosim-v	15/18			44	634025310	(44s) order=f296c49192dd cosim-GREEN	default
+rv64uzbb-v-ctz	PASS	cosim-v	16/18			70	931561908	(70s) order=63e52037d230 cosim-GREEN	default
+rv64uzbb-v-ctzw	PASS	cosim-v	17/18			65	398588998	(65s) order=bda536b9b8aa cosim-GREEN	default
+rv64uzbb-v-max	PASS	cosim-v	18/18			47	339555548	(47s) order=8a86922450d7 cosim-GREEN	default
+rv64uzbb-v-maxu	PASS	cosim-v	1/18			46	661648776	(46s) order=0ea9d3be159f cosim-GREEN	default
+rv64uzbb-v-min	PASS	cosim-v	2/18			68	214233546	(68s) order=d5e45eb23b4c cosim-GREEN	default
+rv64uzbb-v-minu	PASS	cosim-v	3/18			48	418342108	(48s) order=b93eb8e0673c cosim-GREEN	default
+rv64uzbb-v-orc_b	PASS	cosim-v	4/18			64	547138401	(64s) order=f9fb046d31e5 cosim-GREEN	default
+rv64uzbb-v-orn	PASS	cosim-v	5/18			104	508145543	(104s) order=ba3727af6b21 cosim-GREEN	default
+rv64uzbb-v-rev8	PASS	cosim-v	6/18			65	518473305	(65s) order=669574ec6555 cosim-GREEN	default
+rv64uzbb-v-rol	PASS	cosim-v	7/18			87	417269004	(87s) order=4525dd656fb0 cosim-GREEN	default
+rv64uzbb-v-rolw	PASS	cosim-v	8/18			101	229475048	(101s) order=f295463da99f cosim-GREEN	default
+rv64uzbb-v-ror	PASS	cosim-v	9/18			108	983784179	(108s) order=c0f564fbe214 cosim-GREEN	default
+rv64uzbb-v-rori	PASS	cosim-v	10/18			35	178910288	(35s) order=cac27c4d9538 cosim-GREEN	default
+rv64uzbb-v-roriw	PASS	cosim-v	11/18			61	421954437	(61s) order=627e1544cc77 cosim-GREEN	default
+rv64uzbb-v-rorw	PASS	cosim-v	12/18			40	63107741	(40s) order=62839ed52e46 cosim-GREEN	default
+rv64uzbb-v-sext_b	PASS	cosim-v	13/18			64	674327962	(64s) order=1511232ca159 cosim-GREEN	default
+rv64uzbb-v-sext_h	PASS	cosim-v	14/18			38	952974365	(38s) order=93e48d22f6e9 cosim-GREEN	default
+rv64uzbb-v-xnor	PASS	cosim-v	15/18			72	186178633	(72s) order=929268eff8e4 cosim-GREEN	default
+rv64uzbb-v-zext_h	PASS	cosim-v	16/18			64	511305819	(64s) order=47d4f444abc2 cosim-GREEN	default
+rv64uzbc-v-clmul	PASS	cosim-v	17/18			63	706830577	(63s) order=e69b710263ee cosim-GREEN	default
+rv64uzbc-v-clmulh	PASS	cosim-v	18/18			46	111491754	(46s) order=7a7aaf36b3c5 cosim-GREEN	default
+rv64uzbc-v-clmulr	PASS	cosim-v	1/18			37	776237034	(37s) order=c8ff512fe6db cosim-GREEN	default
+rv64uzbkb-v-brev8	PASS	cosim-v	2/18			62	509573286	(62s) order=d446bbd67e6b cosim-GREEN	default
+rv64uzbkb-v-pack	PASS	cosim-v	3/18			63	226646702	(63s) order=fa7bbfe1a3e1 cosim-GREEN	default
+rv64uzbkb-v-packh	PASS	cosim-v	4/18			64	113138137	(64s) order=cf723e29b9fc cosim-GREEN	default
+rv64uzbkb-v-packw	PASS	cosim-v	5/18			68	287373903	(68s) order=2c583314ecf4 cosim-GREEN	default
+rv64uzbkx-v-xperm4	PASS	cosim-v	6/18			99	290675390	(99s) order=11920a1d83af cosim-GREEN	default
+rv64uzbkx-v-xperm8	PASS	cosim-v	7/18			87	612585784	(87s) order=149887197968 cosim-GREEN	default
+rv64uzbs-v-bclr	PASS	cosim-v	8/18			102	857344949	(102s) order=2bf54d81cc38 cosim-GREEN	default
+rv64uzbs-v-bclri	PASS	cosim-v	9/18			56	13658820	(56s) order=56704be8c137 cosim-GREEN	default
+rv64uzbs-v-bext	PASS	cosim-v	10/18			57	779550378	(57s) order=07be12bf700f cosim-GREEN	default
+rv64uzbs-v-bexti	PASS	cosim-v	11/18			57	57794017	(57s) order=b5161ca3cdbe cosim-GREEN	default
+rv64uzbs-v-binv	PASS	cosim-v	12/18			82	579792320	(82s) order=652e6597b587 cosim-GREEN	default
+rv64uzbs-v-binvi	PASS	cosim-v	13/18			65	770878020	(65s) order=53aad4f7bfbb cosim-GREEN	default
+rv64uzbs-v-bset	PASS	cosim-v	14/18			64	341692629	(64s) order=9d0402703af8 cosim-GREEN	default
+rv64uzbs-v-bseti	PASS	cosim-v	15/18			44	330681021	(44s) order=84868fd1ad21 cosim-GREEN	default
+rv64uzfh-v-fadd	PASS	cosim-v	16/18			85	411218208	(85s) order=7a2db7ff1bcc cosim-GREEN	default
+rv64uzfh-v-fclass	PASS	cosim-v	17/18			45	938502051	(45s) order=badb41eea21f cosim-GREEN	default
+rv64uzfh-v-fcmp	PASS	cosim-v	18/18			65	647801314	(65s) order=825522de8710 cosim-GREEN	default
+rv64uzfh-v-fcvt	PASS	cosim-v	1/18			64	680618108	(64s) order=006760e8f360 cosim-GREEN	default
+rv64uzfh-v-fcvt_w	PASS	cosim-v	2/18			150	847976849	(150s) order=b4ab3fdcdf94 cosim-GREEN	default
+rv64uzfh-v-fdiv	PASS	cosim-v	3/18			56	913610313	(56s) order=8306840ecc9e cosim-GREEN	default
+rv64uzfh-v-fmadd	PASS	cosim-v	4/18			76	276014173	(76s) order=a54df4adeffd cosim-GREEN	default
+rv64uzfh-v-fmin	PASS	cosim-v	5/18			92	17851388	(92s) order=3e7c32c545cb cosim-GREEN	default
+rv64uzfh-v-ldst	PASS	cosim-v	6/18			71	611733990	(71s) order=e3449c2ca313 cosim-GREEN	default
+rv64uzfh-v-move	PASS	cosim-v	7/18			42	326831966	(42s) order=a79a2a029254 cosim-GREEN	default
+rv64uzfh-v-recoding	PASS	cosim-v	8/18			66	716447529	(66s) order=37195a4c999e cosim-GREEN	default
+rv64uzicond-v-czero_eqz	PASS	cosim-v	9/18			56	884240316	(56s) order=c1867e19a6d2 cosim-GREEN	default
+rv64uzicond-v-czero_nez	PASS	cosim-v	10/18			24	303245570	(24s) order=2cd9309f9dc1 cosim-GREEN	default
