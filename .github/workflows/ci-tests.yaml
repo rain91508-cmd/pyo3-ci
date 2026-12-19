@@ -393,6 +393,7 @@ jobs:
                   python3 "$GITHUB_WORKSPACE/pymtl3_submodule/tools/codon_cl/gen_engine.py" \
                       --module o3.o3_core_cl --class O3CoreCL \
                       --param cfg.initial_pc=2147483648 \
+                      --param cfg.lrsc_reservation_set_size_exp=3 \
                       --out "$PYO3_BAKE_DIR/engine.codon" \
                       --fields "$PYO3_BAKE_DIR/fields.json" \
                       --report "$PYO3_BAKE_DIR/report.txt" \
