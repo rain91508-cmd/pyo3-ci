@@ -2,13 +2,13 @@
 
 |  |  |
 |---|---|
-| **Result** | **FAIL** -- 3 of 1261 tests not passing |
+| **Result** | **FAIL** -- 4 of 1341 tests not passing |
 | Run | [rain91508-cmd/pyo3-ci#50429664600](https://github.com/rain91508-cmd/pyo3-ci/actions/runs/50429664600) |
 | Commit | `56ec7487cb` (pycpu) |
 | Triggered by | rain91508-cmd |
-| Base seed | 1797647954, 1797647966, 1797647973, 1797648024, 1797648030, 1797648031, 1797648033, 1797648039, 1797648043, 1797648045, 1797648053, 1797648063, 1797648069, 1797648109, 1797648122, 1797648123, 1797648136, 1797648139, 1797648226, 1797648263, 1797648270, 1797648302, 1797648328, 1797648376, 1797648392, 1797648403, 1797648532, 1797648545, 1797648682, 1797648690, 1797648770, 1797648813, 1797648815, 1797648896, 1797648925, 1797648948, 1797649006, 1797649032, 1797649079, 1797649177, 1797649212, 1797649242, 1797649244, 1797649291, 1797649311, 1797649351, 1797649374, 1797649414, 1797649470, 1797649485, 1797649562, 1797649577, 1797649799 |
+| Base seed | 1797647954, 1797647966, 1797647973, 1797648024, 1797648030, 1797648031, 1797648033, 1797648039, 1797648043, 1797648045, 1797648053, 1797648063, 1797648069, 1797648109, 1797648122, 1797648123, 1797648136, 1797648139, 1797648226, 1797648263, 1797648270, 1797648302, 1797648328, 1797648376, 1797648392, 1797648403, 1797648532, 1797648545, 1797648682, 1797648690, 1797648770, 1797648813, 1797648815, 1797648896, 1797648925, 1797648948, 1797649006, 1797649032, 1797649079, 1797649177, 1797649212, 1797649242, 1797649244, 1797649291, 1797649311, 1797649351, 1797649374, 1797649414, 1797649470, 1797649485, 1797649562, 1797649577, 1797649799, 1797656911, 1797656930, 1797656995, 1797657246 |
 | Testbench | default |
-| Generated | 2026-12-19 03:34 UTC |
+| Generated | 2026-12-19 05:39 UTC |
 
 ## Suites
 
@@ -17,8 +17,10 @@
 | cosim-compiled-act4 | 1/20 | default | 31 | 0 | 0+0 | 0 | 0 | 0 | 31 | PASS |
 | cosim-compiled-act4 | 10/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 11/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
+| cosim-compiled-act4 | 12/20 | default | 29 | 0 | 1+0 | 0 | 0 | 0 | 30 | FAIL |
 | cosim-compiled-act4 | 13/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 14/20 | default | 29 | 0 | 1+0 | 0 | 0 | 0 | 30 | FAIL |
+| cosim-compiled-act4 | 15/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 16/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 17/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 18/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
@@ -45,6 +47,7 @@
 | cosim-compiled-v | 18/18 | default | 9 | 0 | 0+0 | 0 | 0 | 0 | 9 | PASS |
 | cosim-compiled-v | 2/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-compiled-v | 3/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
+| cosim-compiled-v | 4/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-compiled-v | 5/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-compiled-v | 6/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-compiled-v | 7/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
@@ -63,22 +66,24 @@
 | cosim-v | 18/18 | default | 9 | 0 | 0+0 | 0 | 0 | 0 | 9 | PASS |
 | cosim-v | 2/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 3/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
+| cosim-v | 4/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 5/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 6/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 7/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 8/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 9/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
-| **all** |  |  | 1258 | 2 | 1+0 | 0 | 0 | 0 | 1261 | FAIL |
+| **all** |  |  | 1337 | 2 | 2+0 | 0 | 0 | 0 | 1341 | FAIL |
 
 ## Failures
 
 | Test | Suite | TB | Status | exit | cycles | wall | perm | detail |
 |---|---|---|---|---|---|---|---|---|
+| `act4-ZicclsmD-fld-00` | cosim-compiled-act4 | default | TIMEOUT | - | - | 54s | 186531098 | (54s) (CL no-halt at cycle cap) |
 | `act4-ZicclsmF-flw-00` | cosim-compiled-act4 | default | TIMEOUT | - | - | 77s | 665028663 | (77s) (CL no-halt at cycle cap) |
 | `act4-Zicntr-csrrc-00` | cosim-compiled-act4 | default | FAIL | - | - | 1s | 954593358 | (1s): cosim-compiled-act4-Zicntr-csrrc-00: MISMATCH at commit 174 pc=0x80001000 field=x14 | [1] x14: CL 0x00000000000002... |
 | `act4-Zicntr-csrrs-00` | cosim-compiled-act4 | default | FAIL | - | - | 1s | 405804623 | (1s): cosim-compiled-act4-Zicntr-csrrs-00: MISMATCH at commit 174 pc=0x80001000 field=x15 | [1] x15: CL 0x00000000000002... |
 
-## All 1261 results
+## All 1341 results
 
 <details>
 <summary>Full per-test table</summary>
@@ -96,8 +101,10 @@
 | act4-D-fcvt.d.l-00 | cosim-compiled-act4 | default | PASS | - | 49 |
 | act4-D-fcvt.d.lu-00 | cosim-compiled-act4 | default | PASS | - | 36 |
 | act4-D-fcvt.d.s-00 | cosim-compiled-act4 | default | PASS | - | 43 |
+| act4-D-fcvt.d.w-00 | cosim-compiled-act4 | default | PASS | - | 33 |
 | act4-D-fcvt.d.wu-00 | cosim-compiled-act4 | default | PASS | - | 44 |
 | act4-D-fcvt.l.d-00 | cosim-compiled-act4 | default | PASS | - | 60 |
+| act4-D-fcvt.l.s-00 | cosim-compiled-act4 | default | PASS | - | 22 |
 | act4-D-fcvt.lu.d-00 | cosim-compiled-act4 | default | PASS | - | 52 |
 | act4-D-fcvt.lu.s-00 | cosim-compiled-act4 | default | PASS | - | 36 |
 | act4-D-fcvt.s.d-00 | cosim-compiled-act4 | default | PASS | - | 69 |
@@ -114,8 +121,10 @@
 | act4-D-fdiv.d-02 | cosim-compiled-act4 | default | PASS | - | 531 |
 | act4-D-fdiv.d-03 | cosim-compiled-act4 | default | PASS | - | 495 |
 | act4-D-fdiv.d-04 | cosim-compiled-act4 | default | PASS | - | 459 |
+| act4-D-fdiv.s-00 | cosim-compiled-act4 | default | PASS | - | 23 |
 | act4-D-feq.d-00 | cosim-compiled-act4 | default | PASS | - | 296 |
 | act4-D-feq.s-00 | cosim-compiled-act4 | default | PASS | - | 26 |
+| act4-D-fld-00 | cosim-compiled-act4 | default | PASS | - | 28 |
 | act4-D-fle.d-00 | cosim-compiled-act4 | default | PASS | - | 159 |
 | act4-D-fle.s-00 | cosim-compiled-act4 | default | PASS | - | 32 |
 | act4-D-flt.d-00 | cosim-compiled-act4 | default | PASS | - | 263 |
@@ -132,8 +141,10 @@
 | act4-D-fmadd.d-08 | cosim-compiled-act4 | default | PASS | - | 618 |
 | act4-D-fmadd.d-09 | cosim-compiled-act4 | default | PASS | - | 359 |
 | act4-D-fmadd.s-00 | cosim-compiled-act4 | default | PASS | - | 28 |
+| act4-D-fmax.d-00 | cosim-compiled-act4 | default | PASS | - | 445 |
 | act4-D-fmax.d-01 | cosim-compiled-act4 | default | PASS | - | 25 |
 | act4-D-fmax.s-00 | cosim-compiled-act4 | default | PASS | - | 28 |
+| act4-D-fmin.d-00 | cosim-compiled-act4 | default | PASS | - | 217 |
 | act4-D-fmin.d-01 | cosim-compiled-act4 | default | PASS | - | 20 |
 | act4-D-fmin.s-00 | cosim-compiled-act4 | default | PASS | - | 35 |
 | act4-D-fmsub.d-00 | cosim-compiled-act4 | default | PASS | - | 544 |
@@ -150,8 +161,10 @@
 | act4-D-fmul.d-00 | cosim-compiled-act4 | default | PASS | - | 530 |
 | act4-D-fmul.d-01 | cosim-compiled-act4 | default | PASS | - | 494 |
 | act4-D-fmul.d-02 | cosim-compiled-act4 | default | PASS | - | 502 |
+| act4-D-fmul.d-03 | cosim-compiled-act4 | default | PASS | - | 485 |
 | act4-D-fmul.d-04 | cosim-compiled-act4 | default | PASS | - | 480 |
 | act4-D-fmul.s-00 | cosim-compiled-act4 | default | PASS | - | 28 |
+| act4-D-fmv.d.x-00 | cosim-compiled-act4 | default | PASS | - | 29 |
 | act4-D-fmv.w.x-00 | cosim-compiled-act4 | default | PASS | - | 21 |
 | act4-D-fmv.x.d-00 | cosim-compiled-act4 | default | PASS | - | 46 |
 | act4-D-fmv.x.w-00 | cosim-compiled-act4 | default | PASS | - | 21 |
@@ -168,8 +181,10 @@
 | act4-D-fnmadd.s-00 | cosim-compiled-act4 | default | PASS | - | 27 |
 | act4-D-fnmsub.d-00 | cosim-compiled-act4 | default | PASS | - | 554 |
 | act4-D-fnmsub.d-01 | cosim-compiled-act4 | default | PASS | - | 588 |
+| act4-D-fnmsub.d-02 | cosim-compiled-act4 | default | PASS | - | 569 |
 | act4-D-fnmsub.d-03 | cosim-compiled-act4 | default | PASS | - | 618 |
 | act4-D-fnmsub.d-04 | cosim-compiled-act4 | default | PASS | - | 408 |
+| act4-D-fnmsub.d-05 | cosim-compiled-act4 | default | PASS | - | 264 |
 | act4-D-fnmsub.d-06 | cosim-compiled-act4 | default | PASS | - | 299 |
 | act4-D-fnmsub.d-07 | cosim-compiled-act4 | default | PASS | - | 593 |
 | act4-D-fnmsub.d-08 | cosim-compiled-act4 | default | PASS | - | 550 |
@@ -186,8 +201,10 @@
 | act4-D-fsqrt.s-00 | cosim-compiled-act4 | default | PASS | - | 20 |
 | act4-D-fsub.d-00 | cosim-compiled-act4 | default | PASS | - | 451 |
 | act4-D-fsub.d-01 | cosim-compiled-act4 | default | PASS | - | 509 |
+| act4-D-fsub.d-02 | cosim-compiled-act4 | default | PASS | - | 469 |
 | act4-D-fsub.d-03 | cosim-compiled-act4 | default | PASS | - | 528 |
 | act4-D-fsub.d-04 | cosim-compiled-act4 | default | PASS | - | 323 |
+| act4-D-fsub.s-00 | cosim-compiled-act4 | default | PASS | - | 20 |
 | act4-D-fsw-00 | cosim-compiled-act4 | default | PASS | - | 18 |
 | act4-F-fadd.s-00 | cosim-compiled-act4 | default | PASS | - | 509 |
 | act4-F-fadd.s-01 | cosim-compiled-act4 | default | PASS | - | 462 |
@@ -204,8 +221,10 @@
 | act4-F-fcvt.w.s-00 | cosim-compiled-act4 | default | PASS | - | 59 |
 | act4-F-fcvt.wu.s-00 | cosim-compiled-act4 | default | PASS | - | 33 |
 | act4-F-fdiv.s-00 | cosim-compiled-act4 | default | PASS | - | 481 |
+| act4-F-fdiv.s-01 | cosim-compiled-act4 | default | PASS | - | 487 |
 | act4-F-fdiv.s-02 | cosim-compiled-act4 | default | PASS | - | 525 |
 | act4-F-fdiv.s-03 | cosim-compiled-act4 | default | PASS | - | 351 |
+| act4-F-fdiv.s-04 | cosim-compiled-act4 | default | PASS | - | 212 |
 | act4-F-feq.s-00 | cosim-compiled-act4 | default | PASS | - | 156 |
 | act4-F-fle.s-00 | cosim-compiled-act4 | default | PASS | - | 286 |
 | act4-F-flt.s-00 | cosim-compiled-act4 | default | PASS | - | 235 |
@@ -222,8 +241,10 @@
 | act4-F-fmadd.s-09 | cosim-compiled-act4 | default | PASS | - | 391 |
 | act4-F-fmax.s-00 | cosim-compiled-act4 | default | PASS | - | 440 |
 | act4-F-fmax.s-01 | cosim-compiled-act4 | default | PASS | - | 17 |
+| act4-F-fmin.s-00 | cosim-compiled-act4 | default | PASS | - | 442 |
 | act4-F-fmin.s-01 | cosim-compiled-act4 | default | PASS | - | 21 |
 | act4-F-fmsub.s-00 | cosim-compiled-act4 | default | PASS | - | 387 |
+| act4-F-fmsub.s-01 | cosim-compiled-act4 | default | PASS | - | 259 |
 | act4-F-fmsub.s-02 | cosim-compiled-act4 | default | PASS | - | 291 |
 | act4-F-fmsub.s-03 | cosim-compiled-act4 | default | PASS | - | 584 |
 | act4-F-fmsub.s-04 | cosim-compiled-act4 | default | PASS | - | 550 |
@@ -240,8 +261,10 @@
 | act4-F-fmv.w.x-00 | cosim-compiled-act4 | default | PASS | - | 31 |
 | act4-F-fmv.x.w-00 | cosim-compiled-act4 | default | PASS | - | 19 |
 | act4-F-fnmadd.s-00 | cosim-compiled-act4 | default | PASS | - | 576 |
+| act4-F-fnmadd.s-01 | cosim-compiled-act4 | default | PASS | - | 568 |
 | act4-F-fnmadd.s-02 | cosim-compiled-act4 | default | PASS | - | 614 |
 | act4-F-fnmadd.s-03 | cosim-compiled-act4 | default | PASS | - | 396 |
+| act4-F-fnmadd.s-04 | cosim-compiled-act4 | default | PASS | - | 253 |
 | act4-F-fnmadd.s-05 | cosim-compiled-act4 | default | PASS | - | 288 |
 | act4-F-fnmadd.s-06 | cosim-compiled-act4 | default | PASS | - | 602 |
 | act4-F-fnmadd.s-07 | cosim-compiled-act4 | default | PASS | - | 554 |
@@ -258,8 +281,10 @@
 | act4-F-fnmsub.s-08 | cosim-compiled-act4 | default | PASS | - | 608 |
 | act4-F-fnmsub.s-09 | cosim-compiled-act4 | default | PASS | - | 343 |
 | act4-F-fsgnj.s-00 | cosim-compiled-act4 | default | PASS | - | 487 |
+| act4-F-fsgnjn.s-00 | cosim-compiled-act4 | default | PASS | - | 478 |
 | act4-F-fsgnjx.s-00 | cosim-compiled-act4 | default | PASS | - | 536 |
 | act4-F-fsqrt.s-00 | cosim-compiled-act4 | default | PASS | - | 71 |
+| act4-F-fsub.s-00 | cosim-compiled-act4 | default | PASS | - | 221 |
 | act4-F-fsub.s-01 | cosim-compiled-act4 | default | PASS | - | 251 |
 | act4-F-fsub.s-02 | cosim-compiled-act4 | default | PASS | - | 515 |
 | act4-F-fsub.s-03 | cosim-compiled-act4 | default | PASS | - | 477 |
@@ -276,8 +301,10 @@
 | act4-I-bge-00 | cosim-compiled-act4 | default | PASS | - | 42 |
 | act4-I-bgeu-00 | cosim-compiled-act4 | default | PASS | - | 31 |
 | act4-I-blt-00 | cosim-compiled-act4 | default | PASS | - | 39 |
+| act4-I-bltu-00 | cosim-compiled-act4 | default | PASS | - | 46 |
 | act4-I-bne-00 | cosim-compiled-act4 | default | PASS | - | 56 |
 | act4-I-fence-00 | cosim-compiled-act4 | default | PASS | - | 20 |
+| act4-I-jal-00 | cosim-compiled-act4 | default | PASS | - | 18 |
 | act4-I-jalr-00 | cosim-compiled-act4 | default | PASS | - | 27 |
 | act4-I-lb-00 | cosim-compiled-act4 | default | PASS | - | 23 |
 | act4-I-lbu-00 | cosim-compiled-act4 | default | PASS | - | 18 |
@@ -294,8 +321,10 @@
 | act4-I-sd-00 | cosim-compiled-act4 | default | PASS | - | 20 |
 | act4-I-sh-00 | cosim-compiled-act4 | default | PASS | - | 15 |
 | act4-I-sll-00 | cosim-compiled-act4 | default | PASS | - | 44 |
+| act4-I-slli-00 | cosim-compiled-act4 | default | PASS | - | 28 |
 | act4-I-slliw-00 | cosim-compiled-act4 | default | PASS | - | 29 |
 | act4-I-sllw-00 | cosim-compiled-act4 | default | PASS | - | 54 |
+| act4-I-slt-00 | cosim-compiled-act4 | default | PASS | - | 41 |
 | act4-I-slti-00 | cosim-compiled-act4 | default | PASS | - | 32 |
 | act4-I-sltiu-00 | cosim-compiled-act4 | default | PASS | - | 44 |
 | act4-I-sltu-00 | cosim-compiled-act4 | default | PASS | - | 43 |
@@ -312,8 +341,10 @@
 | act4-I-sw-00 | cosim-compiled-act4 | default | PASS | - | 19 |
 | act4-I-xor-00 | cosim-compiled-act4 | default | PASS | - | 34 |
 | act4-I-xori-00 | cosim-compiled-act4 | default | PASS | - | 30 |
+| act4-M-div-00 | cosim-compiled-act4 | default | PASS | - | 43 |
 | act4-M-divu-00 | cosim-compiled-act4 | default | PASS | - | 53 |
 | act4-M-divuw-00 | cosim-compiled-act4 | default | PASS | - | 54 |
+| act4-M-divw-00 | cosim-compiled-act4 | default | PASS | - | 42 |
 | act4-M-mul-00 | cosim-compiled-act4 | default | PASS | - | 44 |
 | act4-M-mulh-00 | cosim-compiled-act4 | default | PASS | - | 69 |
 | act4-M-mulhsu-00 | cosim-compiled-act4 | default | PASS | - | 46 |
@@ -330,8 +361,10 @@
 | act4-Zaamo-amomax.d-00 | cosim-compiled-act4 | default | PASS | - | 91 |
 | act4-Zaamo-amomax.w-00 | cosim-compiled-act4 | default | PASS | - | 61 |
 | act4-Zaamo-amomaxu.d-00 | cosim-compiled-act4 | default | PASS | - | 68 |
+| act4-Zaamo-amomaxu.w-00 | cosim-compiled-act4 | default | PASS | - | 71 |
 | act4-Zaamo-amomin.d-00 | cosim-compiled-act4 | default | PASS | - | 79 |
 | act4-Zaamo-amomin.w-00 | cosim-compiled-act4 | default | PASS | - | 73 |
+| act4-Zaamo-amominu.d-00 | cosim-compiled-act4 | default | PASS | - | 58 |
 | act4-Zaamo-amominu.w-00 | cosim-compiled-act4 | default | PASS | - | 63 |
 | act4-Zaamo-amoor.d-00 | cosim-compiled-act4 | default | PASS | - | 81 |
 | act4-Zaamo-amoor.w-00 | cosim-compiled-act4 | default | PASS | - | 50 |
@@ -348,8 +381,10 @@
 | act4-Zba-sh1add.uw-00 | cosim-compiled-act4 | default | PASS | - | 79 |
 | act4-Zba-sh2add-00 | cosim-compiled-act4 | default | PASS | - | 38 |
 | act4-Zba-sh2add.uw-00 | cosim-compiled-act4 | default | PASS | - | 65 |
+| act4-Zba-sh3add-00 | cosim-compiled-act4 | default | PASS | - | 51 |
 | act4-Zba-sh3add.uw-00 | cosim-compiled-act4 | default | PASS | - | 67 |
 | act4-Zba-slli.uw-00 | cosim-compiled-act4 | default | PASS | - | 38 |
+| act4-Zbb-andn-00 | cosim-compiled-act4 | default | PASS | - | 46 |
 | act4-Zbb-clz-00 | cosim-compiled-act4 | default | PASS | - | 22 |
 | act4-Zbb-clzw-00 | cosim-compiled-act4 | default | PASS | - | 33 |
 | act4-Zbb-cpop-00 | cosim-compiled-act4 | default | PASS | - | 20 |
@@ -366,8 +401,10 @@
 | act4-Zbb-rol-00 | cosim-compiled-act4 | default | PASS | - | 57 |
 | act4-Zbb-rolw-00 | cosim-compiled-act4 | default | PASS | - | 34 |
 | act4-Zbb-ror-00 | cosim-compiled-act4 | default | PASS | - | 50 |
+| act4-Zbb-rori-00 | cosim-compiled-act4 | default | PASS | - | 27 |
 | act4-Zbb-roriw-00 | cosim-compiled-act4 | default | PASS | - | 32 |
 | act4-Zbb-rorw-00 | cosim-compiled-act4 | default | PASS | - | 57 |
+| act4-Zbb-sext.b-00 | cosim-compiled-act4 | default | PASS | - | 22 |
 | act4-Zbb-sext.h-00 | cosim-compiled-act4 | default | PASS | - | 24 |
 | act4-Zbb-xnor-00 | cosim-compiled-act4 | default | PASS | - | 59 |
 | act4-Zbb-zext.h-00 | cosim-compiled-act4 | default | PASS | - | 21 |
@@ -384,8 +421,10 @@
 | act4-Zbkb-rol-00 | cosim-compiled-act4 | default | PASS | - | 52 |
 | act4-Zbkb-rolw-00 | cosim-compiled-act4 | default | PASS | - | 35 |
 | act4-Zbkb-ror-00 | cosim-compiled-act4 | default | PASS | - | 49 |
+| act4-Zbkb-rori-00 | cosim-compiled-act4 | default | PASS | - | 29 |
 | act4-Zbkb-roriw-00 | cosim-compiled-act4 | default | PASS | - | 32 |
 | act4-Zbkb-rorw-00 | cosim-compiled-act4 | default | PASS | - | 59 |
+| act4-Zbkb-xnor-00 | cosim-compiled-act4 | default | PASS | - | 46 |
 | act4-Zbkc-clmul-00 | cosim-compiled-act4 | default | PASS | - | 51 |
 | act4-Zbkc-clmulh-00 | cosim-compiled-act4 | default | PASS | - | 65 |
 | act4-Zbkx-xperm4-00 | cosim-compiled-act4 | default | PASS | - | 46 |
@@ -402,8 +441,10 @@
 | act4-Zca-c.addi-00 | cosim-compiled-act4 | default | PASS | - | 36 |
 | act4-Zca-c.addi16sp-00 | cosim-compiled-act4 | default | PASS | - | 19 |
 | act4-Zca-c.addi4spn-00 | cosim-compiled-act4 | default | PASS | - | 29 |
+| act4-Zca-c.addiw-00 | cosim-compiled-act4 | default | PASS | - | 32 |
 | act4-Zca-c.addw-00 | cosim-compiled-act4 | default | PASS | - | 45 |
 | act4-Zca-c.and-00 | cosim-compiled-act4 | default | PASS | - | 45 |
+| act4-Zca-c.andi-00 | cosim-compiled-act4 | default | PASS | - | 26 |
 | act4-Zca-c.beqz-00 | cosim-compiled-act4 | default | PASS | - | 21 |
 | act4-Zca-c.bnez-00 | cosim-compiled-act4 | default | PASS | - | 26 |
 | act4-Zca-c.j-00 | cosim-compiled-act4 | default | PASS | - | 16 |
@@ -420,8 +461,10 @@
 | act4-Zca-c.or-00 | cosim-compiled-act4 | default | PASS | - | 47 |
 | act4-Zca-c.sd-00 | cosim-compiled-act4 | default | PASS | - | 15 |
 | act4-Zca-c.sdsp-00 | cosim-compiled-act4 | default | PASS | - | 28 |
+| act4-Zca-c.slli-00 | cosim-compiled-act4 | default | PASS | - | 37 |
 | act4-Zca-c.srai-00 | cosim-compiled-act4 | default | PASS | - | 39 |
 | act4-Zca-c.srli-00 | cosim-compiled-act4 | default | PASS | - | 37 |
+| act4-Zca-c.sub-00 | cosim-compiled-act4 | default | PASS | - | 36 |
 | act4-Zca-c.subw-00 | cosim-compiled-act4 | default | PASS | - | 40 |
 | act4-Zca-c.sw-00 | cosim-compiled-act4 | default | PASS | - | 26 |
 | act4-Zca-c.swsp-00 | cosim-compiled-act4 | default | PASS | - | 25 |
@@ -438,8 +481,10 @@
 | act4-Zfa-fminm.s-00 | cosim-compiled-act4 | default | PASS | - | 519 |
 | act4-Zfa-fminm.s-01 | cosim-compiled-act4 | default | PASS | - | 14 |
 | act4-Zfa-fround.s-00 | cosim-compiled-act4 | default | PASS | - | 40 |
+| act4-Zfa-froundnx.s-00 | cosim-compiled-act4 | default | PASS | - | 52 |
 | act4-ZfaD-fcvtmod.w.d-00 | cosim-compiled-act4 | default | PASS | - | 48 |
 | act4-ZfaD-fleq.d-00 | cosim-compiled-act4 | default | PASS | - | 212 |
+| act4-ZfaD-fleq.s-00 | cosim-compiled-act4 | default | PASS | - | 23 |
 | act4-ZfaD-fli.d-00 | cosim-compiled-act4 | default | PASS | - | 28 |
 | act4-ZfaD-fli.s-00 | cosim-compiled-act4 | default | PASS | - | 23 |
 | act4-ZfaD-fltq.d-00 | cosim-compiled-act4 | default | PASS | - | 285 |
@@ -456,8 +501,10 @@
 | act4-ZfaD-froundnx.s-00 | cosim-compiled-act4 | default | PASS | - | 32 |
 | act4-ZfaZfh-fleq.h-00 | cosim-compiled-act4 | default | PASS | - | 268 |
 | act4-ZfaZfh-fli.h-00 | cosim-compiled-act4 | default | PASS | - | 28 |
+| act4-ZfaZfh-fltq.h-00 | cosim-compiled-act4 | default | PASS | - | 315 |
 | act4-ZfaZfh-fmaxm.h-00 | cosim-compiled-act4 | default | PASS | - | 561 |
 | act4-ZfaZfh-fmaxm.h-01 | cosim-compiled-act4 | default | PASS | - | 34 |
+| act4-ZfaZfh-fminm.h-00 | cosim-compiled-act4 | default | PASS | - | 238 |
 | act4-ZfaZfh-fminm.h-01 | cosim-compiled-act4 | default | PASS | - | 30 |
 | act4-ZfaZfh-fround.h-00 | cosim-compiled-act4 | default | PASS | - | 64 |
 | act4-ZfaZfh-froundnx.h-00 | cosim-compiled-act4 | default | PASS | - | 51 |
@@ -474,8 +521,10 @@
 | act4-Zfh-fadd.h-03 | cosim-compiled-act4 | default | PASS | - | 548 |
 | act4-Zfh-fadd.h-04 | cosim-compiled-act4 | default | PASS | - | 451 |
 | act4-Zfh-fclass.h-00 | cosim-compiled-act4 | default | PASS | - | 34 |
+| act4-Zfh-fcvt.h.l-00 | cosim-compiled-act4 | default | PASS | - | 35 |
 | act4-Zfh-fcvt.h.lu-00 | cosim-compiled-act4 | default | PASS | - | 43 |
 | act4-Zfh-fcvt.h.s-00 | cosim-compiled-act4 | default | PASS | - | 78 |
+| act4-Zfh-fcvt.h.w-00 | cosim-compiled-act4 | default | PASS | - | 35 |
 | act4-Zfh-fcvt.h.wu-00 | cosim-compiled-act4 | default | PASS | - | 37 |
 | act4-Zfh-fcvt.l.h-00 | cosim-compiled-act4 | default | PASS | - | 71 |
 | act4-Zfh-fcvt.lu.h-00 | cosim-compiled-act4 | default | PASS | - | 59 |
@@ -492,8 +541,10 @@
 | act4-Zfh-flh-00 | cosim-compiled-act4 | default | PASS | - | 45 |
 | act4-Zfh-flt.h-00 | cosim-compiled-act4 | default | PASS | - | 240 |
 | act4-Zfh-fmadd.h-00 | cosim-compiled-act4 | default | PASS | - | 569 |
+| act4-Zfh-fmadd.h-01 | cosim-compiled-act4 | default | PASS | - | 580 |
 | act4-Zfh-fmadd.h-02 | cosim-compiled-act4 | default | PASS | - | 634 |
 | act4-Zfh-fmadd.h-03 | cosim-compiled-act4 | default | PASS | - | 414 |
+| act4-Zfh-fmadd.h-04 | cosim-compiled-act4 | default | PASS | - | 262 |
 | act4-Zfh-fmadd.h-05 | cosim-compiled-act4 | default | PASS | - | 264 |
 | act4-Zfh-fmadd.h-06 | cosim-compiled-act4 | default | PASS | - | 549 |
 | act4-Zfh-fmadd.h-07 | cosim-compiled-act4 | default | PASS | - | 500 |
@@ -510,8 +561,10 @@
 | act4-Zfh-fmsub.h-04 | cosim-compiled-act4 | default | PASS | - | 587 |
 | act4-Zfh-fmsub.h-05 | cosim-compiled-act4 | default | PASS | - | 529 |
 | act4-Zfh-fmsub.h-06 | cosim-compiled-act4 | default | PASS | - | 564 |
+| act4-Zfh-fmsub.h-07 | cosim-compiled-act4 | default | PASS | - | 574 |
 | act4-Zfh-fmsub.h-08 | cosim-compiled-act4 | default | PASS | - | 629 |
 | act4-Zfh-fmsub.h-09 | cosim-compiled-act4 | default | PASS | - | 281 |
+| act4-Zfh-fmul.h-00 | cosim-compiled-act4 | default | PASS | - | 233 |
 | act4-Zfh-fmul.h-01 | cosim-compiled-act4 | default | PASS | - | 270 |
 | act4-Zfh-fmul.h-02 | cosim-compiled-act4 | default | PASS | - | 502 |
 | act4-Zfh-fmul.h-03 | cosim-compiled-act4 | default | PASS | - | 476 |
@@ -528,8 +581,10 @@
 | act4-Zfh-fnmadd.h-07 | cosim-compiled-act4 | default | PASS | - | 477 |
 | act4-Zfh-fnmadd.h-08 | cosim-compiled-act4 | default | PASS | - | 381 |
 | act4-Zfh-fnmadd.h-09 | cosim-compiled-act4 | default | PASS | - | 409 |
+| act4-Zfh-fnmsub.h-00 | cosim-compiled-act4 | default | PASS | - | 579 |
 | act4-Zfh-fnmsub.h-01 | cosim-compiled-act4 | default | PASS | - | 640 |
 | act4-Zfh-fnmsub.h-02 | cosim-compiled-act4 | default | PASS | - | 381 |
+| act4-Zfh-fnmsub.h-03 | cosim-compiled-act4 | default | PASS | - | 260 |
 | act4-Zfh-fnmsub.h-04 | cosim-compiled-act4 | default | PASS | - | 294 |
 | act4-Zfh-fnmsub.h-05 | cosim-compiled-act4 | default | PASS | - | 541 |
 | act4-Zfh-fnmsub.h-06 | cosim-compiled-act4 | default | PASS | - | 447 |
@@ -546,8 +601,10 @@
 | act4-Zfh-fsqrt.h-00 | cosim-compiled-act4 | default | PASS | - | 47 |
 | act4-Zfh-fsub.h-00 | cosim-compiled-act4 | default | PASS | - | 372 |
 | act4-Zfh-fsub.h-01 | cosim-compiled-act4 | default | PASS | - | 489 |
+| act4-Zfh-fsub.h-02 | cosim-compiled-act4 | default | PASS | - | 403 |
 | act4-Zfh-fsub.h-03 | cosim-compiled-act4 | default | PASS | - | 350 |
 | act4-Zfh-fsub.h-04 | cosim-compiled-act4 | default | PASS | - | 321 |
+| act4-ZfhD-fadd.h-00 | cosim-compiled-act4 | default | PASS | - | 24 |
 | act4-ZfhD-fclass.h-00 | cosim-compiled-act4 | default | PASS | - | 26 |
 | act4-ZfhD-fcvt.d.h-00 | cosim-compiled-act4 | default | PASS | - | 57 |
 | act4-ZfhD-fcvt.h.d-00 | cosim-compiled-act4 | default | PASS | - | 78 |
@@ -564,8 +621,10 @@
 | act4-ZfhD-fdiv.h-00 | cosim-compiled-act4 | default | PASS | - | 28 |
 | act4-ZfhD-feq.h-00 | cosim-compiled-act4 | default | PASS | - | 15 |
 | act4-ZfhD-fle.h-00 | cosim-compiled-act4 | default | PASS | - | 21 |
+| act4-ZfhD-flh-00 | cosim-compiled-act4 | default | PASS | - | 15 |
 | act4-ZfhD-flt.h-00 | cosim-compiled-act4 | default | PASS | - | 26 |
 | act4-ZfhD-fmadd.h-00 | cosim-compiled-act4 | default | PASS | - | 34 |
+| act4-ZfhD-fmax.h-00 | cosim-compiled-act4 | default | PASS | - | 24 |
 | act4-ZfhD-fmin.h-00 | cosim-compiled-act4 | default | PASS | - | 25 |
 | act4-ZfhD-fmsub.h-00 | cosim-compiled-act4 | default | PASS | - | 35 |
 | act4-ZfhD-fmul.h-00 | cosim-compiled-act4 | default | PASS | - | 22 |
@@ -582,8 +641,10 @@
 | act4-Zfhmin-fcvt.h.s-00 | cosim-compiled-act4 | default | PASS | - | 57 |
 | act4-Zfhmin-fcvt.s.h-00 | cosim-compiled-act4 | default | PASS | - | 30 |
 | act4-Zfhmin-flh-00 | cosim-compiled-act4 | default | PASS | - | 37 |
+| act4-Zfhmin-fmv.h.x-00 | cosim-compiled-act4 | default | PASS | - | 40 |
 | act4-Zfhmin-fmv.x.h-00 | cosim-compiled-act4 | default | PASS | - | 43 |
 | act4-Zfhmin-fsh-00 | cosim-compiled-act4 | default | PASS | - | 46 |
+| act4-ZfhminD-fcvt.d.h-00 | cosim-compiled-act4 | default | PASS | - | 41 |
 | act4-ZfhminD-fcvt.h.d-00 | cosim-compiled-act4 | default | PASS | - | 73 |
 | act4-ZfhminD-fcvt.h.s-00 | cosim-compiled-act4 | default | PASS | - | 32 |
 | act4-ZfhminD-fcvt.s.h-00 | cosim-compiled-act4 | default | PASS | - | 27 |
@@ -600,8 +661,10 @@
 | act4-Zicclsm-sd-00 | cosim-compiled-act4 | default | PASS | - | 22 |
 | act4-Zicclsm-sh-00 | cosim-compiled-act4 | default | PASS | - | 14 |
 | act4-Zicclsm-sw-00 | cosim-compiled-act4 | default | PASS | - | 19 |
+| act4-ZicclsmD-fld-00 | cosim-compiled-act4 | default | TIMEOUT | - | 54 |
 | act4-ZicclsmD-fsd-00 | cosim-compiled-act4 | default | PASS | - | 28 |
 | act4-ZicclsmF-flw-00 | cosim-compiled-act4 | default | TIMEOUT | - | 77 |
+| act4-ZicclsmF-fsw-00 | cosim-compiled-act4 | default | PASS | - | 22 |
 | act4-ZicclsmZca-c.ld-00 | cosim-compiled-act4 | default | PASS | - | 27 |
 | act4-ZicclsmZca-c.ldsp-00 | cosim-compiled-act4 | default | PASS | - | 36 |
 | act4-ZicclsmZca-c.lw-00 | cosim-compiled-act4 | default | PASS | - | 24 |
@@ -618,8 +681,10 @@
 | act4-Zicsr-csrrci-00 | cosim-compiled-act4 | default | PASS | - | 26 |
 | act4-Zicsr-csrrs-00 | cosim-compiled-act4 | default | PASS | - | 23 |
 | act4-Zicsr-csrrsi-00 | cosim-compiled-act4 | default | PASS | - | 26 |
+| act4-Zicsr-csrrw-00 | cosim-compiled-act4 | default | PASS | - | 32 |
 | act4-Zicsr-csrrwi-00 | cosim-compiled-act4 | default | PASS | - | 28 |
 | act4-Zifencei-fence.i-00 | cosim-compiled-act4 | default | PASS | - | 32 |
+| act4-Zihpm-csrrc-00 | cosim-compiled-act4 | default | PASS | - | 20 |
 | act4-Zihpm-csrrs-00 | cosim-compiled-act4 | default | PASS | - | 21 |
 | act4-Zmmul-mul-00 | cosim-compiled-act4 | default | PASS | - | 70 |
 | act4-Zmmul-mulh-00 | cosim-compiled-act4 | default | PASS | - | 48 |
@@ -827,6 +892,7 @@
 | rv64ua-v-amoadd_d | cosim-compiled-v | default | PASS | - | 24 |
 | rv64ua-v-amoadd_w | cosim-compiled-v | default | PASS | - | 18 |
 | rv64ua-v-amoand_d | cosim-compiled-v | default | PASS | - | 21 |
+| rv64ua-v-amoand_w | cosim-compiled-v | default | PASS | - | 24 |
 | rv64ua-v-amomax_d | cosim-compiled-v | default | PASS | - | 19 |
 | rv64ua-v-amomax_w | cosim-compiled-v | default | PASS | - | 19 |
 | rv64ua-v-amomaxu_d | cosim-compiled-v | default | PASS | - | 18 |
@@ -844,6 +910,7 @@
 | rv64ua-v-lrsc | cosim-compiled-v | default | PASS | - | 53 |
 | rv64uc-v-rvc | cosim-compiled-v | default | PASS | - | 35 |
 | rv64ud-v-fadd | cosim-compiled-v | default | PASS | - | 26 |
+| rv64ud-v-fclass | cosim-compiled-v | default | PASS | - | 12 |
 | rv64ud-v-fcmp | cosim-compiled-v | default | PASS | - | 23 |
 | rv64ud-v-fcvt | cosim-compiled-v | default | PASS | - | 23 |
 | rv64ud-v-fcvt_w | cosim-compiled-v | default | PASS | - | 43 |
@@ -861,6 +928,7 @@
 | rv64uf-v-fcvt_w | cosim-compiled-v | default | PASS | - | 54 |
 | rv64uf-v-fdiv | cosim-compiled-v | default | PASS | - | 22 |
 | rv64uf-v-fmadd | cosim-compiled-v | default | PASS | - | 27 |
+| rv64uf-v-fmin | cosim-compiled-v | default | PASS | - | 29 |
 | rv64uf-v-ldst | cosim-compiled-v | default | PASS | - | 18 |
 | rv64uf-v-move | cosim-compiled-v | default | PASS | - | 10 |
 | rv64uf-v-recoding | cosim-compiled-v | default | PASS | - | 21 |
@@ -878,6 +946,7 @@
 | rv64ui-v-bltu | cosim-compiled-v | default | PASS | - | 14 |
 | rv64ui-v-bne | cosim-compiled-v | default | PASS | - | 10 |
 | rv64ui-v-fence_i | cosim-compiled-v | default | PASS | - | 22 |
+| rv64ui-v-jal | cosim-compiled-v | default | PASS | - | 12 |
 | rv64ui-v-jalr | cosim-compiled-v | default | PASS | - | 9 |
 | rv64ui-v-lb | cosim-compiled-v | default | PASS | - | 24 |
 | rv64ui-v-lbu | cosim-compiled-v | default | PASS | - | 23 |
@@ -895,6 +964,7 @@
 | rv64ui-v-sd | cosim-compiled-v | default | PASS | - | 46 |
 | rv64ui-v-sh | cosim-compiled-v | default | PASS | - | 20 |
 | rv64ui-v-simple | cosim-compiled-v | default | PASS | - | 10 |
+| rv64ui-v-sll | cosim-compiled-v | default | PASS | - | 29 |
 | rv64ui-v-slli | cosim-compiled-v | default | PASS | - | 10 |
 | rv64ui-v-slliw | cosim-compiled-v | default | PASS | - | 11 |
 | rv64ui-v-sllw | cosim-compiled-v | default | PASS | - | 23 |
@@ -912,6 +982,7 @@
 | rv64ui-v-srlw | cosim-compiled-v | default | PASS | - | 30 |
 | rv64ui-v-st_ld | cosim-compiled-v | default | PASS | - | 32 |
 | rv64ui-v-sub | cosim-compiled-v | default | PASS | - | 11 |
+| rv64ui-v-subw | cosim-compiled-v | default | PASS | - | 13 |
 | rv64ui-v-sw | cosim-compiled-v | default | PASS | - | 21 |
 | rv64ui-v-xor | cosim-compiled-v | default | PASS | - | 12 |
 | rv64ui-v-xori | cosim-compiled-v | default | PASS | - | 10 |
@@ -929,6 +1000,7 @@
 | rv64um-v-remuw | cosim-compiled-v | default | PASS | - | 12 |
 | rv64um-v-remw | cosim-compiled-v | default | PASS | - | 9 |
 | rv64uzba-v-add_uw | cosim-compiled-v | default | PASS | - | 11 |
+| rv64uzba-v-sh1add | cosim-compiled-v | default | PASS | - | 13 |
 | rv64uzba-v-sh1add_uw | cosim-compiled-v | default | PASS | - | 10 |
 | rv64uzba-v-sh2add | cosim-compiled-v | default | PASS | - | 10 |
 | rv64uzba-v-sh2add_uw | cosim-compiled-v | default | PASS | - | 10 |
@@ -946,6 +1018,7 @@
 | rv64uzbb-v-maxu | cosim-compiled-v | default | PASS | - | 13 |
 | rv64uzbb-v-min | cosim-compiled-v | default | PASS | - | 10 |
 | rv64uzbb-v-minu | cosim-compiled-v | default | PASS | - | 11 |
+| rv64uzbb-v-orc_b | cosim-compiled-v | default | PASS | - | 13 |
 | rv64uzbb-v-orn | cosim-compiled-v | default | PASS | - | 23 |
 | rv64uzbb-v-rev8 | cosim-compiled-v | default | PASS | - | 10 |
 | rv64uzbb-v-rol | cosim-compiled-v | default | PASS | - | 22 |
@@ -963,6 +1036,7 @@
 | rv64uzbc-v-clmulr | cosim-compiled-v | default | PASS | - | 13 |
 | rv64uzbkb-v-brev8 | cosim-compiled-v | default | PASS | - | 10 |
 | rv64uzbkb-v-pack | cosim-compiled-v | default | PASS | - | 19 |
+| rv64uzbkb-v-packh | cosim-compiled-v | default | PASS | - | 13 |
 | rv64uzbkb-v-packw | cosim-compiled-v | default | PASS | - | 10 |
 | rv64uzbkx-v-xperm4 | cosim-compiled-v | default | PASS | - | 18 |
 | rv64uzbkx-v-xperm8 | cosim-compiled-v | default | PASS | - | 20 |
@@ -980,6 +1054,7 @@
 | rv64uzfh-v-fcvt | cosim-compiled-v | default | PASS | - | 21 |
 | rv64uzfh-v-fcvt_w | cosim-compiled-v | default | PASS | - | 31 |
 | rv64uzfh-v-fdiv | cosim-compiled-v | default | PASS | - | 16 |
+| rv64uzfh-v-fmadd | cosim-compiled-v | default | PASS | - | 19 |
 | rv64uzfh-v-fmin | cosim-compiled-v | default | PASS | - | 17 |
 | rv64uzfh-v-ldst | cosim-compiled-v | default | PASS | - | 13 |
 | rv64uzfh-v-move | cosim-compiled-v | default | PASS | - | 10 |
@@ -1187,6 +1262,7 @@
 | rv64ua-v-amoadd_d | cosim-v | default | PASS | - | 106 |
 | rv64ua-v-amoadd_w | cosim-v | default | PASS | - | 81 |
 | rv64ua-v-amoand_d | cosim-v | default | PASS | - | 97 |
+| rv64ua-v-amoand_w | cosim-v | default | PASS | - | 111 |
 | rv64ua-v-amomax_d | cosim-v | default | PASS | - | 81 |
 | rv64ua-v-amomax_w | cosim-v | default | PASS | - | 92 |
 | rv64ua-v-amomaxu_d | cosim-v | default | PASS | - | 81 |
@@ -1204,6 +1280,7 @@
 | rv64ua-v-lrsc | cosim-v | default | PASS | - | 207 |
 | rv64uc-v-rvc | cosim-v | default | PASS | - | 124 |
 | rv64ud-v-fadd | cosim-v | default | PASS | - | 102 |
+| rv64ud-v-fclass | cosim-v | default | PASS | - | 62 |
 | rv64ud-v-fcmp | cosim-v | default | PASS | - | 87 |
 | rv64ud-v-fcvt | cosim-v | default | PASS | - | 98 |
 | rv64ud-v-fcvt_w | cosim-v | default | PASS | - | 139 |
@@ -1221,6 +1298,7 @@
 | rv64uf-v-fcvt_w | cosim-v | default | PASS | - | 184 |
 | rv64uf-v-fdiv | cosim-v | default | PASS | - | 85 |
 | rv64uf-v-fmadd | cosim-v | default | PASS | - | 105 |
+| rv64uf-v-fmin | cosim-v | default | PASS | - | 124 |
 | rv64uf-v-ldst | cosim-v | default | PASS | - | 81 |
 | rv64uf-v-move | cosim-v | default | PASS | - | 53 |
 | rv64uf-v-recoding | cosim-v | default | PASS | - | 83 |
@@ -1238,6 +1316,7 @@
 | rv64ui-v-bltu | cosim-v | default | PASS | - | 64 |
 | rv64ui-v-bne | cosim-v | default | PASS | - | 47 |
 | rv64ui-v-fence_i | cosim-v | default | PASS | - | 100 |
+| rv64ui-v-jal | cosim-v | default | PASS | - | 61 |
 | rv64ui-v-jalr | cosim-v | default | PASS | - | 45 |
 | rv64ui-v-lb | cosim-v | default | PASS | - | 101 |
 | rv64ui-v-lbu | cosim-v | default | PASS | - | 86 |
@@ -1255,6 +1334,7 @@
 | rv64ui-v-sd | cosim-v | default | PASS | - | 171 |
 | rv64ui-v-sh | cosim-v | default | PASS | - | 83 |
 | rv64ui-v-simple | cosim-v | default | PASS | - | 49 |
+| rv64ui-v-sll | cosim-v | default | PASS | - | 119 |
 | rv64ui-v-slli | cosim-v | default | PASS | - | 45 |
 | rv64ui-v-slliw | cosim-v | default | PASS | - | 51 |
 | rv64ui-v-sllw | cosim-v | default | PASS | - | 86 |
@@ -1272,6 +1352,7 @@
 | rv64ui-v-srlw | cosim-v | default | PASS | - | 116 |
 | rv64ui-v-st_ld | cosim-v | default | PASS | - | 115 |
 | rv64ui-v-sub | cosim-v | default | PASS | - | 54 |
+| rv64ui-v-subw | cosim-v | default | PASS | - | 65 |
 | rv64ui-v-sw | cosim-v | default | PASS | - | 74 |
 | rv64ui-v-xor | cosim-v | default | PASS | - | 54 |
 | rv64ui-v-xori | cosim-v | default | PASS | - | 45 |
@@ -1289,6 +1370,7 @@
 | rv64um-v-remuw | cosim-v | default | PASS | - | 58 |
 | rv64um-v-remw | cosim-v | default | PASS | - | 44 |
 | rv64uzba-v-add_uw | cosim-v | default | PASS | - | 53 |
+| rv64uzba-v-sh1add | cosim-v | default | PASS | - | 63 |
 | rv64uzba-v-sh1add_uw | cosim-v | default | PASS | - | 46 |
 | rv64uzba-v-sh2add | cosim-v | default | PASS | - | 52 |
 | rv64uzba-v-sh2add_uw | cosim-v | default | PASS | - | 46 |
@@ -1306,6 +1388,7 @@
 | rv64uzbb-v-maxu | cosim-v | default | PASS | - | 53 |
 | rv64uzbb-v-min | cosim-v | default | PASS | - | 48 |
 | rv64uzbb-v-minu | cosim-v | default | PASS | - | 53 |
+| rv64uzbb-v-orc_b | cosim-v | default | PASS | - | 62 |
 | rv64uzbb-v-orn | cosim-v | default | PASS | - | 80 |
 | rv64uzbb-v-rev8 | cosim-v | default | PASS | - | 50 |
 | rv64uzbb-v-rol | cosim-v | default | PASS | - | 74 |
@@ -1323,6 +1406,7 @@
 | rv64uzbc-v-clmulr | cosim-v | default | PASS | - | 53 |
 | rv64uzbkb-v-brev8 | cosim-v | default | PASS | - | 44 |
 | rv64uzbkb-v-pack | cosim-v | default | PASS | - | 68 |
+| rv64uzbkb-v-packh | cosim-v | default | PASS | - | 60 |
 | rv64uzbkb-v-packw | cosim-v | default | PASS | - | 47 |
 | rv64uzbkx-v-xperm4 | cosim-v | default | PASS | - | 79 |
 | rv64uzbkx-v-xperm8 | cosim-v | default | PASS | - | 76 |
@@ -1340,6 +1424,7 @@
 | rv64uzfh-v-fcvt | cosim-v | default | PASS | - | 78 |
 | rv64uzfh-v-fcvt_w | cosim-v | default | PASS | - | 103 |
 | rv64uzfh-v-fdiv | cosim-v | default | PASS | - | 62 |
+| rv64uzfh-v-fmadd | cosim-v | default | PASS | - | 76 |
 | rv64uzfh-v-fmin | cosim-v | default | PASS | - | 67 |
 | rv64uzfh-v-ldst | cosim-v | default | PASS | - | 57 |
 | rv64uzfh-v-move | cosim-v | default | PASS | - | 40 |
