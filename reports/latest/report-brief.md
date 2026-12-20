@@ -2,13 +2,13 @@
 
 |  |  |
 |---|---|
-| **Result** | **FAIL** -- 4 of 1341 tests not passing |
-| Run | [rain91508-cmd/pyo3-ci#50429664600](https://github.com/rain91508-cmd/pyo3-ci/actions/runs/50429664600) |
-| Commit | `56ec7487cb` (pycpu) |
+| **Result** | **PASS** |
+| Run | [rain91508-cmd/pyo3-ci#50628739567](https://github.com/rain91508-cmd/pyo3-ci/actions/runs/50628739567) |
+| Commit | `539475dd30` (pycpu) |
 | Triggered by | rain91508-cmd |
-| Base seed | 1797647954, 1797647966, 1797647973, 1797648024, 1797648030, 1797648031, 1797648033, 1797648039, 1797648043, 1797648045, 1797648053, 1797648063, 1797648069, 1797648109, 1797648122, 1797648123, 1797648136, 1797648139, 1797648226, 1797648263, 1797648270, 1797648302, 1797648328, 1797648376, 1797648392, 1797648403, 1797648532, 1797648545, 1797648682, 1797648690, 1797648770, 1797648813, 1797648815, 1797648896, 1797648925, 1797648948, 1797649006, 1797649032, 1797649079, 1797649177, 1797649212, 1797649242, 1797649244, 1797649291, 1797649311, 1797649351, 1797649374, 1797649414, 1797649470, 1797649485, 1797649562, 1797649577, 1797649799, 1797656911, 1797656930, 1797656995, 1797657246 |
+| Base seed | 1797773686, 1797773728, 1797773730, 1797773734, 1797773736, 1797773737, 1797773742, 1797773753, 1797773759, 1797773771, 1797773791, 1797773821, 1797773827, 1797773829, 1797773830, 1797773868, 1797773875, 1797773877, 1797773882, 1797773885, 1797773897, 1797773920, 1797773940, 1797773949, 1797773950, 1797773963, 1797773984, 1797774012, 1797774096, 1797774139, 1797774145, 1797774252, 1797774275, 1797774289, 1797774316, 1797774333, 1797774336, 1797774343, 1797774344, 1797774348, 1797774349, 1797774353, 1797774390, 1797774434, 1797774437, 1797774545, 1797774562, 1797774570, 1797774605, 1797774707, 1797774970, 1797774991, 1797775348 |
 | Testbench | default |
-| Generated | 2026-12-19 05:39 UTC |
+| Generated | 2026-12-20 14:41 UTC |
 
 ## Suites
 
@@ -17,9 +17,9 @@
 | cosim-compiled-act4 | 1/20 | default | 31 | 0 | 0+0 | 0 | 0 | 0 | 31 | PASS |
 | cosim-compiled-act4 | 10/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 11/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
-| cosim-compiled-act4 | 12/20 | default | 29 | 0 | 1+0 | 0 | 0 | 0 | 30 | FAIL |
+| cosim-compiled-act4 | 12/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 13/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
-| cosim-compiled-act4 | 14/20 | default | 29 | 0 | 1+0 | 0 | 0 | 0 | 30 | FAIL |
+| cosim-compiled-act4 | 14/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 15/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 16/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 17/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
@@ -28,8 +28,8 @@
 | cosim-compiled-act4 | 2/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 20/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 3/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
-| cosim-compiled-act4 | 4/20 | default | 29 | 1 | 0+0 | 0 | 0 | 0 | 30 | FAIL |
-| cosim-compiled-act4 | 5/20 | default | 29 | 1 | 0+0 | 0 | 0 | 0 | 30 | FAIL |
+| cosim-compiled-act4 | 4/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
+| cosim-compiled-act4 | 5/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 6/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 7/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
 | cosim-compiled-act4 | 8/20 | default | 30 | 0 | 0+0 | 0 | 0 | 0 | 30 | PASS |
@@ -72,15 +72,10 @@
 | cosim-v | 7/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 8/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
 | cosim-v | 9/18 | default | 10 | 0 | 0+0 | 0 | 0 | 0 | 10 | PASS |
-| **all** |  |  | 1337 | 2 | 2+0 | 0 | 0 | 0 | 1341 | FAIL |
+| **all** |  |  | 1341 | 0 | 0+0 | 0 | 0 | 0 | 1341 | PASS |
 
 ## Failures
 
-| Test | Suite | TB | Status | exit | cycles | wall | perm | detail |
-|---|---|---|---|---|---|---|---|---|
-| `act4-ZicclsmD-fld-00` | cosim-compiled-act4 | default | TIMEOUT | - | - | 54s | 186531098 | (54s) (CL no-halt at cycle cap) |
-| `act4-ZicclsmF-flw-00` | cosim-compiled-act4 | default | TIMEOUT | - | - | 77s | 665028663 | (77s) (CL no-halt at cycle cap) |
-| `act4-Zicntr-csrrc-00` | cosim-compiled-act4 | default | FAIL | - | - | 1s | 954593358 | (1s): cosim-compiled-act4-Zicntr-csrrc-00: MISMATCH at commit 174 pc=0x80001000 field=x14 | [1] x14: CL 0x00000000000002... |
-| `act4-Zicntr-csrrs-00` | cosim-compiled-act4 | default | FAIL | - | - | 1s | 405804623 | (1s): cosim-compiled-act4-Zicntr-csrrs-00: MISMATCH at commit 174 pc=0x80001000 field=x15 | [1] x15: CL 0x00000000000002... |
+None.
 
 _Full 1341-test table: see the `pyo3-ci-report.md` asset._
