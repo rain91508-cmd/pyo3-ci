@@ -362,6 +362,9 @@ jobs:
                   set -euo pipefail
                   mkdir -p ../block-results
                   TARGETS=(csr_file decode frontend isa_vector)
+                  # Install the pinned rustup toolchain serially first; parallel
+                  # cargo invocations race rustup's download/rename and fail.
+                  cargo --version
                   set +e
                   printf '%s\n' "${TARGETS[@]}" | xargs -P "${NOVA_PER_HOST_PARALLEL}" -I{} bash -c '
                       t="$1"
@@ -399,7 +402,9 @@ jobs:
               with:
                   pattern: nova-results-*
                   path: all-results
-                  merge-multiple: true
+                  # Keep per-artifact dirs: merge-multiple would make every
+                  # shard's rows.tsv overwrite the others.
+                  merge-multiple: false
 
             - name: Summarize results & enforce gate
               shell: bash
@@ -413,9 +418,9 @@ jobs:
                   python3 - <<'PY'
                   import glob, os
 
-                  metas = sorted(glob.glob("all-results/shard-*.meta"))
-                  blocks = sorted(glob.glob("all-results/block.meta"))
-                  rows = sorted(glob.glob("all-results/rows.tsv"))
+                  metas = sorted(glob.glob("all-results/*/shard-*.meta"))
+                  blocks = sorted(glob.glob("all-results/*/block.meta"))
+                  rows = sorted(glob.glob("all-results/*/rows.tsv"))
 
                   nova_sha = os.environ.get("NOVA_SHA", "")
                   run_url = os.environ.get("RUN_URL", "")
