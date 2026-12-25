@@ -1,7 +1,7 @@
 # Nova Co-Sim Regression Report
 
 - **Nova SHA:** `d0e56f4c58ac7cfe35bec8530b587f984f3c5aca`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/51846202618
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/51846562209
 - **Job results:** build=`failure`, shards=`skipped`, block=`skipped`
 
 ## Dynamic Cosim Shards (4x parallel)
