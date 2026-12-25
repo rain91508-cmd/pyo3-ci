@@ -138,7 +138,7 @@ jobs:
                       if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$ELF_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
                           GH_TOKEN="$RELEASE_GH_TOKEN" gh release upload "$ELF_TAG" "$ELF_TAR" --repo rain91508-cmd/pyo3-ci --clobber
                       else
-                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$ELF_TAG" "$ELF_TAR" --repo rain91508-cmd/pyo3-ci --title "Nova ISA ELFs (${ELF_TAG})" --notes "Auto-built Nova RV64GCV ELFs"
+                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$ELF_TAG" "$ELF_TAR" --repo rain91508-cmd/pyo3-ci --title "Nova ISA ELFs (${ELF_TAG})" --notes "Auto-built Nova RV64GCV ELFs" --prerelease
                       fi
                   fi
                   have_sail=0
@@ -165,7 +165,7 @@ jobs:
                       if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$SAIL_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
                           GH_TOKEN="$RELEASE_GH_TOKEN" gh release upload "$SAIL_TAG" "$SAIL_TAR" --repo rain91508-cmd/pyo3-ci --clobber
                       else
-                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$SAIL_TAG" "$SAIL_TAR" --repo rain91508-cmd/pyo3-ci --title "Sail RISC-V Simulator 0.16 (${SAIL_TAG})" --notes "Auto-provisioned upstream sail_riscv_sim 0.16"
+                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$SAIL_TAG" "$SAIL_TAR" --repo rain91508-cmd/pyo3-ci --title "Sail RISC-V Simulator 0.16 (${SAIL_TAG})" --notes "Auto-provisioned upstream sail_riscv_sim 0.16" --prerelease
                       fi
                   fi
                   for f in "$RUNNER_TEMP/elfs_raw"/*.tar.gz "$RUNNER_TEMP/elfs_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/elfs"; done
