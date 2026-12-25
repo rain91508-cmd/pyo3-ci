@@ -103,10 +103,32 @@ jobs:
                           export PATH="$(dirname "$TC_BIN"):$PATH"
                       fi
                       mkdir -p "$RUNNER_TEMP/elfs_built"
+                      RISCV_TESTS_DIR="$RUNNER_TEMP/riscv-tests"
+                      if [ ! -d "$RISCV_TESTS_DIR/.git" ]; then
+                          git clone --depth 1 --recursive https://github.com/riscv-software-src/riscv-tests.git "$RISCV_TESTS_DIR" || \
+                            git clone --depth 1 https://github.com/riscv-software-src/riscv-tests.git "$RISCV_TESTS_DIR"
+                      fi
+                      if [ -f "$RISCV_TESTS_DIR/configure" ]; then
+                          (
+                              cd "$RISCV_TESTS_DIR"
+                              autoconf || true
+                              ./configure --prefix="$RUNNER_TEMP/riscv-tests-install" || true
+                              make -j"$(nproc)" isa || true
+                          )
+                          find "$RISCV_TESTS_DIR/isa" -maxdepth 1 -type f \( -name "*-p-*" -o -name "*-v-*" \) ! -name "*.dump" ! -name "*.hex" ! -name "*.unstripped" -exec cp -t "$RUNNER_TEMP/elfs_built" {} + 2>/dev/null || true
+                      fi
+                      LINK_LD=""
+                      for cand in "$RISCV_TESTS_DIR/env/p/link.ld" "nova/tests/isa_vectors/link.ld"; do
+                          if [ -f "$cand" ]; then LINK_LD="$cand"; break; fi
+                      done
                       for src in nova/tests/isa_vectors/*.S; do
                           [ -f "$src" ] || continue
                           base="$(basename "$src" .S)"
-                          riscv64-unknown-elf-gcc -march=rv64gcv -mabi=lp64d -static -mcmodel=medany -nostdlib -nostartfiles "$src" -o "$RUNNER_TEMP/elfs_built/rv64gcv-p-${base}.elf"
+                          if [ -n "$LINK_LD" ]; then
+                              riscv64-unknown-elf-gcc -march=rv64gcv -mabi=lp64d -static -mcmodel=medany -nostdlib -nostartfiles -I"$RISCV_TESTS_DIR/env/p" -T "$LINK_LD" "$src" -o "$RUNNER_TEMP/elfs_built/rv64gcv-p-${base}.elf"
+                          else
+                              riscv64-unknown-elf-gcc -march=rv64gcv -mabi=lp64d -static -mcmodel=medany -nostdlib -nostartfiles "$src" -o "$RUNNER_TEMP/elfs_built/rv64gcv-p-${base}.elf"
+                          fi
                       done
                       ELF_TAR="$RUNNER_TEMP/nova-isa-elfs-${NOVA_SHA:0:10}.tar.gz"
                       tar -czf "$ELF_TAR" -C "$RUNNER_TEMP/elfs_built" .
