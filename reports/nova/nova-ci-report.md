@@ -1,8 +1,8 @@
 # Nova Co-Sim Regression Report
 
 - **Nova SHA:** `d0e56f4c58ac7cfe35bec8530b587f984f3c5aca`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/51847262261
-- **Job results:** build=`success`, shards=`failure`, block=`failure`
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/51848539105
+- **Job results:** build=`success`, shards=`failure`, block=`success`
 
 ## Dynamic Cosim Shards (4x parallel)
 
@@ -31,6 +31,6 @@
 
 ## Block-Level Tests (Consolidated)
 
-- `block status=FAIL fail=3 rc=3`
+- `block status=PASS fail=0 rc=0`
 
 **Total ELF cases:** 954 | **Failed ELF cases:** 714
