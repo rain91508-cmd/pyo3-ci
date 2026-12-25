@@ -96,9 +96,9 @@ jobs:
                       if ! command -v riscv64-unknown-elf-gcc >/dev/null 2>&1; then
                           mkdir -p "$RUNNER_TEMP/riscv-tc"
                           GH_REL="https://github.com"
-                          TC_URL="${GH_REL}/riscv-collab/riscv-gnu-toolchain/releases/latest/download/riscv64-elf-ubuntu-24.04-gcc-nightly.tar.gz"
-                          curl -fsSL "$TC_URL" -o "$RUNNER_TEMP/riscv-tc.tar.gz"
-                          tar -xzf "$RUNNER_TEMP/riscv-tc.tar.gz" -C "$RUNNER_TEMP/riscv-tc" --strip-components=1 || tar -xzf "$RUNNER_TEMP/riscv-tc.tar.gz" -C "$RUNNER_TEMP/riscv-tc"
+                          TC_URL="${GH_REL}/riscv-collab/riscv-gnu-toolchain/releases/latest/download/riscv64-elf-ubuntu-24.04-gcc.tar.xz"
+                          curl -fsSL "$TC_URL" -o "$RUNNER_TEMP/riscv-tc.tar.xz"
+                          tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc" --strip-components=1 || tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc"
                           TC_BIN="$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable | head -n 1)"
                           export PATH="$(dirname "$TC_BIN"):$PATH"
                       fi
