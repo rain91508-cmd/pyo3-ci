@@ -56,6 +56,8 @@ jobs:
         name: nova / build model & dynamic shard plan
         runs-on: ubuntu-24.04
         timeout-minutes: 60
+        permissions:
+            contents: write   # publish ELF/sail prebuilt releases in this repo
         outputs:
             nova_sha: ${{ steps.checkout.outputs.nova_sha }}
             shards: ${{ steps.plan.outputs.shards }}
@@ -79,8 +81,8 @@ jobs:
             - name: Ensure prebuilt -p-/-v- ELFs & sail_riscv_sim 0.16 releases (or build & publish)
               shell: bash
               env:
-                  GH_TOKEN: ${{ secrets.KEY_PULL_REPO }}
-                  RELEASE_GH_TOKEN: ${{ secrets.KEY_PULL_REPO || github.token }}
+                  GH_TOKEN: ${{ github.token }}
+                  RELEASE_GH_TOKEN: ${{ github.token }}
                   ELF_TAG: ${{ inputs.elf_release_tag || 'nova-isa-elfs-latest' }}
                   SAIL_TAG: ${{ inputs.sail_sim_release_tag || 'sail-riscv-0.16' }}
                   NOVA_SHA: ${{ steps.checkout.outputs.nova_sha }}
