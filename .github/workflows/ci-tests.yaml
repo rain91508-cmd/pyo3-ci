@@ -167,7 +167,7 @@ jobs:
                        -exec cp -t "$RUNNER_TEMP/isa" {} +
                   echo "collected $(ls -1 "$RUNNER_TEMP/isa" | wc -l) ELFs (expect 377: 204 -p- + 173 -v-)"
 
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v6
               with:
                   name: pyo3-riscv-tests-isa
                   path: ${{ runner.temp }}/isa
@@ -263,7 +263,7 @@ jobs:
               working-directory: src/cpu/pyo3
               run: ./build_static_isa.sh
 
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v6
               with:
                   name: pyo3-static-isa
                   path: src/cpu/pyo3/pymtl3/pyisa/out/riscv/*.so*
@@ -317,7 +317,7 @@ jobs:
 
             # Link-time home of -l static_isa: the same artifact the
             # consumer jobs download, at the loader's default path.
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               if: ${{ inputs.enable_compiled_cosim == 'true' }}
               with:
                   name: pyo3-static-isa
@@ -502,7 +502,7 @@ jobs:
                         "conditions; eng_create ->", h)
                   PYEOF
 
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v6
               if: ${{ inputs.enable_compiled_cosim == 'true' }}
               with:
                   name: pyo3-compiled-core
@@ -524,14 +524,14 @@ jobs:
                   key_pull_repo: ${{ secrets.KEY_PULL_REPO }}
                   build_spike: ${{ inputs.enable_cosim }}
 
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-riscv-tests-isa
                   path: src/cpu/pyo3/riscv-tests/isa
 
             # The loader's default path: pymtl3/pyisa/out/riscv/, where
             # the checked-in abi.json already sits.
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-static-isa
                   path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
@@ -578,7 +578,7 @@ jobs:
                   PYO3_RESULTS_FILE: ${{ github.workspace }}/results/cosim-p.txt
               run: ./run_cosim_all.sh -p 600 ${{ inputs.cosim_max_cycles || '20000' }}
 
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               if: ${{ inputs.enable_cosim == 'true' && inputs.enable_compiled_cosim == 'true' }}
               with:
                   name: pyo3-compiled-core
@@ -609,7 +609,7 @@ jobs:
 
             - name: Upload the -p- results
               if: always()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: pyo3-results-p
                   path: ${{ github.workspace }}/results
@@ -633,14 +633,14 @@ jobs:
                   key_pull_repo: ${{ secrets.KEY_PULL_REPO }}
                   build_spike: ${{ inputs.enable_cosim }}
 
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-riscv-tests-isa
                   path: src/cpu/pyo3/riscv-tests/isa
 
             # The loader's default path: pymtl3/pyisa/out/riscv/, where
             # the checked-in abi.json already sits.
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-static-isa
                   path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
@@ -676,7 +676,7 @@ jobs:
                   PYO3_RESULTS_FILE: ${{ github.workspace }}/results/cosim-v-${{ matrix.shard }}.txt
               run: ./run_cosim_all.sh -v 1500 ${{ inputs.cosim_max_cycles || '20000' }}
 
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               if: ${{ inputs.enable_cosim == 'true' && inputs.enable_compiled_cosim == 'true' }}
               with:
                   name: pyo3-compiled-core
@@ -706,7 +706,7 @@ jobs:
 
             - name: Upload the -v- results
               if: always()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: pyo3-results-v-${{ matrix.shard }}
                   path: ${{ github.workspace }}/results
@@ -727,14 +727,14 @@ jobs:
                   gem5_ref: ${{ inputs.gem5_ref || 'pycpu' }}
                   key_pull_repo: ${{ secrets.KEY_PULL_REPO }}
 
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-riscv-tests-isa
                   path: src/cpu/pyo3/riscv-tests/isa
 
             # The loader's default path: pymtl3/pyisa/out/riscv/, where
             # the checked-in abi.json already sits.
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-static-isa
                   path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
@@ -758,7 +758,7 @@ jobs:
 
             - name: Upload the block-test results
               if: always()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: pyo3-results-block
                   path: ${{ github.workspace }}/results
@@ -899,7 +899,7 @@ jobs:
                   echo "collected $count ELFs (expect 754: 601 rv64i + 153 rv64e)"
                   echo "elf-count=$count" >> "$GITHUB_OUTPUT"
 
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v6
               with:
                   name: pyo3-arch-tests-elfs
                   path: ${{ runner.temp }}/arch-elfs
@@ -970,14 +970,14 @@ jobs:
                   gem5_ref: ${{ inputs.gem5_ref || 'pycpu' }}
                   key_pull_repo: ${{ secrets.KEY_PULL_REPO }}
 
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-arch-tests-elfs
                   path: src/cpu/pyo3/riscv-arch-test/work/pyo3-o3cl-rv64/elfs
 
             # The loader's default path: pymtl3/pyisa/out/riscv/, where
             # the checked-in abi.json already sits.
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-static-isa
                   path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
@@ -1022,7 +1022,7 @@ jobs:
 
             - name: Upload the arch-test results
               if: always()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: pyo3-results-arch-test-${{ matrix.shard }}
                   path: ${{ github.workspace }}/results
@@ -1065,19 +1065,19 @@ jobs:
                   key_pull_repo: ${{ secrets.KEY_PULL_REPO }}
                   build_spike: ${{ inputs.enable_cosim }}
 
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-arch-tests-elfs
                   path: src/cpu/pyo3/riscv-arch-test/work/pyo3-o3cl-rv64/elfs
 
             # The loader's default path: pymtl3/pyisa/out/riscv/, where
             # the checked-in abi.json already sits.
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-static-isa
                   path: src/cpu/pyo3/pymtl3/pyisa/out/riscv
 
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v7
               with:
                   name: pyo3-compiled-core
                   path: ${{ runner.temp }}/compiled-core
@@ -1106,7 +1106,7 @@ jobs:
 
             - name: Upload the ACT4 co-sim results
               if: always()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: pyo3-results-cosim-compiled-act4-${{ matrix.shard }}
                   path: ${{ github.workspace }}/results
@@ -1150,7 +1150,7 @@ jobs:
             # One artifact per suite/shard, all landing in results/.
             - name: Download every results artifact
               continue-on-error: true
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v7
               with:
                   pattern: pyo3-results-*
                   path: ${{ github.workspace }}/results

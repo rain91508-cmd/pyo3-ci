@@ -174,7 +174,7 @@ jobs:
                   find "$RUNNER_TEMP/sail_raw" -maxdepth 2 -type f -name "sail_riscv_sim" -exec cp -t "$RUNNER_TEMP/sail" {} + 2>/dev/null || true
 
             - name: Cache cargo registry and target
-              uses: actions/cache@v4
+              uses: actions/cache@v5
               with:
                   path: |
                       ~/.cargo/registry
@@ -231,7 +231,7 @@ jobs:
                   PY
 
             - name: Upload build bundle (nova_run, ELFs, sail_riscv_sim, plan)
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: nova-build-bundle
                   path: |
@@ -262,7 +262,7 @@ jobs:
                       "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
 
             - name: Download build bundle
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v7
               with:
                   name: nova-build-bundle
                   path: bundle
@@ -323,7 +323,7 @@ jobs:
 
             - name: Upload shard results
               if: always()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: nova-results-shard-${{ matrix.shard }}
                   path: results/
@@ -346,7 +346,7 @@ jobs:
                       "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
 
             - name: Cache cargo registry and target
-              uses: actions/cache@v4
+              uses: actions/cache@v5
               with:
                   path: |
                       ~/.cargo/registry
@@ -382,7 +382,7 @@ jobs:
 
             - name: Upload block-test results
               if: always()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: nova-results-block
                   path: block-results/
@@ -398,7 +398,7 @@ jobs:
         steps:
             - name: Download all nova results artifacts
               continue-on-error: true
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v7
               with:
                   pattern: nova-results-*
                   path: all-results
@@ -418,7 +418,10 @@ jobs:
                   python3 - <<'PY'
                   import glob, os
 
-                  metas = sorted(glob.glob("all-results/*/shard-*.meta"))
+                  metas = sorted(
+                      glob.glob("all-results/*/shard-*.meta"),
+                      key=lambda p: int(p.rsplit("shard-", 1)[1].split(".")[0]),
+                  )
                   blocks = sorted(glob.glob("all-results/*/block.meta"))
                   rows = sorted(glob.glob("all-results/*/rows.tsv"))
 
@@ -469,6 +472,35 @@ jobs:
                       "",
                       f"**Total ELF cases:** {total_elfs} | **Failed ELF cases:** {failed_elfs}",
                   ]
+
+                  failed_cases = []
+                  failed_block = []
+                  for r in rows:
+                      for line in open(r):
+                          parts = line.rstrip("\n").split("\t")
+                          if len(parts) >= 3 and parts[0] != "PASS":
+                              target = failed_block if parts[2] == "block" else failed_cases
+                              target.append((parts[1], parts[2]))
+                  failed_cases.sort()
+                  failed_block.sort()
+
+                  lines += ["", f"## Failed ELF Tests ({len(failed_cases)})", ""]
+                  if failed_cases:
+                      lines += [
+                          "<details>",
+                          f"<summary>{len(failed_cases)} failed ELF tests (click to expand)</summary>",
+                          "",
+                      ]
+                      lines += [f"- `{case}` ({source})" for case, source in failed_cases]
+                      lines += ["", "</details>"]
+                  else:
+                      lines.append("None.")
+
+                  lines += ["", f"## Failed Block Tests ({len(failed_block)})", ""]
+                  if failed_block:
+                      lines += [f"- `{case}`" for case, _ in failed_block]
+                  else:
+                      lines.append("None.")
 
                   report = "\n".join(lines) + "\n"
                   with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:

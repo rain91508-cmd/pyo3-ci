@@ -184,7 +184,7 @@ runs:
 
         # Inline of gem5's .github/actions/pyo3-env (submodules already present):
         # python 3.12 + pymtl3 (pip-installed from pymtl3_submodule) + test deps.
-        - uses: actions/setup-python@v5
+        - uses: actions/setup-python@v6
           with:
               python-version: '3.12'
 
