@@ -1,0 +1,442 @@
+---
+# Run the Nova RV64GCV co-simulation suites (-p- and -v- ELFs + consolidated
+# block tests) in GitHub Actions, mirroring pyo3-ci's artifact/report
+# architecture.
+#
+# Topology:
+#   1. nova-build        : builds nova_run --release, partitions -p- and -v-
+#                          ELFs dynamically across up to 20 shards (4x parallel
+#                          per shard), and packages prebuilt sail_riscv_sim.
+#   2. nova-cosim-shards : up to 20 matrix runners, each executing its shard
+#                          with 4 parallel --cosim workers against upstream
+#                          sail_riscv_sim.
+#   3. nova-block-tests  : 1 consolidated runner executing block/unit test
+#                          suites (4x parallel).
+#   4. nova-summary      : 1 final aggregator & gate job; checks in report
+#                          ONLY under reports/nova/ (never touching
+#                          reports/latest/).
+
+name: Nova CI (cosim)
+
+on:
+    workflow_dispatch:
+        inputs:
+            nova_ref:
+                description: Branch, tag, or commit SHA in rain91508-cmd/nova
+                required: false
+                default: main
+                type: string
+            elf_release_tag:
+                description: Release tag hosting prebuilt -p- and -v- ELFs
+                required: false
+                default: nova-isa-elfs-latest
+                type: string
+            sail_sim_release_tag:
+                description: Release tag hosting prebuilt sail_riscv_sim 0.16
+                required: false
+                default: sail-riscv-0.16
+                type: string
+            cosim_max_cycles:
+                description: Per-test cycle cap for nova_run --cosim
+                required: false
+                default: '20000'
+                type: string
+
+concurrency:
+    group: nova-ci-${{ inputs.nova_ref || 'main' }}
+    cancel-in-progress: true
+
+env:
+    CARGO_TERM_COLOR: always
+    NOVA_HOSTS: '20'
+    NOVA_PER_HOST_PARALLEL: '4'
+
+jobs:
+    nova-build:
+        name: nova / build model & dynamic shard plan
+        runs-on: ubuntu-24.04
+        timeout-minutes: 60
+        outputs:
+            nova_sha: ${{ steps.checkout.outputs.nova_sha }}
+            shards: ${{ steps.plan.outputs.shards }}
+            shard-count: ${{ steps.plan.outputs.shard-count }}
+            total-elfs: ${{ steps.plan.outputs.total-elfs }}
+        steps:
+            - name: Checkout nova (private-ready via KEY_PULL_REPO)
+              id: checkout
+              shell: bash
+              env:
+                  NOVA_REF: ${{ inputs.nova_ref || 'main' }}
+                  KEY_PULL_REPO: ${{ secrets.KEY_PULL_REPO }}
+              run: |
+                  set -euo pipefail
+                  git clone --depth 1 --branch "${NOVA_REF}" \
+                      "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
+                  SHA=$(git -C nova rev-parse HEAD)
+                  echo "nova_sha=${SHA}" >> "$GITHUB_OUTPUT"
+                  echo "nova @ ${NOVA_REF}: ${SHA:0:10}"
+
+            - name: Download prebuilt -p-/-v- ELFs and sail_riscv_sim 0.16
+              shell: bash
+              env:
+                  GH_TOKEN: ${{ secrets.KEY_PULL_REPO }}
+                  ELF_TAG: ${{ inputs.elf_release_tag || 'nova-isa-elfs-latest' }}
+                  SAIL_TAG: ${{ inputs.sail_sim_release_tag || 'sail-riscv-0.16' }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p "$RUNNER_TEMP/elfs_raw" "$RUNNER_TEMP/elfs" "$RUNNER_TEMP/sail"
+                  gh release download "$ELF_TAG" \
+                      --repo rain91508-cmd/pyo3-ci \
+                      --dir "$RUNNER_TEMP/elfs_raw"
+                  gh release download "$SAIL_TAG" \
+                      --repo rain91508-cmd/pyo3-ci \
+                      --dir "$RUNNER_TEMP/sail"
+                  for f in "$RUNNER_TEMP/elfs_raw"/*.tar.gz "$RUNNER_TEMP/elfs_raw"/*.tgz; do
+                      [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/elfs"
+                  done
+                  find "$RUNNER_TEMP/elfs_raw" -maxdepth 2 -type f \
+                      \( -name '*-p-*' -o -name '*-v-*' -o -name '*.elf' \) \
+                      ! -name '*.dump' ! -name '*.hex' \
+                      -exec cp -t "$RUNNER_TEMP/elfs" {} + 2>/dev/null || true
+                  for f in "$RUNNER_TEMP/sail"/*.tar.gz "$RUNNER_TEMP/sail"/*.tgz; do
+                      [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/sail"
+                  done
+
+            - name: Cache cargo registry and target
+              uses: actions/cache@v4
+              with:
+                  path: |
+                      ~/.cargo/registry
+                      ~/.cargo/git
+                      nova/target
+                  key: ${{ runner.os }}-nova-cargo-${{ hashFiles('nova/Cargo.lock', 'nova/rust-toolchain.toml') }}
+                  restore-keys: |
+                      ${{ runner.os }}-nova-cargo-
+
+            - name: Build nova_run release binary
+              working-directory: nova
+              run: cargo build --locked --release --bin nova_run
+
+            - name: Partition -p- and -v- ELFs dynamically across <=20 shards
+              id: plan
+              shell: bash
+              run: |
+                  python3 - <<'PY'
+                  import glob, json, math, os
+
+                  elf_root = os.path.join(os.environ["RUNNER_TEMP"], "elfs")
+                  elfs = []
+                  for root, _, files in os.walk(elf_root):
+                      for name in sorted(files):
+                          if name.endswith((".dump", ".hex", ".tar.gz", ".tgz", ".sha256", ".txt", ".json")):
+                              continue
+                          if "-p-" in name or "-v-" in name or name.endswith(".elf"):
+                              rel = os.path.relpath(os.path.join(root, name), elf_root)
+                              elfs.append(rel)
+                  elfs = sorted(set(elfs))
+
+                  max_hosts = int(os.environ.get("NOVA_HOSTS", "20"))
+                  per_host = int(os.environ.get("NOVA_PER_HOST_PARALLEL", "4"))
+
+                  if not elfs:
+                      shards = [{"id": 1, "elfs": []}]
+                  else:
+                      n_shards = min(max_hosts, max(1, math.ceil(len(elfs) / per_host)))
+                      buckets = [[] for _ in range(n_shards)]
+                      for idx, elf in enumerate(elfs):
+                          buckets[idx % n_shards].append(elf)
+                      shards = [{"id": i + 1, "elfs": buckets[i]} for i in range(n_shards)]
+
+                  plan_path = os.path.join(os.environ["RUNNER_TEMP"], "nova-shard-plan.json")
+                  with open(plan_path, "w") as f:
+                      json.dump({"total": len(elfs), "shards": shards}, f, indent=2)
+
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                      f.write(f"shards={json.dumps([s['id'] for s in shards])}\n")
+                      f.write(f"shard-count={len(shards)}\n")
+                      f.write(f"total-elfs={len(elfs)}\n")
+
+                  print(f"Planned {len(elfs)} ELFs across {len(shards)} shards (4x parallel per shard)")
+                  PY
+
+            - name: Upload build bundle (nova_run, ELFs, sail_riscv_sim, plan)
+              uses: actions/upload-artifact@v4
+              with:
+                  name: nova-build-bundle
+                  path: |
+                      nova/target/release/nova_run
+                      ${{ runner.temp }}/nova-shard-plan.json
+                      ${{ runner.temp }}/elfs/**
+                      ${{ runner.temp }}/sail/**
+                  retention-days: 7
+
+    nova-cosim-shards:
+        name: nova / cosim shard ${{ matrix.shard }}/${{ needs.nova-build.outputs.shard-count }} (4x)
+        needs: nova-build
+        runs-on: ubuntu-24.04
+        timeout-minutes: 60
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: ${{ fromJson(needs.nova-build.outputs.shards) }}
+        steps:
+            - name: Checkout nova (private-ready via KEY_PULL_REPO)
+              shell: bash
+              env:
+                  NOVA_REF: ${{ inputs.nova_ref || 'main' }}
+                  KEY_PULL_REPO: ${{ secrets.KEY_PULL_REPO }}
+              run: |
+                  set -euo pipefail
+                  git clone --depth 1 --branch "${NOVA_REF}" \
+                      "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
+
+            - name: Download build bundle
+              uses: actions/download-artifact@v4
+              with:
+                  name: nova-build-bundle
+                  path: bundle
+
+            - name: Run shard -p-/-v- ELFs with --cosim (4 parallel)
+              shell: bash
+              env:
+                  SHARD_ID: ${{ matrix.shard }}
+                  MAX_CYCLES: ${{ inputs.cosim_max_cycles || '20000' }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p results
+                  PLAN_FILE="$(find bundle -name nova-shard-plan.json | head -n 1)"
+                  SIM_BIN="$(find bundle -type f -name sail_riscv_sim | head -n 1)"
+                  NOVA_BIN="$(find bundle -type f -name nova_run | head -n 1)"
+                  ELF_ROOT="$(dirname "$PLAN_FILE")/elfs"
+
+                  test -n "$PLAN_FILE" && test -n "$SIM_BIN" && test -n "$NOVA_BIN"
+                  chmod +x "$NOVA_BIN" "$SIM_BIN"
+
+                  python3 - "$PLAN_FILE" "$SHARD_ID" > /tmp/shard.list <<'PY'
+                  import json, sys
+                  plan = json.load(open(sys.argv[1]))
+                  target = int(sys.argv[2])
+                  for s in plan["shards"]:
+                      if s["id"] == target:
+                          for e in s["elfs"]:
+                              print(e)
+                  PY
+
+                  if [ ! -s /tmp/shard.list ]; then
+                      echo "shard=${SHARD_ID} status=SKIP total=0 fail=0 rc=0" > "results/shard-${SHARD_ID}.meta"
+                      exit 0
+                  fi
+
+                  export NOVA_BIN SIM_BIN ELF_ROOT MAX_CYCLES
+                  set +e
+                  xargs -P "${NOVA_PER_HOST_PARALLEL}" -a /tmp/shard.list -I{} bash -c '
+                      rel="$1"
+                      elf="${ELF_ROOT}/${rel}"
+                      safe_name="$(echo "$rel" | tr "/" "_")"
+                      log_file="results/${safe_name}.log"
+                      if "$NOVA_BIN" --elf "$elf" --max-cycles "$MAX_CYCLES" --cosim \
+                           --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN" \
+                           > "$log_file" 2>&1; then
+                          printf "PASS\t%s\tshard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv
+                      else
+                          printf "FAIL\t%s\tshard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv
+                      fi
+                  ' _ {}
+                  set -e
+
+                  total=$(wc -l < /tmp/shard.list)
+                  fail=$(awk -F'\t' '$1 != "PASS" {c++} END {print c+0}' results/rows.tsv 2>/dev/null || echo 0)
+                  status=$([ "$fail" -eq 0 ] && echo "PASS" || echo "FAIL")
+                  echo "shard=${SHARD_ID} status=${status} total=${total} fail=${fail} rc=${fail}" > "results/shard-${SHARD_ID}.meta"
+                  [ "$fail" -eq 0 ]
+
+            - name: Upload shard results
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: nova-results-shard-${{ matrix.shard }}
+                  path: results/
+                  retention-days: 14
+
+    nova-block-tests:
+        name: nova / block-level tests (consolidated, 4x)
+        needs: nova-build
+        runs-on: ubuntu-24.04
+        timeout-minutes: 60
+        steps:
+            - name: Checkout nova (private-ready via KEY_PULL_REPO)
+              shell: bash
+              env:
+                  NOVA_REF: ${{ inputs.nova_ref || 'main' }}
+                  KEY_PULL_REPO: ${{ secrets.KEY_PULL_REPO }}
+              run: |
+                  set -euo pipefail
+                  git clone --depth 1 --branch "${NOVA_REF}" \
+                      "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
+
+            - name: Cache cargo registry and target
+              uses: actions/cache@v4
+              with:
+                  path: |
+                      ~/.cargo/registry
+                      ~/.cargo/git
+                      nova/target
+                  key: ${{ runner.os }}-nova-cargo-${{ hashFiles('nova/Cargo.lock', 'nova/rust-toolchain.toml') }}
+                  restore-keys: |
+                      ${{ runner.os }}-nova-cargo-
+
+            - name: Run block-level suites in one runner (4 parallel)
+              working-directory: nova
+              run: |
+                  set -euo pipefail
+                  mkdir -p ../block-results
+                  TARGETS=(csr_file decode frontend isa_vector)
+                  set +e
+                  printf '%s\n' "${TARGETS[@]}" | xargs -P "${NOVA_PER_HOST_PARALLEL}" -I{} bash -c '
+                      t="$1"
+                      if cargo test --locked --release --test "$t" > "../block-results/${t}.log" 2>&1; then
+                          printf "PASS\t%s\tblock\n" "$t" >> ../block-results/rows.tsv
+                      else
+                          printf "FAIL\t%s\tblock\n" "$t" >> ../block-results/rows.tsv
+                      fi
+                  ' _ {}
+                  set -e
+                  fail=$(awk -F'\t' '$1 != "PASS" {c++} END {print c+0}' ../block-results/rows.tsv 2>/dev/null || echo 0)
+                  status=$([ "$fail" -eq 0 ] && echo "PASS" || echo "FAIL")
+                  echo "block status=${status} fail=${fail} rc=${fail}" > ../block-results/block.meta
+                  [ "$fail" -eq 0 ]
+
+            - name: Upload block-test results
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: nova-results-block
+                  path: block-results/
+                  retention-days: 14
+
+    nova-summary:
+        name: nova / summarize regression & checkin report
+        needs: [nova-build, nova-cosim-shards, nova-block-tests]
+        if: always()
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: write
+        steps:
+            - name: Download all nova results artifacts
+              continue-on-error: true
+              uses: actions/download-artifact@v4
+              with:
+                  pattern: nova-results-*
+                  path: all-results
+                  merge-multiple: true
+
+            - name: Summarize results & enforce gate
+              shell: bash
+              env:
+                  NOVA_SHA: ${{ needs.nova-build.outputs.nova_sha }}
+                  BUILD_RES: ${{ needs.nova-build.result }}
+                  SHARDS_RES: ${{ needs.nova-cosim-shards.result }}
+                  BLOCK_RES: ${{ needs.nova-block-tests.result }}
+                  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+              run: |
+                  python3 - <<'PY'
+                  import glob, os
+
+                  metas = sorted(glob.glob("all-results/shard-*.meta"))
+                  blocks = sorted(glob.glob("all-results/block.meta"))
+                  rows = sorted(glob.glob("all-results/rows.tsv"))
+
+                  nova_sha = os.environ.get("NOVA_SHA", "")
+                  run_url = os.environ.get("RUN_URL", "")
+                  build_res = os.environ.get("BUILD_RES", "unknown")
+                  shards_res = os.environ.get("SHARDS_RES", "unknown")
+                  block_res = os.environ.get("BLOCK_RES", "unknown")
+
+                  failures = 0
+                  total_elfs = 0
+                  failed_elfs = 0
+
+                  lines = [
+                      "# Nova Co-Sim Regression Report",
+                      "",
+                      f"- **Nova SHA:** `{nova_sha}`",
+                      f"- **Run:** {run_url}",
+                      f"- **Job results:** build=`{build_res}`, shards=`{shards_res}`, block=`{block_res}`",
+                      "",
+                      "## Dynamic Cosim Shards (4x parallel)",
+                      "",
+                      "| Shard | Status | Total | Failures |",
+                      "| :--- | :--- | ---: | ---: |",
+                  ]
+                  for m in metas:
+                      kv = dict(tok.split("=", 1) for tok in open(m).read().strip().split())
+                      st = kv.get("status", "UNKNOWN")
+                      tot = int(kv.get("total", "0"))
+                      flt = int(kv.get("fail", "0"))
+                      total_elfs += tot
+                      failed_elfs += flt
+                      if st != "PASS" and st != "SKIP":
+                          failures += 1
+                      lines.append(f"| {kv.get('shard', '?')} | {st} | {tot} | {flt} |")
+
+                  lines += ["", "## Block-Level Tests (Consolidated)", ""]
+                  if not blocks:
+                      failures += 1
+                      lines.append("- `MISSING block.meta`")
+                  for b in blocks:
+                      txt = open(b).read().strip()
+                      if "status=PASS" not in txt:
+                          failures += 1
+                      lines.append(f"- `{txt}`")
+
+                  lines += [
+                      "",
+                      f"**Total ELF cases:** {total_elfs} | **Failed ELF cases:** {failed_elfs}",
+                  ]
+
+                  report = "\n".join(lines) + "\n"
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                      f.write(report)
+
+                  os.makedirs("out", exist_ok=True)
+                  with open("out/nova-ci-report.md", "w") as f:
+                      f.write(report)
+                  with open("out/nova-ci-results.tsv", "w") as out_f:
+                      out_f.write("status\tcase\tsource\n")
+                      for r in rows:
+                          out_f.write(open(r).read())
+
+                  job_bad = any(res != "success" for res in (build_res, shards_res, block_res))
+                  if failures > 0 or failed_elfs > 0 or job_bad:
+                      raise SystemExit(1)
+                  PY
+
+            - name: Check in report under reports/nova/ only
+              if: always()
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+                  NOVA_SHA: ${{ needs.nova-build.outputs.nova_sha }}
+              run: |
+                  set -euo pipefail
+                  if [ ! -s out/nova-ci-report.md ]; then
+                      echo "::warning::no report generated; skipping checkin"
+                      exit 0
+                  fi
+                  REPO_DIR="$RUNNER_TEMP/pyo3-ci-repo"
+                  rm -rf "$REPO_DIR"
+                  git clone --depth 1 \
+                      "https://x-access-token:${GITHUB_TOKEN}@github.com/rain91508-cmd/pyo3-ci.git" \
+                      "$REPO_DIR"
+                  mkdir -p "$REPO_DIR/reports/nova"
+                  cp out/nova-ci-report.md "$REPO_DIR/reports/nova/nova-ci-report.md"
+                  cp out/nova-ci-results.tsv "$REPO_DIR/reports/nova/nova-ci-results.tsv"
+                  cd "$REPO_DIR"
+                  git config user.name "github-actions[bot]"
+                  git config user.email "github-actions[bot]@users.noreply.github.com"
+                  git add reports/nova/
+                  if git diff --cached --quiet; then
+                      echo "reports/nova/ unchanged"
+                      exit 0
+                  fi
+                  git commit -m "report: nova CI results for ${NOVA_SHA:0:10}"
+                  git push origin HEAD:main
