@@ -130,7 +130,7 @@ jobs:
                               riscv64-unknown-elf-gcc -march=rv64gcv -mabi=lp64d -static -mcmodel=medany -nostdlib -nostartfiles "$src" -o "$RUNNER_TEMP/elfs_built/rv64gcv-p-${base}.elf"
                           fi
                       done
-                      ELF_TAR="$RUNNER_TEMP/nova-isa-elfs-${NOVA_SHA:0:10}.tar.gz"
+                      ELF_TAR="$RUNNER_TEMP/nova-isa-elfs-latest.tar.gz"
                       tar -czf "$ELF_TAR" -C "$RUNNER_TEMP/elfs_built" .
                       cp -r "$RUNNER_TEMP/elfs_built"/. "$RUNNER_TEMP/elfs_raw/"
                       if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$ELF_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
