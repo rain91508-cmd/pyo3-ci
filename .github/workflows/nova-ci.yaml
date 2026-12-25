@@ -491,7 +491,7 @@ jobs:
                           f"<summary>{len(failed_cases)} failed ELF tests (click to expand)</summary>",
                           "",
                       ]
-                      lines += [f"- `{case}` ({source})" for case, source in failed_cases]
+                      lines += [f"- `{case}`" for case, _ in failed_cases]
                       lines += ["", "</details>"]
                   else:
                       lines.append("None.")
