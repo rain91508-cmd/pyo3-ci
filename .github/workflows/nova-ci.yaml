@@ -95,15 +95,8 @@ jobs:
                       echo "::notice::Release ${ELF_TAG} not found; building Nova ISA ELFs"
                       if ! command -v riscv64-unknown-elf-gcc >/dev/null 2>&1; then
                           mkdir -p "$RUNNER_TEMP/riscv-tc"
-TC_API="https://api.github.com/repos/riscv-collab/riscv-gnu-toolchain/releases"
-                          TC_TAG=$(curl -fsSL "$TC_API" | python3 -c "import sys,json; rels=[r for r in json.load(sys.stdin) if not r.get('draft')]; print(rels[0]['tag_name'] if rels else '')" 2>/dev/null || true)
-                          TC_URL=""
-                          if [ -n "$TC_TAG" ]; then
-                              TC_URL=$(curl -fsSL "${TC_API}/tags/${TC_TAG}" | python3 -c "import sys,json; assets=json.load(sys.stdin).get('assets',[]); urls=[a['browser_download_url'] for a in assets if 'ubuntu' in a['name'].lower() and 'riscv64-elf' in a['name'].lower() and a['name'].endswith(('.tar.gz','.tar.xz','.tbz2'))]; print(urls[0] if urls else '')" 2>/dev/null || true)
-                          fi
-                          TC_URL="${RISCV_TOOLCHAIN_URL:-${TC_URL}}"
-                          test -n "$TC_URL"
-                          echo "Downloading RISC-V toolchain from: $TC_URL"
+                          GH_REL="https://github.com"
+                          TC_URL="${GH_REL}/riscv-collab/riscv-gnu-toolchain/releases/latest/download/riscv64-elf-ubuntu-24.04-gcc-nightly.tar.gz"
                           curl -fsSL "$TC_URL" -o "$RUNNER_TEMP/riscv-tc.tar.gz"
                           tar -xzf "$RUNNER_TEMP/riscv-tc.tar.gz" -C "$RUNNER_TEMP/riscv-tc" --strip-components=1 || tar -xzf "$RUNNER_TEMP/riscv-tc.tar.gz" -C "$RUNNER_TEMP/riscv-tc"
                           TC_BIN="$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable | head -n 1)"
