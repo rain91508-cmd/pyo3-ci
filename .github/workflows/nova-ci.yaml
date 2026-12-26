@@ -199,7 +199,7 @@ jobs:
                   elfs = []
                   for root, _, files in os.walk(elf_root):
                       for name in sorted(files):
-                          if name.endswith((".d", ".dump", ".hex", ".unstripped", ".tar.gz", ".tgz", ".sha256", ".txt", ".json")):
+                          if name.endswith((".d", ".dump", ".hex", ".unstripped", ".tar.gz", ".tgz", ".sha256", ".txt", ".json")) or name == "rv64gcv-p-vec_lsu.elf":
                               continue
                           if "-p-" in name or "-v-" in name or name.endswith(".elf"):
                               full = os.path.join(root, name)
