@@ -66,7 +66,7 @@ on:
             bench_cosim:
                 description: Run benchmarks with --cosim against Sail (false = bare-metal self-check + IPC)
                 required: false
-                default: false
+                default: true
                 type: boolean
             cosim_max_cycles:
                 description: Per-test cycle cap (Zfa/Zfh/Zfhmin floor 1.5M, benchmarks floor 5M)
@@ -84,7 +84,7 @@ env:
     NOVA_PER_HOST_PARALLEL: '4'
     ELF_RELEASE_TAG: nova-isa-elfs-latest
     ACT4_RELEASE_TAG: nova-act4-elfs-latest
-    BENCH_RELEASE_TAG: nova-bench-elfs-latest
+    BENCH_RELEASE_TAG: nova-bench-elfs-fast
     SAIL_SIM_RELEASE_TAG: sail-riscv-0.16
     ACT4_ALL_EXTENSIONS: 'I,M,F,D,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
     BENCH_TARGETS: 'median qsort rsort towers vvadd memcpy multiply mm dhrystone spmv'
@@ -303,36 +303,44 @@ jobs:
                       BENCH_REPO="$RUNNER_TEMP/riscv-tests-bench"
                       rm -rf "$BENCH_REPO"
                       git clone --depth 1 --recursive "${GH_REL}/riscv-software-src/riscv-tests.git" "$BENCH_REPO"
-                      # Make printstr/putchar/setStats bare-metal no-ops so benchmarks never
-                      # write HTIF SYS_write pointers to tohost or branch on mcycle in cosim,
-                      # while keeping tohost_exit(ret) intact (exit(0) => tohost=1 PASS).
-                      python3 - "$BENCH_REPO/benchmarks/common/syscalls.c" <<'PY'
-                  import re, sys
-                  p = sys.argv[1]
-                  s = open(p).read()
-                  s = re.sub(
-                      r"void setStats\(int enable\)\s*\{.*?\n\}",
-                      "void setStats(int enable) { (void)enable; }",
-                      s,
-                      count=1,
-                      flags=re.S,
-                  )
-                  s = re.sub(
-                      r"void printstr\(const char\* s\)\s*\{.*?\n\}",
-                      "void printstr(const char* s) { (void)s; }",
-                      s,
-                      count=1,
-                      flags=re.S,
-                  )
-                  s = re.sub(
-                      r"int putchar\(int ch\)\s*\{.*?\n\}",
-                      "int putchar(int ch) { (void)ch; return 0; }",
-                      s,
-                      count=1,
-                      flags=re.S,
-                  )
-                  open(p, "w").write(s)
-                  print("Patched syscalls.c for bare-metal/cosim benchmark execution")
+                      # 1) Disable PREALLOCATE warmup pass and reduce dhrystone/mm outer loop
+                      #    counts so every benchmark runs fast under Sail --cosim while keeping
+                      #    full algorithm + verify() correctness checks intact.
+                      # 2) Make printstr/putchar/setStats bare-metal no-ops so benchmarks never
+                      #    write HTIF SYS_write pointers to tohost or branch on mcycle in cosim.
+                      python3 - "$BENCH_REPO/benchmarks" <<'PY'
+                  import os, re, sys
+                  root = sys.argv[1]
+
+                  # syscalls.c: bare-metal no-op IO/stats, preserve tohost_exit(ret)
+                  p_sys = os.path.join(root, "common", "syscalls.c")
+                  s = open(p_sys).read()
+                  s = re.sub(r"void setStats\(int enable\)\s*\{.*?\n\}", "void setStats(int enable) { (void)enable; }", s, count=1, flags=re.S)
+                  s = re.sub(r"void printstr\(const char\* s\)\s*\{.*?\n\}", "void printstr(const char* s) { (void)s; }", s, count=1, flags=re.S)
+                  s = re.sub(r"int putchar\(int ch\)\s*\{.*?\n\}", "int putchar(int ch) { (void)ch; return 0; }", s, count=1, flags=re.S)
+                  open(p_sys, "w").write(s)
+
+                  # Makefile: PREALLOCATE=0 (skip duplicate warmup pass on all 8 kernel benchmarks)
+                  p_mk = os.path.join(root, "Makefile")
+                  mk = open(p_mk).read()
+                  assert "-DPREALLOCATE=1" in mk
+                  open(p_mk, "w").write(mk.replace("-DPREALLOCATE=1", "-DPREALLOCATE=0", 1))
+
+                  # dhrystone.h: NUMBER_OF_RUNS 500 -> 20 (25x shorter, full verify intact)
+                  p_dh = os.path.join(root, "dhrystone", "dhrystone.h")
+                  dh = open(p_dh).read()
+                  dh, n_dh = re.subn(r"#define\s+NUMBER_OF_RUNS\s+\d+", "#define NUMBER_OF_RUNS 20", dh, count=1)
+                  assert n_dh == 1
+                  open(p_dh, "w").write(dh)
+
+                  # mm_main.c: R = 8 -> R = 1 (8x shorter, full 24x25x24 matmul + fabs verify intact)
+                  p_mm = os.path.join(root, "mm", "mm_main.c")
+                  mm = open(p_mm).read()
+                  mm, n_mm = re.subn(r"const\s+int\s+R\s*=\s*8\s*;", "const int R = 1;", mm, count=1)
+                  assert n_mm == 1
+                  open(p_mm, "w").write(mm)
+
+                  print("Patched benchmarks: PREALLOCATE=0, dhrystone NUMBER_OF_RUNS=20, mm R=1, bare-metal syscalls.c")
                   PY
                       TARGETS=()
                       for b in $BENCH_TARGETS; do
@@ -344,7 +352,7 @@ jobs:
                       for b in $BENCH_TARGETS; do
                           cp "$BENCH_REPO/benchmarks/${b}.riscv" "$BENCH_STAGE/${b}.riscv"
                       done
-                      BENCH_TAR="$RUNNER_TEMP/nova-bench-elfs-latest.tar.gz"
+                      BENCH_TAR="$RUNNER_TEMP/nova-bench-elfs-fast.tar.gz"
                       tar -czf "$BENCH_TAR" -C "$BENCH_STAGE" .
                       cp "$BENCH_TAR" "$RUNNER_TEMP/bench_raw/"
                       if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$BENCH_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
