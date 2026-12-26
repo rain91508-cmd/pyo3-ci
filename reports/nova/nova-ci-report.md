@@ -1,56 +1,47 @@
 # Nova Co-Sim Regression Report
 
-- **Nova SHA:** `fc8edf07114c4307bfd2f2501ae6030d7ade8392`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/51876471121
+- **Nova SHA:** `258b76c137001b0a7f72b85f237e714a1be66435`
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/51885684882
 - **Job results:** build=`success`, shards=`failure`, block=`success`
 
 ## Dynamic Cosim Shards (4x parallel)
 
 | Shard | Status | Total | Failures |
 | :--- | :--- | ---: | ---: |
-| 1 | FAIL | 25 | 11 |
-| 2 | FAIL | 25 | 13 |
-| 3 | FAIL | 24 | 12 |
-| 4 | FAIL | 24 | 14 |
-| 5 | FAIL | 24 | 12 |
-| 6 | FAIL | 24 | 12 |
-| 7 | FAIL | 24 | 10 |
-| 8 | FAIL | 24 | 11 |
+| 1 | FAIL | 25 | 12 |
+| 2 | FAIL | 24 | 12 |
+| 3 | FAIL | 24 | 14 |
+| 4 | FAIL | 24 | 12 |
+| 5 | FAIL | 24 | 13 |
+| 6 | FAIL | 24 | 10 |
+| 7 | FAIL | 24 | 11 |
+| 8 | FAIL | 24 | 7 |
 | 9 | FAIL | 24 | 7 |
-| 10 | FAIL | 24 | 7 |
-| 11 | FAIL | 24 | 8 |
-| 12 | FAIL | 24 | 10 |
+| 10 | FAIL | 24 | 8 |
+| 11 | FAIL | 24 | 10 |
+| 12 | FAIL | 24 | 9 |
 | 13 | FAIL | 24 | 10 |
-| 14 | FAIL | 24 | 12 |
-| 15 | FAIL | 24 | 12 |
-| 16 | FAIL | 24 | 13 |
-| 17 | FAIL | 24 | 13 |
-| 18 | FAIL | 24 | 16 |
-| 19 | FAIL | 24 | 14 |
-| 20 | FAIL | 24 | 15 |
+| 14 | FAIL | 24 | 11 |
+| 15 | FAIL | 24 | 13 |
+| 16 | FAIL | 24 | 12 |
+| 17 | FAIL | 24 | 14 |
+| 18 | FAIL | 24 | 14 |
+| 19 | FAIL | 24 | 13 |
+| 20 | FAIL | 24 | 10 |
 
 ## Block-Level Tests (Consolidated)
 
 - `block status=PASS fail=0 rc=0`
 
-**Total ELF cases:** 482 | **Failed ELF cases:** 232
+**Total ELF cases:** 481 | **Failed ELF cases:** 222
 
-## Failed ELF Tests (232)
+## Failed ELF Tests (222)
 
 <details>
-<summary>232 failed ELF tests (click to expand)</summary>
+<summary>222 failed ELF tests (click to expand)</summary>
 
-- `rv64gcv-p-vec_lsu.elf`
-- `rv64mi-p-csr`
 - `rv64mi-p-illegal`
-- `rv64mi-p-zicntr`
-- `rv64mzicbo-p-zero`
-- `rv64si-p-csr`
 - `rv64si-p-dirty`
-- `rv64si-p-icache-alias`
-- `rv64si-p-scall`
-- `rv64ssvnapot-p-napot`
-- `rv64ua-p-lrsc`
 - `rv64ua-v-amoadd_d`
 - `rv64ua-v-amoadd_w`
 - `rv64ua-v-amoand_d`
@@ -94,8 +85,7 @@
 - `rv64uf-v-ldst`
 - `rv64uf-v-move`
 - `rv64uf-v-recoding`
-- `rv64ui-p-bgeu`
-- `rv64ui-p-bltu`
+- `rv64ui-p-slt`
 - `rv64ui-v-add`
 - `rv64ui-v-addi`
 - `rv64ui-v-addiw`
