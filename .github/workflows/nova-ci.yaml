@@ -153,7 +153,7 @@ jobs:
                           GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$SAIL_TAG" "$SAIL_TAR" --repo rain91508-cmd/pyo3-ci --title "Sail RISC-V Simulator 0.16 (${SAIL_TAG})" --notes "Auto-provisioned upstream sail_riscv_sim 0.16" --prerelease
                       fi
                   fi
-                  for f in "$RUNNER_TEMP/sail_raw"/*.tar.gz "$RUNNER_TEMP/sail_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/sail"; done
+                  for f in "$RUNNER_TEMP/sail_raw"/*.tar.gz "$RUNNER_TEMP/sail_raw"/*.tgz; do if [ -f "$f" ]; then tar -xzf "$f" -C "$RUNNER_TEMP/sail"; fi; done
                   find "$RUNNER_TEMP/sail_raw" -maxdepth 2 -type f -name "sail_riscv_sim" -exec cp -t "$RUNNER_TEMP/sail" {} + 2>/dev/null || true
                   chmod +x "$RUNNER_TEMP/sail/sail_riscv_sim"
 
@@ -219,7 +219,7 @@ jobs:
                           GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$ELF_TAG" "$ELF_TAR" --repo rain91508-cmd/pyo3-ci --title "Nova ISA ELFs (${ELF_TAG})" --notes "Auto-built Nova RV64GCV ELFs" --prerelease
                       fi
                   fi
-                  for f in "$RUNNER_TEMP/elfs_raw"/*.tar.gz "$RUNNER_TEMP/elfs_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/elfs"; done
+                  for f in "$RUNNER_TEMP/elfs_raw"/*.tar.gz "$RUNNER_TEMP/elfs_raw"/*.tgz; do if [ -f "$f" ]; then tar -xzf "$f" -C "$RUNNER_TEMP/elfs"; fi; done
                   find "$RUNNER_TEMP/elfs_raw" -maxdepth 2 -type f \( -name "*-p-*" -o -name "*-v-*" -o -name "*.elf" \) ! -name "*.dump" ! -name "*.hex" ! -name "*.d" -exec cp -t "$RUNNER_TEMP/elfs" {} + 2>/dev/null || true
 
             - name: Ensure prebuilt ACT4 ELFs release (or build & publish)
@@ -265,7 +265,7 @@ jobs:
                           GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$ACT4_TAG" "$ACT4_TAR" --repo rain91508-cmd/pyo3-ci --title "Nova ACT4 ELFs (${ACT4_TAG})" --notes "Auto-built ACT4 RV64I ELFs (26 extensions)" --prerelease
                       fi
                   fi
-                  for f in "$RUNNER_TEMP/act4_raw"/*.tar.gz "$RUNNER_TEMP/act4_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/act4-elfs"; done
+                  for f in "$RUNNER_TEMP/act4_raw"/*.tar.gz "$RUNNER_TEMP/act4_raw"/*.tgz; do if [ -f "$f" ]; then tar -xzf "$f" -C "$RUNNER_TEMP/act4-elfs"; fi; done
 
             - name: Cache cargo registry and target
               if: ${{ inputs.run_isa_tests || inputs.run_act4_tests }}
@@ -575,7 +575,7 @@ jobs:
 
                   test -n "$PLAN_FILE" && test -n "$NOVA_BIN"
                   chmod +x "$NOVA_BIN"
-                  [ -n "$SIM_BIN" ] && chmod +x "$SIM_BIN"
+                  if [ -n "$SIM_BIN" ]; then chmod +x "$SIM_BIN"; fi
 
                   python3 - "$PLAN_FILE" "$SHARD_ID" > /tmp/act4-shard.list <<'PY'
                   import json, sys
