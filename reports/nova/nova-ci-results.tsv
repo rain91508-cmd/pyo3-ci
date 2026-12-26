@@ -1,11 +1,1 @@
 status	case	source
-PASS	dhrystone.riscv	bench-shard-1
-PASS	vvadd.riscv	bench-shard-10
-PASS	median.riscv	bench-shard-2
-PASS	memcpy.riscv	bench-shard-3
-PASS	mm.riscv	bench-shard-4
-PASS	multiply.riscv	bench-shard-5
-PASS	qsort.riscv	bench-shard-6
-PASS	rsort.riscv	bench-shard-7
-PASS	spmv.riscv	bench-shard-8
-PASS	towers.riscv	bench-shard-9
