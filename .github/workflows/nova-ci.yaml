@@ -68,6 +68,11 @@ on:
                 required: false
                 default: true
                 type: boolean
+            run_random_tests:
+                description: Generate fresh uncached random RV64GC+Zb*+AMO+trap ELFs every run and co-sim
+                required: false
+                default: false
+                type: boolean
             cosim_max_cycles:
                 description: Per-test cycle cap (Zfa/Zfh/Zfhmin floor 1.5M, benchmarks floor 5M)
                 required: false
@@ -107,6 +112,9 @@ jobs:
             bench-shards: ${{ steps.plan-bench.outputs.shards }}
             bench-shard-count: ${{ steps.plan-bench.outputs.shard-count }}
             total-bench-elfs: ${{ steps.plan-bench.outputs.total-elfs }}
+            random-shards: ${{ steps.plan-random.outputs.shards }}
+            random-shard-count: ${{ steps.plan-random.outputs.shard-count }}
+            total-random-elfs: ${{ steps.plan-random.outputs.total-elfs }}
         steps:
             - name: Checkout nova (private-ready via KEY_PULL_REPO)
               id: checkout
@@ -123,7 +131,7 @@ jobs:
                   echo "nova @ ${NOVA_REF}: ${SHA:0:10}"
 
             - name: Ensure prebuilt sail_riscv_sim 0.16 release (or build & publish)
-              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || (inputs.run_benchmarks && inputs.bench_cosim) }}
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || (inputs.run_benchmarks && inputs.bench_cosim) || inputs.run_random_tests }}
               shell: bash
               env:
                   GH_TOKEN: ${{ github.token }}
@@ -371,7 +379,7 @@ jobs:
                   for f in "$RUNNER_TEMP/bench_raw"/*.tar.gz "$RUNNER_TEMP/bench_raw"/*.tgz; do if [ -f "$f" ]; then tar -xzf "$f" -C "$RUNNER_TEMP/bench-elfs"; fi; done
 
             - name: Cache cargo registry and target
-              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks }}
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks || inputs.run_random_tests }}
               uses: actions/cache@v5
               with:
                   path: |
@@ -383,7 +391,7 @@ jobs:
                       ${{ runner.os }}-nova-cargo-
 
             - name: Build nova_run release binary
-              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks }}
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks || inputs.run_random_tests }}
               working-directory: nova
               run: cargo build --locked --release --bin nova_run
 
@@ -508,6 +516,7 @@ jobs:
               shell: bash
               env:
                   RUN_BENCH: ${{ inputs.run_benchmarks }}
+                  RUN_RANDOM: ${{ inputs.run_random_tests }}
               run: |
                   python3 - <<'PY'
                   import json, os
@@ -553,8 +562,93 @@ jobs:
                   print(f"Planned {len(elfs)} benchmark ELFs across {len(shards)} parallel shards")
                   PY
 
+            - name: Generate fresh uncached random ELFs (NO cache)
+              if: ${{ inputs.run_random_tests }}
+              shell: bash
+              env:
+                  RUN_ID: ${{ github.run_id }}
+                  RANDOM_COUNT: '80'
+              run: |
+                  set -euo pipefail
+                  GH_REL="https://github.com"
+                  if ! command -v riscv64-unknown-elf-gcc >/dev/null 2>&1; then
+                      mkdir -p "$RUNNER_TEMP/riscv-tc"
+                      if [ -z "$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable 2>/dev/null | head -n 1)" ]; then
+                          TC_URL="${GH_REL}/riscv-collab/riscv-gnu-toolchain/releases/latest/download/riscv64-elf-ubuntu-24.04-gcc.tar.xz"
+                          curl -fsSL "$TC_URL" -o "$RUNNER_TEMP/riscv-tc.tar.xz"
+                          tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc" --strip-components=1 || tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc"
+                      fi
+                      TC_BIN="$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable | head -n 1)"
+                      export PATH="$(dirname "$TC_BIN"):$PATH"
+                  fi
+                  ENV_DIR="$RUNNER_TEMP/riscv-tests-env"
+                  if [ ! -f "$ENV_DIR/p/riscv_test.h" ]; then
+                      rm -rf "$ENV_DIR"
+                      git clone --depth 1 --filter=blob:none --sparse "${GH_REL}/riscv-software-src/riscv-tests.git" "$ENV_DIR"
+                      git -C "$ENV_DIR" sparse-checkout set env
+                  fi
+                  rm -rf "$RUNNER_TEMP/random-elfs"
+                  BASE_SEED=$((RUN_ID * 10000))
+                  python3 scripts/gen_random_elfs.py \
+                      --out-dir "$RUNNER_TEMP/random-elfs" \
+                      --count "$RANDOM_COUNT" \
+                      --base-seed "$BASE_SEED" \
+                      --gcc "$(command -v riscv64-unknown-elf-gcc)" \
+                      --env-inc "$ENV_DIR/env/p" \
+                      --link-ld "$ENV_DIR/env/p/link.ld"
+
+            - name: Partition fresh random ELFs dynamically across <=20 shards
+              id: plan-random
+              shell: bash
+              env:
+                  RUN_RANDOM: ${{ inputs.run_random_tests }}
+              run: |
+                  python3 - <<'PY'
+                  import json, math, os
+
+                  if os.environ.get("RUN_RANDOM", "false").lower() != "true":
+                      with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                          f.write("shards=[1]\nshard-count=0\ntotal-elfs=0\n")
+                      print("Random suite disabled")
+                      raise SystemExit(0)
+
+                  elf_root = os.path.join(os.environ["RUNNER_TEMP"], "random-elfs")
+                  elfs = []
+                  for root, _, files in os.walk(elf_root):
+                      for name in sorted(files):
+                          if not name.endswith(".elf"):
+                              continue
+                          full = os.path.join(root, name)
+                          with open(full, "rb") as ef:
+                              if ef.read(4) != b"\x7fELF":
+                                  continue
+                          elfs.append(os.path.relpath(full, elf_root))
+                  elfs = sorted(set(elfs))
+
+                  max_hosts = int(os.environ.get("NOVA_HOSTS", "20"))
+                  per_host = int(os.environ.get("NOVA_PER_HOST_PARALLEL", "4"))
+                  if not elfs:
+                      shards = [{"id": 1, "elfs": []}]
+                  else:
+                      n_shards = min(max_hosts, max(1, math.ceil(len(elfs) / per_host)))
+                      buckets = [[] for _ in range(n_shards)]
+                      for idx, elf in enumerate(elfs):
+                          buckets[idx % n_shards].append(elf)
+                      shards = [{"id": i + 1, "elfs": buckets[i]} for i in range(n_shards)]
+
+                  plan_path = os.path.join(os.environ["RUNNER_TEMP"], "nova-random-shard-plan.json")
+                  with open(plan_path, "w") as f:
+                      json.dump({"total": len(elfs), "shards": shards}, f, indent=2)
+
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                      f.write(f"shards={json.dumps([s['id'] for s in shards])}\n")
+                      f.write(f"shard-count={len(shards)}\n")
+                      f.write(f"total-elfs={len(elfs)}\n")
+                  print(f"Planned {len(elfs)} fresh random ELFs across {len(shards)} shards")
+                  PY
+
             - name: Upload binary bundle (nova_run, sail_riscv_sim)
-              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks }}
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks || inputs.run_random_tests }}
               uses: actions/upload-artifact@v6
               with:
                   name: nova-bin-bundle
@@ -591,6 +685,16 @@ jobs:
                   path: |
                       ${{ runner.temp }}/nova-bench-shard-plan.json
                       ${{ runner.temp }}/bench-elfs/**
+                  retention-days: 7
+
+            - name: Upload fresh random ELF bundle (includes .S sources for repro)
+              if: ${{ inputs.run_random_tests }}
+              uses: actions/upload-artifact@v6
+              with:
+                  name: nova-random-bundle
+                  path: |
+                      ${{ runner.temp }}/nova-random-shard-plan.json
+                      ${{ runner.temp }}/random-elfs/**
                   retention-days: 7
 
     nova-cosim-shards:
@@ -911,6 +1015,101 @@ jobs:
                   path: results/
                   retention-days: 14
 
+    nova-random-shards:
+        name: nova / random cosim shard ${{ matrix.shard }}/${{ needs.nova-build.outputs.random-shard-count }} (4x)
+        if: ${{ inputs.run_random_tests }}
+        needs: nova-build
+        runs-on: ubuntu-24.04
+        timeout-minutes: 60
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: ${{ fromJson(needs.nova-build.outputs.random-shards) }}
+        steps:
+            - name: Checkout nova (private-ready via KEY_PULL_REPO)
+              shell: bash
+              env:
+                  NOVA_REF: ${{ inputs.nova_ref || 'main' }}
+                  KEY_PULL_REPO: ${{ secrets.KEY_PULL_REPO }}
+              run: |
+                  set -euo pipefail
+                  git clone --depth 1 --branch "${NOVA_REF}" \
+                      "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
+
+            - name: Download binary bundle
+              uses: actions/download-artifact@v7
+              with:
+                  name: nova-bin-bundle
+                  path: bin-bundle
+
+            - name: Download random ELF bundle
+              uses: actions/download-artifact@v7
+              with:
+                  name: nova-random-bundle
+                  path: random-bundle
+
+            - name: Run shard random ELFs with --cosim (4 parallel)
+              shell: bash
+              env:
+                  SHARD_ID: ${{ matrix.shard }}
+                  MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p results
+                  PLAN_FILE="$(find random-bundle -name nova-random-shard-plan.json | head -n 1)"
+                  SIM_BIN="$(find bin-bundle -type f -name sail_riscv_sim | head -n 1)"
+                  NOVA_BIN="$(find bin-bundle -type f -name nova_run | head -n 1)"
+                  ELF_ROOT="$(dirname "$PLAN_FILE")/random-elfs"
+
+                  test -n "$PLAN_FILE" && test -n "$SIM_BIN" && test -n "$NOVA_BIN"
+                  chmod +x "$NOVA_BIN" "$SIM_BIN"
+
+                  python3 - "$PLAN_FILE" "$SHARD_ID" > /tmp/random-shard.list <<'PY'
+                  import json, sys
+                  plan = json.load(open(sys.argv[1]))
+                  target = int(sys.argv[2])
+                  for s in plan["shards"]:
+                      if s["id"] == target:
+                          for e in s["elfs"]:
+                              print(e)
+                  PY
+
+                  if [ ! -s /tmp/random-shard.list ]; then
+                      echo "shard=${SHARD_ID} status=SKIP total=0 fail=0 rc=0" > "results/random-shard-${SHARD_ID}.meta"
+                      exit 0
+                  fi
+
+                  export NOVA_BIN SIM_BIN ELF_ROOT MAX_CYCLES SHARD_ID
+                  set +e
+                  xargs -P "${NOVA_PER_HOST_PARALLEL}" -a /tmp/random-shard.list -I{} bash -c '
+                      rel="$1"
+                      elf="${ELF_ROOT}/${rel}"
+                      safe_name="$(echo "$rel" | tr "/" "_")"
+                      log_file="results/${safe_name}.log"
+                      if "$NOVA_BIN" --elf "$elf" --max-cycles "$MAX_CYCLES" --cosim \
+                           --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN" \
+                           > "$log_file" 2>&1; then
+                          printf "PASS\t%s\trandom-shard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv
+                      else
+                          printf "FAIL\t%s\trandom-shard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv
+                      fi
+                  ' _ {}
+                  set -e
+
+                  total=$(wc -l < /tmp/random-shard.list)
+                  fail=$(awk -F'\t' '$1 != "PASS" {c++} END {print c+0}' results/rows.tsv 2>/dev/null || echo 0)
+                  status=$([ "$fail" -eq 0 ] && echo "PASS" || echo "FAIL")
+                  echo "shard=${SHARD_ID} status=${status} total=${total} fail=${fail} rc=${fail}" > "results/random-shard-${SHARD_ID}.meta"
+                  [ "$fail" -eq 0 ]
+
+            - name: Upload random shard results
+              if: always()
+              uses: actions/upload-artifact@v6
+              with:
+                  name: nova-results-random-shard-${{ matrix.shard }}
+                  path: results/
+                  retention-days: 14
+
     nova-block-tests:
         name: nova / block-level tests (consolidated, 4x)
         if: ${{ inputs.run_block_tests }}
@@ -971,7 +1170,7 @@ jobs:
 
     nova-summary:
         name: nova / summarize regression & checkin report
-        needs: [nova-build, nova-cosim-shards, nova-act4-shards, nova-bench-shards, nova-block-tests]
+        needs: [nova-build, nova-cosim-shards, nova-act4-shards, nova-bench-shards, nova-random-shards, nova-block-tests]
         if: always()
         runs-on: ubuntu-24.04
         permissions:
@@ -993,6 +1192,7 @@ jobs:
                   SHARDS_RES: ${{ needs.nova-cosim-shards.result }}
                   ACT4_RES: ${{ needs.nova-act4-shards.result }}
                   BENCH_RES: ${{ needs.nova-bench-shards.result }}
+                  RANDOM_RES: ${{ needs.nova-random-shards.result }}
                   BLOCK_RES: ${{ needs.nova-block-tests.result }}
                   RUN_ISA: ${{ inputs.run_isa_tests }}
                   RUN_ACT4: ${{ inputs.run_act4_tests }}
@@ -1018,6 +1218,10 @@ jobs:
                       glob.glob("all-results/*/bench-shard-*.meta"),
                       key=lambda p: int(p.rsplit("bench-shard-", 1)[1].split(".")[0]),
                   )
+                  random_metas = sorted(
+                      glob.glob("all-results/*/random-shard-*.meta"),
+                      key=lambda p: int(p.rsplit("random-shard-", 1)[1].split(".")[0]),
+                  )
                   blocks = sorted(glob.glob("all-results/*/block.meta"))
                   rows = sorted(glob.glob("all-results/*/rows.tsv"))
 
@@ -1027,10 +1231,12 @@ jobs:
                   shards_res = os.environ.get("SHARDS_RES", "unknown")
                   act4_res = os.environ.get("ACT4_RES", "unknown")
                   bench_res = os.environ.get("BENCH_RES", "unknown")
+                  random_res = os.environ.get("RANDOM_RES", "unknown")
                   block_res = os.environ.get("BLOCK_RES", "unknown")
                   run_isa = os.environ.get("RUN_ISA", "false").lower() == "true"
                   run_act4 = os.environ.get("RUN_ACT4", "false").lower() == "true"
                   run_bench = os.environ.get("RUN_BENCH", "false").lower() == "true"
+                  run_random = os.environ.get("RUN_RANDOM", "false").lower() == "true"
                   run_block = os.environ.get("RUN_BLOCK", "false").lower() == "true"
                   act4_filter = os.environ.get("ACT4_FILTER", "all")
                   act4_cosim = os.environ.get("ACT4_COSIM", "true").lower() == "true"
@@ -1040,14 +1246,15 @@ jobs:
                   total_isa = failed_isa = 0
                   total_act4 = failed_act4 = 0
                   total_bench = failed_bench = 0
+                  total_random = failed_random = 0
 
                   lines = [
                       "# Nova CI Regression Report",
                       "",
                       f"- **Nova SHA:** `{nova_sha}`",
                       f"- **Run:** {run_url}",
-                      f"- **Selected suites:** riscv-tests=`{run_isa}`, ACT4=`{run_act4}` (filter=`{act4_filter}`, cosim=`{act4_cosim}`), benchmarks=`{run_bench}` (cosim=`{bench_cosim}`), block=`{run_block}`",
-                      f"- **Job results:** build=`{build_res}`, riscv-tests=`{shards_res}`, act4=`{act4_res}`, benchmarks=`{bench_res}`, block=`{block_res}`",
+                      f"- **Selected suites:** riscv-tests=`{run_isa}`, ACT4=`{run_act4}` (filter=`{act4_filter}`, cosim=`{act4_cosim}`), benchmarks=`{run_bench}` (cosim=`{bench_cosim}`), random=`{run_random}` (uncached), block=`{run_block}`",
+                      f"- **Job results:** build=`{build_res}`, riscv-tests=`{shards_res}`, act4=`{act4_res}`, benchmarks=`{bench_res}`, random=`{random_res}`, block=`{block_res}`",
                   ]
 
                   if run_isa:
@@ -1101,6 +1308,26 @@ jobs:
                           if st not in ("PASS", "SKIP"):
                               failures += 1
 
+                  if run_random:
+                      lines += [
+                          "",
+                          "## Random Generated Cosim Shards (uncached, 4x parallel)",
+                          "",
+                          "| Shard | Status | Total | Failures |",
+                          "| :--- | :--- | ---: | ---: |",
+                      ]
+                      for m in random_metas:
+                          kv = dict(tok.split("=", 1) for tok in open(m).read().strip().split())
+                          st = kv.get("status", "UNKNOWN")
+                          tot = int(kv.get("total", "0"))
+                          flt = int(kv.get("fail", "0"))
+                          total_random += tot
+                          failed_random += flt
+                          if st not in ("PASS", "SKIP"):
+                              failures += 1
+                          lines.append(f"| {kv.get('shard', '?')} | {st} | {tot} | {flt} |")
+                      lines += ["", f"**Random ELF cases:** {total_random} | **Failed:** {failed_random}"]
+
                   if run_block:
                       lines += ["", "## Block-Level Tests (Consolidated)", ""]
                       if not blocks:
@@ -1115,6 +1342,7 @@ jobs:
                   failed_isa_cases = []
                   failed_act4_cases = []
                   failed_bench_cases = []
+                  failed_random_cases = []
                   failed_block = []
                   bench_rows = []
                   act4_ext_stats = collections.defaultdict(lambda: [0, 0])
@@ -1138,6 +1366,9 @@ jobs:
                               bench_rows.append((case, st, cyc, ins, ipc))
                               if st != "PASS":
                                   failed_bench_cases.append((case, src))
+                          elif src.startswith("random-shard-"):
+                              if st != "PASS":
+                                  failed_random_cases.append((case, src))
                           elif src == "block":
                               if st != "PASS":
                                   failed_block.append((case, src))
@@ -1207,6 +1438,13 @@ jobs:
                       else:
                           lines.append("None.")
 
+                  if run_random:
+                      lines += ["", f"## Failed Random ELFs ({len(failed_random_cases)})", ""]
+                      if failed_random_cases:
+                          lines += [f"- `{case}`" for case, _ in failed_random_cases]
+                      else:
+                          lines.append("None.")
+
                   if run_block:
                       lines += ["", f"## Failed Block Tests ({len(failed_block)})", ""]
                       if failed_block:
@@ -1233,9 +1471,10 @@ jobs:
                       or (run_isa and shards_res != "success")
                       or (run_act4 and act4_res != "success")
                       or (run_bench and bench_res != "success")
+                      or (run_random and random_res != "success")
                       or (run_block and block_res != "success")
                   )
-                  if failures > 0 or failed_isa > 0 or failed_act4 > 0 or failed_bench > 0 or job_bad:
+                  if failures > 0 or failed_isa > 0 or failed_act4 > 0 or failed_bench > 0 or failed_random > 0 or job_bad:
                       raise SystemExit(1)
                   PY
 
