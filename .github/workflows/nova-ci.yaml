@@ -2,22 +2,25 @@
 # Run Nova RV64GCV regression suites in GitHub Actions (selectable from the Run page):
 #   - riscv-tests (-p-, -v-, rv64gcv-p-*) with Sail co-sim
 #   - ACT4 (riscv-arch-test RV64I, 26 extensions) with Sail co-sim or bare-metal self-check
+#   - Benchmarks (riscv-tests/benchmarks scalar C workloads) with bare-metal IPC or Sail co-sim
 #   - Nova consolidated block-level unit tests
 #
 # Compile & Release Cache Architecture:
 #   - Rust cargo registry/git/target cached via actions/cache@v5
 #   - Prebuilt riscv-tests ELFs cached in GitHub Release (nova-isa-elfs-latest)
 #   - Prebuilt ACT4 ELFs cached in GitHub Release (nova-act4-elfs-latest)
+#   - Prebuilt benchmark ELFs cached in GitHub Release (nova-bench-elfs-latest)
 #   - Prebuilt sail_riscv_sim 0.16 cached in GitHub Release (sail-riscv-0.16)
 #
 # Topology:
 #   1. nova-build        : builds nova_run --release, fetches (or builds & caches)
 #                          selected ELF releases + sail_riscv_sim, and partitions
-#                          each enabled suite dynamically across up to 20 shards.
+#                          each enabled suite dynamically across parallel shards.
 #   2. nova-cosim-shards : up to 20 matrix runners (4x parallel) for riscv-tests.
 #   3. nova-act4-shards  : up to 20 matrix runners (4x parallel) for ACT4.
-#   4. nova-block-tests  : 1 consolidated runner (4x parallel) for block unit tests.
-#   5. nova-summary      : aggregates all enabled suites & checks in report under
+#   4. nova-bench-shards : 1 runner per benchmark (up to 20) for parallel C workloads.
+#   5. nova-block-tests  : 1 consolidated runner (4x parallel) for block unit tests.
+#   6. nova-summary      : aggregates all enabled suites & checks in report under
 #                          reports/nova/ only (never touching reports/latest/).
 
 name: Nova CI (cosim)
@@ -36,7 +39,12 @@ on:
                 default: true
                 type: boolean
             run_act4_tests:
-                description: Run ACT4 (riscv-arch-test RV64I) suite
+                description: Run ACT4 (riscv-arch-test RV64I, 26 extensions)
+                required: false
+                default: false
+                type: boolean
+            run_benchmarks:
+                description: Run riscv-tests/benchmarks (10 scalar C workloads)
                 required: false
                 default: false
                 type: boolean
@@ -51,27 +59,17 @@ on:
                 default: all
                 type: string
             act4_cosim:
-                description: Run ACT4 with --cosim against Sail (false = faster self-check bare-metal)
+                description: Run ACT4 with --cosim against Sail (false = faster bare-metal self-check)
                 required: false
                 default: true
                 type: boolean
-            elf_release_tag:
-                description: Release tag hosting prebuilt riscv-tests ELFs
+            bench_cosim:
+                description: Run benchmarks with --cosim against Sail (false = bare-metal self-check + IPC)
                 required: false
-                default: nova-isa-elfs-latest
-                type: string
-            act4_release_tag:
-                description: Release tag hosting prebuilt ACT4 ELFs (auto-built on miss)
-                required: false
-                default: nova-act4-elfs-latest
-                type: string
-            sail_sim_release_tag:
-                description: Release tag hosting prebuilt sail_riscv_sim 0.16
-                required: false
-                default: sail-riscv-0.16
-                type: string
+                default: false
+                type: boolean
             cosim_max_cycles:
-                description: Per-test cycle cap for nova_run (Zfa/Zfh/Zfhmin floor at 1500000)
+                description: Per-test cycle cap (Zfa/Zfh/Zfhmin floor 1.5M, benchmarks floor 5M)
                 required: false
                 default: '400000'
                 type: string
@@ -84,7 +82,12 @@ env:
     CARGO_TERM_COLOR: always
     NOVA_HOSTS: '20'
     NOVA_PER_HOST_PARALLEL: '4'
+    ELF_RELEASE_TAG: nova-isa-elfs-latest
+    ACT4_RELEASE_TAG: nova-act4-elfs-latest
+    BENCH_RELEASE_TAG: nova-bench-elfs-latest
+    SAIL_SIM_RELEASE_TAG: sail-riscv-0.16
     ACT4_ALL_EXTENSIONS: 'I,M,F,D,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
+    BENCH_TARGETS: 'median qsort rsort towers vvadd memcpy multiply mm dhrystone spmv'
 
 jobs:
     nova-build:
@@ -92,7 +95,7 @@ jobs:
         runs-on: ubuntu-24.04
         timeout-minutes: 120
         permissions:
-            contents: write   # publish ELF/ACT4/sail prebuilt releases in this repo
+            contents: write   # publish ELF/ACT4/bench/sail prebuilt releases in this repo
         outputs:
             nova_sha: ${{ steps.checkout.outputs.nova_sha }}
             shards: ${{ steps.plan-isa.outputs.shards }}
@@ -101,6 +104,9 @@ jobs:
             act4-shards: ${{ steps.plan-act4.outputs.shards }}
             act4-shard-count: ${{ steps.plan-act4.outputs.shard-count }}
             total-act4-elfs: ${{ steps.plan-act4.outputs.total-elfs }}
+            bench-shards: ${{ steps.plan-bench.outputs.shards }}
+            bench-shard-count: ${{ steps.plan-bench.outputs.shard-count }}
+            total-bench-elfs: ${{ steps.plan-bench.outputs.total-elfs }}
         steps:
             - name: Checkout nova (private-ready via KEY_PULL_REPO)
               id: checkout
@@ -117,12 +123,12 @@ jobs:
                   echo "nova @ ${NOVA_REF}: ${SHA:0:10}"
 
             - name: Ensure prebuilt sail_riscv_sim 0.16 release (or build & publish)
-              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests }}
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || (inputs.run_benchmarks && inputs.bench_cosim) }}
               shell: bash
               env:
                   GH_TOKEN: ${{ github.token }}
                   RELEASE_GH_TOKEN: ${{ github.token }}
-                  SAIL_TAG: ${{ inputs.sail_sim_release_tag || 'sail-riscv-0.16' }}
+                  SAIL_TAG: ${{ env.SAIL_SIM_RELEASE_TAG }}
               run: |
                   set -euo pipefail
                   mkdir -p "$RUNNER_TEMP/sail_raw" "$RUNNER_TEMP/sail"
@@ -163,7 +169,7 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
                   RELEASE_GH_TOKEN: ${{ github.token }}
-                  ELF_TAG: ${{ inputs.elf_release_tag || 'nova-isa-elfs-latest' }}
+                  ELF_TAG: ${{ env.ELF_RELEASE_TAG }}
               run: |
                   set -euo pipefail
                   mkdir -p "$RUNNER_TEMP/elfs_raw" "$RUNNER_TEMP/elfs"
@@ -229,7 +235,7 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
                   RELEASE_GH_TOKEN: ${{ github.token }}
                   KEY_PULL_REPO: ${{ secrets.KEY_PULL_REPO }}
-                  ACT4_TAG: ${{ inputs.act4_release_tag || 'nova-act4-elfs-latest' }}
+                  ACT4_TAG: ${{ env.ACT4_RELEASE_TAG }}
               run: |
                   set -euo pipefail
                   mkdir -p "$RUNNER_TEMP/act4_raw" "$RUNNER_TEMP/act4-elfs"
@@ -267,8 +273,90 @@ jobs:
                   fi
                   for f in "$RUNNER_TEMP/act4_raw"/*.tar.gz "$RUNNER_TEMP/act4_raw"/*.tgz; do if [ -f "$f" ]; then tar -xzf "$f" -C "$RUNNER_TEMP/act4-elfs"; fi; done
 
+            - name: Ensure prebuilt benchmark ELFs release (or build & publish)
+              if: ${{ inputs.run_benchmarks }}
+              shell: bash
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  RELEASE_GH_TOKEN: ${{ github.token }}
+                  BENCH_TAG: ${{ env.BENCH_RELEASE_TAG }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p "$RUNNER_TEMP/bench_raw" "$RUNNER_TEMP/bench-elfs"
+                  have_bench=0
+                  if GH_TOKEN="$RELEASE_GH_TOKEN" gh release download "$BENCH_TAG" --repo rain91508-cmd/pyo3-ci --dir "$RUNNER_TEMP/bench_raw" >/dev/null 2>&1; then
+                      have_bench=1
+                  fi
+                  if [ "$have_bench" -eq 0 ]; then
+                      echo "::notice::Release ${BENCH_TAG} not found; building riscv-tests/benchmarks scalar ELFs and caching to release"
+                      GH_REL="https://github.com"
+                      if ! command -v riscv64-unknown-elf-gcc >/dev/null 2>&1; then
+                          mkdir -p "$RUNNER_TEMP/riscv-tc"
+                          if [ -z "$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable 2>/dev/null | head -n 1)" ]; then
+                              TC_URL="${GH_REL}/riscv-collab/riscv-gnu-toolchain/releases/latest/download/riscv64-elf-ubuntu-24.04-gcc.tar.xz"
+                              curl -fsSL "$TC_URL" -o "$RUNNER_TEMP/riscv-tc.tar.xz"
+                              tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc" --strip-components=1 || tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc"
+                          fi
+                          TC_BIN="$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable | head -n 1)"
+                          export PATH="$(dirname "$TC_BIN"):$PATH"
+                      fi
+                      BENCH_REPO="$RUNNER_TEMP/riscv-tests-bench"
+                      rm -rf "$BENCH_REPO"
+                      git clone --depth 1 --recursive "${GH_REL}/riscv-software-src/riscv-tests.git" "$BENCH_REPO"
+                      # Make printstr/putchar/setStats bare-metal no-ops so benchmarks never
+                      # write HTIF SYS_write pointers to tohost or branch on mcycle in cosim,
+                      # while keeping tohost_exit(ret) intact (exit(0) => tohost=1 PASS).
+                      python3 - "$BENCH_REPO/benchmarks/common/syscalls.c" <<'PY'
+                  import re, sys
+                  p = sys.argv[1]
+                  s = open(p).read()
+                  s = re.sub(
+                      r"void setStats\(int enable\)\s*\{.*?\n\}",
+                      "void setStats(int enable) { (void)enable; }",
+                      s,
+                      count=1,
+                      flags=re.S,
+                  )
+                  s = re.sub(
+                      r"void printstr\(const char\* s\)\s*\{.*?\n\}",
+                      "void printstr(const char* s) { (void)s; }",
+                      s,
+                      count=1,
+                      flags=re.S,
+                  )
+                  s = re.sub(
+                      r"int putchar\(int ch\)\s*\{.*?\n\}",
+                      "int putchar(int ch) { (void)ch; return 0; }",
+                      s,
+                      count=1,
+                      flags=re.S,
+                  )
+                  open(p, "w").write(s)
+                  print("Patched syscalls.c for bare-metal/cosim benchmark execution")
+                  PY
+                      TARGETS=()
+                      for b in $BENCH_TARGETS; do
+                          TARGETS+=("${b}.riscv")
+                      done
+                      make -C "$BENCH_REPO/benchmarks" -j"$(nproc)" "${TARGETS[@]}"
+                      BENCH_STAGE="$RUNNER_TEMP/bench_stage"
+                      rm -rf "$BENCH_STAGE" && mkdir -p "$BENCH_STAGE"
+                      for b in $BENCH_TARGETS; do
+                          cp "$BENCH_REPO/benchmarks/${b}.riscv" "$BENCH_STAGE/${b}.riscv"
+                      done
+                      BENCH_TAR="$RUNNER_TEMP/nova-bench-elfs-latest.tar.gz"
+                      tar -czf "$BENCH_TAR" -C "$BENCH_STAGE" .
+                      cp "$BENCH_TAR" "$RUNNER_TEMP/bench_raw/"
+                      if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$BENCH_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
+                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release upload "$BENCH_TAG" "$BENCH_TAR" --repo rain91508-cmd/pyo3-ci --clobber
+                      else
+                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$BENCH_TAG" "$BENCH_TAR" --repo rain91508-cmd/pyo3-ci --title "Nova Benchmark ELFs (${BENCH_TAG})" --notes "Auto-built riscv-tests/benchmarks scalar ELFs" --prerelease
+                      fi
+                  fi
+                  for f in "$RUNNER_TEMP/bench_raw"/*.tar.gz "$RUNNER_TEMP/bench_raw"/*.tgz; do if [ -f "$f" ]; then tar -xzf "$f" -C "$RUNNER_TEMP/bench-elfs"; fi; done
+
             - name: Cache cargo registry and target
-              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests }}
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks }}
               uses: actions/cache@v5
               with:
                   path: |
@@ -280,7 +368,7 @@ jobs:
                       ${{ runner.os }}-nova-cargo-
 
             - name: Build nova_run release binary
-              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests }}
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks }}
               working-directory: nova
               run: cargo build --locked --release --bin nova_run
 
@@ -366,7 +454,6 @@ jobs:
                               continue
                           full = os.path.join(root, name)
                           rel = os.path.relpath(full, elf_root)
-                          # rel is typically rv64i/<EXT>/<test>.elf
                           parts = rel.split(os.sep)
                           ext_dir = parts[1] if len(parts) >= 3 and parts[0].startswith("rv64") else parts[0]
                           if allowed is not None and ext_dir.lower() not in allowed:
@@ -401,8 +488,58 @@ jobs:
                   print(f"Planned {len(elfs)} ACT4 ELFs (filter={raw_filter}) across {len(shards)} shards (4x parallel per shard)")
                   PY
 
+            - name: Partition benchmark ELFs dynamically (1 per runner, up to 20 shards)
+              id: plan-bench
+              shell: bash
+              env:
+                  RUN_BENCH: ${{ inputs.run_benchmarks }}
+              run: |
+                  python3 - <<'PY'
+                  import json, os
+
+                  if os.environ.get("RUN_BENCH", "false").lower() != "true":
+                      with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                          f.write("shards=[1]\nshard-count=0\ntotal-elfs=0\n")
+                      print("Benchmark suite disabled")
+                      raise SystemExit(0)
+
+                  elf_root = os.path.join(os.environ["RUNNER_TEMP"], "bench-elfs")
+                  elfs = []
+                  for root, _, files in os.walk(elf_root):
+                      for name in sorted(files):
+                          if not (name.endswith(".riscv") or name.endswith(".elf")):
+                              continue
+                          full = os.path.join(root, name)
+                          with open(full, "rb") as ef:
+                              if ef.read(4) != b"\x7fELF":
+                                  continue
+                          elfs.append(os.path.relpath(full, elf_root))
+                  elfs = sorted(set(elfs))
+
+                  max_hosts = int(os.environ.get("NOVA_HOSTS", "20"))
+                  if not elfs:
+                      shards = [{"id": 1, "elfs": []}]
+                  else:
+                      n_shards = min(max_hosts, len(elfs))
+                      buckets = [[] for _ in range(n_shards)]
+                      for idx, elf in enumerate(elfs):
+                          buckets[idx % n_shards].append(elf)
+                      shards = [{"id": i + 1, "elfs": buckets[i]} for i in range(n_shards)]
+
+                  plan_path = os.path.join(os.environ["RUNNER_TEMP"], "nova-bench-shard-plan.json")
+                  with open(plan_path, "w") as f:
+                      json.dump({"total": len(elfs), "shards": shards}, f, indent=2)
+
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                      f.write(f"shards={json.dumps([s['id'] for s in shards])}\n")
+                      f.write(f"shard-count={len(shards)}\n")
+                      f.write(f"total-elfs={len(elfs)}\n")
+
+                  print(f"Planned {len(elfs)} benchmark ELFs across {len(shards)} parallel shards")
+                  PY
+
             - name: Upload binary bundle (nova_run, sail_riscv_sim)
-              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests }}
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks }}
               uses: actions/upload-artifact@v6
               with:
                   name: nova-bin-bundle
@@ -429,6 +566,16 @@ jobs:
                   path: |
                       ${{ runner.temp }}/nova-act4-shard-plan.json
                       ${{ runner.temp }}/act4-elfs/**
+                  retention-days: 7
+
+            - name: Upload benchmark ELF bundle
+              if: ${{ inputs.run_benchmarks }}
+              uses: actions/upload-artifact@v6
+              with:
+                  name: nova-bench-bundle
+                  path: |
+                      ${{ runner.temp }}/nova-bench-shard-plan.json
+                      ${{ runner.temp }}/bench-elfs/**
                   retention-days: 7
 
     nova-cosim-shards:
@@ -632,6 +779,123 @@ jobs:
                   path: results/
                   retention-days: 14
 
+    nova-bench-shards:
+        name: nova / benchmark shard ${{ matrix.shard }}/${{ needs.nova-build.outputs.bench-shard-count }}
+        if: ${{ inputs.run_benchmarks }}
+        needs: nova-build
+        runs-on: ubuntu-24.04
+        timeout-minutes: 90
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: ${{ fromJson(needs.nova-build.outputs.bench-shards) }}
+        steps:
+            - name: Checkout nova (private-ready via KEY_PULL_REPO)
+              shell: bash
+              env:
+                  NOVA_REF: ${{ inputs.nova_ref || 'main' }}
+                  KEY_PULL_REPO: ${{ secrets.KEY_PULL_REPO }}
+              run: |
+                  set -euo pipefail
+                  git clone --depth 1 --branch "${NOVA_REF}" \
+                      "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
+
+            - name: Download binary bundle
+              uses: actions/download-artifact@v7
+              with:
+                  name: nova-bin-bundle
+                  path: bin-bundle
+
+            - name: Download benchmark ELF bundle
+              uses: actions/download-artifact@v7
+              with:
+                  name: nova-bench-bundle
+                  path: bench-bundle
+
+            - name: Run shard benchmark ELFs
+              shell: bash
+              env:
+                  SHARD_ID: ${{ matrix.shard }}
+                  MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
+                  BENCH_COSIM: ${{ inputs.bench_cosim }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p results
+                  PLAN_FILE="$(find bench-bundle -name nova-bench-shard-plan.json | head -n 1)"
+                  SIM_BIN="$(find bin-bundle -type f -name sail_riscv_sim | head -n 1 || true)"
+                  NOVA_BIN="$(find bin-bundle -type f -name nova_run | head -n 1)"
+                  ELF_ROOT="$(dirname "$PLAN_FILE")/bench-elfs"
+
+                  test -n "$PLAN_FILE" && test -n "$NOVA_BIN"
+                  chmod +x "$NOVA_BIN"
+                  if [ -n "$SIM_BIN" ]; then chmod +x "$SIM_BIN"; fi
+
+                  python3 - "$PLAN_FILE" "$SHARD_ID" > /tmp/bench-shard.list <<'PY'
+                  import json, sys
+                  plan = json.load(open(sys.argv[1]))
+                  target = int(sys.argv[2])
+                  for s in plan["shards"]:
+                      if s["id"] == target:
+                          for e in s["elfs"]:
+                              print(e)
+                  PY
+
+                  if [ ! -s /tmp/bench-shard.list ]; then
+                      echo "shard=${SHARD_ID} status=SKIP total=0 fail=0 rc=0" > "results/bench-shard-${SHARD_ID}.meta"
+                      exit 0
+                  fi
+
+                  cap="$MAX_CYCLES"
+                  if [ "$cap" -lt 5000000 ]; then cap=5000000; fi
+
+                  export NOVA_BIN SIM_BIN ELF_ROOT cap BENCH_COSIM SHARD_ID
+                  set +e
+                  xargs -P "${NOVA_PER_HOST_PARALLEL}" -a /tmp/bench-shard.list -I{} bash -c '
+                      rel="$1"
+                      elf="${ELF_ROOT}/${rel}"
+                      safe_name="$(echo "$rel" | tr "/" "_")"
+                      log_file="results/${safe_name}.log"
+                      if [ "$BENCH_COSIM" = "true" ]; then
+                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap" --cosim --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN")
+                      else
+                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap")
+                      fi
+                      if "${cmd[@]}" > "$log_file" 2>&1; then
+                          st="PASS"
+                      else
+                          st="FAIL"
+                      fi
+                      metrics="$(python3 - "$log_file" <<'\''PYEOF'\''
+                  import re, sys
+                  txt = open(sys.argv[1]).read()
+                  mc = re.search(r"cycles=(\d+)", txt)
+                  mi = re.search(r"insts=(\d+)", txt)
+                  if not mi:
+                      mi = re.search(r"commits=(\d+)", txt)
+                  cyc = mc.group(1) if mc else "-"
+                  ins = mi.group(1) if mi else "-"
+                  ipc = f"{int(ins)/int(cyc):.3f}" if cyc != "-" and ins != "-" and int(cyc) > 0 else "-"
+                  print(f"{cyc}\t{ins}\t{ipc}")
+                  PYEOF
+                  )"
+                      printf "%s\t%s\tbench-shard-%s\t%s\n" "$st" "$rel" "$SHARD_ID" "$metrics" >> results/rows.tsv
+                  ' _ {}
+                  set -e
+
+                  total=$(wc -l < /tmp/bench-shard.list)
+                  fail=$(awk -F'\t' '$1 != "PASS" {c++} END {print c+0}' results/rows.tsv 2>/dev/null || echo 0)
+                  status=$([ "$fail" -eq 0 ] && echo "PASS" || echo "FAIL")
+                  echo "shard=${SHARD_ID} status=${status} total=${total} fail=${fail} rc=${fail}" > "results/bench-shard-${SHARD_ID}.meta"
+                  [ "$fail" -eq 0 ]
+
+            - name: Upload benchmark shard results
+              if: always()
+              uses: actions/upload-artifact@v6
+              with:
+                  name: nova-results-bench-shard-${{ matrix.shard }}
+                  path: results/
+                  retention-days: 14
+
     nova-block-tests:
         name: nova / block-level tests (consolidated, 4x)
         if: ${{ inputs.run_block_tests }}
@@ -666,8 +930,6 @@ jobs:
                   set -euo pipefail
                   mkdir -p ../block-results
                   TARGETS=(csr_file decode frontend isa_vector)
-                  # Install the pinned rustup toolchain serially first; parallel
-                  # cargo invocations race rustup's download/rename and fail.
                   cargo --version
                   set +e
                   printf '%s\n' "${TARGETS[@]}" | xargs -P "${NOVA_PER_HOST_PARALLEL}" -I{} bash -c '
@@ -694,7 +956,7 @@ jobs:
 
     nova-summary:
         name: nova / summarize regression & checkin report
-        needs: [nova-build, nova-cosim-shards, nova-act4-shards, nova-block-tests]
+        needs: [nova-build, nova-cosim-shards, nova-act4-shards, nova-bench-shards, nova-block-tests]
         if: always()
         runs-on: ubuntu-24.04
         permissions:
@@ -706,8 +968,6 @@ jobs:
               with:
                   pattern: nova-results-*
                   path: all-results
-                  # Keep per-artifact dirs: merge-multiple would make every
-                  # shard's rows.tsv overwrite the others.
                   merge-multiple: false
 
             - name: Summarize results & enforce gate
@@ -717,12 +977,15 @@ jobs:
                   BUILD_RES: ${{ needs.nova-build.result }}
                   SHARDS_RES: ${{ needs.nova-cosim-shards.result }}
                   ACT4_RES: ${{ needs.nova-act4-shards.result }}
+                  BENCH_RES: ${{ needs.nova-bench-shards.result }}
                   BLOCK_RES: ${{ needs.nova-block-tests.result }}
                   RUN_ISA: ${{ inputs.run_isa_tests }}
                   RUN_ACT4: ${{ inputs.run_act4_tests }}
+                  RUN_BENCH: ${{ inputs.run_benchmarks }}
                   RUN_BLOCK: ${{ inputs.run_block_tests }}
                   ACT4_FILTER: ${{ inputs.act4_extensions || 'all' }}
                   ACT4_COSIM: ${{ inputs.act4_cosim }}
+                  BENCH_COSIM: ${{ inputs.bench_cosim }}
                   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
               run: |
                   python3 - <<'PY'
@@ -736,6 +999,10 @@ jobs:
                       glob.glob("all-results/*/act4-shard-*.meta"),
                       key=lambda p: int(p.rsplit("act4-shard-", 1)[1].split(".")[0]),
                   )
+                  bench_metas = sorted(
+                      glob.glob("all-results/*/bench-shard-*.meta"),
+                      key=lambda p: int(p.rsplit("bench-shard-", 1)[1].split(".")[0]),
+                  )
                   blocks = sorted(glob.glob("all-results/*/block.meta"))
                   rows = sorted(glob.glob("all-results/*/rows.tsv"))
 
@@ -744,26 +1011,28 @@ jobs:
                   build_res = os.environ.get("BUILD_RES", "unknown")
                   shards_res = os.environ.get("SHARDS_RES", "unknown")
                   act4_res = os.environ.get("ACT4_RES", "unknown")
+                  bench_res = os.environ.get("BENCH_RES", "unknown")
                   block_res = os.environ.get("BLOCK_RES", "unknown")
                   run_isa = os.environ.get("RUN_ISA", "false").lower() == "true"
                   run_act4 = os.environ.get("RUN_ACT4", "false").lower() == "true"
+                  run_bench = os.environ.get("RUN_BENCH", "false").lower() == "true"
                   run_block = os.environ.get("RUN_BLOCK", "false").lower() == "true"
                   act4_filter = os.environ.get("ACT4_FILTER", "all")
                   act4_cosim = os.environ.get("ACT4_COSIM", "true").lower() == "true"
+                  bench_cosim = os.environ.get("BENCH_COSIM", "false").lower() == "true"
 
                   failures = 0
-                  total_isa = 0
-                  failed_isa = 0
-                  total_act4 = 0
-                  failed_act4 = 0
+                  total_isa = failed_isa = 0
+                  total_act4 = failed_act4 = 0
+                  total_bench = failed_bench = 0
 
                   lines = [
                       "# Nova CI Regression Report",
                       "",
                       f"- **Nova SHA:** `{nova_sha}`",
                       f"- **Run:** {run_url}",
-                      f"- **Selected suites:** riscv-tests=`{run_isa}`, ACT4=`{run_act4}` (filter=`{act4_filter}`, cosim=`{act4_cosim}`), block=`{run_block}`",
-                      f"- **Job results:** build=`{build_res}`, riscv-tests=`{shards_res}`, act4=`{act4_res}`, block=`{block_res}`",
+                      f"- **Selected suites:** riscv-tests=`{run_isa}`, ACT4=`{run_act4}` (filter=`{act4_filter}`, cosim=`{act4_cosim}`), benchmarks=`{run_bench}` (cosim=`{bench_cosim}`), block=`{run_block}`",
+                      f"- **Job results:** build=`{build_res}`, riscv-tests=`{shards_res}`, act4=`{act4_res}`, benchmarks=`{bench_res}`, block=`{block_res}`",
                   ]
 
                   if run_isa:
@@ -806,6 +1075,17 @@ jobs:
                           lines.append(f"| {kv.get('shard', '?')} | {st} | {tot} | {flt} |")
                       lines += ["", f"**ACT4 ELF cases:** {total_act4} | **Failed:** {failed_act4}"]
 
+                  if run_bench:
+                      for m in bench_metas:
+                          kv = dict(tok.split("=", 1) for tok in open(m).read().strip().split())
+                          st = kv.get("status", "UNKNOWN")
+                          tot = int(kv.get("total", "0"))
+                          flt = int(kv.get("fail", "0"))
+                          total_bench += tot
+                          failed_bench += flt
+                          if st not in ("PASS", "SKIP"):
+                              failures += 1
+
                   if run_block:
                       lines += ["", "## Block-Level Tests (Consolidated)", ""]
                       if not blocks:
@@ -819,8 +1099,10 @@ jobs:
 
                   failed_isa_cases = []
                   failed_act4_cases = []
+                  failed_bench_cases = []
                   failed_block = []
-                  act4_ext_stats = collections.defaultdict(lambda: [0, 0])  # [total, fail]
+                  bench_rows = []
+                  act4_ext_stats = collections.defaultdict(lambda: [0, 0])
                   for r in rows:
                       for line in open(r):
                           parts = line.rstrip("\n").split("\t")
@@ -834,6 +1116,13 @@ jobs:
                               if st != "PASS":
                                   act4_ext_stats[ext][1] += 1
                                   failed_act4_cases.append((case, src))
+                          elif src.startswith("bench-shard-"):
+                              cyc = parts[3] if len(parts) > 3 else "-"
+                              ins = parts[4] if len(parts) > 4 else "-"
+                              ipc = parts[5] if len(parts) > 5 else "-"
+                              bench_rows.append((case, st, cyc, ins, ipc))
+                              if st != "PASS":
+                                  failed_bench_cases.append((case, src))
                           elif src == "block":
                               if st != "PASS":
                                   failed_block.append((case, src))
@@ -853,8 +1142,21 @@ jobs:
                           tot, flt = act4_ext_stats[ext]
                           lines.append(f"| `{ext}` | {tot} | {tot - flt} | {flt} |")
 
+                  if run_bench:
+                      lines += [
+                          "",
+                          f"## Benchmarks Summary (cosim=`{bench_cosim}`)",
+                          "",
+                          "| Benchmark | Status | Cycles | Insts / Commits | IPC |",
+                          "| :--- | :--- | ---: | ---: | ---: |",
+                      ]
+                      for case, st, cyc, ins, ipc in sorted(bench_rows):
+                          lines.append(f"| `{case}` | {st} | {cyc} | {ins} | {ipc} |")
+                      lines += ["", f"**Benchmark cases:** {total_bench} | **Failed:** {failed_bench}"]
+
                   failed_isa_cases.sort()
                   failed_act4_cases.sort()
+                  failed_bench_cases.sort()
                   failed_block.sort()
 
                   if run_isa:
@@ -883,6 +1185,13 @@ jobs:
                       else:
                           lines.append("None.")
 
+                  if run_bench:
+                      lines += ["", f"## Failed Benchmarks ({len(failed_bench_cases)})", ""]
+                      if failed_bench_cases:
+                          lines += [f"- `{case}`" for case, _ in failed_bench_cases]
+                      else:
+                          lines.append("None.")
+
                   if run_block:
                       lines += ["", f"## Failed Block Tests ({len(failed_block)})", ""]
                       if failed_block:
@@ -900,15 +1209,18 @@ jobs:
                   with open("out/nova-ci-results.tsv", "w") as out_f:
                       out_f.write("status\tcase\tsource\n")
                       for r in rows:
-                          out_f.write(open(r).read())
+                          for line in open(r):
+                              p = line.rstrip("\n").split("\t")
+                              out_f.write("\t".join(p[:3]) + "\n")
 
                   job_bad = (
                       build_res != "success"
                       or (run_isa and shards_res != "success")
                       or (run_act4 and act4_res != "success")
+                      or (run_bench and bench_res != "success")
                       or (run_block and block_res != "success")
                   )
-                  if failures > 0 or failed_isa > 0 or failed_act4 > 0 or job_bad:
+                  if failures > 0 or failed_isa > 0 or failed_act4 > 0 or failed_bench > 0 or job_bad:
                       raise SystemExit(1)
                   PY
 
