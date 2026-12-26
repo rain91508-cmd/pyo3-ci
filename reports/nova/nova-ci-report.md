@@ -1,8 +1,8 @@
 # Nova Co-Sim Regression Report
 
-- **Nova SHA:** `75d306857db39456cfd971fd9ad46da9201de892`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/51987335723
-- **Job results:** build=`success`, shards=`failure`, block=`success`
+- **Nova SHA:** `aa85c2b313caaf020a7e4d03d8f65eb16a3a1198`
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/51994984126
+- **Job results:** build=`success`, shards=`success`, block=`success`
 
 ## Dynamic Cosim Shards (4x parallel)
 
@@ -10,10 +10,10 @@
 | :--- | :--- | ---: | ---: |
 | 1 | PASS | 25 | 0 |
 | 2 | PASS | 24 | 0 |
-| 3 | FAIL | 24 | 1 |
+| 3 | PASS | 24 | 0 |
 | 4 | PASS | 24 | 0 |
 | 5 | PASS | 24 | 0 |
-| 6 | FAIL | 24 | 1 |
+| 6 | PASS | 24 | 0 |
 | 7 | PASS | 24 | 0 |
 | 8 | PASS | 24 | 0 |
 | 9 | PASS | 24 | 0 |
@@ -25,7 +25,7 @@
 | 15 | PASS | 24 | 0 |
 | 16 | PASS | 24 | 0 |
 | 17 | PASS | 24 | 0 |
-| 18 | FAIL | 24 | 1 |
+| 18 | PASS | 24 | 0 |
 | 19 | PASS | 24 | 0 |
 | 20 | PASS | 24 | 0 |
 
@@ -33,18 +33,11 @@
 
 - `block status=PASS fail=0 rc=0`
 
-**Total ELF cases:** 481 | **Failed ELF cases:** 3
+**Total ELF cases:** 481 | **Failed ELF cases:** 0
 
-## Failed ELF Tests (3)
+## Failed ELF Tests (0)
 
-<details>
-<summary>3 failed ELF tests (click to expand)</summary>
-
-- `rv64mi-p-illegal`
-- `rv64uzbs-v-bset`
-- `rv64uziccid-v-ziccid`
-
-</details>
+None.
 
 ## Failed Block Tests (0)
 
