@@ -1,20 +1,24 @@
 ---
-# Run the Nova RV64GCV co-simulation suites (-p- and -v- ELFs + consolidated
-# block tests) in GitHub Actions, mirroring pyo3-ci's artifact/report
-# architecture.
+# Run Nova RV64GCV regression suites in GitHub Actions (selectable from the Run page):
+#   - riscv-tests (-p-, -v-, rv64gcv-p-*) with Sail co-sim
+#   - ACT4 (riscv-arch-test RV64I, 26 extensions) with Sail co-sim or bare-metal self-check
+#   - Nova consolidated block-level unit tests
+#
+# Compile & Release Cache Architecture:
+#   - Rust cargo registry/git/target cached via actions/cache@v5
+#   - Prebuilt riscv-tests ELFs cached in GitHub Release (nova-isa-elfs-latest)
+#   - Prebuilt ACT4 ELFs cached in GitHub Release (nova-act4-elfs-latest)
+#   - Prebuilt sail_riscv_sim 0.16 cached in GitHub Release (sail-riscv-0.16)
 #
 # Topology:
-#   1. nova-build        : builds nova_run --release, partitions -p- and -v-
-#                          ELFs dynamically across up to 20 shards (4x parallel
-#                          per shard), and packages prebuilt sail_riscv_sim.
-#   2. nova-cosim-shards : up to 20 matrix runners, each executing its shard
-#                          with 4 parallel --cosim workers against upstream
-#                          sail_riscv_sim.
-#   3. nova-block-tests  : 1 consolidated runner executing block/unit test
-#                          suites (4x parallel).
-#   4. nova-summary      : 1 final aggregator & gate job; checks in report
-#                          ONLY under reports/nova/ (never touching
-#                          reports/latest/).
+#   1. nova-build        : builds nova_run --release, fetches (or builds & caches)
+#                          selected ELF releases + sail_riscv_sim, and partitions
+#                          each enabled suite dynamically across up to 20 shards.
+#   2. nova-cosim-shards : up to 20 matrix runners (4x parallel) for riscv-tests.
+#   3. nova-act4-shards  : up to 20 matrix runners (4x parallel) for ACT4.
+#   4. nova-block-tests  : 1 consolidated runner (4x parallel) for block unit tests.
+#   5. nova-summary      : aggregates all enabled suites & checks in report under
+#                          reports/nova/ only (never touching reports/latest/).
 
 name: Nova CI (cosim)
 
@@ -26,10 +30,40 @@ on:
                 required: false
                 default: main
                 type: string
+            run_isa_tests:
+                description: Run riscv-tests (-p-, -v-, rv64gcv) with Sail co-sim
+                required: false
+                default: true
+                type: boolean
+            run_act4_tests:
+                description: Run ACT4 (riscv-arch-test RV64I) suite
+                required: false
+                default: false
+                type: boolean
+            run_block_tests:
+                description: Run Nova consolidated block-level unit tests
+                required: false
+                default: true
+                type: boolean
+            act4_extensions:
+                description: ACT4 suite filter (all, or comma list e.g. I,M,F,D,Zaamo,Zalrsc)
+                required: false
+                default: all
+                type: string
+            act4_cosim:
+                description: Run ACT4 with --cosim against Sail (false = faster self-check bare-metal)
+                required: false
+                default: true
+                type: boolean
             elf_release_tag:
-                description: Release tag hosting prebuilt -p- and -v- ELFs
+                description: Release tag hosting prebuilt riscv-tests ELFs
                 required: false
                 default: nova-isa-elfs-latest
+                type: string
+            act4_release_tag:
+                description: Release tag hosting prebuilt ACT4 ELFs (auto-built on miss)
+                required: false
+                default: nova-act4-elfs-latest
                 type: string
             sail_sim_release_tag:
                 description: Release tag hosting prebuilt sail_riscv_sim 0.16
@@ -37,7 +71,7 @@ on:
                 default: sail-riscv-0.16
                 type: string
             cosim_max_cycles:
-                description: Per-test cycle cap for nova_run --cosim
+                description: Per-test cycle cap for nova_run (Zfa/Zfh/Zfhmin floor at 1500000)
                 required: false
                 default: '400000'
                 type: string
@@ -50,19 +84,23 @@ env:
     CARGO_TERM_COLOR: always
     NOVA_HOSTS: '20'
     NOVA_PER_HOST_PARALLEL: '4'
+    ACT4_ALL_EXTENSIONS: 'I,M,F,D,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
 
 jobs:
     nova-build:
-        name: nova / build model & dynamic shard plan
+        name: nova / build model & dynamic shard plans
         runs-on: ubuntu-24.04
-        timeout-minutes: 60
+        timeout-minutes: 120
         permissions:
-            contents: write   # publish ELF/sail prebuilt releases in this repo
+            contents: write   # publish ELF/ACT4/sail prebuilt releases in this repo
         outputs:
             nova_sha: ${{ steps.checkout.outputs.nova_sha }}
-            shards: ${{ steps.plan.outputs.shards }}
-            shard-count: ${{ steps.plan.outputs.shard-count }}
-            total-elfs: ${{ steps.plan.outputs.total-elfs }}
+            shards: ${{ steps.plan-isa.outputs.shards }}
+            shard-count: ${{ steps.plan-isa.outputs.shard-count }}
+            total-elfs: ${{ steps.plan-isa.outputs.total-elfs }}
+            act4-shards: ${{ steps.plan-act4.outputs.shards }}
+            act4-shard-count: ${{ steps.plan-act4.outputs.shard-count }}
+            total-act4-elfs: ${{ steps.plan-act4.outputs.total-elfs }}
         steps:
             - name: Checkout nova (private-ready via KEY_PULL_REPO)
               id: checkout
@@ -78,26 +116,66 @@ jobs:
                   echo "nova_sha=${SHA}" >> "$GITHUB_OUTPUT"
                   echo "nova @ ${NOVA_REF}: ${SHA:0:10}"
 
-            - name: Ensure prebuilt -p-/-v- ELFs & sail_riscv_sim 0.16 releases (or build & publish)
+            - name: Ensure prebuilt sail_riscv_sim 0.16 release (or build & publish)
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests }}
+              shell: bash
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  RELEASE_GH_TOKEN: ${{ github.token }}
+                  SAIL_TAG: ${{ inputs.sail_sim_release_tag || 'sail-riscv-0.16' }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p "$RUNNER_TEMP/sail_raw" "$RUNNER_TEMP/sail"
+                  have_sail=0
+                  if GH_TOKEN="$RELEASE_GH_TOKEN" gh release download "$SAIL_TAG" --repo rain91508-cmd/pyo3-ci --dir "$RUNNER_TEMP/sail_raw" >/dev/null 2>&1; then
+                      have_sail=1
+                  fi
+                  if [ "$have_sail" -eq 0 ]; then
+                      echo "::notice::Release ${SAIL_TAG} not found; fetching/building upstream sail_riscv_sim 0.16"
+                      mkdir -p "$RUNNER_TEMP/sail_src"
+                      GH_REL="https://github.com"
+                      SAIL_URL="${GH_REL}/riscv/sail-riscv/releases/download/0.16/sail-riscv-Linux-x86_64.tar.gz"
+                      if curl -fsSL "$SAIL_URL" -o "$RUNNER_TEMP/sail_raw/sail-riscv-Linux-x86_64.tar.gz"; then
+                          tar -xzf "$RUNNER_TEMP/sail_raw/sail-riscv-Linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sail_src"
+                      else
+                          sudo apt-get update -o Acquire::Retries=3 && sudo apt-get install -y --no-install-recommends build-essential cmake libgmp-dev pkg-config z3 opam
+                          git clone --depth 1 --branch 0.16 "${GH_REL}/riscv/sail-riscv.git" "$RUNNER_TEMP/sail_src/repo"
+                          make -C "$RUNNER_TEMP/sail_src/repo" -j"$(nproc)" c_emulator/sail_riscv_sim
+                          cp "$RUNNER_TEMP/sail_src/repo/build/c_emulator/sail_riscv_sim" "$RUNNER_TEMP/sail_raw/sail_riscv_sim"
+                      fi
+                      SIM_FOUND="$(find "$RUNNER_TEMP/sail_src" "$RUNNER_TEMP/sail_raw" -type f -name sail_riscv_sim | head -n 1)"
+                      chmod +x "$SIM_FOUND" && cp "$SIM_FOUND" "$RUNNER_TEMP/sail_raw/sail_riscv_sim"
+                      SAIL_TAR="$RUNNER_TEMP/sail-riscv-sim-0.16-linux-x86_64.tar.gz"
+                      tar -czf "$SAIL_TAR" -C "$RUNNER_TEMP/sail_raw" sail_riscv_sim
+                      if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$SAIL_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
+                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release upload "$SAIL_TAG" "$SAIL_TAR" --repo rain91508-cmd/pyo3-ci --clobber
+                      else
+                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$SAIL_TAG" "$SAIL_TAR" --repo rain91508-cmd/pyo3-ci --title "Sail RISC-V Simulator 0.16 (${SAIL_TAG})" --notes "Auto-provisioned upstream sail_riscv_sim 0.16" --prerelease
+                      fi
+                  fi
+                  for f in "$RUNNER_TEMP/sail_raw"/*.tar.gz "$RUNNER_TEMP/sail_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/sail"; done
+                  find "$RUNNER_TEMP/sail_raw" -maxdepth 2 -type f -name "sail_riscv_sim" -exec cp -t "$RUNNER_TEMP/sail" {} + 2>/dev/null || true
+                  chmod +x "$RUNNER_TEMP/sail/sail_riscv_sim"
+
+            - name: Ensure prebuilt riscv-tests ELFs release (or build & publish)
+              if: ${{ inputs.run_isa_tests }}
               shell: bash
               env:
                   GH_TOKEN: ${{ github.token }}
                   RELEASE_GH_TOKEN: ${{ github.token }}
                   ELF_TAG: ${{ inputs.elf_release_tag || 'nova-isa-elfs-latest' }}
-                  SAIL_TAG: ${{ inputs.sail_sim_release_tag || 'sail-riscv-0.16' }}
-                  NOVA_SHA: ${{ steps.checkout.outputs.nova_sha }}
               run: |
                   set -euo pipefail
-                  mkdir -p "$RUNNER_TEMP/elfs_raw" "$RUNNER_TEMP/elfs" "$RUNNER_TEMP/sail_raw" "$RUNNER_TEMP/sail"
+                  mkdir -p "$RUNNER_TEMP/elfs_raw" "$RUNNER_TEMP/elfs"
                   have_elf=0
                   if GH_TOKEN="$RELEASE_GH_TOKEN" gh release download "$ELF_TAG" --repo rain91508-cmd/pyo3-ci --dir "$RUNNER_TEMP/elfs_raw" >/dev/null 2>&1; then
                       have_elf=1
                   fi
                   if [ "$have_elf" -eq 0 ]; then
                       echo "::notice::Release ${ELF_TAG} not found; building Nova ISA ELFs"
+                      GH_REL="https://github.com"
                       if ! command -v riscv64-unknown-elf-gcc >/dev/null 2>&1; then
                           mkdir -p "$RUNNER_TEMP/riscv-tc"
-                          GH_REL="https://github.com"
                           TC_URL="${GH_REL}/riscv-collab/riscv-gnu-toolchain/releases/latest/download/riscv64-elf-ubuntu-24.04-gcc.tar.xz"
                           curl -fsSL "$TC_URL" -o "$RUNNER_TEMP/riscv-tc.tar.xz"
                           tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc" --strip-components=1 || tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc"
@@ -107,8 +185,8 @@ jobs:
                       mkdir -p "$RUNNER_TEMP/elfs_built"
                       RISCV_TESTS_DIR="$RUNNER_TEMP/riscv-tests"
                       if [ ! -d "$RISCV_TESTS_DIR/.git" ]; then
-                          git clone --depth 1 --recursive https://github.com/riscv-software-src/riscv-tests.git "$RISCV_TESTS_DIR" || \
-                            git clone --depth 1 https://github.com/riscv-software-src/riscv-tests.git "$RISCV_TESTS_DIR"
+                          git clone --depth 1 --recursive "${GH_REL}/riscv-software-src/riscv-tests.git" "$RISCV_TESTS_DIR" || \
+                            git clone --depth 1 "${GH_REL}/riscv-software-src/riscv-tests.git" "$RISCV_TESTS_DIR"
                       fi
                       if [ -f "$RISCV_TESTS_DIR/configure" ]; then
                           (
@@ -141,39 +219,56 @@ jobs:
                           GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$ELF_TAG" "$ELF_TAR" --repo rain91508-cmd/pyo3-ci --title "Nova ISA ELFs (${ELF_TAG})" --notes "Auto-built Nova RV64GCV ELFs" --prerelease
                       fi
                   fi
-                  have_sail=0
-                  if GH_TOKEN="$RELEASE_GH_TOKEN" gh release download "$SAIL_TAG" --repo rain91508-cmd/pyo3-ci --dir "$RUNNER_TEMP/sail_raw" >/dev/null 2>&1; then
-                      have_sail=1
-                  fi
-                  if [ "$have_sail" -eq 0 ]; then
-                      echo "::notice::Release ${SAIL_TAG} not found; fetching/building upstream sail_riscv_sim 0.16"
-                      mkdir -p "$RUNNER_TEMP/sail_src"
-                      GH_REL="https://github.com"
-                      SAIL_URL="${GH_REL}/riscv/sail-riscv/releases/download/0.16/sail-riscv-Linux-x86_64.tar.gz"
-                      if curl -fsSL "$SAIL_URL" -o "$RUNNER_TEMP/sail_raw/sail-riscv-Linux-x86_64.tar.gz"; then
-                          tar -xzf "$RUNNER_TEMP/sail_raw/sail-riscv-Linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sail_src"
-                      else
-                          sudo apt-get update -o Acquire::Retries=3 && sudo apt-get install -y --no-install-recommends build-essential cmake libgmp-dev pkg-config z3 opam
-                          git clone --depth 1 --branch 0.16 "https://github.com/riscv/sail-riscv.git" "$RUNNER_TEMP/sail_src/repo"
-                          make -C "$RUNNER_TEMP/sail_src/repo" -j"$(nproc)" c_emulator/sail_riscv_sim
-                          cp "$RUNNER_TEMP/sail_src/repo/build/c_emulator/sail_riscv_sim" "$RUNNER_TEMP/sail_raw/sail_riscv_sim"
-                      fi
-                      SIM_FOUND="$(find "$RUNNER_TEMP/sail_src" "$RUNNER_TEMP/sail_raw" -type f -name sail_riscv_sim | head -n 1)"
-                      chmod +x "$SIM_FOUND" && cp "$SIM_FOUND" "$RUNNER_TEMP/sail_raw/sail_riscv_sim"
-                      SAIL_TAR="$RUNNER_TEMP/sail-riscv-sim-0.16-linux-x86_64.tar.gz"
-                      tar -czf "$SAIL_TAR" -C "$RUNNER_TEMP/sail_raw" sail_riscv_sim
-                      if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$SAIL_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
-                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release upload "$SAIL_TAG" "$SAIL_TAR" --repo rain91508-cmd/pyo3-ci --clobber
-                      else
-                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$SAIL_TAG" "$SAIL_TAR" --repo rain91508-cmd/pyo3-ci --title "Sail RISC-V Simulator 0.16 (${SAIL_TAG})" --notes "Auto-provisioned upstream sail_riscv_sim 0.16" --prerelease
-                      fi
-                  fi
                   for f in "$RUNNER_TEMP/elfs_raw"/*.tar.gz "$RUNNER_TEMP/elfs_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/elfs"; done
                   find "$RUNNER_TEMP/elfs_raw" -maxdepth 2 -type f \( -name "*-p-*" -o -name "*-v-*" -o -name "*.elf" \) ! -name "*.dump" ! -name "*.hex" ! -name "*.d" -exec cp -t "$RUNNER_TEMP/elfs" {} + 2>/dev/null || true
-                  for f in "$RUNNER_TEMP/sail_raw"/*.tar.gz "$RUNNER_TEMP/sail_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/sail"; done
-                  find "$RUNNER_TEMP/sail_raw" -maxdepth 2 -type f -name "sail_riscv_sim" -exec cp -t "$RUNNER_TEMP/sail" {} + 2>/dev/null || true
+
+            - name: Ensure prebuilt ACT4 ELFs release (or build & publish)
+              if: ${{ inputs.run_act4_tests }}
+              shell: bash
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  RELEASE_GH_TOKEN: ${{ github.token }}
+                  KEY_PULL_REPO: ${{ secrets.KEY_PULL_REPO }}
+                  ACT4_TAG: ${{ inputs.act4_release_tag || 'nova-act4-elfs-latest' }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p "$RUNNER_TEMP/act4_raw" "$RUNNER_TEMP/act4-elfs"
+                  have_act4=0
+                  if GH_TOKEN="$RELEASE_GH_TOKEN" gh release download "$ACT4_TAG" --repo rain91508-cmd/pyo3-ci --dir "$RUNNER_TEMP/act4_raw" >/dev/null 2>&1; then
+                      have_act4=1
+                  fi
+                  if [ "$have_act4" -eq 0 ]; then
+                      echo "::notice::Release ${ACT4_TAG} not found; building ACT4 RV64I ELFs (26 extensions) and caching to release"
+                      GEM5_DIR="$RUNNER_TEMP/gem5-act4"
+                      rm -rf "$GEM5_DIR"
+                      git clone --depth 1 --branch pycpu \
+                          "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/gem5.git" "$GEM5_DIR"
+                      git -C "$GEM5_DIR" -c "url.https://github.com/.insteadOf=git@github.com:" \
+                          submodule update --init --recursive -- src/cpu/pyo3/riscv-arch-test
+                      export PATH="$RUNNER_TEMP/sail:$PATH"
+                      (
+                          cd "$GEM5_DIR/src/cpu/pyo3"
+                          BUILD_RV64E=0 \
+                          GITHUB_API_TOKEN="$KEY_PULL_REPO" \
+                          EXTENSIONS="$ACT4_ALL_EXTENSIONS" \
+                          ./build_riscv_arch_tests.sh
+                      )
+                      ACT4_STAGE="$RUNNER_TEMP/act4_stage"
+                      rm -rf "$ACT4_STAGE" && mkdir -p "$ACT4_STAGE"
+                      cp -r "$GEM5_DIR/src/cpu/pyo3/riscv-arch-test/work/pyo3-o3cl-rv64/elfs/rv64i" "$ACT4_STAGE/rv64i"
+                      ACT4_TAR="$RUNNER_TEMP/nova-act4-elfs-latest.tar.gz"
+                      tar -czf "$ACT4_TAR" -C "$ACT4_STAGE" rv64i
+                      cp "$ACT4_TAR" "$RUNNER_TEMP/act4_raw/"
+                      if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$ACT4_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
+                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release upload "$ACT4_TAG" "$ACT4_TAR" --repo rain91508-cmd/pyo3-ci --clobber
+                      else
+                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$ACT4_TAG" "$ACT4_TAR" --repo rain91508-cmd/pyo3-ci --title "Nova ACT4 ELFs (${ACT4_TAG})" --notes "Auto-built ACT4 RV64I ELFs (26 extensions)" --prerelease
+                      fi
+                  fi
+                  for f in "$RUNNER_TEMP/act4_raw"/*.tar.gz "$RUNNER_TEMP/act4_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/act4-elfs"; done
 
             - name: Cache cargo registry and target
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests }}
               uses: actions/cache@v5
               with:
                   path: |
@@ -185,15 +280,24 @@ jobs:
                       ${{ runner.os }}-nova-cargo-
 
             - name: Build nova_run release binary
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests }}
               working-directory: nova
               run: cargo build --locked --release --bin nova_run
 
-            - name: Partition -p- and -v- ELFs dynamically across <=20 shards
-              id: plan
+            - name: Partition riscv-tests ELFs dynamically across <=20 shards
+              id: plan-isa
               shell: bash
+              env:
+                  RUN_ISA: ${{ inputs.run_isa_tests }}
               run: |
                   python3 - <<'PY'
-                  import glob, json, math, os
+                  import json, math, os
+
+                  if os.environ.get("RUN_ISA", "false").lower() != "true":
+                      with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                          f.write("shards=[1]\nshard-count=0\ntotal-elfs=0\n")
+                      print("ISA suite disabled")
+                      raise SystemExit(0)
 
                   elf_root = os.path.join(os.environ["RUNNER_TEMP"], "elfs")
                   elfs = []
@@ -206,8 +310,7 @@ jobs:
                               with open(full, "rb") as ef:
                                   if ef.read(4) != b"\x7fELF":
                                       continue
-                              rel = os.path.relpath(full, elf_root)
-                              elfs.append(rel)
+                              elfs.append(os.path.relpath(full, elf_root))
                   elfs = sorted(set(elfs))
 
                   max_hosts = int(os.environ.get("NOVA_HOSTS", "20"))
@@ -231,22 +334,106 @@ jobs:
                       f.write(f"shard-count={len(shards)}\n")
                       f.write(f"total-elfs={len(elfs)}\n")
 
-                  print(f"Planned {len(elfs)} ELFs across {len(shards)} shards (4x parallel per shard)")
+                  print(f"Planned {len(elfs)} riscv-tests ELFs across {len(shards)} shards (4x parallel per shard)")
                   PY
 
-            - name: Upload build bundle (nova_run, ELFs, sail_riscv_sim, plan)
+            - name: Partition ACT4 ELFs dynamically across <=20 shards
+              id: plan-act4
+              shell: bash
+              env:
+                  RUN_ACT4: ${{ inputs.run_act4_tests }}
+                  ACT4_FILTER: ${{ inputs.act4_extensions || 'all' }}
+              run: |
+                  python3 - <<'PY'
+                  import json, math, os
+
+                  if os.environ.get("RUN_ACT4", "false").lower() != "true":
+                      with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                          f.write("shards=[1]\nshard-count=0\ntotal-elfs=0\n")
+                      print("ACT4 suite disabled")
+                      raise SystemExit(0)
+
+                  raw_filter = os.environ.get("ACT4_FILTER", "all").strip()
+                  allowed = None
+                  if raw_filter and raw_filter.lower() != "all":
+                      allowed = {tok.strip().lower() for tok in raw_filter.split(",") if tok.strip()}
+
+                  elf_root = os.path.join(os.environ["RUNNER_TEMP"], "act4-elfs")
+                  elfs = []
+                  for root, _, files in os.walk(elf_root):
+                      for name in sorted(files):
+                          if not name.endswith(".elf"):
+                              continue
+                          full = os.path.join(root, name)
+                          rel = os.path.relpath(full, elf_root)
+                          # rel is typically rv64i/<EXT>/<test>.elf
+                          parts = rel.split(os.sep)
+                          ext_dir = parts[1] if len(parts) >= 3 and parts[0].startswith("rv64") else parts[0]
+                          if allowed is not None and ext_dir.lower() not in allowed:
+                              continue
+                          with open(full, "rb") as ef:
+                              if ef.read(4) != b"\x7fELF":
+                                  continue
+                          elfs.append(rel)
+                  elfs = sorted(set(elfs))
+
+                  max_hosts = int(os.environ.get("NOVA_HOSTS", "20"))
+                  per_host = int(os.environ.get("NOVA_PER_HOST_PARALLEL", "4"))
+
+                  if not elfs:
+                      shards = [{"id": 1, "elfs": []}]
+                  else:
+                      n_shards = min(max_hosts, max(1, math.ceil(len(elfs) / per_host)))
+                      buckets = [[] for _ in range(n_shards)]
+                      for idx, elf in enumerate(elfs):
+                          buckets[idx % n_shards].append(elf)
+                      shards = [{"id": i + 1, "elfs": buckets[i]} for i in range(n_shards)]
+
+                  plan_path = os.path.join(os.environ["RUNNER_TEMP"], "nova-act4-shard-plan.json")
+                  with open(plan_path, "w") as f:
+                      json.dump({"total": len(elfs), "filter": raw_filter, "shards": shards}, f, indent=2)
+
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                      f.write(f"shards={json.dumps([s['id'] for s in shards])}\n")
+                      f.write(f"shard-count={len(shards)}\n")
+                      f.write(f"total-elfs={len(elfs)}\n")
+
+                  print(f"Planned {len(elfs)} ACT4 ELFs (filter={raw_filter}) across {len(shards)} shards (4x parallel per shard)")
+                  PY
+
+            - name: Upload binary bundle (nova_run, sail_riscv_sim)
+              if: ${{ inputs.run_isa_tests || inputs.run_act4_tests }}
               uses: actions/upload-artifact@v6
               with:
-                  name: nova-build-bundle
+                  name: nova-bin-bundle
                   path: |
                       nova/target/release/nova_run
-                      ${{ runner.temp }}/nova-shard-plan.json
-                      ${{ runner.temp }}/elfs/**
                       ${{ runner.temp }}/sail/**
                   retention-days: 7
 
+            - name: Upload riscv-tests ELF bundle
+              if: ${{ inputs.run_isa_tests }}
+              uses: actions/upload-artifact@v6
+              with:
+                  name: nova-isa-bundle
+                  path: |
+                      ${{ runner.temp }}/nova-shard-plan.json
+                      ${{ runner.temp }}/elfs/**
+                  retention-days: 7
+
+            - name: Upload ACT4 ELF bundle
+              if: ${{ inputs.run_act4_tests }}
+              uses: actions/upload-artifact@v6
+              with:
+                  name: nova-act4-bundle
+                  path: |
+                      ${{ runner.temp }}/nova-act4-shard-plan.json
+                      ${{ runner.temp }}/act4-elfs/**
+                  retention-days: 7
+
     nova-cosim-shards:
-        name: nova / cosim shard ${{ matrix.shard }}/${{ needs.nova-build.outputs.shard-count }} (4x)
+        name: nova / riscv-tests shard ${{ matrix.shard }}/${{ needs.nova-build.outputs.shard-count }} (4x)
+        if: ${{ inputs.run_isa_tests }}
         needs: nova-build
         runs-on: ubuntu-24.04
         timeout-minutes: 60
@@ -265,13 +452,19 @@ jobs:
                   git clone --depth 1 --branch "${NOVA_REF}" \
                       "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
 
-            - name: Download build bundle
+            - name: Download binary bundle
               uses: actions/download-artifact@v7
               with:
-                  name: nova-build-bundle
-                  path: bundle
+                  name: nova-bin-bundle
+                  path: bin-bundle
 
-            - name: Run shard -p-/-v- ELFs with --cosim (4 parallel)
+            - name: Download riscv-tests ELF bundle
+              uses: actions/download-artifact@v7
+              with:
+                  name: nova-isa-bundle
+                  path: isa-bundle
+
+            - name: Run shard riscv-tests ELFs with --cosim (4 parallel)
               shell: bash
               env:
                   SHARD_ID: ${{ matrix.shard }}
@@ -279,9 +472,9 @@ jobs:
               run: |
                   set -euo pipefail
                   mkdir -p results
-                  PLAN_FILE="$(find bundle -name nova-shard-plan.json | head -n 1)"
-                  SIM_BIN="$(find bundle -type f -name sail_riscv_sim | head -n 1)"
-                  NOVA_BIN="$(find bundle -type f -name nova_run | head -n 1)"
+                  PLAN_FILE="$(find isa-bundle -name nova-shard-plan.json | head -n 1)"
+                  SIM_BIN="$(find bin-bundle -type f -name sail_riscv_sim | head -n 1)"
+                  NOVA_BIN="$(find bin-bundle -type f -name nova_run | head -n 1)"
                   ELF_ROOT="$(dirname "$PLAN_FILE")/elfs"
 
                   test -n "$PLAN_FILE" && test -n "$SIM_BIN" && test -n "$NOVA_BIN"
@@ -333,8 +526,115 @@ jobs:
                   path: results/
                   retention-days: 14
 
+    nova-act4-shards:
+        name: nova / ACT4 shard ${{ matrix.shard }}/${{ needs.nova-build.outputs.act4-shard-count }} (4x)
+        if: ${{ inputs.run_act4_tests }}
+        needs: nova-build
+        runs-on: ubuntu-24.04
+        timeout-minutes: 90
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: ${{ fromJson(needs.nova-build.outputs.act4-shards) }}
+        steps:
+            - name: Checkout nova (private-ready via KEY_PULL_REPO)
+              shell: bash
+              env:
+                  NOVA_REF: ${{ inputs.nova_ref || 'main' }}
+                  KEY_PULL_REPO: ${{ secrets.KEY_PULL_REPO }}
+              run: |
+                  set -euo pipefail
+                  git clone --depth 1 --branch "${NOVA_REF}" \
+                      "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
+
+            - name: Download binary bundle
+              uses: actions/download-artifact@v7
+              with:
+                  name: nova-bin-bundle
+                  path: bin-bundle
+
+            - name: Download ACT4 ELF bundle
+              uses: actions/download-artifact@v7
+              with:
+                  name: nova-act4-bundle
+                  path: act4-bundle
+
+            - name: Run shard ACT4 ELFs (4 parallel)
+              shell: bash
+              env:
+                  SHARD_ID: ${{ matrix.shard }}
+                  MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
+                  ACT4_COSIM: ${{ inputs.act4_cosim }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p results
+                  PLAN_FILE="$(find act4-bundle -name nova-act4-shard-plan.json | head -n 1)"
+                  SIM_BIN="$(find bin-bundle -type f -name sail_riscv_sim | head -n 1)"
+                  NOVA_BIN="$(find bin-bundle -type f -name nova_run | head -n 1)"
+                  ELF_ROOT="$(dirname "$PLAN_FILE")/act4-elfs"
+
+                  test -n "$PLAN_FILE" && test -n "$NOVA_BIN"
+                  chmod +x "$NOVA_BIN"
+                  [ -n "$SIM_BIN" ] && chmod +x "$SIM_BIN"
+
+                  python3 - "$PLAN_FILE" "$SHARD_ID" > /tmp/act4-shard.list <<'PY'
+                  import json, sys
+                  plan = json.load(open(sys.argv[1]))
+                  target = int(sys.argv[2])
+                  for s in plan["shards"]:
+                      if s["id"] == target:
+                          for e in s["elfs"]:
+                              print(e)
+                  PY
+
+                  if [ ! -s /tmp/act4-shard.list ]; then
+                      echo "shard=${SHARD_ID} status=SKIP total=0 fail=0 rc=0" > "results/act4-shard-${SHARD_ID}.meta"
+                      exit 0
+                  fi
+
+                  export NOVA_BIN SIM_BIN ELF_ROOT MAX_CYCLES ACT4_COSIM
+                  set +e
+                  xargs -P "${NOVA_PER_HOST_PARALLEL}" -a /tmp/act4-shard.list -I{} bash -c '
+                      rel="$1"
+                      elf="${ELF_ROOT}/${rel}"
+                      safe_name="$(echo "$rel" | tr "/" "_")"
+                      log_file="results/${safe_name}.log"
+                      cap="$MAX_CYCLES"
+                      case "$rel" in
+                          */Zfa/*|*/Zfh/*|*/Zfhmin/*)
+                              if [ "$cap" -lt 1500000 ]; then cap=1500000; fi
+                              ;;
+                      esac
+                      if [ "$ACT4_COSIM" = "true" ]; then
+                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap" --cosim --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN")
+                      else
+                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap")
+                      fi
+                      if "${cmd[@]}" > "$log_file" 2>&1; then
+                          printf "PASS\t%s\tact4-shard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv
+                      else
+                          printf "FAIL\t%s\tact4-shard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv
+                      fi
+                  ' _ {}
+                  set -e
+
+                  total=$(wc -l < /tmp/act4-shard.list)
+                  fail=$(awk -F'\t' '$1 != "PASS" {c++} END {print c+0}' results/rows.tsv 2>/dev/null || echo 0)
+                  status=$([ "$fail" -eq 0 ] && echo "PASS" || echo "FAIL")
+                  echo "shard=${SHARD_ID} status=${status} total=${total} fail=${fail} rc=${fail}" > "results/act4-shard-${SHARD_ID}.meta"
+                  [ "$fail" -eq 0 ]
+
+            - name: Upload ACT4 shard results
+              if: always()
+              uses: actions/upload-artifact@v6
+              with:
+                  name: nova-results-act4-shard-${{ matrix.shard }}
+                  path: results/
+                  retention-days: 14
+
     nova-block-tests:
         name: nova / block-level tests (consolidated, 4x)
+        if: ${{ inputs.run_block_tests }}
         needs: nova-build
         runs-on: ubuntu-24.04
         timeout-minutes: 60
@@ -394,7 +694,7 @@ jobs:
 
     nova-summary:
         name: nova / summarize regression & checkin report
-        needs: [nova-build, nova-cosim-shards, nova-block-tests]
+        needs: [nova-build, nova-cosim-shards, nova-act4-shards, nova-block-tests]
         if: always()
         runs-on: ubuntu-24.04
         permissions:
@@ -416,15 +716,25 @@ jobs:
                   NOVA_SHA: ${{ needs.nova-build.outputs.nova_sha }}
                   BUILD_RES: ${{ needs.nova-build.result }}
                   SHARDS_RES: ${{ needs.nova-cosim-shards.result }}
+                  ACT4_RES: ${{ needs.nova-act4-shards.result }}
                   BLOCK_RES: ${{ needs.nova-block-tests.result }}
+                  RUN_ISA: ${{ inputs.run_isa_tests }}
+                  RUN_ACT4: ${{ inputs.run_act4_tests }}
+                  RUN_BLOCK: ${{ inputs.run_block_tests }}
+                  ACT4_FILTER: ${{ inputs.act4_extensions || 'all' }}
+                  ACT4_COSIM: ${{ inputs.act4_cosim }}
                   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
               run: |
                   python3 - <<'PY'
-                  import glob, os
+                  import collections, glob, os
 
-                  metas = sorted(
+                  isa_metas = sorted(
                       glob.glob("all-results/*/shard-*.meta"),
                       key=lambda p: int(p.rsplit("shard-", 1)[1].split(".")[0]),
+                  )
+                  act4_metas = sorted(
+                      glob.glob("all-results/*/act4-shard-*.meta"),
+                      key=lambda p: int(p.rsplit("act4-shard-", 1)[1].split(".")[0]),
                   )
                   blocks = sorted(glob.glob("all-results/*/block.meta"))
                   rows = sorted(glob.glob("all-results/*/rows.tsv"))
@@ -433,78 +743,152 @@ jobs:
                   run_url = os.environ.get("RUN_URL", "")
                   build_res = os.environ.get("BUILD_RES", "unknown")
                   shards_res = os.environ.get("SHARDS_RES", "unknown")
+                  act4_res = os.environ.get("ACT4_RES", "unknown")
                   block_res = os.environ.get("BLOCK_RES", "unknown")
+                  run_isa = os.environ.get("RUN_ISA", "false").lower() == "true"
+                  run_act4 = os.environ.get("RUN_ACT4", "false").lower() == "true"
+                  run_block = os.environ.get("RUN_BLOCK", "false").lower() == "true"
+                  act4_filter = os.environ.get("ACT4_FILTER", "all")
+                  act4_cosim = os.environ.get("ACT4_COSIM", "true").lower() == "true"
 
                   failures = 0
-                  total_elfs = 0
-                  failed_elfs = 0
+                  total_isa = 0
+                  failed_isa = 0
+                  total_act4 = 0
+                  failed_act4 = 0
 
                   lines = [
-                      "# Nova Co-Sim Regression Report",
+                      "# Nova CI Regression Report",
                       "",
                       f"- **Nova SHA:** `{nova_sha}`",
                       f"- **Run:** {run_url}",
-                      f"- **Job results:** build=`{build_res}`, shards=`{shards_res}`, block=`{block_res}`",
-                      "",
-                      "## Dynamic Cosim Shards (4x parallel)",
-                      "",
-                      "| Shard | Status | Total | Failures |",
-                      "| :--- | :--- | ---: | ---: |",
-                  ]
-                  for m in metas:
-                      kv = dict(tok.split("=", 1) for tok in open(m).read().strip().split())
-                      st = kv.get("status", "UNKNOWN")
-                      tot = int(kv.get("total", "0"))
-                      flt = int(kv.get("fail", "0"))
-                      total_elfs += tot
-                      failed_elfs += flt
-                      if st != "PASS" and st != "SKIP":
-                          failures += 1
-                      lines.append(f"| {kv.get('shard', '?')} | {st} | {tot} | {flt} |")
-
-                  lines += ["", "## Block-Level Tests (Consolidated)", ""]
-                  if not blocks:
-                      failures += 1
-                      lines.append("- `MISSING block.meta`")
-                  for b in blocks:
-                      txt = open(b).read().strip()
-                      if "status=PASS" not in txt:
-                          failures += 1
-                      lines.append(f"- `{txt}`")
-
-                  lines += [
-                      "",
-                      f"**Total ELF cases:** {total_elfs} | **Failed ELF cases:** {failed_elfs}",
+                      f"- **Selected suites:** riscv-tests=`{run_isa}`, ACT4=`{run_act4}` (filter=`{act4_filter}`, cosim=`{act4_cosim}`), block=`{run_block}`",
+                      f"- **Job results:** build=`{build_res}`, riscv-tests=`{shards_res}`, act4=`{act4_res}`, block=`{block_res}`",
                   ]
 
-                  failed_cases = []
+                  if run_isa:
+                      lines += [
+                          "",
+                          "## riscv-tests Cosim Shards (4x parallel)",
+                          "",
+                          "| Shard | Status | Total | Failures |",
+                          "| :--- | :--- | ---: | ---: |",
+                      ]
+                      for m in isa_metas:
+                          kv = dict(tok.split("=", 1) for tok in open(m).read().strip().split())
+                          st = kv.get("status", "UNKNOWN")
+                          tot = int(kv.get("total", "0"))
+                          flt = int(kv.get("fail", "0"))
+                          total_isa += tot
+                          failed_isa += flt
+                          if st not in ("PASS", "SKIP"):
+                              failures += 1
+                          lines.append(f"| {kv.get('shard', '?')} | {st} | {tot} | {flt} |")
+                      lines += ["", f"**riscv-tests ELF cases:** {total_isa} | **Failed:** {failed_isa}"]
+
+                  if run_act4:
+                      lines += [
+                          "",
+                          f"## ACT4 Shards (filter=`{act4_filter}`, cosim=`{act4_cosim}`, 4x parallel)",
+                          "",
+                          "| Shard | Status | Total | Failures |",
+                          "| :--- | :--- | ---: | ---: |",
+                      ]
+                      for m in act4_metas:
+                          kv = dict(tok.split("=", 1) for tok in open(m).read().strip().split())
+                          st = kv.get("status", "UNKNOWN")
+                          tot = int(kv.get("total", "0"))
+                          flt = int(kv.get("fail", "0"))
+                          total_act4 += tot
+                          failed_act4 += flt
+                          if st not in ("PASS", "SKIP"):
+                              failures += 1
+                          lines.append(f"| {kv.get('shard', '?')} | {st} | {tot} | {flt} |")
+                      lines += ["", f"**ACT4 ELF cases:** {total_act4} | **Failed:** {failed_act4}"]
+
+                  if run_block:
+                      lines += ["", "## Block-Level Tests (Consolidated)", ""]
+                      if not blocks:
+                          failures += 1
+                          lines.append("- `MISSING block.meta`")
+                      for b in blocks:
+                          txt = open(b).read().strip()
+                          if "status=PASS" not in txt:
+                              failures += 1
+                          lines.append(f"- `{txt}`")
+
+                  failed_isa_cases = []
+                  failed_act4_cases = []
                   failed_block = []
+                  act4_ext_stats = collections.defaultdict(lambda: [0, 0])  # [total, fail]
                   for r in rows:
                       for line in open(r):
                           parts = line.rstrip("\n").split("\t")
-                          if len(parts) >= 3 and parts[0] != "PASS":
-                              target = failed_block if parts[2] == "block" else failed_cases
-                              target.append((parts[1], parts[2]))
-                  failed_cases.sort()
+                          if len(parts) < 3:
+                              continue
+                          st, case, src = parts[0], parts[1], parts[2]
+                          if src.startswith("act4-shard-"):
+                              cparts = case.split("/")
+                              ext = cparts[1] if len(cparts) >= 3 and cparts[0].startswith("rv64") else cparts[0]
+                              act4_ext_stats[ext][0] += 1
+                              if st != "PASS":
+                                  act4_ext_stats[ext][1] += 1
+                                  failed_act4_cases.append((case, src))
+                          elif src == "block":
+                              if st != "PASS":
+                                  failed_block.append((case, src))
+                          else:
+                              if st != "PASS":
+                                  failed_isa_cases.append((case, src))
+
+                  if run_act4 and act4_ext_stats:
+                      lines += [
+                          "",
+                          "### ACT4 Per-Extension Summary",
+                          "",
+                          "| Extension | Total | Passed | Failed |",
+                          "| :--- | ---: | ---: | ---: |",
+                      ]
+                      for ext in sorted(act4_ext_stats):
+                          tot, flt = act4_ext_stats[ext]
+                          lines.append(f"| `{ext}` | {tot} | {tot - flt} | {flt} |")
+
+                  failed_isa_cases.sort()
+                  failed_act4_cases.sort()
                   failed_block.sort()
 
-                  lines += ["", f"## Failed ELF Tests ({len(failed_cases)})", ""]
-                  if failed_cases:
-                      lines += [
-                          "<details>",
-                          f"<summary>{len(failed_cases)} failed ELF tests (click to expand)</summary>",
-                          "",
-                      ]
-                      lines += [f"- `{case}`" for case, _ in failed_cases]
-                      lines += ["", "</details>"]
-                  else:
-                      lines.append("None.")
+                  if run_isa:
+                      lines += ["", f"## Failed riscv-tests ELFs ({len(failed_isa_cases)})", ""]
+                      if failed_isa_cases:
+                          lines += [
+                              "<details>",
+                              f"<summary>{len(failed_isa_cases)} failed riscv-tests ELFs (click to expand)</summary>",
+                              "",
+                          ]
+                          lines += [f"- `{case}`" for case, _ in failed_isa_cases]
+                          lines += ["", "</details>"]
+                      else:
+                          lines.append("None.")
 
-                  lines += ["", f"## Failed Block Tests ({len(failed_block)})", ""]
-                  if failed_block:
-                      lines += [f"- `{case}`" for case, _ in failed_block]
-                  else:
-                      lines.append("None.")
+                  if run_act4:
+                      lines += ["", f"## Failed ACT4 ELFs ({len(failed_act4_cases)})", ""]
+                      if failed_act4_cases:
+                          lines += [
+                              "<details>",
+                              f"<summary>{len(failed_act4_cases)} failed ACT4 ELFs (click to expand)</summary>",
+                              "",
+                          ]
+                          lines += [f"- `{case}`" for case, _ in failed_act4_cases]
+                          lines += ["", "</details>"]
+                      else:
+                          lines.append("None.")
+
+                  if run_block:
+                      lines += ["", f"## Failed Block Tests ({len(failed_block)})", ""]
+                      if failed_block:
+                          lines += [f"- `{case}`" for case, _ in failed_block]
+                      else:
+                          lines.append("None.")
 
                   report = "\n".join(lines) + "\n"
                   with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
@@ -518,8 +902,13 @@ jobs:
                       for r in rows:
                           out_f.write(open(r).read())
 
-                  job_bad = any(res != "success" for res in (build_res, shards_res, block_res))
-                  if failures > 0 or failed_elfs > 0 or job_bad:
+                  job_bad = (
+                      build_res != "success"
+                      or (run_isa and shards_res != "success")
+                      or (run_act4 and act4_res != "success")
+                      or (run_block and block_res != "success")
+                  )
+                  if failures > 0 or failed_isa > 0 or failed_act4 > 0 or job_bad:
                       raise SystemExit(1)
                   PY
 
