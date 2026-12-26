@@ -39,7 +39,7 @@ on:
             cosim_max_cycles:
                 description: Per-test cycle cap for nova_run --cosim
                 required: false
-                default: '60000'
+                default: '100000'
                 type: string
 
 concurrency:
@@ -275,7 +275,7 @@ jobs:
               shell: bash
               env:
                   SHARD_ID: ${{ matrix.shard }}
-                  MAX_CYCLES: ${{ inputs.cosim_max_cycles || '60000' }}
+                  MAX_CYCLES: ${{ inputs.cosim_max_cycles || '100000' }}
               run: |
                   set -euo pipefail
                   mkdir -p results
