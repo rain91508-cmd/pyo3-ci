@@ -84,7 +84,7 @@ env:
     NOVA_PER_HOST_PARALLEL: '4'
     ELF_RELEASE_TAG: nova-isa-elfs-latest
     ACT4_RELEASE_TAG: nova-act4-elfs-latest
-    BENCH_RELEASE_TAG: nova-bench-elfs-fast
+    BENCH_RELEASE_TAG: nova-bench-elfs-cosim
     SAIL_SIM_RELEASE_TAG: sail-riscv-0.16
     ACT4_ALL_EXTENSIONS: 'I,M,F,D,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
     BENCH_TARGETS: 'median qsort rsort towers vvadd memcpy multiply mm dhrystone spmv'
@@ -326,21 +326,28 @@ jobs:
                   assert "-DPREALLOCATE=1" in mk
                   open(p_mk, "w").write(mk.replace("-DPREALLOCATE=1", "-DPREALLOCATE=0", 1))
 
-                  # dhrystone.h: NUMBER_OF_RUNS 500 -> 20 (25x shorter, full verify intact)
+                  # dhrystone.h: NUMBER_OF_RUNS 500 -> 20 + deterministic timers for Sail --cosim
                   p_dh = os.path.join(root, "dhrystone", "dhrystone.h")
                   dh = open(p_dh).read()
                   dh, n_dh = re.subn(r"#define\s+NUMBER_OF_RUNS\s+\d+", "#define NUMBER_OF_RUNS 20", dh, count=1)
                   assert n_dh == 1
+                  dh, n_st = re.subn(r"#define\s+Start_Timer\(\)\s+Begin_Time\s*=\s*read_csr\(mcycle\)", "#define Start_Timer() Begin_Time = 0", dh, count=1)
+                  dh, n_sp = re.subn(r"#define\s+Stop_Timer\(\)\s+End_Time\s*=\s*read_csr\(mcycle\)", "#define Stop_Timer() End_Time = 100", dh, count=1)
+                  assert (n_st, n_sp) == (1, 1)
                   open(p_dh, "w").write(dh)
 
-                  # mm_main.c: R = 8 -> R = 1 (8x shorter, full 24x25x24 matmul + fabs verify intact)
+                  # mm_main.c: R = 8 -> R = 1 + deterministic cycle/instret counters for Sail --cosim
                   p_mm = os.path.join(root, "mm", "mm_main.c")
                   mm = open(p_mm).read()
                   mm, n_mm = re.subn(r"const\s+int\s+R\s*=\s*8\s*;", "const int R = 1;", mm, count=1)
                   assert n_mm == 1
+                  mm = mm.replace("instret = -read_csr(minstret);", "instret = 0;")
+                  mm = mm.replace("cycles = -read_csr(mcycle);", "cycles = 0;")
+                  mm = mm.replace("instret += read_csr(minstret);", "instret = 1;")
+                  mm = mm.replace("cycles += read_csr(mcycle);", "cycles = 1;")
                   open(p_mm, "w").write(mm)
 
-                  print("Patched benchmarks: PREALLOCATE=0, dhrystone NUMBER_OF_RUNS=20, mm R=1, bare-metal syscalls.c")
+                  print("Patched benchmarks: PREALLOCATE=0, dhrystone NUMBER_OF_RUNS=20 + det timers, mm R=1 + det counters, bare-metal syscalls.c")
                   PY
                       TARGETS=()
                       for b in $BENCH_TARGETS; do
@@ -352,7 +359,7 @@ jobs:
                       for b in $BENCH_TARGETS; do
                           cp "$BENCH_REPO/benchmarks/${b}.riscv" "$BENCH_STAGE/${b}.riscv"
                       done
-                      BENCH_TAR="$RUNNER_TEMP/nova-bench-elfs-fast.tar.gz"
+                      BENCH_TAR="$RUNNER_TEMP/nova-bench-elfs-cosim.tar.gz"
                       tar -czf "$BENCH_TAR" -C "$BENCH_STAGE" .
                       cp "$BENCH_TAR" "$RUNNER_TEMP/bench_raw/"
                       if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$BENCH_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
