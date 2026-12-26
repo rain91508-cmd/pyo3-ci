@@ -117,7 +117,7 @@ jobs:
                               ./configure --prefix="$RUNNER_TEMP/riscv-tests-install" || true
                               make -j"$(nproc)" isa || true
                           )
-                          find "$RISCV_TESTS_DIR/isa" -maxdepth 1 -type f \( -name "*-p-*" -o -name "*-v-*" \) ! -name "*.dump" ! -name "*.hex" ! -name "*.unstripped" -exec cp -t "$RUNNER_TEMP/elfs_built" {} + 2>/dev/null || true
+                          find "$RISCV_TESTS_DIR/isa" -maxdepth 1 -type f \( -name "*-p-*" -o -name "*-v-*" \) ! -name "*.dump" ! -name "*.hex" ! -name "*.unstripped" ! -name "*.d" -exec cp -t "$RUNNER_TEMP/elfs_built" {} + 2>/dev/null || true
                       fi
                       LINK_LD=""
                       for cand in "$RISCV_TESTS_DIR/env/p/link.ld" "nova/tests/isa_vectors/link.ld"; do
@@ -169,7 +169,7 @@ jobs:
                       fi
                   fi
                   for f in "$RUNNER_TEMP/elfs_raw"/*.tar.gz "$RUNNER_TEMP/elfs_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/elfs"; done
-                  find "$RUNNER_TEMP/elfs_raw" -maxdepth 2 -type f \( -name "*-p-*" -o -name "*-v-*" -o -name "*.elf" \) ! -name "*.dump" ! -name "*.hex" -exec cp -t "$RUNNER_TEMP/elfs" {} + 2>/dev/null || true
+                  find "$RUNNER_TEMP/elfs_raw" -maxdepth 2 -type f \( -name "*-p-*" -o -name "*-v-*" -o -name "*.elf" \) ! -name "*.dump" ! -name "*.hex" ! -name "*.d" -exec cp -t "$RUNNER_TEMP/elfs" {} + 2>/dev/null || true
                   for f in "$RUNNER_TEMP/sail_raw"/*.tar.gz "$RUNNER_TEMP/sail_raw"/*.tgz; do [ -f "$f" ] && tar -xzf "$f" -C "$RUNNER_TEMP/sail"; done
                   find "$RUNNER_TEMP/sail_raw" -maxdepth 2 -type f -name "sail_riscv_sim" -exec cp -t "$RUNNER_TEMP/sail" {} + 2>/dev/null || true
 
@@ -199,10 +199,14 @@ jobs:
                   elfs = []
                   for root, _, files in os.walk(elf_root):
                       for name in sorted(files):
-                          if name.endswith((".dump", ".hex", ".tar.gz", ".tgz", ".sha256", ".txt", ".json")):
+                          if name.endswith((".d", ".dump", ".hex", ".unstripped", ".tar.gz", ".tgz", ".sha256", ".txt", ".json")):
                               continue
                           if "-p-" in name or "-v-" in name or name.endswith(".elf"):
-                              rel = os.path.relpath(os.path.join(root, name), elf_root)
+                              full = os.path.join(root, name)
+                              with open(full, "rb") as ef:
+                                  if ef.read(4) != b"\x7fELF":
+                                      continue
+                              rel = os.path.relpath(full, elf_root)
                               elfs.append(rel)
                   elfs = sorted(set(elfs))
 
