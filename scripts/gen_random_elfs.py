@@ -1,44 +1,63 @@
 #!/usr/bin/env python3
-"""Fresh, uncached RISC-V RV64GC + Zb*/Zicond/FP/AMO/LR-SC/trap random ELF generator.
+"""Fresh, uncached RISC-V random ELF generator (Custom OOO-Stress + AAPG).
 
 Designed for Nova CI Sail co-simulation:
-  - Always generates brand-new assembly from a run/shard/case seed (never cached).
-  - Uses standard riscv-tests env/p/riscv_test.h + link.ld bare-metal harness
-    (tohost magic store exit: 1 = PASS, failing test code = FAIL).
-  - Profiles:
-      * mixed      : general RV64GC + Zba/Zbb/Zbc/Zbs/Zicond + FP/FMADD + loops
-      * ooo_stress : aliasing loads/stores, split-line/cross-word accesses,
-                     nested branch mispredicts, FENCE, and CSR/FFLAGS hazards
-      * atomic     : AMO (add/swap/xor/and/or/min/max) + LR/SC reservation races
-      * trap       : illegal/misaligned/ecall/ebreak trap & mret/sret recovery
+  - 100% self-contained: generates its own link.ld and bare-metal tohost harness
+    (no external riscv-tests/env checkout needed).
+  - Never cached: always generates brand-new assembly from --base-seed.
+  - Generator 1 (Custom OOO-Stress, --count N):
+      * mixed      : RV64GC + Zba/Zbb/Zbc/Zbs/Zicond + FP/FMADD + bounded loops
+      * ooo_stress : 64B cacheline-straddling split loads/stores, aliasing pairs,
+                     FENCE/FENCE.I, and fcsr/fflags hazards
+      * atomic     : AMO (add/swap/xor/and/or) + LR/SC reservation races
+      * trap       : ecall/ebreak/misaligned-load trap + compressed-aware mret
+  - Generator 2 (AAPG, --aapg-count M --aapg-bin <path>):
+      * RV64IMAFDC random programs via aapg (with RV64I/M/A/F/D/C weights)
 """
 
 import argparse
 import os
 import random
+import re
+import shutil
 import subprocess
 import sys
+
+LINK_LD = """OUTPUT_ARCH( "riscv" )
+ENTRY(_start)
+
+SECTIONS
+{
+  . = 0x80000000;
+  .text.init : { *(.text.init) }
+  . = ALIGN(0x1000);
+  .tohost : { *(.tohost) }
+  . = ALIGN(0x1000);
+  .text : { *(.text) }
+  . = ALIGN(0x1000);
+  .data : { *(.data) }
+  .bss : { *(.bss) }
+  _end = .;
+}
+"""
 
 
 def emit_header(out, seed: int, profile: str):
     out.append(f"# Auto-generated uncached random test: seed={seed} profile={profile}")
-    out.append('#include "riscv_test.h"')
-    out.append('#undef RVTEST_RV64U')
-    out.append('#define RVTEST_RV64U RVTEST_CODE_BEGIN')
-    out.append("")
-    out.append("RVTEST_RV64U")
-    out.append("  # Enable F/D/V/Zfh mstatus bits (FS=Dirty, VS=Dirty)")
+    out.append(".section .text.init")
+    out.append(".globl _start")
+    out.append("_start:")
+    out.append("  # Enable F/D/V mstatus bits (FS=Dirty, VS=Dirty)")
     out.append("  li t0, (3 << 13) | (3 << 9)")
     out.append("  csrs mstatus, t0")
     out.append("  csrwi fcsr, 0")
     out.append("  # Setup scratch RAM base in s1 (aligned 4 KiB inside 0x80000000..0x807fffff)")
     out.append("  la s1, scratch_buf")
-    out.append("  # Seed safe pointers in s2..s5")
     out.append("  addi s2, s1, 0x000")
     out.append("  addi s3, s1, 0x03c")
     out.append("  addi s4, s1, 0x080")
     out.append("  addi s5, s1, 0x100")
-    out.append("  # Seed FP registers safely (finite values)")
+    out.append("  # Seed FP registers with finite doubles")
     out.append("  la t0, fp_init")
     out.append("  fld f0, 0(t0)")
     out.append("  fld f1, 8(t0)")
@@ -46,12 +65,13 @@ def emit_header(out, seed: int, profile: str):
     out.append("  fld f3, 24(t0)")
     out.append("  fld f4, 32(t0)")
     out.append("  fld f5, 40(t0)")
-    out.append("  # Initialize GPRs t1..t6, a0..a5 with deterministic seeded values")
+    out.append("  fld f6, 0(t0)")
+    out.append("  fld f7, 8(t0)")
 
 
 def gen_body(rng: random.Random, profile: str, test_num: int):
     lines = []
-    gprs = ["t1", "t2", "t3", "t4", "t5", "t6", "a0", "a1", "a2", "a3", "a4", "a5"]
+    gprs = ["t1", "t2", "t3", "t4", "t5", "a0", "a1", "a2", "a3", "a4", "a5"]
     fprs = ["f0", "f1", "f2", "f3", "f4", "f5", "f6", "f7"]
     bases = ["s2", "s3", "s4", "s5"]
 
@@ -62,12 +82,10 @@ def gen_body(rng: random.Random, profile: str, test_num: int):
             sh = rng.randint(1, 48)
             lines.append(f"  slli {r}, {r}, {sh}")
 
-    # Install lightweight trap handler for trap profile so traps return cleanly
     if profile == "trap":
         lines.append("  la t0, local_trap_vec")
         lines.append("  csrw mtvec, t0")
 
-    # Bounded blocks with branches to trigger BPU mispredicts & superseding squashes
     num_blocks = 6 if profile == "ooo_stress" else 4
     for b in range(num_blocks):
         lbl = f"blk_{test_num}_{b}"
@@ -104,7 +122,7 @@ def gen_body(rng: random.Random, profile: str, test_num: int):
                 elif kind == "ebreak":
                     lines.append("  ebreak")
                 else:
-                    lines.append(f"  addi t0, s1, 3")
+                    lines.append("  addi t0, s1, 3")
                     lines.append(f"  ld {rd}, 0(t0)")
             elif choice < 0.38:
                 alu = rng.choice([
@@ -125,9 +143,7 @@ def gen_body(rng: random.Random, profile: str, test_num: int):
                 ])
                 lines.append(f"  {alu}")
             elif choice < 0.68:
-                # Memory access (including split/aliasing pairs in ooo_stress)
                 if profile == "ooo_stress" and rng.random() < 0.45:
-                    # Cross 64-byte cacheline boundary at s3 (0x03c)
                     lines.append(f"  sd {rs1}, 0(s3)")
                     lines.append(f"  ld {rd}, 0(s3)")
                     lines.append(f"  sd {rs2}, 4(s3)")
@@ -168,13 +184,12 @@ def gen_body(rng: random.Random, profile: str, test_num: int):
                 else:
                     lines.append("  fence.i")
 
-        # Short inner branch to stress branch predictor without blowing cycle budget
         skip_lbl = f"skip_{test_num}_{b}"
-        lines.append(f"  andi t0, t1, 1")
+        lines.append("  andi t0, t1, 1")
         lines.append(f"  beqz t0, {skip_lbl}")
-        lines.append(f"  addi t2, t2, 1")
+        lines.append("  addi t2, t2, 1")
         lines.append(f"{skip_lbl}:")
-        lines.append(f"  addi t6, t6, -1")
+        lines.append("  addi t6, t6, -1")
         lines.append(f"  bgtz t6, {lbl}")
         lines.append(f"{done_lbl}:")
 
@@ -182,12 +197,16 @@ def gen_body(rng: random.Random, profile: str, test_num: int):
 
 
 def emit_footer(out, profile: str):
-    out.append("  RVTEST_PASS")
+    out.append("  # Clean bare-metal exit via tohost = 1")
+    out.append("  la t0, tohost")
+    out.append("  li t1, 1")
+    out.append("  sd t1, 0(t0)")
+    out.append("9:")
+    out.append("  j 9b")
     if profile == "trap":
         out.append("  .align 4")
         out.append("local_trap_vec:")
         out.append("  csrr t0, mepc")
-        out.append("  # Advance mepc by 2 or 4 bytes depending on compressed low bits")
         out.append("  lhu t1, 0(t0)")
         out.append("  andi t1, t1, 0x3")
         out.append("  li t2, 3")
@@ -199,13 +218,21 @@ def emit_footer(out, profile: str):
         out.append("2:")
         out.append("  csrw mepc, t0")
         out.append("  mret")
-    out.append("RVTEST_CODE_END")
     out.append("")
-    out.append("  .data")
-    out.append("  .align 12")
+    out.append('.section .tohost, "aw", @progbits')
+    out.append(".align 6")
+    out.append(".globl tohost")
+    out.append("tohost:")
+    out.append("  .dword 0")
+    out.append(".globl fromhost")
+    out.append("fromhost:")
+    out.append("  .dword 0")
+    out.append("")
+    out.append(".section .data")
+    out.append(".align 12")
     out.append("scratch_buf:")
     out.append("  .zero 4096")
-    out.append("  .align 8")
+    out.append(".align 8")
     out.append("fp_init:")
     out.append("  .dword 0x3ff0000000000000")
     out.append("  .dword 0x4000000000000000")
@@ -213,22 +240,109 @@ def emit_footer(out, profile: str):
     out.append("  .dword 0x3fe0000000000000")
     out.append("  .dword 0xc000000000000000")
     out.append("  .dword 0x3f80000000000000")
-    out.append("RVTEST_DATA_BEGIN")
-    out.append("  TEST_DATA")
-    out.append("RVTEST_DATA_END")
+
+
+def gen_aapg_suite(out_dir: str, count: int, base_seed: int, gcc: str, aapg_bin: str):
+    work_dir = os.path.join(out_dir, "_aapg_work")
+    if os.path.exists(work_dir):
+        shutil.rmtree(work_dir)
+    os.makedirs(work_dir, exist_ok=True)
+
+    r = subprocess.run([aapg_bin, "setup", "--setup_dir", work_dir], capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"::warning::aapg setup failed: {r.stderr}", file=sys.stderr)
+        return 0
+
+    # Configure AAPG for RV64IMAFDC (~600 instructions per program, M-mode, no spike-dasm needed)
+    cfg_path = os.path.join(work_dir, "config.yaml")
+    cfg = open(cfg_path).read()
+    cfg = re.sub(r"total_instructions:\s*\d+", "total_instructions: 600", cfg)
+    weights = {
+        "rel_rv32i.ctrl": 4,
+        "rel_rv32i.compute": 10,
+        "rel_rv32i.data": 6,
+        "rel_rv32i.fence": 1,
+        "rel_rv64i.compute": 10,
+        "rel_rv64i.data": 6,
+        "rel_rv32m": 3,
+        "rel_rv64m": 3,
+        "rel_rv32a": 2,
+        "rel_rv64a": 2,
+        "rel_rv32f": 4,
+        "rel_rv64f": 4,
+        "rel_rv32d": 4,
+        "rel_rv64d": 4,
+        "rel_rvc.ctrl": 2,
+        "rel_rvc.compute": 4,
+        "rel_rvc.data": 3,
+    }
+    for k, v in weights.items():
+        cfg = re.sub(rf"^(\s*{re.escape(k)}:\s*)\d+", rf"\g<1>{v}", cfg, flags=re.M)
+    open(cfg_path, "w").write(cfg)
+
+    built = 0
+    for i in range(count):
+        seed = base_seed + 5000 + i
+        stem = f"aapg_rv64gc_s{seed}"
+        g = subprocess.run(
+            [
+                aapg_bin,
+                "gen",
+                "--setup_dir", work_dir,
+                "--output_dir", os.path.join(work_dir, "asm"),
+                "--config_file", cfg_path,
+                "--asm_name", stem,
+                "--seed", str(seed),
+                "--arch", "rv64",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        asm_src = os.path.join(work_dir, "asm", f"{stem}.S")
+        ld_src = os.path.join(work_dir, "asm", f"{stem}.ld")
+        if g.returncode != 0 or not os.path.isfile(asm_src) or not os.path.isfile(ld_src):
+            continue
+        elf_out = os.path.join(out_dir, f"{stem}.elf")
+        cmd = [
+            gcc,
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-mcmodel=medany",
+            "-static",
+            "-nostdlib",
+            "-nostartfiles",
+            "-I", os.path.join(work_dir, "common"),
+            asm_src,
+            os.path.join(work_dir, "common", "crt.S"),
+            "-T", ld_src,
+            "-o", elf_out,
+        ]
+        c = subprocess.run(cmd, capture_output=True, text=True)
+        if c.returncode == 0:
+            shutil.copy2(asm_src, os.path.join(out_dir, f"{stem}.S"))
+            built += 1
+        elif os.path.exists(elf_out):
+            os.remove(elf_out)
+
+    shutil.rmtree(work_dir, ignore_errors=True)
+    return built
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--count", type=int, default=80)
+    ap.add_argument("--count", type=int, default=60)
+    ap.add_argument("--aapg-count", type=int, default=0)
+    ap.add_argument("--aapg-bin", default="")
     ap.add_argument("--base-seed", type=int, required=True)
     ap.add_argument("--gcc", default="riscv64-unknown-elf-gcc")
-    ap.add_argument("--env-inc", required=True)
-    ap.add_argument("--link-ld", required=True)
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
+    link_ld = os.path.join(args.out_dir, "_link.ld")
+    with open(link_ld, "w") as f:
+        f.write(LINK_LD)
+
     profiles = ["mixed", "ooo_stress", "atomic", "trap"]
     built = 0
     failed_compile = 0
@@ -256,8 +370,7 @@ def main():
             "-mcmodel=medany",
             "-nostdlib",
             "-nostartfiles",
-            f"-I{args.env_inc}",
-            f"-T{args.link_ld}",
+            f"-T{link_ld}",
             src_path,
             "-o",
             elf_path,
@@ -267,11 +380,20 @@ def main():
             built += 1
         else:
             failed_compile += 1
+            if failed_compile <= 3:
+                print(f"Compile skip {stem}: {res.stderr.strip()}", file=sys.stderr)
             if os.path.exists(elf_path):
                 os.remove(elf_path)
 
-    print(f"Generated {built}/{args.count} fresh uncached random ELFs (compile_skip={failed_compile}, base_seed={args.base_seed})")
-    if built == 0:
+    aapg_built = 0
+    if args.aapg_count > 0 and args.aapg_bin and os.path.isfile(args.aapg_bin):
+        aapg_built = gen_aapg_suite(args.out_dir, args.aapg_count, args.base_seed, args.gcc, args.aapg_bin)
+
+    print(
+        f"Generated {built}/{args.count} custom OOO ELFs (skip={failed_compile}) + "
+        f"{aapg_built}/{args.aapg_count} AAPG ELFs (base_seed={args.base_seed})"
+    )
+    if built + aapg_built == 0:
         sys.exit(1)
 
 

@@ -562,12 +562,20 @@ jobs:
                   print(f"Planned {len(elfs)} benchmark ELFs across {len(shards)} parallel shards")
                   PY
 
-            - name: Generate fresh uncached random ELFs (NO cache)
+            - name: Checkout pyo3-ci generator scripts
+              if: ${{ inputs.run_random_tests }}
+              uses: actions/checkout@v4
+              with:
+                  path: pyo3-ci-scripts
+                  sparse-checkout: scripts
+
+            - name: Generate fresh uncached random ELFs (Custom OOO + AAPG, NO cache)
               if: ${{ inputs.run_random_tests }}
               shell: bash
               env:
                   RUN_ID: ${{ github.run_id }}
-                  RANDOM_COUNT: '80'
+                  RANDOM_COUNT: '60'
+                  AAPG_COUNT: '20'
               run: |
                   set -euo pipefail
                   GH_REL="https://github.com"
@@ -581,21 +589,21 @@ jobs:
                       TC_BIN="$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable | head -n 1)"
                       export PATH="$(dirname "$TC_BIN"):$PATH"
                   fi
-                  ENV_DIR="$RUNNER_TEMP/riscv-tests-env"
-                  if [ ! -f "$ENV_DIR/p/riscv_test.h" ]; then
-                      rm -rf "$ENV_DIR"
-                      git clone --depth 1 --filter=blob:none --sparse "${GH_REL}/riscv-software-src/riscv-tests.git" "$ENV_DIR"
-                      git -C "$ENV_DIR" sparse-checkout set env
+                  AAPG_BIN=""
+                  if python3 -m venv "$RUNNER_TEMP/aapg-venv" && "$RUNNER_TEMP/aapg-venv/bin/pip" install --quiet aapg pytz; then
+                      AAPG_BIN="$RUNNER_TEMP/aapg-venv/bin/aapg"
+                  else
+                      echo "::warning::aapg install failed; proceeding with custom OOO generator only"
                   fi
                   rm -rf "$RUNNER_TEMP/random-elfs"
                   BASE_SEED=$((RUN_ID * 10000))
-                  python3 scripts/gen_random_elfs.py \
+                  python3 pyo3-ci-scripts/scripts/gen_random_elfs.py \
                       --out-dir "$RUNNER_TEMP/random-elfs" \
                       --count "$RANDOM_COUNT" \
+                      --aapg-count "$AAPG_COUNT" \
+                      --aapg-bin "$AAPG_BIN" \
                       --base-seed "$BASE_SEED" \
-                      --gcc "$(command -v riscv64-unknown-elf-gcc)" \
-                      --env-inc "$ENV_DIR/env/p" \
-                      --link-ld "$ENV_DIR/env/p/link.ld"
+                      --gcc "$(command -v riscv64-unknown-elf-gcc)"
 
             - name: Partition fresh random ELFs dynamically across <=20 shards
               id: plan-random
