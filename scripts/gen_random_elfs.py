@@ -279,6 +279,7 @@ def gen_aapg_suite(
     cfg_path = os.path.join(work_dir, "config.yaml")
     cfg = open(cfg_path).read()
     cfg = re.sub(r"total_instructions:\s*\d+", "total_instructions: 600", cfg)
+    cfg = re.sub(r"backward-probability:\s*[0-9.]+", "backward-probability: 0.05", cfg)
     weights = {
         "rel_rv32i.ctrl": 4,
         "rel_rv32i.compute": 10,
@@ -301,6 +302,13 @@ def gen_aapg_suite(
     for k, v in weights.items():
         cfg = re.sub(rf"^(\s*{re.escape(k)}:\s*)\d+", rf"\g<1>{v}", cfg, flags=re.M)
     open(cfg_path, "w").write(cfg)
+
+    # Sail 0.16 HTIF requires a 64-bit store (sd) to tohost to halt; patch crt.S accordingly.
+    crt_path = os.path.join(work_dir, "common", "crt.S")
+    if os.path.isfile(crt_path):
+        crt = open(crt_path).read()
+        crt = re.sub(r"\bsw\s+(\w+),\s*tohost,\s*(\w+)", r"sd \1, tohost, \2", crt)
+        open(crt_path, "w").write(crt)
 
     built = 0
     rejected_nonterm = 0
@@ -328,6 +336,9 @@ def gen_aapg_suite(
         ld_src = os.path.join(work_dir, "asm", f"{stem}.ld")
         if g.returncode != 0 or not os.path.isfile(asm_src) or not os.path.isfile(ld_src):
             continue
+        asm_txt = open(asm_src).read()
+        asm_txt = re.sub(r"\bsw\s+(\w+),\s*tohost,\s*(\w+)", r"sd \1, tohost, \2", asm_txt)
+        open(asm_src, "w").write(asm_txt)
         elf_out = os.path.join(out_dir, f"{stem}.elf")
         cmd = [
             gcc,
