@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh, uncached RISC-V random ELF generator (Custom OOO-Stress + AAPG).
+"""Fresh, uncached RISC-V random ELF generator (Custom OOO-Stress + RVV + AAPG).
 
 Designed for Nova CI Sail co-simulation:
   - 100% self-contained: generates its own link.ld and bare-metal tohost harness
@@ -11,6 +11,9 @@ Designed for Nova CI Sail co-simulation:
                      FENCE/FENCE.I, and fcsr/fflags hazards
       * atomic     : AMO (add/swap/xor/and/or) + LR/SC reservation races
       * trap       : ecall/ebreak/misaligned-load trap + compressed-aware mret
+      * vec        : RV64GCV arithmetic/fixed-point/FP/mask/perm/reduction/
+                     widening/narrowing across SEW=8..64 and LMUL=1/2/4
+                     (no vector LSU) interleaved with scalar OOO branches
   - Generator 2 (AAPG, --aapg-count M --aapg-bin <path>):
       * RV64IMAFDC random programs via aapg (with RV64I/M/A/F/D/C weights)
 """
@@ -41,6 +44,39 @@ SECTIONS
 }
 """
 
+REG_MAP = {
+    "zero": 0, "x0": 0, "ra": 1, "x1": 1, "sp": 2, "x2": 2, "gp": 3, "x3": 3,
+    "tp": 4, "x4": 4, "t0": 5, "x5": 5, "t1": 6, "x6": 6, "t2": 7, "x7": 7,
+    "s0": 8, "fp": 8, "x8": 8, "s1": 9, "x9": 9, "a0": 10, "x10": 10, "a1": 11,
+    "x11": 11, "a2": 12, "x12": 12, "a3": 13, "x13": 13, "a4": 14, "x14": 14,
+    "a5": 15, "x15": 15, "a6": 16, "x16": 16, "a7": 17, "x17": 17, "s2": 18,
+    "x18": 18, "s3": 19, "x19": 19, "s4": 20, "x20": 20, "s5": 21, "x21": 21,
+    "s6": 22, "x22": 22, "s7": 23, "x23": 23, "s8": 24, "x24": 24, "s9": 25,
+    "x25": 25, "s10": 26, "x26": 26, "s11": 27, "x27": 27, "t3": 28, "x28": 28,
+    "t4": 29, "x29": 29, "t5": 30, "x30": 30, "t6": 31, "x31": 31,
+}
+
+
+def encode_czero_fallback(asm_text: str) -> str:
+    def _enc(m):
+        op, rd, rs1, rs2 = m.group(1), REG_MAP[m.group(2)], REG_MAP[m.group(3)], REG_MAP[m.group(4)]
+        funct3 = 5 if op == "czero.eqz" else 7
+        word = (0x07 << 25) | (rs2 << 20) | (rs1 << 15) | (funct3 << 12) | (rd << 7) | 0x33
+        return f"  .word 0x{word:08x} # {op} {m.group(2)}, {m.group(3)}, {m.group(4)}"
+    return re.sub(r"^\s*(czero\.(?:eqz|nez))\s+(\w+),\s*(\w+),\s*(\w+)", _enc, asm_text, flags=re.M)
+
+
+def detect_march(gcc: str) -> tuple[str, bool]:
+    full = "rv64gcv_zba_zbb_zbc_zbs_zicond"
+    r = subprocess.run(
+        [gcc, f"-march={full}", "-mabi=lp64d", "-x", "assembler", "-c", "/dev/null", "-o", "/dev/null"],
+        capture_output=True,
+        text=True,
+    )
+    if r.returncode == 0:
+        return full, True
+    return "rv64gcv_zba_zbb_zbc_zbs", False
+
 
 def emit_header(out, seed: int, profile: str):
     out.append(f"# Auto-generated uncached random test: seed={seed} profile={profile}")
@@ -57,19 +93,241 @@ def emit_header(out, seed: int, profile: str):
     out.append("  addi s3, s1, 0x03c")
     out.append("  addi s4, s1, 0x080")
     out.append("  addi s5, s1, 0x100")
-    out.append("  # Seed FP registers with finite doubles")
+    out.append("  # Seed FP registers with finite doubles (f0..f3) and finite floats (f4..f7)")
     out.append("  la t0, fp_init")
     out.append("  fld f0, 0(t0)")
     out.append("  fld f1, 8(t0)")
     out.append("  fld f2, 16(t0)")
     out.append("  fld f3, 24(t0)")
-    out.append("  fld f4, 32(t0)")
-    out.append("  fld f5, 40(t0)")
-    out.append("  fld f6, 0(t0)")
-    out.append("  fld f7, 8(t0)")
+    if profile == "vec":
+        out.append("  fcvt.s.d f4, f0")
+        out.append("  fcvt.s.d f5, f1")
+        out.append("  fcvt.s.d f6, f2")
+        out.append("  fcvt.s.d f7, f3")
+    else:
+        out.append("  fld f4, 32(t0)")
+        out.append("  fld f5, 40(t0)")
+        out.append("  fld f6, 0(t0)")
+        out.append("  fld f7, 8(t0)")
+
+
+def gen_vec_body(rng: random.Random, test_num: int):
+    """Generate RV64GCV arithmetic/fixed-point/FP/mask/perm/reduction/widening/narrowing."""
+    lines = []
+    gprs = ["t1", "t2", "t3", "t4", "t5", "a0", "a1", "a2", "a3", "a4", "a5"]
+    # Aligned to 4 so valid for m1, m2, m4 and widening (2*LMUL for m1/m2); never overlaps v0..v3.
+    vregs = ["v4", "v8", "v12", "v16", "v20", "v24", "v28"]
+    mregs = ["v0", "v1", "v2", "v3"]
+    fprs_d = ["f0", "f1", "f2", "f3"]
+    fprs_s = ["f4", "f5", "f6", "f7"]
+
+    for r in gprs:
+        val = rng.randint(-128, 127)
+        lines.append(f"  li {r}, {val}")
+
+    # Seed vector CSRs and initial vector/mask registers (VLEN=128)
+    lines.append("  csrwi vxsat, 0")
+    lines.append("  csrwi vxrm, 0")
+    lines.append("  vsetivli x0, 16, e8, m1, ta, ma")
+    mask_seed = rng.randint(1, 0xFFFF)
+    lines.append(f"  li t0, {mask_seed}")
+    lines.append("  vmv.s.x v0, t0")
+    lines.append("  vmv.s.x v1, t1")
+    lines.append("  vmv.s.x v2, t2")
+    lines.append("  vmv.s.x v3, t3")
+
+    configs = [
+        (8, 1, "e8", "m1"),
+        (8, 2, "e8", "m2"),
+        (16, 1, "e16", "m1"),
+        (16, 2, "e16", "m2"),
+        (32, 1, "e32", "m1"),
+        (32, 2, "e32", "m2"),
+        (32, 4, "e32", "m4"),
+        (64, 1, "e64", "m1"),
+        (64, 2, "e64", "m2"),
+    ]
+
+    num_blocks = 4
+    for b in range(num_blocks):
+        sew, lmul, sew_s, lmul_s = rng.choice(configs)
+        vlmax = (128 // sew) * lmul
+        vl = rng.choice([1, max(1, vlmax // 2), vlmax])
+        ta = rng.choice(["ta", "tu"])
+        ma = rng.choice(["ma", "mu"])
+        use_fp = sew in (32, 64) and rng.random() < 0.45
+
+        lbl = f"vblk_{test_num}_{b}"
+        skip_lbl = f"vskip_{test_num}_{b}"
+
+        # Set vtype / vl (mix vsetivli and vsetvli)
+        if vl <= 31 and rng.random() < 0.65:
+            lines.append(f"  vsetivli t0, {vl}, {sew_s}, {lmul_s}, {ta}, {ma}")
+        else:
+            lines.append(f"  li t0, {vl}")
+            lines.append(f"  vsetvli t0, t0, {sew_s}, {lmul_s}, {ta}, {ma}")
+
+        # Seed all active vector groups cleanly for this SEW/LMUL
+        for vr in vregs:
+            if use_fp:
+                fsrc = rng.choice(fprs_s if sew == 32 else fprs_d)
+                lines.append(f"  vfmv.v.f {vr}, {fsrc}")
+            else:
+                gsrc = rng.choice(gprs)
+                lines.append(f"  vmv.v.x {vr}, {gsrc}")
+
+        lines.append(f"  li t6, {rng.randint(2, 4)}")
+        lines.append(f"{lbl}:")
+
+        for _ in range(18):
+            vd = rng.choice(vregs)
+            vs2 = rng.choice(vregs)
+            vs1 = rng.choice(vregs)
+            rs1 = rng.choice(gprs)
+            rd = rng.choice(gprs)
+            imm5 = rng.randint(-16, 15)
+            uimm5 = rng.randint(0, 15)
+            msk = ", v0.t" if rng.random() < 0.30 else ""
+            choice = rng.random()
+
+            if use_fp and choice < 0.55:
+                fsrc = rng.choice(fprs_s if sew == 32 else fprs_d)
+                fop_kind = rng.random()
+                if fop_kind < 0.65:
+                    op = rng.choice([
+                        f"vfadd.vv {vd}, {vs2}, {vs1}{msk}",
+                        f"vfsub.vv {vd}, {vs2}, {vs1}{msk}",
+                        f"vfmul.vv {vd}, {vs2}, {vs1}{msk}",
+                        f"vfmin.vv {vd}, {vs2}, {vs1}{msk}",
+                        f"vfmax.vv {vd}, {vs2}, {vs1}{msk}",
+                        f"vfsgnj.vv {vd}, {vs2}, {vs1}{msk}",
+                        f"vfsgnjn.vv {vd}, {vs2}, {vs1}{msk}",
+                        f"vfsgnjx.vv {vd}, {vs2}, {vs1}{msk}",
+                        f"vfmacc.vv {vd}, {vs1}, {vs2}{msk}",
+                        f"vfnmacc.vv {vd}, {vs1}, {vs2}{msk}",
+                        f"vfadd.vf {vd}, {vs2}, {fsrc}{msk}",
+                        f"vfmul.vf {vd}, {vs2}, {fsrc}{msk}",
+                        f"vfmerge.vfm {vd}, {vs2}, {fsrc}, v0",
+                    ])
+                    lines.append(f"  {op}")
+                elif fop_kind < 0.85:
+                    red = rng.choice(["vfredosum.vs", "vfredusum.vs", "vfredmax.vs", "vfredmin.vs"])
+                    lines.append(f"  {red} {vd}, {vs2}, {vs1}{msk}")
+                else:
+                    md = rng.choice(["v1", "v2", "v3"])
+                    cmp = rng.choice(["vmfeq.vv", "vmfne.vv", "vmflt.vv", "vmfle.vv"])
+                    lines.append(f"  {cmp} {md}, {vs2}, {vs1}")
+            elif choice < 0.42:
+                op = rng.choice([
+                    f"vadd.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vadd.vx {vd}, {vs2}, {rs1}{msk}",
+                    f"vadd.vi {vd}, {vs2}, {imm5}{msk}",
+                    f"vsub.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vsub.vx {vd}, {vs2}, {rs1}{msk}",
+                    f"vrsub.vi {vd}, {vs2}, {imm5}{msk}",
+                    f"vand.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vor.vx {vd}, {vs2}, {rs1}{msk}",
+                    f"vxor.vi {vd}, {vs2}, {imm5}{msk}",
+                    f"vsll.vi {vd}, {vs2}, {uimm5}{msk}",
+                    f"vsrl.vi {vd}, {vs2}, {uimm5}{msk}",
+                    f"vsra.vi {vd}, {vs2}, {uimm5}{msk}",
+                    f"vmin.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vmaxu.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vmul.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vmulh.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vmacc.vv {vd}, {vs1}, {vs2}{msk}",
+                    f"vnmsac.vv {vd}, {vs1}, {vs2}{msk}",
+                    f"vmerge.vvm {vd}, {vs2}, {vs1}, v0",
+                ])
+                lines.append(f"  {op}")
+            elif choice < 0.62:
+                # Fixed-point / saturating + vxrm/vxsat CSR interaction
+                op = rng.choice([
+                    f"vsaddu.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vsadd.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vssubu.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vssub.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vaaddu.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vaadd.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vasub.vv {vd}, {vs2}, {vs1}{msk}",
+                    f"vssrl.vi {vd}, {vs2}, {rng.randint(0, 7)}{msk}",
+                    f"vssra.vi {vd}, {vs2}, {rng.randint(0, 7)}{msk}",
+                ])
+                lines.append(f"  {op}")
+                if rng.random() < 0.25:
+                    lines.append(f"  csrr {rd}, vxsat")
+                    lines.append("  csrwi vxsat, 0")
+                    lines.append(f"  csrwi vxrm, {rng.randint(0, 3)}")
+            elif choice < 0.78:
+                # Mask & compare & reduction ops
+                sub = rng.random()
+                if sub < 0.35:
+                    md = rng.choice(["v1", "v2", "v3"])
+                    cmp = rng.choice(["vmseq.vv", "vmsne.vv", "vmslt.vv", "vmsltu.vv", "vmsle.vv"])
+                    lines.append(f"  {cmp} {md}, {vs2}, {vs1}")
+                elif sub < 0.60:
+                    md = rng.choice(mregs)
+                    ms1 = rng.choice(mregs)
+                    ms2 = rng.choice(mregs)
+                    mop = rng.choice(["vmand.mm", "vmor.mm", "vmxor.mm", "vmnand.mm", "vmandn.mm"])
+                    lines.append(f"  {mop} {md}, {ms2}, {ms1}")
+                elif sub < 0.75:
+                    ms = rng.choice(mregs)
+                    lines.append(f"  {rng.choice(['vcpop.m', 'vfirst.m'])} {rd}, {ms}")
+                else:
+                    red = rng.choice(["vredsum.vs", "vredand.vs", "vredor.vs", "vredxor.vs", "vredmax.vs", "vredminu.vs"])
+                    lines.append(f"  {red} {vd}, {vs2}, {vs1}{msk}")
+            elif choice < 0.90 and sew in (8, 16, 32) and lmul in (1, 2):
+                # Widening / narrowing (all vregs are 4-aligned; enforce vd != vs1 and vd != vs2)
+                others = [v for v in vregs if v != vd]
+                w_vs2 = rng.choice(others)
+                w_vs1 = rng.choice(others)
+                if rng.random() < 0.6:
+                    wop = rng.choice(["vwadd.vv", "vwaddu.vv", "vwsub.vv", "vwmul.vv", "vwmulu.vv", "vwmacc.vv"])
+                    lines.append(f"  {wop} {vd}, {w_vs2}, {w_vs1}{msk}")
+                else:
+                    nop = rng.choice(["vnsrl.wi", "vnsra.wi", "vnclip.wi", "vnclipu.wi"])
+                    lines.append(f"  {nop} {vd}, {w_vs2}, {rng.randint(0, 7)}{msk}")
+            else:
+                # Permutations (LMUL==1) & scalar moves (enforce vd != vs2 for slideup / gather)
+                others = [v for v in vregs if v != vd]
+                p_vs2 = rng.choice(others)
+                p_vs1 = rng.choice(others)
+                if lmul == 1:
+                    pop = rng.choice([
+                        f"vslideup.vi {vd}, {p_vs2}, {rng.randint(1, 3)}{msk}",
+                        f"vslidedown.vi {vd}, {p_vs2}, {rng.randint(1, 3)}{msk}",
+                        f"vslide1up.vx {vd}, {p_vs2}, {rs1}{msk}",
+                        f"vslide1down.vx {vd}, {p_vs2}, {rs1}{msk}",
+                        f"vrgather.vi {vd}, {p_vs2}, {rng.randint(0, 3)}{msk}",
+                        f"vrgather.vv {vd}, {p_vs2}, {p_vs1}{msk}",
+                        f"vmv.x.s {rd}, {vs2}",
+                        f"vmv.s.x {vd}, {rs1}",
+                    ])
+                else:
+                    pop = rng.choice([
+                        f"vmv.x.s {rd}, {vs2}",
+                        f"vmv.s.x {vd}, {rs1}",
+                        f"vadd.vv {vd}, {vs2}, {vs1}{msk}",
+                        f"vxor.vv {vd}, {vs2}, {vs1}{msk}",
+                    ])
+                lines.append(f"  {pop}")
+
+        # Interleave a data-dependent scalar branch to exercise OOO squash around vector uops
+        lines.append("  andi t0, t1, 1")
+        lines.append(f"  beqz t0, {skip_lbl}")
+        lines.append("  addi t2, t2, 1")
+        lines.append(f"{skip_lbl}:")
+        lines.append("  addi t6, t6, -1")
+        lines.append(f"  bgtz t6, {lbl}")
+
+    return lines
 
 
 def gen_body(rng: random.Random, profile: str, test_num: int):
+    if profile == "vec":
+        return gen_vec_body(rng, test_num)
+
     lines = []
     gprs = ["t1", "t2", "t3", "t4", "t5", "a0", "a1", "a2", "a3", "a4", "a5"]
     fprs = ["f0", "f1", "f2", "f3", "f4", "f5", "f6", "f7"]
@@ -264,6 +522,7 @@ def gen_aapg_suite(
     aapg_bin: str,
     sail_sim: str = "",
     sail_config: str = "",
+    max_attempts_override: int = 0,
 ):
     work_dir = os.path.join(out_dir, "_aapg_work")
     if os.path.exists(work_dir):
@@ -279,7 +538,7 @@ def gen_aapg_suite(
     cfg_path = os.path.join(work_dir, "config.yaml")
     cfg = open(cfg_path).read()
     cfg = re.sub(r"total_instructions:\s*\d+", "total_instructions: 600", cfg)
-    cfg = re.sub(r"backward-probability:\s*[0-9.]+", "backward-probability: 0.05", cfg)
+    cfg = re.sub(r"backward-probability:\s*[0-9.]+", "backward-probability: 0.03", cfg)
     weights = {
         "rel_rv32i.ctrl": 4,
         "rel_rv32i.compute": 10,
@@ -312,7 +571,7 @@ def gen_aapg_suite(
 
     built = 0
     rejected_nonterm = 0
-    max_attempts = max(count * 4, count + 10)
+    max_attempts = max_attempts_override if max_attempts_override > 0 else max(count * 12, count + 40)
     for attempt in range(max_attempts):
         if built >= count:
             break
@@ -338,6 +597,12 @@ def gen_aapg_suite(
             continue
         asm_txt = open(asm_src).read()
         asm_txt = re.sub(r"\bsw\s+(\w+),\s*tohost,\s*(\w+)", r"sd \1, tohost, \2", asm_txt)
+        # Clamp reserved fcsr.FRM values (5..7) to valid 0..4 so Sail 0.16 does not abort on dyn FP ops.
+        asm_txt = re.sub(
+            r"\b(fsrmi\s+\w+,\s*|csrrwi\s+\w+,\s*frm,\s*|csrwi\s+frm,\s*)([567])\b",
+            lambda m: f"{m.group(1)}{int(m.group(2)) % 5}",
+            asm_txt,
+        )
         open(asm_src, "w").write(asm_txt)
         elf_out = os.path.join(out_dir, f"{stem}.elf")
         cmd = [
@@ -367,7 +632,7 @@ def gen_aapg_suite(
             os.remove(elf_out)
 
     if rejected_nonterm:
-        print(f"AAPG pre-filter rejected {rejected_nonterm} non-terminating/slow seed(s)")
+        print(f"AAPG pre-filter rejected {rejected_nonterm} non-terminating/slow seed(s) across {attempt + 1} attempts")
     shutil.rmtree(work_dir, ignore_errors=True)
     return built
 
@@ -377,6 +642,7 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--count", type=int, default=60)
     ap.add_argument("--aapg-count", type=int, default=0)
+    ap.add_argument("--aapg-max-attempts", type=int, default=0)
     ap.add_argument("--aapg-bin", default="")
     ap.add_argument("--base-seed", type=int, required=True)
     ap.add_argument("--gcc", default="riscv64-unknown-elf-gcc")
@@ -389,7 +655,8 @@ def main():
     with open(link_ld, "w") as f:
         f.write(LINK_LD)
 
-    profiles = ["mixed", "ooo_stress", "atomic", "trap"]
+    march, has_zicond = detect_march(args.gcc)
+    profiles = ["mixed", "ooo_stress", "atomic", "trap", "vec"]
     built = 0
     failed_compile = 0
 
@@ -405,12 +672,15 @@ def main():
         emit_header(out, seed, profile)
         out.extend(gen_body(rng, profile, i))
         emit_footer(out, profile)
+        asm_text = "\n".join(out) + "\n"
+        if not has_zicond:
+            asm_text = encode_czero_fallback(asm_text)
         with open(src_path, "w") as f:
-            f.write("\n".join(out) + "\n")
+            f.write(asm_text)
 
         cmd = [
             args.gcc,
-            "-march=rv64gc_zba_zbb_zbc_zbs_zicond",
+            f"-march={march}",
             "-mabi=lp64d",
             "-static",
             "-mcmodel=medany",
@@ -426,8 +696,8 @@ def main():
             built += 1
         else:
             failed_compile += 1
-            if failed_compile <= 3:
-                print(f"Compile skip {stem}: {res.stderr.strip()}", file=sys.stderr)
+            if failed_compile <= 5:
+                print(f"Compile/Sail skip {stem}: {res.stderr.strip()}", file=sys.stderr)
             if os.path.exists(elf_path):
                 os.remove(elf_path)
 
@@ -441,10 +711,11 @@ def main():
             args.aapg_bin,
             args.sail_sim,
             args.sail_config,
+            args.aapg_max_attempts,
         )
 
     print(
-        f"Generated {built}/{args.count} custom OOO ELFs (skip={failed_compile}) + "
+        f"Generated {built}/{args.count} custom OOO+RVV ELFs (skip={failed_compile}, march={march}) + "
         f"{aapg_built}/{args.aapg_count} AAPG ELFs (base_seed={args.base_seed})"
     )
     if built + aapg_built == 0:
