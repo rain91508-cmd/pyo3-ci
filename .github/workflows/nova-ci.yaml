@@ -516,7 +516,6 @@ jobs:
               shell: bash
               env:
                   RUN_BENCH: ${{ inputs.run_benchmarks }}
-                  RUN_RANDOM: ${{ inputs.run_random_tests }}
               run: |
                   python3 - <<'PY'
                   import json, os
@@ -1207,6 +1206,7 @@ jobs:
                   RUN_ISA: ${{ inputs.run_isa_tests }}
                   RUN_ACT4: ${{ inputs.run_act4_tests }}
                   RUN_BENCH: ${{ inputs.run_benchmarks }}
+                  RUN_RANDOM: ${{ inputs.run_random_tests }}
                   RUN_BLOCK: ${{ inputs.run_block_tests }}
                   ACT4_FILTER: ${{ inputs.act4_extensions || 'all' }}
                   ACT4_COSIM: ${{ inputs.act4_cosim }}
