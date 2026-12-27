@@ -603,7 +603,9 @@ jobs:
                       --aapg-count "$AAPG_COUNT" \
                       --aapg-bin "$AAPG_BIN" \
                       --base-seed "$BASE_SEED" \
-                      --gcc "$(command -v riscv64-unknown-elf-gcc)"
+                      --gcc "$(command -v riscv64-unknown-elf-gcc)" \
+                      --sail-sim "$RUNNER_TEMP/sail/sail_riscv_sim" \
+                      --sail-config nova/config/nova_rv64.sail.json
 
             - name: Partition fresh random ELFs dynamically across <=20 shards
               id: plan-random
@@ -1094,7 +1096,7 @@ jobs:
                       elf="${ELF_ROOT}/${rel}"
                       safe_name="$(echo "$rel" | tr "/" "_")"
                       log_file="results/${safe_name}.log"
-                      if "$NOVA_BIN" --elf "$elf" --max-cycles "$MAX_CYCLES" --cosim \
+                      if timeout --kill-after=10 180 "$NOVA_BIN" --elf "$elf" --max-cycles "$MAX_CYCLES" --cosim \
                            --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN" \
                            > "$log_file" 2>&1; then
                           printf "PASS\t%s\trandom-shard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv

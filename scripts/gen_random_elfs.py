@@ -242,7 +242,29 @@ def emit_footer(out, profile: str):
     out.append("  .dword 0x3f80000000000000")
 
 
-def gen_aapg_suite(out_dir: str, count: int, base_seed: int, gcc: str, aapg_bin: str):
+def check_elf_terminates(elf_path: str, sail_sim: str, sail_config: str, inst_limit: int = 50000) -> bool:
+    if not sail_sim or not os.path.isfile(sail_sim):
+        return True
+    cmd = [sail_sim]
+    if sail_config and os.path.isfile(sail_config):
+        cmd.extend(["--config", sail_config])
+    cmd.extend(["--inst-limit", str(inst_limit), elf_path])
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+    except subprocess.TimeoutExpired:
+        return False
+    return res.returncode == 0 and "SUCCESS" in res.stdout
+
+
+def gen_aapg_suite(
+    out_dir: str,
+    count: int,
+    base_seed: int,
+    gcc: str,
+    aapg_bin: str,
+    sail_sim: str = "",
+    sail_config: str = "",
+):
     work_dir = os.path.join(out_dir, "_aapg_work")
     if os.path.exists(work_dir):
         shutil.rmtree(work_dir)
@@ -281,8 +303,12 @@ def gen_aapg_suite(out_dir: str, count: int, base_seed: int, gcc: str, aapg_bin:
     open(cfg_path, "w").write(cfg)
 
     built = 0
-    for i in range(count):
-        seed = base_seed + 5000 + i
+    rejected_nonterm = 0
+    max_attempts = max(count * 4, count + 10)
+    for attempt in range(max_attempts):
+        if built >= count:
+            break
+        seed = base_seed + 5000 + attempt
         stem = f"aapg_rv64gc_s{seed}"
         g = subprocess.run(
             [
@@ -319,11 +345,18 @@ def gen_aapg_suite(out_dir: str, count: int, base_seed: int, gcc: str, aapg_bin:
         ]
         c = subprocess.run(cmd, capture_output=True, text=True)
         if c.returncode == 0:
-            shutil.copy2(asm_src, os.path.join(out_dir, f"{stem}.S"))
-            built += 1
+            if check_elf_terminates(elf_out, sail_sim, sail_config, inst_limit=50000):
+                shutil.copy2(asm_src, os.path.join(out_dir, f"{stem}.S"))
+                built += 1
+            else:
+                rejected_nonterm += 1
+                if os.path.exists(elf_out):
+                    os.remove(elf_out)
         elif os.path.exists(elf_out):
             os.remove(elf_out)
 
+    if rejected_nonterm:
+        print(f"AAPG pre-filter rejected {rejected_nonterm} non-terminating/slow seed(s)")
     shutil.rmtree(work_dir, ignore_errors=True)
     return built
 
@@ -336,6 +369,8 @@ def main():
     ap.add_argument("--aapg-bin", default="")
     ap.add_argument("--base-seed", type=int, required=True)
     ap.add_argument("--gcc", default="riscv64-unknown-elf-gcc")
+    ap.add_argument("--sail-sim", default="")
+    ap.add_argument("--sail-config", default="")
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -376,7 +411,7 @@ def main():
             elf_path,
         ]
         res = subprocess.run(cmd, capture_output=True, text=True)
-        if res.returncode == 0:
+        if res.returncode == 0 and check_elf_terminates(elf_path, args.sail_sim, args.sail_config, inst_limit=50000):
             built += 1
         else:
             failed_compile += 1
@@ -387,7 +422,15 @@ def main():
 
     aapg_built = 0
     if args.aapg_count > 0 and args.aapg_bin and os.path.isfile(args.aapg_bin):
-        aapg_built = gen_aapg_suite(args.out_dir, args.aapg_count, args.base_seed, args.gcc, args.aapg_bin)
+        aapg_built = gen_aapg_suite(
+            args.out_dir,
+            args.aapg_count,
+            args.base_seed,
+            args.gcc,
+            args.aapg_bin,
+            args.sail_sim,
+            args.sail_config,
+        )
 
     print(
         f"Generated {built}/{args.count} custom OOO ELFs (skip={failed_compile}) + "
