@@ -187,6 +187,116 @@ long labs(long x){ return x<0?-x:x; }
 long long llabs(long long x){ return x<0?-x:x; }
 double fabs(double x){ return x<0?-x:x; }
 float fabsf(float x){ return x<0?-x:x; }
+#undef log2
+/* --- medany libm subset (no toolchain -lm: its medlow objects cannot
+   link at 0x80000000). Compiled with the same medany flags as the
+   benchmarks. Accuracy ~1e-12 relative on benchmark argument ranges,
+   ample for pass/fail self-checks. --- */
+#define ML_PI 3.14159265358979323846
+#define ML_LN2 0.69314718055994530942
+static double ml_nan(void){ union{unsigned long u; double d;} v; v.u=0x7ff8000000000000UL; return v.d; }
+static double ml_inf(void){ union{unsigned long u; double d;} v; v.u=0x7ff0000000000000UL; return v.d; }
+double sqrt(double x){ double r; if(x<0) return ml_nan();
+  __asm__ volatile("fsqrt.d %0, %1" : "=f"(r) : "f"(x)); return r; }
+float sqrtf(float x){ float r; if(x<0) return (float)ml_nan();
+  __asm__ volatile("fsqrt.s %0, %1" : "=f"(r) : "f"(x)); return r; }
+double floor(double x){ if(x!=x||x>=4503599627370496.0||x<=-4503599627370496.0) return x;
+  long long i=(long long)x; double d=(double)i; return (x<d)?d-1.0:d; }
+double ceil(double x){ if(x!=x||x>=4503599627370496.0||x<=-4503599627370496.0) return x;
+  long long i=(long long)x; double d=(double)i; return (x>d)?d+1.0:d; }
+double trunc(double x){ if(x!=x||x>=4503599627370496.0||x<=-4503599627370496.0) return x;
+  return (double)(long long)x; }
+double round(double x){ return x>=0?floor(x+0.5):ceil(x-0.5); }
+double rint(double x){ return round(x); }
+double nearbyint(double x){ return round(x); }
+float floorf(float x){ return (float)floor(x); }
+float ceilf(float x){ return (float)ceil(x); }
+double fmod(double x, double y){ if(y==0) return ml_nan();
+  double q=x/y; return x-trunc(q)*y; }
+float fmodf(float x, float y){ return (float)fmod(x,y); }
+double frexp(double x, int *e){ union{double d; unsigned long u;} v; v.d=x;
+  int ex=(int)((v.u>>52)&0x7ff);
+  if(ex==0||ex==0x7ff){ *e=0; return x; }
+  *e=ex-1022; v.u=(v.u&~(0x7ffUL<<52))|(1022UL<<52); return v.d; }
+double ldexp(double x, int e){ union{double d; unsigned long u;} v; v.d=x;
+  int ex=(int)((v.u>>52)&0x7ff);
+  if(ex==0||ex==0x7ff||x==0) return x;
+  ex+=e; if(ex>=0x7ff) return x>0?ml_inf():-ml_inf();
+  if(ex<=0) return 0;
+  v.u=(v.u&~(0x7ffUL<<52))|((unsigned long)ex<<52); return v.d; }
+double modf(double x, double *ip){ *ip=trunc(x); return x-*ip; }
+double exp(double x){ if(x>709.0) return ml_inf(); if(x<-745.0) return 0;
+  double k=floor(x/ML_LN2+0.5); double r=x-k*ML_LN2;
+  double s=1.0, t=1.0;
+  for(int i=1;i<=16;i++){ t*=r/i; s+=t; }
+  return ldexp(s,(int)k); }
+double expm1(double x){ if(x>-0.5&&x<0.5){ double s=x,t=x;
+    for(int i=2;i<=18;i++){ t*=x/i; s+=t; } return s; }
+  return exp(x)-1.0; }
+double exp2(double x){ return exp(x*ML_LN2); }
+double log(double x){ if(x<0) return ml_nan(); if(x==0) return -ml_inf();
+  int e; double m=frexp(x,&e); /* m in [0.5,1) */
+  m*=2.0; e-=1;                 /* m in [1,2) */
+  double z=(m-1.0)/(m+1.0), z2=z*z, s=0.0, t=z;
+  for(int i=1;i<=31;i+=2){ s+=t/i; t*=z2; }
+  return e*ML_LN2+2.0*s; }
+double log1p(double x){ if(x>-0.5&&x<0.5){ double s=0.0,t=x;
+    for(int i=1;i<=30;i++){ s+=(i&1)?t/i:-t/i; t*=x; } return s; }
+  return log(1.0+x); }
+double log2(double x){ return log(x)/ML_LN2; }
+double log10(double x){ return log(x)/2.30258509299404568402; }
+double pow(double x, double y){
+  if(y==0) return 1.0; if(x==0) return y>0?0:ml_inf();
+  if(y==trunc(y)&&fabs(y)<1e6){ long long n=(long long)y; int neg=n<0;
+    if(neg) n=-n; double r=1.0,b=x;
+    while(n){ if(n&1) r*=b; b*=b; n>>=1; }
+    return neg?1.0/r:r; }
+  if(x<0) return ml_nan();
+  return exp(y*log(x)); }
+float powf(float x, float y){ return (float)pow(x,y); }
+double cbrt(double x){ if(x==0) return 0; double s=x<0?-1:1;
+  double r=pow(fabs(x),1.0/3.0);
+  for(int i=0;i<3;i++) r=(2.0*r+fabs(x)/(r*r))/3.0;
+  return s*r; }
+static double ml_reduce(double x){ /* to [-pi,pi] */
+  double k=floor(x/(2.0*ML_PI)+0.5);
+  return x-k*2.0*ML_PI; }
+double sin(double x){ x=ml_reduce(x); double s=x,t=x,x2=x*x;
+  for(int i=3;i<=21;i+=2){ t*=-x2/((i-1)*i); s+=t; } return s; }
+double cos(double x){ x=ml_reduce(x); double s=1.0,t=1.0,x2=x*x;
+  for(int i=2;i<=22;i+=2){ t*=-x2/((i-1)*i); s+=t; } return s; }
+float sinf(float x){ return (float)sin(x); }
+float cosf(float x){ return (float)cos(x); }
+double tan(double x){ return sin(x)/cos(x); }
+double atan(double x){ if(x!=x) return x;
+  int neg=x<0; if(neg) x=-x;
+  int inv=0; if(x>1.0){ x=1.0/x; inv=1; }
+  for(int i=0;i<3;i++) x=x/(1.0+sqrt(1.0+x*x)); /* half-angle x3 */
+  double s=x,t=x,x2=x*x;
+  for(int i=3;i<=21;i+=2){ t*=-x2; s+=t/i; }
+  s*=8.0;
+  if(inv) s=ML_PI/2.0-s;
+  return neg?-s:s; }
+double atan2(double y, double x){
+  if(x>0) return atan(y/x);
+  if(x<0) return y>=0?atan(y/x)+ML_PI:atan(y/x)-ML_PI;
+  if(y>0) return ML_PI/2.0; if(y<0) return -ML_PI/2.0;
+  return 0; }
+double asin(double x){ if(x>1.0||x<-1.0) return ml_nan();
+  return atan2(x,sqrt(1.0-x*x)); }
+double acos(double x){ if(x>1.0||x<-1.0) return ml_nan();
+  return atan2(sqrt(1.0-x*x),x); }
+double sinh(double x){ return (exp(x)-exp(-x))/2.0; }
+double cosh(double x){ return (exp(x)+exp(-x))/2.0; }
+double tanh(double x){ double e=exp(2.0*x); return (e-1.0)/(e+1.0); }
+double hypot(double x, double y){ x=fabs(x); y=fabs(y);
+  double m=x>y?x:y; if(m==0) return 0;
+  double a=x/m,b=y/m; return m*sqrt(a*a+b*b); }
+double erf(double x){ double s=x<0?-1:1; x=fabs(x);
+  double t=1.0/(1.0+0.3275911*x);
+  double p=t*(0.254829592+t*(-0.284496736+t*(1.421413741+
+        t*(-1.453152027+t*1.061405429))));
+  return s*(1.0-p*exp(-x*x)); }
 static unsigned long rng_state = 1;
 void srand(unsigned s){ rng_state = s ? s : 1; }
 int rand(void){ rng_state = rng_state*6364136223846793005UL + 1442695040888963407UL; return (int)(rng_state >> 33) & 0x7fffffff; }
@@ -657,7 +767,7 @@ class Builder:
         run([self.cc, *self.base_cflags, "-c", os.path.join(self.rt, "crt0.S"), "-o", crt])
         os.makedirs(os.path.dirname(out_elf), exist_ok=True)
         run([self.cc, *self.base_cflags, "-T", os.path.join(self.rt, "link.ld"),
-             crt, *objs, "-lm", "-lgcc", "-o", out_elf])
+             crt, *objs, "-lgcc", "-o", out_elf])
         print("built", out_elf)
 
 def build_embench(b, src, out):

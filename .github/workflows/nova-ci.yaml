@@ -1544,7 +1544,7 @@ jobs:
                   PY
 
             - name: Check in report under reports/nova/ only
-              if: always()
+              if: always() && needs.nova-build.result == 'success'
               env:
                   GITHUB_TOKEN: ${{ github.token }}
                   NOVA_SHA: ${{ needs.nova-build.outputs.nova_sha }}
