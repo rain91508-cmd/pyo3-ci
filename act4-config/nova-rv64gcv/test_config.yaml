@@ -1,0 +1,12 @@
+# ACT4 framework configuration for the Nova RV64GCV out-of-order core.
+# Lives in pyo3-ci/act4-config/nova-rv64gcv so the riscv-arch-test submodule
+# stays pristine upstream; CONFIG_FILES points here.
+name: nova-rv64gcv
+compiler_exe: riscv64-unknown-elf-gcc
+objdump_exe: riscv64-unknown-elf-objdump
+ref_model_exe: sail_riscv_sim
+udb_config: nova-rv64gcv.yaml
+linker_script: link.ld
+dut_include_dir: .
+# Bare-metal M-mode ACT4 unprivileged gate (including RVV Vx/Vf/Vls).
+include_priv_tests: False

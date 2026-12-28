@@ -91,14 +91,14 @@ env:
     ACT4_RELEASE_TAG: nova-act4-elfs-latest
     BENCH_RELEASE_TAG: nova-bench-elfs-cosim
     SAIL_SIM_RELEASE_TAG: sail-riscv-0.16
-    ACT4_ALL_EXTENSIONS: 'I,M,F,D,V,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
+    ACT4_ALL_EXTENSIONS: 'I,M,F,D,Vx8,Vx16,Vx32,Vx64,Vf32,Vf64,Vls8,Vls16,Vls32,Vls64,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
     BENCH_TARGETS: 'median qsort rsort towers vvadd memcpy multiply mm dhrystone spmv'
 
 jobs:
     nova-build:
         name: nova / build model & dynamic shard plans
         runs-on: ubuntu-24.04
-        timeout-minutes: 120
+        timeout-minutes: 180
         permissions:
             contents: write   # publish ELF/ACT4/bench/sail prebuilt releases in this repo
         outputs:
@@ -236,6 +236,13 @@ jobs:
                   for f in "$RUNNER_TEMP/elfs_raw"/*.tar.gz "$RUNNER_TEMP/elfs_raw"/*.tgz; do if [ -f "$f" ]; then tar -xzf "$f" -C "$RUNNER_TEMP/elfs"; fi; done
                   find "$RUNNER_TEMP/elfs_raw" -maxdepth 2 -type f \( -name "*-p-*" -o -name "*-v-*" -o -name "*.elf" \) ! -name "*.dump" ! -name "*.hex" ! -name "*.d" -exec cp -t "$RUNNER_TEMP/elfs" {} + 2>/dev/null || true
 
+            - name: Checkout pyo3-ci ACT4 config
+              if: ${{ inputs.run_act4_tests }}
+              uses: actions/checkout@v4
+              with:
+                  path: pyo3-ci-act4-config
+                  sparse-checkout: act4-config
+
             - name: Ensure prebuilt ACT4 ELFs release (or build & publish)
               if: ${{ inputs.run_act4_tests }}
               shell: bash
@@ -252,8 +259,9 @@ jobs:
                       have_act4=1
                   fi
                   if [ "$have_act4" -eq 0 ]; then
-                      echo "::notice::Release ${ACT4_TAG} not found; building ACT4 RV64I ELFs (26 extensions) and caching to release"
+                      echo "::notice::Release ${ACT4_TAG} not found; building ACT4 RV64GCV ELFs (36 suites) and caching to release"
                       GEM5_DIR="$RUNNER_TEMP/gem5-act4"
+                      ACT4_CFG_DIR="$GITHUB_WORKSPACE/pyo3-ci-act4-config/act4-config/nova-rv64gcv"
                       rm -rf "$GEM5_DIR"
                       git clone --depth 1 --branch pycpu \
                           "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/gem5.git" "$GEM5_DIR"
@@ -262,6 +270,9 @@ jobs:
                       export PATH="$RUNNER_TEMP/sail:$PATH"
                       (
                           cd "$GEM5_DIR/src/cpu/pyo3"
+                          ACT_CFG_DIR="$ACT4_CFG_DIR" \
+                          ACT_TEST_CONFIG="$ACT4_CFG_DIR/test_config.yaml" \
+                          ACT_WORK="$GEM5_DIR/src/cpu/pyo3/riscv-arch-test/work/nova-rv64gcv" \
                           BUILD_RV64E=0 \
                           GITHUB_API_TOKEN="$KEY_PULL_REPO" \
                           EXTENSIONS="$ACT4_ALL_EXTENSIONS" \
@@ -269,14 +280,14 @@ jobs:
                       )
                       ACT4_STAGE="$RUNNER_TEMP/act4_stage"
                       rm -rf "$ACT4_STAGE" && mkdir -p "$ACT4_STAGE"
-                      cp -r "$GEM5_DIR/src/cpu/pyo3/riscv-arch-test/work/pyo3-o3cl-rv64/elfs/rv64i" "$ACT4_STAGE/rv64i"
+                      cp -r "$GEM5_DIR/src/cpu/pyo3/riscv-arch-test/work/nova-rv64gcv/elfs/rv64i" "$ACT4_STAGE/rv64i"
                       ACT4_TAR="$RUNNER_TEMP/nova-act4-elfs-latest.tar.gz"
                       tar -czf "$ACT4_TAR" -C "$ACT4_STAGE" rv64i
                       cp "$ACT4_TAR" "$RUNNER_TEMP/act4_raw/"
                       if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$ACT4_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
                           GH_TOKEN="$RELEASE_GH_TOKEN" gh release upload "$ACT4_TAG" "$ACT4_TAR" --repo rain91508-cmd/pyo3-ci --clobber
                       else
-                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$ACT4_TAG" "$ACT4_TAR" --repo rain91508-cmd/pyo3-ci --title "Nova ACT4 ELFs (${ACT4_TAG})" --notes "Auto-built ACT4 RV64I ELFs (26 extensions)" --prerelease
+                          GH_TOKEN="$RELEASE_GH_TOKEN" gh release create "$ACT4_TAG" "$ACT4_TAR" --repo rain91508-cmd/pyo3-ci --title "Nova ACT4 ELFs (${ACT4_TAG})" --notes "Auto-built ACT4 RV64GCV ELFs (36 suites incl. Vx/Vf/Vls)" --prerelease
                       fi
                   fi
                   for f in "$RUNNER_TEMP/act4_raw"/*.tar.gz "$RUNNER_TEMP/act4_raw"/*.tgz; do if [ -f "$f" ]; then tar -xzf "$f" -C "$RUNNER_TEMP/act4-elfs"; fi; done
@@ -876,7 +887,7 @@ jobs:
                       log_file="results/${safe_name}.log"
                       cap="$MAX_CYCLES"
                       case "$rel" in
-                          */Zfa/*|*/Zfh/*|*/Zfhmin/*)
+                          */Zfa/*|*/Zfh/*|*/Zfhmin/*|*/Vx*/*|*/Vf*/*|*/Vls*/*)
                               if [ "$cap" -lt 1500000 ]; then cap=1500000; fi
                               ;;
                       esac
