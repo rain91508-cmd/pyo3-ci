@@ -1,10 +1,10 @@
 # Nova CI Regression Report
 
-- **Nova SHA:** `31200adffb903a124da4d0fe20a3463e69383eeb`
+- **Nova SHA:** `60ec483b32e4c2641bc1b5426630676a0360dc71`
 - **Testbench:** `bare_metal`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52386235215
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52396008354
 - **Selected suites:** riscv-tests=`False`, ACT4=`True` (filter=`all`, cosim=`True`), benchmarks=`False` (cosim=`True`), random=`False` (uncached), block=`False`
-- **Job results:** build=`success`, riscv-tests=`skipped`, act4=`failure`, benchmarks=`skipped`, random=`skipped`, block=`skipped`
+- **Job results:** build=`success`, riscv-tests=`skipped`, act4=`success`, benchmarks=`skipped`, random=`skipped`, block=`skipped`
 
 ## ACT4 Shards (filter=`all`, cosim=`True`, 4x parallel)
 
@@ -14,16 +14,16 @@
 | 2 | PASS | 150 | 0 |
 | 3 | PASS | 150 | 0 |
 | 4 | PASS | 150 | 0 |
-| 5 | FAIL | 150 | 1 |
+| 5 | PASS | 150 | 0 |
 | 6 | PASS | 150 | 0 |
 | 7 | PASS | 149 | 0 |
-| 8 | FAIL | 149 | 1 |
-| 9 | FAIL | 149 | 1 |
-| 10 | FAIL | 149 | 1 |
+| 8 | PASS | 149 | 0 |
+| 9 | PASS | 149 | 0 |
+| 10 | PASS | 149 | 0 |
 | 11 | PASS | 149 | 0 |
 | 12 | PASS | 149 | 0 |
-| 13 | FAIL | 149 | 1 |
-| 14 | FAIL | 149 | 1 |
+| 13 | PASS | 149 | 0 |
+| 14 | PASS | 149 | 0 |
 | 15 | PASS | 149 | 0 |
 | 16 | PASS | 149 | 0 |
 | 17 | PASS | 149 | 0 |
@@ -31,7 +31,7 @@
 | 19 | PASS | 149 | 0 |
 | 20 | PASS | 149 | 0 |
 
-**ACT4 ELF cases:** 2986 | **Failed:** 6
+**ACT4 ELF cases:** 2986 | **Failed:** 0
 
 ### ACT4 Per-Extension Summary
 
@@ -41,7 +41,7 @@
 | `F` | 84 | 84 | 0 |
 | `I` | 51 | 51 | 0 |
 | `M` | 13 | 13 | 0 |
-| `Sv` | 57 | 51 | 6 |
+| `Sv` | 57 | 57 | 0 |
 | `Svbare` | 3 | 3 | 0 |
 | `Vf32` | 101 | 101 | 0 |
 | `Vf64` | 66 | 66 | 0 |
@@ -86,16 +86,6 @@
 | `Zksh` | 2 | 2 | 0 |
 | `Zmmul` | 5 | 5 | 0 |
 
-## Failed ACT4 ELFs (6)
+## Failed ACT4 ELFs (0)
 
-<details>
-<summary>6 failed ACT4 ELFs (click to expand)</summary>
-
-- `priv/Sv/Sv_ExceptionsZaamoSm_sv39_exceptions_Zaamo_mprv_S_Mmode-00.elf`
-- `priv/Sv/Sv_ExceptionsZaamo_sv39_exceptions_Zaamo_Smode-00.elf`
-- `priv/Sv/Sv_ExceptionsZaamo_sv39_exceptions_Zaamo_Umode-00.elf`
-- `priv/Sv/Sv_ExceptionsZalrscSm_sv39_exceptions_Zalrsc_mprv_S_Mmode-00.elf`
-- `priv/Sv/Sv_ExceptionsZalrsc_sv39_exceptions_Zalrsc_Smode-00.elf`
-- `priv/Sv/Sv_ExceptionsZalrsc_sv39_exceptions_Zalrsc_Umode-00.elf`
-
-</details>
+None.
