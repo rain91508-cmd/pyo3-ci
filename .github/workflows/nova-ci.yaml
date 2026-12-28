@@ -94,10 +94,10 @@ env:
     NOVA_HOSTS: '20'
     NOVA_PER_HOST_PARALLEL: '4'
     ELF_RELEASE_TAG: nova-isa-elfs-latest
-    ACT4_RELEASE_TAG: nova-act4-elfs-latest
+    ACT4_RELEASE_TAG: nova-act4-elfs-v2
     BENCH_RELEASE_TAG: nova-bench-elfs-cosim
     SAIL_SIM_RELEASE_TAG: sail-riscv-0.16
-    ACT4_ALL_EXTENSIONS: 'I,M,F,D,Vx8,Vx16,Vx32,Vx64,Vf32,Vf64,Vls8,Vls16,Vls32,Vls64,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
+    ACT4_ALL_EXTENSIONS: 'I,M,F,D,Vx8,Vx16,Vx32,Vx64,Vf32,Vf64,Vls8,Vls16,Vls32,Vls64,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcb,Zcd,Zcmop,Zfa,Zfh,Zfhmin,Zicbom,Zicbop,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zimop,Zknd,Zkne,Zknh,Zksed,Zksh,Zmmul,Svbare,Sv'
     BENCH_TARGETS: 'median qsort rsort towers vvadd memcpy multiply mm dhrystone spmv'
 
 jobs:
@@ -287,8 +287,11 @@ jobs:
                       ACT4_STAGE="$RUNNER_TEMP/act4_stage"
                       rm -rf "$ACT4_STAGE" && mkdir -p "$ACT4_STAGE"
                       cp -r "$GEM5_DIR/src/cpu/pyo3/riscv-arch-test/work/nova-rv64gcv/elfs/rv64i" "$ACT4_STAGE/rv64i"
-                      ACT4_TAR="$RUNNER_TEMP/nova-act4-elfs-latest.tar.gz"
-                      tar -czf "$ACT4_TAR" -C "$ACT4_STAGE" rv64i
+                      if [ -d "$GEM5_DIR/src/cpu/pyo3/riscv-arch-test/work/nova-rv64gcv/elfs/priv" ]; then
+                          cp -r "$GEM5_DIR/src/cpu/pyo3/riscv-arch-test/work/nova-rv64gcv/elfs/priv" "$ACT4_STAGE/priv"
+                      fi
+                      ACT4_TAR="$RUNNER_TEMP/${ACT4_TAG}.tar.gz"
+                      tar -czf "$ACT4_TAR" -C "$ACT4_STAGE" .
                       cp "$ACT4_TAR" "$RUNNER_TEMP/act4_raw/"
                       if GH_TOKEN="$RELEASE_GH_TOKEN" gh release view "$ACT4_TAG" --repo rain91508-cmd/pyo3-ci >/dev/null 2>&1; then
                           GH_TOKEN="$RELEASE_GH_TOKEN" gh release upload "$ACT4_TAG" "$ACT4_TAR" --repo rain91508-cmd/pyo3-ci --clobber
@@ -557,7 +560,7 @@ jobs:
                           full = os.path.join(root, name)
                           rel = os.path.relpath(full, elf_root)
                           parts = rel.split(os.sep)
-                          ext_dir = parts[1] if len(parts) >= 3 and parts[0].startswith("rv64") else parts[0]
+                          ext_dir = parts[1] if len(parts) >= 3 and (parts[0].startswith("rv64") or parts[0] == "priv") else parts[0]
                           if allowed is not None and ext_dir.lower() not in allowed:
                               continue
                           with open(full, "rb") as ef:
@@ -1443,7 +1446,7 @@ jobs:
                           st, case, src = parts[0], parts[1], parts[2]
                           if src.startswith("act4-shard-"):
                               cparts = case.split("/")
-                              ext = cparts[1] if len(cparts) >= 3 and cparts[0].startswith("rv64") else cparts[0]
+                              ext = cparts[1] if len(cparts) >= 3 and (cparts[0].startswith("rv64") or cparts[0] == "priv") else cparts[0]
                               act4_ext_stats[ext][0] += 1
                               if st != "PASS":
                                   act4_ext_stats[ext][1] += 1

@@ -9,4 +9,4 @@ udb_config: nova-rv64gcv.yaml
 linker_script: link.ld
 dut_include_dir: .
 # Bare-metal M-mode ACT4 unprivileged gate (including RVV Vx/Vf/Vls).
-include_priv_tests: False
+include_priv_tests: True

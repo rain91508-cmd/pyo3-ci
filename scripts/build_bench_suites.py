@@ -197,8 +197,18 @@ int __ctzdi2(unsigned long x){ int n=0; if(!x) return 64; while(!(x&1)){x>>=1;n+
 int __popcountsi2(unsigned x){ int n=0; while(x){n+=x&1;x>>=1;} return n; }
 int __popcountdi2(unsigned long x){ int n=0; while(x){n+=x&1;x>>=1;} return n; }
 int __paritysi2(unsigned x){ return __popcountsi2(x)&1; }
-unsigned __bswapsi2(unsigned x){ return __builtin_bswap32(x); }
-unsigned long __bswapdi2(unsigned long x){ return __builtin_bswap64(x); }
+unsigned __bswapsi2(unsigned x){
+  __asm__ volatile("" : "+r"(x));
+  return ((x & 0x000000ffu) << 24) | ((x & 0x0000ff00u) << 8)
+       | ((x & 0x00ff0000u) >> 8)  | ((x & 0xff000000u) >> 24);
+}
+unsigned long __bswapdi2(unsigned long x){
+  __asm__ volatile("" : "+r"(x));
+  return ((x & 0x00000000000000ffUL) << 56) | ((x & 0x000000000000ff00UL) << 40)
+       | ((x & 0x0000000000ff0000UL) << 24) | ((x & 0x00000000ff000000UL) << 8)
+       | ((x & 0x000000ff00000000UL) >> 8)  | ((x & 0x0000ff0000000000UL) >> 24)
+       | ((x & 0x00ff000000000000UL) >> 40) | ((x & 0xff00000000000000UL) >> 56);
+}
 int __paritydi2(unsigned long x){ return __popcountdi2(x)&1; }
 /* --- medany libm subset (no toolchain -lm: its medlow objects cannot
    link at 0x80000000). Compiled with the same medany flags as the
