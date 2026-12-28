@@ -904,6 +904,12 @@ jobs:
                   git clone --depth 1 --branch "${NOVA_REF}" \
                       "https://x-access-token:${KEY_PULL_REPO}@github.com/rain91508-cmd/nova.git" nova
 
+            - name: Checkout pyo3-ci ACT4 config
+              uses: actions/checkout@v4
+              with:
+                  path: pyo3-ci-act4-config
+                  sparse-checkout: act4-config
+
             - name: Download binary bundle
               uses: actions/download-artifact@v7
               with:
@@ -963,7 +969,7 @@ jobs:
                               ;;
                       esac
                       if [ "$ACT4_COSIM" = "true" ]; then
-                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap" --cosim --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN")
+                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap" --cosim --sail-config pyo3-ci-act4-config/act4-config/nova-rv64gcv/sail.json --sail-sim "$SIM_BIN")
                       else
                           cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap")
                       fi

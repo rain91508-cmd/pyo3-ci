@@ -342,7 +342,7 @@
     },
     "B": {
       "mutable_misa": false,
-      "supported": false
+      "supported": true
     },
     "S": {
       "mutable_misa": false,
