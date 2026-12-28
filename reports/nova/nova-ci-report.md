@@ -1,7 +1,7 @@
 # Nova CI Regression Report
 
-- **Nova SHA:** `960e78e412522668303e9272e736f915fedd9d92`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52196821200
+- **Nova SHA:** `30f1061ec3b28b451b9c73398a7efd0b8c8508d9`
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52212757274
 - **Selected suites:** riscv-tests=`True`, ACT4=`True` (filter=`all`, cosim=`True`), benchmarks=`True` (cosim=`True`), random=`True` (uncached), block=`True`
 - **Job results:** build=`success`, riscv-tests=`success`, act4=`success`, benchmarks=`success`, random=`failure`, block=`success`
 
@@ -71,20 +71,20 @@
 | 6 | PASS | 4 | 0 |
 | 7 | PASS | 4 | 0 |
 | 8 | PASS | 4 | 0 |
-| 9 | FAIL | 4 | 1 |
-| 10 | FAIL | 4 | 1 |
-| 11 | FAIL | 4 | 1 |
-| 12 | FAIL | 4 | 1 |
-| 13 | FAIL | 4 | 1 |
+| 9 | PASS | 4 | 0 |
+| 10 | PASS | 4 | 0 |
+| 11 | PASS | 4 | 0 |
+| 12 | PASS | 4 | 0 |
+| 13 | PASS | 4 | 0 |
 | 14 | FAIL | 4 | 1 |
-| 15 | FAIL | 4 | 1 |
-| 16 | FAIL | 4 | 1 |
-| 17 | FAIL | 4 | 1 |
+| 15 | PASS | 4 | 0 |
+| 16 | PASS | 4 | 0 |
+| 17 | PASS | 4 | 0 |
 | 18 | FAIL | 4 | 1 |
-| 19 | FAIL | 4 | 1 |
+| 19 | PASS | 4 | 0 |
 | 20 | FAIL | 4 | 1 |
 
-**Random ELF cases:** 80 | **Failed:** 12
+**Random ELF cases:** 80 | **Failed:** 3
 
 ## Block-Level Tests (Consolidated)
 
@@ -150,20 +150,11 @@ None.
 
 None.
 
-## Failed Random ELFs (12)
+## Failed Random ELFs (3)
 
-- `rand_vec_s521968212000009.elf`
-- `rand_vec_s521968212000014.elf`
-- `rand_vec_s521968212000019.elf`
-- `rand_vec_s521968212000024.elf`
-- `rand_vec_s521968212000029.elf`
-- `rand_vec_s521968212000034.elf`
-- `rand_vec_s521968212000039.elf`
-- `rand_vec_s521968212000044.elf`
-- `rand_vec_s521968212000049.elf`
-- `rand_vec_s521968212000054.elf`
-- `rand_vec_s521968212000059.elf`
-- `rand_vec_s521968212000004.elf`
+- `rand_vec_s522127572740029.elf`
+- `rand_vec_s522127572740049.elf`
+- `rand_vec_s522127572740059.elf`
 
 ## Failed Block Tests (0)
 
