@@ -35,6 +35,11 @@
 # Perform boot operations. Can be empty.
 #define RVMODEL_BOOT
 
+// Enable standard M-mode trap handler (needed by T-SBI ecalls e.g. Vf32-vfmv.f.s-00)
+#define STANDARD_SM_SUPPORTED
+#define RVMODEL_INTERRUPT_LATENCY 1
+#define RVMODEL_TIMER_INT_SOON_DELAY 5000
+
 ##### TERMINATION #####
 
 // The pyo3 bare-metal TB terminates on a magic store to `tohost`;

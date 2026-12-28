@@ -72,9 +72,9 @@ params:
   TIME_CSR_IMPLEMENTED: true
   # Sm params
   WFI_U_MODE: false
-  MEI_INTR_IMPL: true
-  MSI_INTR_IMPL: true
-  MTI_INTR_IMPL: true
+  MEI_INTR_IMPL: false
+  MSI_INTR_IMPL: false
+  MTI_INTR_IMPL: false
   WFI_FINITE: true
   MXLEN: 64
   PRECISE_SYNCHRONOUS_EXCEPTIONS: true
