@@ -12,8 +12,9 @@ Designed for Nova CI Sail co-simulation:
       * atomic     : AMO (add/swap/xor/and/or) + LR/SC reservation races
       * trap       : ecall/ebreak/misaligned-load trap + compressed-aware mret
       * vec        : RV64GCV arithmetic/fixed-point/FP/mask/perm/reduction/
-                     widening/narrowing across SEW=8..64 and LMUL=1/2/4
-                     (no vector LSU) interleaved with scalar OOO branches
+                     widening/narrowing + RVV LSU (unit-stride, masked, strided,
+                     indexed unordered/ordered, whole-reg, mask, STLF, vl=0)
+                     across SEW=8..64 and LMUL=1/2/4 interleaved with OOO branches
   - Generator 2 (AAPG, --aapg-count M --aapg-bin <path>):
       * RV64IMAFDC random programs via aapg (with RV64I/M/A/F/D/C weights)
 """
@@ -112,7 +113,7 @@ def emit_header(out, seed: int, profile: str):
 
 
 def gen_vec_body(rng: random.Random, test_num: int):
-    """Generate RV64GCV arithmetic/fixed-point/FP/mask/perm/reduction/widening/narrowing."""
+    """Generate RV64GCV arithmetic/FP/mask/perm/reduction/widening + RVV LSU."""
     lines = []
     gprs = ["t1", "t2", "t3", "t4", "t5", "a0", "a1", "a2", "a3", "a4", "a5"]
     # Aligned to 4 so valid for m1, m2, m4 and widening (2*LMUL for m1/m2); never overlaps v0..v3.
@@ -190,7 +191,71 @@ def gen_vec_body(rng: random.Random, test_num: int):
             msk = ", v0.t" if rng.random() < 0.30 else ""
             choice = rng.random()
 
-            if use_fp and choice < 0.55:
+            if choice < 0.22:
+                # RVV LSU (unit-stride, masked, strided, indexed, whole-reg, mask, STLF, vl=0)
+                vbases = ["s2", "s4", "s5"] if sew == 64 else ["s2", "s3", "s4", "s5"]
+                vbase = rng.choice(vbases)
+                vbase_aligned = rng.choice(["s2", "s4", "s5"])
+                lsu_kind = rng.random()
+                if lsu_kind < 0.28:
+                    if rng.random() < 0.5:
+                        lines.append(f"  vle{sew}.v {vd}, ({vbase}){msk}")
+                    else:
+                        lines.append(f"  vse{sew}.v {vs2}, ({vbase}){msk}")
+                elif lsu_kind < 0.44:
+                    # Aliasing store-to-load pair on the same base
+                    lines.append(f"  vse{sew}.v {vs2}, ({vbase})")
+                    lines.append(f"  vle{sew}.v {vd}, ({vbase}){msk}")
+                elif lsu_kind < 0.62:
+                    # Strided load/store (naturally aligned stride within 4 KiB scratch_buf)
+                    stride = rng.choice([8, 16, 24, 32])
+                    lines.append(f"  li t0, {stride}")
+                    if rng.random() < 0.5:
+                        lines.append(f"  vlse{sew}.v {vd}, ({vbase}), t0{msk}")
+                    else:
+                        lines.append(f"  vsse{sew}.v {vs2}, ({vbase}), t0{msk}")
+                elif lsu_kind < 0.80:
+                    # Indexed unordered/ordered load/store with naturally aligned offsets in [0, 124]
+                    idx_others = [v for v in vregs if v != vd]
+                    v_idx = rng.choice(idx_others)
+                    idx_sh = 2 if sew == 8 else 3
+                    lines.append(f"  vid.v {v_idx}")
+                    lines.append(f"  vsll.vi {v_idx}, {v_idx}, {idx_sh}")
+                    iop = rng.choice([
+                        f"vluxei{sew}.v {vd}, ({vbase_aligned}), {v_idx}{msk}",
+                        f"vloxei{sew}.v {vd}, ({vbase_aligned}), {v_idx}{msk}",
+                        f"vsuxei{sew}.v {vs2}, ({vbase_aligned}), {v_idx}{msk}",
+                        f"vsoxei{sew}.v {vs2}, ({vbase_aligned}), {v_idx}{msk}",
+                    ])
+                    lines.append(f"  {iop}")
+                elif lsu_kind < 0.90:
+                    # Whole-register load/store (all vregs are 4-aligned)
+                    wop = rng.choice([
+                        f"vl1re{sew}.v {vd}, ({vbase_aligned})",
+                        f"vl2re{sew}.v {vd}, ({vbase_aligned})",
+                        f"vs1r.v {vs2}, ({vbase_aligned})",
+                        f"vs2r.v {vs2}, ({vbase_aligned})",
+                    ])
+                    lines.append(f"  {wop}")
+                elif lsu_kind < 0.96:
+                    # Mask load/store (keep v0 intact for masked ops)
+                    if rng.random() < 0.5:
+                        md = rng.choice(["v1", "v2", "v3"])
+                        lines.append(f"  vlm.v {md}, ({vbase_aligned})")
+                    else:
+                        ms = rng.choice(mregs)
+                        lines.append(f"  vsm.v {ms}, ({vbase_aligned})")
+                else:
+                    # Zero-participation (vl = 0) vector load/store + restore vl
+                    lines.append(f"  vsetivli t0, 0, {sew_s}, {lmul_s}, {ta}, {ma}")
+                    lines.append(f"  vle{sew}.v {vd}, ({vbase_aligned}){msk}")
+                    lines.append(f"  vse{sew}.v {vs2}, ({vbase_aligned}){msk}")
+                    if vl <= 31:
+                        lines.append(f"  vsetivli t0, {vl}, {sew_s}, {lmul_s}, {ta}, {ma}")
+                    else:
+                        lines.append(f"  li t0, {vl}")
+                        lines.append(f"  vsetvli t0, t0, {sew_s}, {lmul_s}, {ta}, {ma}")
+            elif use_fp and choice < 0.65:
                 fsrc = rng.choice(fprs_s if sew == 32 else fprs_d)
                 fop_kind = rng.random()
                 if fop_kind < 0.65:
@@ -217,7 +282,7 @@ def gen_vec_body(rng: random.Random, test_num: int):
                     md = rng.choice(["v1", "v2", "v3"])
                     cmp = rng.choice(["vmfeq.vv", "vmfne.vv", "vmflt.vv", "vmfle.vv"])
                     lines.append(f"  {cmp} {md}, {vs2}, {vs1}")
-            elif choice < 0.42:
+            elif choice < 0.52:
                 op = rng.choice([
                     f"vadd.vv {vd}, {vs2}, {vs1}{msk}",
                     f"vadd.vx {vd}, {vs2}, {rs1}{msk}",
@@ -240,7 +305,7 @@ def gen_vec_body(rng: random.Random, test_num: int):
                     f"vmerge.vvm {vd}, {vs2}, {vs1}, v0",
                 ])
                 lines.append(f"  {op}")
-            elif choice < 0.62:
+            elif choice < 0.68:
                 # Fixed-point / saturating + vxrm/vxsat CSR interaction
                 op = rng.choice([
                     f"vsaddu.vv {vd}, {vs2}, {vs1}{msk}",
@@ -258,7 +323,7 @@ def gen_vec_body(rng: random.Random, test_num: int):
                     lines.append(f"  csrr {rd}, vxsat")
                     lines.append("  csrwi vxsat, 0")
                     lines.append(f"  csrwi vxrm, {rng.randint(0, 3)}")
-            elif choice < 0.78:
+            elif choice < 0.80:
                 # Mask & compare & reduction ops
                 sub = rng.random()
                 if sub < 0.35:
@@ -277,7 +342,7 @@ def gen_vec_body(rng: random.Random, test_num: int):
                 else:
                     red = rng.choice(["vredsum.vs", "vredand.vs", "vredor.vs", "vredxor.vs", "vredmax.vs", "vredminu.vs"])
                     lines.append(f"  {red} {vd}, {vs2}, {vs1}{msk}")
-            elif choice < 0.90 and sew in (8, 16, 32) and lmul in (1, 2):
+            elif choice < 0.91 and sew in (8, 16, 32) and lmul in (1, 2):
                 # Widening / narrowing (all vregs are 4-aligned; enforce vd != vs1 and vd != vs2)
                 others = [v for v in vregs if v != vd]
                 w_vs2 = rng.choice(others)
