@@ -2,7 +2,8 @@
 # Run Nova RV64GCV regression suites in GitHub Actions (selectable from the Run page):
 #   - riscv-tests (-p-, -v-, rv64gcv-p-*) with Sail co-sim
 #   - ACT4 (riscv-arch-test RV64I, 26 extensions) with Sail co-sim or bare-metal self-check
-#   - Benchmarks (riscv-tests/benchmarks scalar C workloads) with bare-metal IPC or Sail co-sim
+#   - Benchmarks (riscv-tests + Embench-IoT + MiBench + CoreMark-PRO integer,
+#     pass/fail only, low loop counts) with bare-metal self-check or Sail co-sim
 #   - Nova consolidated block-level unit tests
 #
 # Compile & Release Cache Architecture:
@@ -44,10 +45,15 @@ on:
                 default: false
                 type: boolean
             run_benchmarks:
-                description: Run riscv-tests/benchmarks (10 scalar C workloads)
+                description: Run benchmark suites (pass/fail only, low loop counts)
                 required: false
                 default: false
                 type: boolean
+            bench_suites:
+                description: 'Benchmark suites (comma list: riscv-tests,embench,mibench,coremark-pro)'
+                required: false
+                default: 'riscv-tests,embench,mibench,coremark-pro'
+                type: string
             run_block_tests:
                 description: Run Nova consolidated block-level unit tests
                 required: false
@@ -64,7 +70,7 @@ on:
                 default: true
                 type: boolean
             bench_cosim:
-                description: Run benchmarks with --cosim against Sail (false = bare-metal self-check + IPC)
+                description: Run benchmarks with --cosim against Sail (false = bare-metal self-check)
                 required: false
                 default: true
                 type: boolean
@@ -388,6 +394,44 @@ jobs:
                       fi
                   fi
                   for f in "$RUNNER_TEMP/bench_raw"/*.tar.gz "$RUNNER_TEMP/bench_raw"/*.tgz; do if [ -f "$f" ]; then tar -xzf "$f" -C "$RUNNER_TEMP/bench-elfs"; fi; done
+
+            - name: Checkout pyo3-ci benchmark builder
+              if: ${{ inputs.run_benchmarks }}
+              uses: actions/checkout@v4
+              with:
+                  path: pyo3-ci-bench
+                  sparse-checkout: scripts
+
+            - name: Build Embench/MiBench/CoreMark-PRO ELFs (low loops, pass/fail)
+              if: ${{ inputs.run_benchmarks }}
+              shell: bash
+              env:
+                  BENCH_SUITES: ${{ inputs.bench_suites }}
+              run: |
+                  set -euo pipefail
+                  suites="$(echo "$BENCH_SUITES" | tr ',' '\n' | grep -v '^riscv-tests$' | paste -sd, - || true)"
+                  if ! echo ",$BENCH_SUITES," | grep -q ',riscv-tests,'; then
+                      rm -f "$RUNNER_TEMP/bench-elfs"/*.riscv
+                  fi
+                  if [ -z "$suites" ]; then
+                      echo "No extra benchmark suites selected"
+                      exit 0
+                  fi
+                  if ! command -v riscv64-unknown-elf-gcc >/dev/null 2>&1; then
+                      TC_BIN="$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable 2>/dev/null | head -n 1 || true)"
+                      if [ -z "$TC_BIN" ]; then
+                          mkdir -p "$RUNNER_TEMP/riscv-tc"
+                          curl -fsSL "https://github.com/riscv-collab/riscv-gnu-toolchain/releases/latest/download/riscv64-elf-ubuntu-24.04-gcc.tar.xz" -o "$RUNNER_TEMP/riscv-tc.tar.xz"
+                          tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc" --strip-components=1 || tar -xf "$RUNNER_TEMP/riscv-tc.tar.xz" -C "$RUNNER_TEMP/riscv-tc"
+                          TC_BIN="$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable | head -n 1)"
+                      fi
+                      export PATH="$(dirname "$TC_BIN"):$PATH"
+                  fi
+                  python3 pyo3-ci-bench/scripts/build_bench_suites.py \
+                      --out "$RUNNER_TEMP/bench-elfs" \
+                      --work "$RUNNER_TEMP/bench-work" \
+                      --suites "$suites"
+                  find "$RUNNER_TEMP/bench-elfs" -name '*.elf' | sort
 
             - name: Cache cargo registry and target
               if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks || inputs.run_random_tests }}
@@ -1414,11 +1458,11 @@ jobs:
                           "",
                           f"## Benchmarks Summary (cosim=`{bench_cosim}`)",
                           "",
-                          "| Benchmark | Status | Cycles | Insts / Commits | IPC |",
-                          "| :--- | :--- | ---: | ---: | ---: |",
+                          "| Benchmark | Status |",
+                          "| :--- | :--- |",
                       ]
                       for case, st, cyc, ins, ipc in sorted(bench_rows):
-                          lines.append(f"| `{case}` | {st} | {cyc} | {ins} | {ipc} |")
+                          lines.append(f"| `{case}` | {st} |")
                       lines += ["", f"**Benchmark cases:** {total_bench} | **Failed:** {failed_bench}"]
 
                   failed_isa_cases.sort()
