@@ -1,7 +1,7 @@
 # Nova CI Regression Report
 
-- **Nova SHA:** `77f278df256e37b3e640b4cf6f2eff2ab45008db`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52358730643
+- **Nova SHA:** `de64b264bdf537d9358e3a5b39412d25d1f01a2e`
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52365627818
 - **Selected suites:** riscv-tests=`False`, ACT4=`True` (filter=`all`, cosim=`True`), benchmarks=`False` (cosim=`True`), random=`False` (uncached), block=`False`
 - **Job results:** build=`success`, riscv-tests=`skipped`, act4=`failure`, benchmarks=`skipped`, random=`skipped`, block=`skipped`
 
@@ -27,10 +27,10 @@
 | 16 | FAIL | 149 | 149 |
 | 17 | FAIL | 149 | 149 |
 | 18 | FAIL | 149 | 149 |
-| 19 | FAIL | 149 | 149 |
+| 19 | FAIL | 149 | 148 |
 | 20 | FAIL | 149 | 149 |
 
-**ACT4 ELF cases:** 2986 | **Failed:** 2986
+**ACT4 ELF cases:** 2986 | **Failed:** 2985
 
 ### ACT4 Per-Extension Summary
 
@@ -40,7 +40,7 @@
 | `F` | 84 | 0 | 84 |
 | `I` | 51 | 0 | 51 |
 | `M` | 13 | 0 | 13 |
-| `Sv` | 57 | 0 | 57 |
+| `Sv` | 57 | 1 | 56 |
 | `Svbare` | 3 | 0 | 3 |
 | `Vf32` | 101 | 0 | 101 |
 | `Vf64` | 66 | 0 | 66 |
@@ -85,10 +85,10 @@
 | `Zksh` | 2 | 0 | 2 |
 | `Zmmul` | 5 | 0 | 5 |
 
-## Failed ACT4 ELFs (2986)
+## Failed ACT4 ELFs (2985)
 
 <details>
-<summary>2986 failed ACT4 ELFs (click to expand)</summary>
+<summary>2985 failed ACT4 ELFs (click to expand)</summary>
 
 - `priv/Sv/Sv_ExceptionsSm_sv39_exceptions_mprv_S_Mmode-00.elf`
 - `priv/Sv/Sv_ExceptionsSm_sv39_exceptions_mprv_U_Mmode-00.elf`
@@ -108,7 +108,6 @@
 - `priv/Sv/Sv_Exceptions_sv39_exceptions_Umode-00.elf`
 - `priv/Sv/Sv_Sm_sv39_mstatus_mprv_Smode-00.elf`
 - `priv/Sv/Sv_Sm_sv39_mstatus_mprv_Umode-00.elf`
-- `priv/Sv/Sv_Sm_sv39_satp_access_Mmode-00.elf`
 - `priv/Sv/Sv_Sm_sv39_upage_mprv_set_sum_set_Smode-00.elf`
 - `priv/Sv/Sv_Sm_sv39_upage_mprv_set_sum_unset_Smode-00.elf`
 - `priv/Sv/Sv_Sm_sv_mstatus_tvm_test-00.elf`
