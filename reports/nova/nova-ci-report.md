@@ -1,7 +1,7 @@
 # Nova CI Regression Report
 
 - **Nova SHA:** `de64b264bdf537d9358e3a5b39412d25d1f01a2e`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52365627818
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52368078185
 - **Selected suites:** riscv-tests=`False`, ACT4=`True` (filter=`all`, cosim=`True`), benchmarks=`False` (cosim=`True`), random=`False` (uncached), block=`False`
 - **Job results:** build=`success`, riscv-tests=`skipped`, act4=`failure`, benchmarks=`skipped`, random=`skipped`, block=`skipped`
 
@@ -9,28 +9,28 @@
 
 | Shard | Status | Total | Failures |
 | :--- | :--- | ---: | ---: |
-| 1 | FAIL | 150 | 150 |
-| 2 | FAIL | 150 | 150 |
-| 3 | FAIL | 150 | 150 |
-| 4 | FAIL | 150 | 150 |
+| 1 | FAIL | 150 | 148 |
+| 2 | FAIL | 150 | 148 |
+| 3 | FAIL | 150 | 149 |
+| 4 | FAIL | 150 | 149 |
 | 5 | FAIL | 150 | 150 |
-| 6 | FAIL | 150 | 150 |
-| 7 | FAIL | 149 | 149 |
+| 6 | FAIL | 150 | 149 |
+| 7 | FAIL | 149 | 148 |
 | 8 | FAIL | 149 | 149 |
 | 9 | FAIL | 149 | 149 |
 | 10 | FAIL | 149 | 149 |
-| 11 | FAIL | 149 | 149 |
-| 12 | FAIL | 149 | 149 |
+| 11 | FAIL | 149 | 148 |
+| 12 | FAIL | 149 | 148 |
 | 13 | FAIL | 149 | 149 |
 | 14 | FAIL | 149 | 149 |
 | 15 | FAIL | 149 | 149 |
 | 16 | FAIL | 149 | 149 |
-| 17 | FAIL | 149 | 149 |
-| 18 | FAIL | 149 | 149 |
+| 17 | FAIL | 149 | 148 |
+| 18 | FAIL | 149 | 147 |
 | 19 | FAIL | 149 | 148 |
-| 20 | FAIL | 149 | 149 |
+| 20 | FAIL | 149 | 148 |
 
-**ACT4 ELF cases:** 2986 | **Failed:** 2985
+**ACT4 ELF cases:** 2986 | **Failed:** 2971
 
 ### ACT4 Per-Extension Summary
 
@@ -40,8 +40,8 @@
 | `F` | 84 | 0 | 84 |
 | `I` | 51 | 0 | 51 |
 | `M` | 13 | 0 | 13 |
-| `Sv` | 57 | 1 | 56 |
-| `Svbare` | 3 | 0 | 3 |
+| `Sv` | 57 | 14 | 43 |
+| `Svbare` | 3 | 1 | 2 |
 | `Vf32` | 101 | 0 | 101 |
 | `Vf64` | 66 | 0 | 66 |
 | `Vls16` | 310 | 0 | 310 |
@@ -85,32 +85,19 @@
 | `Zksh` | 2 | 0 | 2 |
 | `Zmmul` | 5 | 0 | 5 |
 
-## Failed ACT4 ELFs (2985)
+## Failed ACT4 ELFs (2971)
 
 <details>
-<summary>2985 failed ACT4 ELFs (click to expand)</summary>
+<summary>2971 failed ACT4 ELFs (click to expand)</summary>
 
-- `priv/Sv/Sv_ExceptionsSm_sv39_exceptions_mprv_S_Mmode-00.elf`
-- `priv/Sv/Sv_ExceptionsSm_sv39_exceptions_mprv_U_Mmode-00.elf`
-- `priv/Sv/Sv_ExceptionsSm_sv39_medeleg_Smode-00.elf`
-- `priv/Sv/Sv_ExceptionsSm_sv39_medeleg_Umode-00.elf`
 - `priv/Sv/Sv_ExceptionsZaamoSm_sv39_exceptions_Zaamo_mprv_S_Mmode-00.elf`
-- `priv/Sv/Sv_ExceptionsZaamoSm_sv39_medeleg_Zaamo_Smode-00.elf`
-- `priv/Sv/Sv_ExceptionsZaamoSm_sv39_medeleg_Zaamo_Umode-00.elf`
 - `priv/Sv/Sv_ExceptionsZaamo_sv39_exceptions_Zaamo_Smode-00.elf`
 - `priv/Sv/Sv_ExceptionsZaamo_sv39_exceptions_Zaamo_Umode-00.elf`
 - `priv/Sv/Sv_ExceptionsZalrscSm_sv39_exceptions_Zalrsc_mprv_S_Mmode-00.elf`
-- `priv/Sv/Sv_ExceptionsZalrscSm_sv39_medeleg_Zalrsc_Smode-00.elf`
-- `priv/Sv/Sv_ExceptionsZalrscSm_sv39_medeleg_Zalrsc_Umode-00.elf`
 - `priv/Sv/Sv_ExceptionsZalrsc_sv39_exceptions_Zalrsc_Smode-00.elf`
 - `priv/Sv/Sv_ExceptionsZalrsc_sv39_exceptions_Zalrsc_Umode-00.elf`
 - `priv/Sv/Sv_Exceptions_sv39_exceptions_Smode-00.elf`
 - `priv/Sv/Sv_Exceptions_sv39_exceptions_Umode-00.elf`
-- `priv/Sv/Sv_Sm_sv39_mstatus_mprv_Smode-00.elf`
-- `priv/Sv/Sv_Sm_sv39_mstatus_mprv_Umode-00.elf`
-- `priv/Sv/Sv_Sm_sv39_upage_mprv_set_sum_set_Smode-00.elf`
-- `priv/Sv/Sv_Sm_sv39_upage_mprv_set_sum_unset_Smode-00.elf`
-- `priv/Sv/Sv_Sm_sv_mstatus_tvm_test-00.elf`
 - `priv/Sv/Sv_Zicbo_sv39_zicbom_exceptions_Smode-00.elf`
 - `priv/Sv/Sv_Zicbo_sv39_zicbom_exceptions_Umode-00.elf`
 - `priv/Sv/Sv_Zicbo_sv39_zicbop_Smode-00.elf`
@@ -146,7 +133,6 @@
 - `priv/Sv/Sv_sv39_svpbmt_disabled_Smode-00.elf`
 - `priv/Sv/Sv_sv39_upage_mstatus_sum_set_Smode-00.elf`
 - `priv/Sv/Sv_sv39_upage_mstatus_sum_unset_Smode-00.elf`
-- `priv/Svbare/Svbare_Sm_Svbare_mstatus_mprv-00.elf`
 - `priv/Svbare/Svbare_Svbare_Smode-00.elf`
 - `priv/Svbare/Svbare_Svbare_Umode-00.elf`
 - `rv64i/D/D-fadd.d-00.elf`
