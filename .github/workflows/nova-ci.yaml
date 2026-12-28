@@ -91,7 +91,7 @@ env:
     ACT4_RELEASE_TAG: nova-act4-elfs-latest
     BENCH_RELEASE_TAG: nova-bench-elfs-cosim
     SAIL_SIM_RELEASE_TAG: sail-riscv-0.16
-    ACT4_ALL_EXTENSIONS: 'I,M,F,D,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
+    ACT4_ALL_EXTENSIONS: 'I,M,F,D,V,Zaamo,Zalrsc,Zba,Zbb,Zbc,Zbkb,Zbkc,Zbkx,Zbs,Zca,Zcd,Zfa,Zfh,Zfhmin,Zicboz,Zicclsm,Zicntr,Zicond,Zicsr,Zifencei,Zihpm,Zmmul'
     BENCH_TARGETS: 'median qsort rsort towers vvadd memcpy multiply mm dhrystone spmv'
 
 jobs:
