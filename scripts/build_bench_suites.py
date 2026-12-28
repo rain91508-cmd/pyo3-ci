@@ -188,6 +188,18 @@ long long llabs(long long x){ return x<0?-x:x; }
 double fabs(double x){ return x<0?-x:x; }
 float fabsf(float x){ return x<0?-x:x; }
 #undef log2
+
+/* libgcc integer helpers (no toolchain -lgcc: medlow, cannot link at 0x80000000) */
+int __clzsi2(unsigned x){ int n=0; if(!x) return 32; while(!(x&0x80000000u)){x<<=1;n++;} return n; }
+int __clzdi2(unsigned long x){ int n=0; if(!x) return 64; while(!(x>>63)){x<<=1;n++;} return n; }
+int __ctzsi2(unsigned x){ int n=0; if(!x) return 32; while(!(x&1)){x>>=1;n++;} return n; }
+int __ctzdi2(unsigned long x){ int n=0; if(!x) return 64; while(!(x&1)){x>>=1;n++;} return n; }
+int __popcountsi2(unsigned x){ int n=0; while(x){n+=x&1;x>>=1;} return n; }
+int __popcountdi2(unsigned long x){ int n=0; while(x){n+=x&1;x>>=1;} return n; }
+int __paritysi2(unsigned x){ return __popcountsi2(x)&1; }
+unsigned __bswapsi2(unsigned x){ return __builtin_bswap32(x); }
+unsigned long __bswapdi2(unsigned long x){ return __builtin_bswap64(x); }
+int __paritydi2(unsigned long x){ return __popcountdi2(x)&1; }
 /* --- medany libm subset (no toolchain -lm: its medlow objects cannot
    link at 0x80000000). Compiled with the same medany flags as the
    benchmarks. Accuracy ~1e-12 relative on benchmark argument ranges,
@@ -767,7 +779,7 @@ class Builder:
         run([self.cc, *self.base_cflags, "-c", os.path.join(self.rt, "crt0.S"), "-o", crt])
         os.makedirs(os.path.dirname(out_elf), exist_ok=True)
         run([self.cc, *self.base_cflags, "-T", os.path.join(self.rt, "link.ld"),
-             crt, *objs, "-lgcc", "-o", out_elf])
+             crt, *objs, "-o", out_elf])
         print("built", out_elf)
 
 def build_embench(b, src, out):
@@ -787,6 +799,11 @@ def build_embench(b, src, out):
                 text = open(p).read()
                 text = re.sub(r"#define\s+LOCAL_SCALE_FACTOR\s+\d+",
                               "#define LOCAL_SCALE_FACTOR 1", text)
+                if name == "cubic":
+                    # long double = quad soft-fp (__divtf3 from medlow
+                    # libgcc, unlinkable at 0x80000000); double suffices
+                    text = text.replace("long double", "double")
+                    text = re.sub(r"(\d+\.\d*)L\b", r"\1", text)
                 open(p, "w").write(text)
                 sources.append(p)
         sources += [os.path.join(src, "support", f)
@@ -810,7 +827,7 @@ MIBENCH = [
       ("basicmath_small.c", r"for\(d1=-1;d1>-11;d1--\)", "for(d1=-1;d1>-4;d1--)"),
       ("basicmath_small.c", r"i < 1001", "i < 101"),
       ("basicmath_small.c", r"X \+= 1\.0", "X += 30.0"),
-      ("basicmath_small.c", r"X \+= \(PI / 180\)", "X += (PI / 6)"))),
+      ("basicmath_small.c", r"X \+= \(PI / 180\)", "X += (PI / 6)"), ("cubic.c", "long double", "double"))),
     ("bitcount", "automotive/bitcount",
      ["bitcnts.c", "bitcnt_1.c", "bitcnt_2.c", "bitcnt_3.c", "bitcnt_4.c",
       "bitfiles.c", "bitarray.c", "bstr_i.c"],

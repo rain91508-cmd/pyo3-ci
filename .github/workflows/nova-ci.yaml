@@ -402,11 +402,12 @@ jobs:
                   path: pyo3-ci-bench
                   sparse-checkout: scripts
 
-            - name: Build Embench/MiBench/CoreMark-PRO ELFs (low loops, pass/fail)
+            - name: Build Embench/MiBench/CoreMark-PRO ELFs (low loops, pass/fail, nova-docs cache)
               if: ${{ inputs.run_benchmarks }}
               shell: bash
               env:
                   BENCH_SUITES: ${{ inputs.bench_suites }}
+                  KEY_PULL_REPO: ${{ secrets.KEY_PULL_REPO }}
               run: |
                   set -euo pipefail
                   suites="$(echo "$BENCH_SUITES" | tr ',' '\n' | grep -v '^riscv-tests$' | paste -sd, - || true)"
@@ -417,6 +418,19 @@ jobs:
                       echo "No extra benchmark suites selected"
                       exit 0
                   fi
+                  # Private cache in nova-docs releases, keyed by builder
+                  # script hash (source pins live in the builder). Fallback:
+                  # build fresh, then best-effort store.
+                  KEY="$(sha256sum pyo3-ci-bench/scripts/build_bench_suites.py | cut -c1-16)"
+                  TAG="bench-elfs-$KEY"
+                  TAR="$RUNNER_TEMP/bench-suites-$KEY.tar.gz"
+                  if GH_TOKEN="$KEY_PULL_REPO" gh release download "$TAG" -R rain91508-cmd/nova-docs -p '*.tar.gz' -O "$TAR" --clobber 2>/dev/null; then
+                      echo "::notice::Benchmark ELF cache hit $TAG (nova-docs)"
+                      tar -xzf "$TAR" -C "$RUNNER_TEMP/bench-elfs"
+                      find "$RUNNER_TEMP/bench-elfs" -name '*.elf' | sort
+                      exit 0
+                  fi
+                  echo "::notice::Benchmark ELF cache miss $TAG; building fresh"
                   if ! command -v riscv64-unknown-elf-gcc >/dev/null 2>&1; then
                       TC_BIN="$(find "$RUNNER_TEMP/riscv-tc" -type f -name riscv64-unknown-elf-gcc -executable 2>/dev/null | head -n 1 || true)"
                       if [ -z "$TC_BIN" ]; then
@@ -432,6 +446,16 @@ jobs:
                       --work "$RUNNER_TEMP/bench-work" \
                       --suites "$suites"
                   find "$RUNNER_TEMP/bench-elfs" -name '*.elf' | sort
+                  # Best-effort store to private nova-docs (never fail CI).
+                  STAGE="$RUNNER_TEMP/bench-cache-stage"
+                  rm -rf "$STAGE" && mkdir -p "$STAGE"
+                  for d in embench mibench coremark-pro; do
+                      if [ -d "$RUNNER_TEMP/bench-elfs/$d" ]; then cp -r "$RUNNER_TEMP/bench-elfs/$d" "$STAGE/"; fi
+                  done
+                  tar -czf "$TAR" -C "$STAGE" .
+                  GH_TOKEN="$KEY_PULL_REPO" gh release create "$TAG" "$TAR" -R rain91508-cmd/nova-docs --title "Benchmark ELFs $KEY" --notes "Pass/fail benchmark ELFs, builder $KEY" 2>/dev/null \
+                    || GH_TOKEN="$KEY_PULL_REPO" gh release upload "$TAG" "$TAR" -R rain91508-cmd/nova-docs --clobber 2>/dev/null \
+                    || echo "::warning::nova-docs cache store failed (token scope?); ELFs built fresh this run"
 
             - name: Cache cargo registry and target
               if: ${{ inputs.run_isa_tests || inputs.run_act4_tests || inputs.run_benchmarks || inputs.run_random_tests }}
