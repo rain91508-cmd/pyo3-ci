@@ -1,9 +1,9 @@
 # Nova CI Regression Report
 
-- **Nova SHA:** `30f1061ec3b28b451b9c73398a7efd0b8c8508d9`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52212757274
+- **Nova SHA:** `4acd6dd806c31938567326e76bd901caf4712dc4`
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52215674790
 - **Selected suites:** riscv-tests=`True`, ACT4=`True` (filter=`all`, cosim=`True`), benchmarks=`True` (cosim=`True`), random=`True` (uncached), block=`True`
-- **Job results:** build=`success`, riscv-tests=`success`, act4=`success`, benchmarks=`success`, random=`failure`, block=`success`
+- **Job results:** build=`success`, riscv-tests=`success`, act4=`success`, benchmarks=`success`, random=`success`, block=`success`
 
 ## riscv-tests Cosim Shards (4x parallel)
 
@@ -76,15 +76,15 @@
 | 11 | PASS | 4 | 0 |
 | 12 | PASS | 4 | 0 |
 | 13 | PASS | 4 | 0 |
-| 14 | FAIL | 4 | 1 |
+| 14 | PASS | 4 | 0 |
 | 15 | PASS | 4 | 0 |
 | 16 | PASS | 4 | 0 |
 | 17 | PASS | 4 | 0 |
-| 18 | FAIL | 4 | 1 |
+| 18 | PASS | 4 | 0 |
 | 19 | PASS | 4 | 0 |
-| 20 | FAIL | 4 | 1 |
+| 20 | PASS | 4 | 0 |
 
-**Random ELF cases:** 80 | **Failed:** 3
+**Random ELF cases:** 80 | **Failed:** 0
 
 ## Block-Level Tests (Consolidated)
 
@@ -150,11 +150,9 @@ None.
 
 None.
 
-## Failed Random ELFs (3)
+## Failed Random ELFs (0)
 
-- `rand_vec_s522127572740029.elf`
-- `rand_vec_s522127572740049.elf`
-- `rand_vec_s522127572740059.elf`
+None.
 
 ## Failed Block Tests (0)
 
