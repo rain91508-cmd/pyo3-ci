@@ -79,6 +79,14 @@ on:
                 required: false
                 default: false
                 type: boolean
+            testbench:
+                description: 'Testbench mode: bare_metal (default, O3Core only) or cachehier (O3Cpu with ICacheV2+MMU+L1D+PL2+CacheCtrl)'
+                required: false
+                default: bare_metal
+                type: choice
+                options:
+                    - bare_metal
+                    - cachehier
             cosim_max_cycles:
                 description: Per-test cycle cap (Zfa/Zfh/Zfhmin floor 1.5M, benchmarks floor 5M)
                 required: false
@@ -86,7 +94,7 @@ on:
                 type: string
 
 concurrency:
-    group: nova-ci-${{ inputs.nova_ref || 'main' }}
+    group: nova-ci-${{ inputs.nova_ref || 'main' }}-${{ inputs.testbench || 'bare_metal' }}
     cancel-in-progress: true
 
 env:
@@ -826,6 +834,7 @@ jobs:
               env:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
+                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
               run: |
                   set -euo pipefail
                   mkdir -p results
@@ -852,14 +861,14 @@ jobs:
                       exit 0
                   fi
 
-                  export NOVA_BIN SIM_BIN ELF_ROOT MAX_CYCLES
+                  export NOVA_BIN SIM_BIN ELF_ROOT MAX_CYCLES TB_MODE
                   set +e
                   xargs -P "${NOVA_PER_HOST_PARALLEL}" -a /tmp/shard.list -I{} bash -c '
                       rel="$1"
                       elf="${ELF_ROOT}/${rel}"
                       safe_name="$(echo "$rel" | tr "/" "_")"
                       log_file="results/${safe_name}.log"
-                      if "$NOVA_BIN" --elf "$elf" --max-cycles "$MAX_CYCLES" --cosim \
+                      if "$NOVA_BIN" --tb "$TB_MODE" --elf "$elf" --max-cycles "$MAX_CYCLES" --cosim \
                            --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN" \
                            > "$log_file" 2>&1; then
                           printf "PASS\t%s\tshard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv
@@ -928,6 +937,7 @@ jobs:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
                   ACT4_COSIM: ${{ inputs.act4_cosim }}
+                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
               run: |
                   set -euo pipefail
                   mkdir -p results
@@ -955,7 +965,7 @@ jobs:
                       exit 0
                   fi
 
-                  export NOVA_BIN SIM_BIN ELF_ROOT MAX_CYCLES ACT4_COSIM
+                  export NOVA_BIN SIM_BIN ELF_ROOT MAX_CYCLES ACT4_COSIM TB_MODE
                   set +e
                   xargs -P "${NOVA_PER_HOST_PARALLEL}" -a /tmp/act4-shard.list -I{} bash -c '
                       rel="$1"
@@ -969,9 +979,9 @@ jobs:
                               ;;
                       esac
                       if [ "$ACT4_COSIM" = "true" ]; then
-                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap" --cosim --sail-config pyo3-ci-act4-config/act4-config/nova-rv64gcv/sail.json --sail-sim "$SIM_BIN")
+                          cmd=("$NOVA_BIN" --tb "$TB_MODE" --elf "$elf" --max-cycles "$cap" --cosim --sail-config pyo3-ci-act4-config/act4-config/nova-rv64gcv/sail.json --sail-sim "$SIM_BIN")
                       else
-                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap")
+                          cmd=("$NOVA_BIN" --tb "$TB_MODE" --elf "$elf" --max-cycles "$cap")
                       fi
                       if "${cmd[@]}" > "$log_file" 2>&1; then
                           printf "PASS\t%s\tact4-shard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv
@@ -1034,6 +1044,7 @@ jobs:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
                   BENCH_COSIM: ${{ inputs.bench_cosim }}
+                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
               run: |
                   set -euo pipefail
                   mkdir -p results
@@ -1064,7 +1075,7 @@ jobs:
                   cap="$MAX_CYCLES"
                   if [ "$cap" -lt 5000000 ]; then cap=5000000; fi
 
-                  export NOVA_BIN SIM_BIN ELF_ROOT cap BENCH_COSIM SHARD_ID
+                  export NOVA_BIN SIM_BIN ELF_ROOT cap BENCH_COSIM SHARD_ID TB_MODE
                   set +e
                   xargs -P "${NOVA_PER_HOST_PARALLEL}" -a /tmp/bench-shard.list -I{} bash -c '
                       rel="$1"
@@ -1072,9 +1083,9 @@ jobs:
                       safe_name="$(echo "$rel" | tr "/" "_")"
                       log_file="results/${safe_name}.log"
                       if [ "$BENCH_COSIM" = "true" ]; then
-                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap" --cosim --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN")
+                          cmd=("$NOVA_BIN" --tb "$TB_MODE" --elf "$elf" --max-cycles "$cap" --cosim --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN")
                       else
-                          cmd=("$NOVA_BIN" --elf "$elf" --max-cycles "$cap")
+                          cmd=("$NOVA_BIN" --tb "$TB_MODE" --elf "$elf" --max-cycles "$cap")
                       fi
                       if "${cmd[@]}" > "$log_file" 2>&1; then
                           st="PASS"
@@ -1150,6 +1161,7 @@ jobs:
               env:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
+                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
               run: |
                   set -euo pipefail
                   mkdir -p results
@@ -1176,14 +1188,14 @@ jobs:
                       exit 0
                   fi
 
-                  export NOVA_BIN SIM_BIN ELF_ROOT MAX_CYCLES SHARD_ID
+                  export NOVA_BIN SIM_BIN ELF_ROOT MAX_CYCLES SHARD_ID TB_MODE
                   set +e
                   xargs -P "${NOVA_PER_HOST_PARALLEL}" -a /tmp/random-shard.list -I{} bash -c '
                       rel="$1"
                       elf="${ELF_ROOT}/${rel}"
                       safe_name="$(echo "$rel" | tr "/" "_")"
                       log_file="results/${safe_name}.log"
-                      if timeout --kill-after=10 180 "$NOVA_BIN" --elf "$elf" --max-cycles "$MAX_CYCLES" --cosim \
+                      if timeout --kill-after=10 180 "$NOVA_BIN" --tb "$TB_MODE" --elf "$elf" --max-cycles "$MAX_CYCLES" --cosim \
                            --sail-config nova/config/nova_rv64.sail.json --sail-sim "$SIM_BIN" \
                            > "$log_file" 2>&1; then
                           printf "PASS\t%s\trandom-shard-%s\n" "$rel" "$SHARD_ID" >> results/rows.tsv
@@ -1237,10 +1249,15 @@ jobs:
 
             - name: Run block-level suites in one runner (4 parallel)
               working-directory: nova
+              env:
+                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
               run: |
                   set -euo pipefail
                   mkdir -p ../block-results
                   TARGETS=(csr_file decode frontend isa_vector)
+                  if [ "$TB_MODE" = "cachehier" ]; then
+                      TARGETS+=(o3_cpu o3_core_cachehier_tb)
+                  fi
                   cargo --version
                   set +e
                   printf '%s\n' "${TARGETS[@]}" | xargs -P "${NOVA_PER_HOST_PARALLEL}" -I{} bash -c '
@@ -1299,6 +1316,7 @@ jobs:
                   ACT4_FILTER: ${{ inputs.act4_extensions || 'all' }}
                   ACT4_COSIM: ${{ inputs.act4_cosim }}
                   BENCH_COSIM: ${{ inputs.bench_cosim }}
+                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
                   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
               run: |
                   python3 - <<'PY'
@@ -1339,6 +1357,7 @@ jobs:
                   act4_filter = os.environ.get("ACT4_FILTER", "all")
                   act4_cosim = os.environ.get("ACT4_COSIM", "true").lower() == "true"
                   bench_cosim = os.environ.get("BENCH_COSIM", "false").lower() == "true"
+                  tb_mode = os.environ.get("TB_MODE", "bare_metal")
 
                   failures = 0
                   total_isa = failed_isa = 0
@@ -1350,6 +1369,7 @@ jobs:
                       "# Nova CI Regression Report",
                       "",
                       f"- **Nova SHA:** `{nova_sha}`",
+                      f"- **Testbench:** `{tb_mode}`",
                       f"- **Run:** {run_url}",
                       f"- **Selected suites:** riscv-tests=`{run_isa}`, ACT4=`{run_act4}` (filter=`{act4_filter}`, cosim=`{act4_cosim}`), benchmarks=`{run_bench}` (cosim=`{bench_cosim}`), random=`{run_random}` (uncached), block=`{run_block}`",
                       f"- **Job results:** build=`{build_res}`, riscv-tests=`{shards_res}`, act4=`{act4_res}`, benchmarks=`{bench_res}`, random=`{random_res}`, block=`{block_res}`",
@@ -1581,6 +1601,7 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ github.token }}
                   NOVA_SHA: ${{ needs.nova-build.outputs.nova_sha }}
+                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
               run: |
                   set -euo pipefail
                   if [ ! -s out/nova-ci-report.md ]; then
@@ -1592,9 +1613,16 @@ jobs:
                   git clone --depth 1 \
                       "https://x-access-token:${GITHUB_TOKEN}@github.com/rain91508-cmd/pyo3-ci.git" \
                       "$REPO_DIR"
-                  mkdir -p "$REPO_DIR/reports/nova"
-                  cp out/nova-ci-report.md "$REPO_DIR/reports/nova/nova-ci-report.md"
-                  cp out/nova-ci-results.tsv "$REPO_DIR/reports/nova/nova-ci-results.tsv"
+                  if [ "$TB_MODE" = "cachehier" ]; then
+                      REPORT_SUBDIR="reports/nova/cachehier"
+                      COMMIT_MSG="report: nova CI (cachehier) results for ${NOVA_SHA:0:10}"
+                  else
+                      REPORT_SUBDIR="reports/nova"
+                      COMMIT_MSG="report: nova CI results for ${NOVA_SHA:0:10}"
+                  fi
+                  mkdir -p "$REPO_DIR/$REPORT_SUBDIR"
+                  cp out/nova-ci-report.md "$REPO_DIR/$REPORT_SUBDIR/nova-ci-report.md"
+                  cp out/nova-ci-results.tsv "$REPO_DIR/$REPORT_SUBDIR/nova-ci-results.tsv"
                   cd "$REPO_DIR"
                   git config user.name "github-actions[bot]"
                   git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -1603,5 +1631,5 @@ jobs:
                       echo "reports/nova/ unchanged"
                       exit 0
                   fi
-                  git commit -m "report: nova CI results for ${NOVA_SHA:0:10}"
+                  git commit -m "$COMMIT_MSG"
                   git push origin HEAD:main
