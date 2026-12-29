@@ -1,10 +1,38 @@
 # Nova CI Regression Report
 
-- **Nova SHA:** `60ec483b32e4c2641bc1b5426630676a0360dc71`
+- **Nova SHA:** `56d27ed3580eceb78d0de1d67a344b38901fcf90`
 - **Testbench:** `bare_metal`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52396008354
-- **Selected suites:** riscv-tests=`False`, ACT4=`True` (filter=`all`, cosim=`True`), benchmarks=`False` (cosim=`True`), random=`False` (uncached), block=`False`
-- **Job results:** build=`success`, riscv-tests=`skipped`, act4=`success`, benchmarks=`skipped`, random=`skipped`, block=`skipped`
+- **BPU mode:** `l2-tage`
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52515426742
+- **Selected suites:** riscv-tests=`True`, ACT4=`True` (filter=`all`, cosim=`True`), benchmarks=`False` (cosim=`True`), random=`True` (uncached), block=`True`
+- **Job results:** build=`success`, riscv-tests=`failure`, act4=`success`, benchmarks=`skipped`, random=`success`, block=`success`
+
+## riscv-tests Cosim Shards (4x parallel)
+
+| Shard | Status | Total | Failures |
+| :--- | :--- | ---: | ---: |
+| 1 | PASS | 25 | 0 |
+| 2 | FAIL | 24 | 1 |
+| 3 | FAIL | 24 | 1 |
+| 4 | PASS | 24 | 0 |
+| 5 | PASS | 24 | 0 |
+| 6 | PASS | 24 | 0 |
+| 7 | PASS | 24 | 0 |
+| 8 | PASS | 24 | 0 |
+| 9 | PASS | 24 | 0 |
+| 10 | PASS | 24 | 0 |
+| 11 | PASS | 24 | 0 |
+| 12 | PASS | 24 | 0 |
+| 13 | PASS | 24 | 0 |
+| 14 | PASS | 24 | 0 |
+| 15 | PASS | 24 | 0 |
+| 16 | PASS | 24 | 0 |
+| 17 | PASS | 24 | 0 |
+| 18 | FAIL | 24 | 1 |
+| 19 | PASS | 24 | 0 |
+| 20 | PASS | 24 | 0 |
+
+**riscv-tests ELF cases:** 481 | **Failed:** 3
 
 ## ACT4 Shards (filter=`all`, cosim=`True`, 4x parallel)
 
@@ -32,6 +60,37 @@
 | 20 | PASS | 149 | 0 |
 
 **ACT4 ELF cases:** 2986 | **Failed:** 0
+
+## Random Generated Cosim Shards (uncached, 4x parallel)
+
+| Shard | Status | Total | Failures |
+| :--- | :--- | ---: | ---: |
+| 1 | PASS | 4 | 0 |
+| 2 | PASS | 4 | 0 |
+| 3 | PASS | 4 | 0 |
+| 4 | PASS | 4 | 0 |
+| 5 | PASS | 4 | 0 |
+| 6 | PASS | 4 | 0 |
+| 7 | PASS | 4 | 0 |
+| 8 | PASS | 4 | 0 |
+| 9 | PASS | 4 | 0 |
+| 10 | PASS | 4 | 0 |
+| 11 | PASS | 4 | 0 |
+| 12 | PASS | 4 | 0 |
+| 13 | PASS | 4 | 0 |
+| 14 | PASS | 4 | 0 |
+| 15 | PASS | 4 | 0 |
+| 16 | PASS | 4 | 0 |
+| 17 | PASS | 4 | 0 |
+| 18 | PASS | 4 | 0 |
+| 19 | PASS | 4 | 0 |
+| 20 | PASS | 4 | 0 |
+
+**Random ELF cases:** 80 | **Failed:** 0
+
+## Block-Level Tests (Consolidated)
+
+- `block status=PASS fail=0 rc=0`
 
 ### ACT4 Per-Extension Summary
 
@@ -86,6 +145,25 @@
 | `Zksh` | 2 | 2 | 0 |
 | `Zmmul` | 5 | 5 | 0 |
 
+## Failed riscv-tests ELFs (3)
+
+<details>
+<summary>3 failed riscv-tests ELFs (click to expand)</summary>
+
+- `rv64mi-p-illegal`
+- `rv64uziccid-p-ziccid`
+- `rv64uziccid-v-ziccid`
+
+</details>
+
 ## Failed ACT4 ELFs (0)
+
+None.
+
+## Failed Random ELFs (0)
+
+None.
+
+## Failed Block Tests (0)
 
 None.
