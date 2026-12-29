@@ -88,16 +88,16 @@ on:
                     - bare_metal
                     - cachehier
             bpu_mode:
-                description: 'BPU mode: 1c (default, 1-cycle gshare), 1c-bimodal, l2-gshare, l2-bimodal, or l2-tage'
+                description: 'BPU mode: l2-tage (default), 1c-gshare, 1c-bimodal, l2-gshare, or l2-bimodal'
                 required: false
-                default: 1c
+                default: l2-tage
                 type: choice
                 options:
-                    - 1c
+                    - l2-tage
+                    - 1c-gshare
                     - 1c-bimodal
                     - l2-gshare
                     - l2-bimodal
-                    - l2-tage
             cosim_max_cycles:
                 description: Per-test cycle cap (Zfa/Zfh/Zfhmin floor 1.5M, benchmarks floor 5M)
                 required: false
@@ -105,7 +105,7 @@ on:
                 type: string
 
 concurrency:
-    group: nova-ci-${{ inputs.nova_ref || 'main' }}-${{ inputs.testbench || 'bare_metal' }}-${{ inputs.bpu_mode || '1c' }}
+    group: nova-ci-${{ inputs.nova_ref || 'main' }}-${{ inputs.testbench || 'bare_metal' }}-${{ inputs.bpu_mode || 'l2-tage' }}
     cancel-in-progress: true
 
 env:
@@ -846,7 +846,7 @@ jobs:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
                   TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
-                  BPU_MODE: ${{ inputs.bpu_mode || '1c' }}
+                  BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
                   mkdir -p results
@@ -950,7 +950,7 @@ jobs:
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
                   ACT4_COSIM: ${{ inputs.act4_cosim }}
                   TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
-                  BPU_MODE: ${{ inputs.bpu_mode || '1c' }}
+                  BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
                   mkdir -p results
@@ -1058,7 +1058,7 @@ jobs:
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
                   BENCH_COSIM: ${{ inputs.bench_cosim }}
                   TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
-                  BPU_MODE: ${{ inputs.bpu_mode || '1c' }}
+                  BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
                   mkdir -p results
@@ -1176,7 +1176,7 @@ jobs:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
                   TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
-                  BPU_MODE: ${{ inputs.bpu_mode || '1c' }}
+                  BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
                   mkdir -p results
@@ -1266,7 +1266,7 @@ jobs:
               working-directory: nova
               env:
                   TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
-                  BPU_MODE: ${{ inputs.bpu_mode || '1c' }}
+                  BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
                   mkdir -p ../block-results
@@ -1274,7 +1274,7 @@ jobs:
                   if [ "$TB_MODE" = "cachehier" ]; then
                       TARGETS+=(o3_cpu o3_core_cachehier_tb)
                   fi
-                  if [ "$BPU_MODE" != "1c" ]; then
+                  if [ "$BPU_MODE" != "1c-gshare" ] && [ "$BPU_MODE" != "1c-bimodal" ]; then
                       TARGETS+=(bac_l2 bpred_transport bpred_unit_v2_l2 frontend_l2)
                   fi
                   cargo --version
@@ -1336,7 +1336,7 @@ jobs:
                   ACT4_COSIM: ${{ inputs.act4_cosim }}
                   BENCH_COSIM: ${{ inputs.bench_cosim }}
                   TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
-                  BPU_MODE: ${{ inputs.bpu_mode || '1c' }}
+                  BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
                   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
               run: |
                   python3 - <<'PY'
@@ -1378,7 +1378,7 @@ jobs:
                   act4_cosim = os.environ.get("ACT4_COSIM", "true").lower() == "true"
                   bench_cosim = os.environ.get("BENCH_COSIM", "false").lower() == "true"
                   tb_mode = os.environ.get("TB_MODE", "bare_metal")
-                  bpu_mode = os.environ.get("BPU_MODE", "1c")
+                  bpu_mode = os.environ.get("BPU_MODE", "l2-tage")
 
                   failures = 0
                   total_isa = failed_isa = 0
@@ -1624,7 +1624,7 @@ jobs:
                   GITHUB_TOKEN: ${{ github.token }}
                   NOVA_SHA: ${{ needs.nova-build.outputs.nova_sha }}
                   TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
-                  BPU_MODE: ${{ inputs.bpu_mode || '1c' }}
+                  BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
                   if [ ! -s out/nova-ci-report.md ]; then
@@ -1636,13 +1636,13 @@ jobs:
                   git clone --depth 1 \
                       "https://x-access-token:${GITHUB_TOKEN}@github.com/rain91508-cmd/pyo3-ci.git" \
                       "$REPO_DIR"
-                  if [ "$TB_MODE" = "cachehier" ] && [ "$BPU_MODE" != "1c" ]; then
+                  if [ "$TB_MODE" = "cachehier" ] && [ "$BPU_MODE" != "l2-tage" ]; then
                       REPORT_SUBDIR="reports/nova/cachehier-${BPU_MODE}"
                       COMMIT_MSG="report: nova CI (cachehier, ${BPU_MODE}) results for ${NOVA_SHA:0:10}"
                   elif [ "$TB_MODE" = "cachehier" ]; then
                       REPORT_SUBDIR="reports/nova/cachehier"
                       COMMIT_MSG="report: nova CI (cachehier) results for ${NOVA_SHA:0:10}"
-                  elif [ "$BPU_MODE" != "1c" ]; then
+                  elif [ "$BPU_MODE" != "l2-tage" ]; then
                       REPORT_SUBDIR="reports/nova/${BPU_MODE}"
                       COMMIT_MSG="report: nova CI (${BPU_MODE}) results for ${NOVA_SHA:0:10}"
                   else
