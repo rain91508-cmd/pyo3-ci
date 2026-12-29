@@ -1106,20 +1106,7 @@ jobs:
                       else
                           st="FAIL"
                       fi
-                      metrics="$(python3 - "$log_file" <<'\''PYEOF'\''
-                  import re, sys
-                  txt = open(sys.argv[1]).read()
-                  mc = re.search(r"cycles=(\d+)", txt)
-                  mi = re.search(r"insts=(\d+)", txt)
-                  if not mi:
-                      mi = re.search(r"commits=(\d+)", txt)
-                  cyc = mc.group(1) if mc else "-"
-                  ins = mi.group(1) if mi else "-"
-                  ipc = f"{int(ins)/int(cyc):.3f}" if cyc != "-" and ins != "-" and int(cyc) > 0 else "-"
-                  print(f"{cyc}\t{ins}\t{ipc}")
-                  PYEOF
-                  )"
-                      printf "%s\t%s\tbench-shard-%s\t%s\n" "$st" "$rel" "$SHARD_ID" "$metrics" >> results/rows.tsv
+                      printf "%s\t%s\tbench-shard-%s\n" "$st" "$rel" "$SHARD_ID" >> results/rows.tsv
                   ' _ {}
                   set -e
 
@@ -1340,7 +1327,8 @@ jobs:
                   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
               run: |
                   python3 - <<'PY'
-                  import collections, glob, os
+                  import collections, csv, glob, os, re
+                  from pathlib import Path
 
                   isa_metas = sorted(
                       glob.glob("all-results/*/shard-*.meta"),
@@ -1360,6 +1348,26 @@ jobs:
                   )
                   blocks = sorted(glob.glob("all-results/*/block.meta"))
                   rows = sorted(glob.glob("all-results/*/rows.tsv"))
+
+                  # The final Nova RESULT (or runtime ERROR) carries the DUT
+                  # counters for standalone and new co-simulation runners.
+                  # Never substitute Sail/compared steps for retired instructions.
+                  def elf_metrics(log_path):
+                      counters = None
+                      try:
+                          with log_path.open(errors="replace") as log:
+                              for line in log:
+                                  if line.startswith(("RESULT ", "ERROR: ")):
+                                      match = re.search(r"(?<![\w])cycles=(\d+)\s+insts=(\d+)\b", line)
+                                      if line.startswith("RESULT ") or match:
+                                          counters = match.groups() if match else None
+                      except OSError:
+                          pass
+                      if counters is None:
+                          return "-", "-", "-"
+                      cycles, instructions = counters
+                      ipc = f"{int(instructions) / int(cycles):.3f}" if int(cycles) > 0 else "-"
+                      return cycles, instructions, ipc
 
                   nova_sha = os.environ.get("NOVA_SHA", "")
                   run_url = os.environ.get("RUN_URL", "")
@@ -1485,6 +1493,7 @@ jobs:
                   failed_random_cases = []
                   failed_block = []
                   bench_rows = []
+                  result_rows = []
                   act4_ext_stats = collections.defaultdict(lambda: [0, 0])
                   for r in rows:
                       for line in open(r):
@@ -1492,6 +1501,10 @@ jobs:
                           if len(parts) < 3:
                               continue
                           st, case, src = parts[0], parts[1], parts[2]
+                          metrics = ("-", "-", "-")
+                          if src != "block":
+                              metrics = elf_metrics(Path(r).with_name(case.replace("/", "_") + ".log"))
+                          result_rows.append((st, case, src, *metrics))
                           if src.startswith("act4-shard-"):
                               cparts = case.split("/")
                               ext = cparts[1] if len(cparts) >= 3 and (cparts[0].startswith("rv64") or cparts[0] == "priv") else cparts[0]
@@ -1500,10 +1513,7 @@ jobs:
                                   act4_ext_stats[ext][1] += 1
                                   failed_act4_cases.append((case, src))
                           elif src.startswith("bench-shard-"):
-                              cyc = parts[3] if len(parts) > 3 else "-"
-                              ins = parts[4] if len(parts) > 4 else "-"
-                              ipc = parts[5] if len(parts) > 5 else "-"
-                              bench_rows.append((case, st, cyc, ins, ipc))
+                              bench_rows.append((case, st))
                               if st != "PASS":
                                   failed_bench_cases.append((case, src))
                           elif src.startswith("random-shard-"):
@@ -1536,7 +1546,7 @@ jobs:
                           "| Benchmark | Status |",
                           "| :--- | :--- |",
                       ]
-                      for case, st, cyc, ins, ipc in sorted(bench_rows):
+                      for case, st in sorted(bench_rows):
                           lines.append(f"| `{case}` | {st} |")
                       lines += ["", f"**Benchmark cases:** {total_bench} | **Failed:** {failed_bench}"]
 
@@ -1599,12 +1609,12 @@ jobs:
                   os.makedirs("out", exist_ok=True)
                   with open("out/nova-ci-report.md", "w") as f:
                       f.write(report)
-                  with open("out/nova-ci-results.tsv", "w") as out_f:
-                      out_f.write("status\tcase\tsource\n")
-                      for r in rows:
-                          for line in open(r):
-                              p = line.rstrip("\n").split("\t")
-                              out_f.write("\t".join(p[:3]) + "\n")
+                  header = ("status", "case", "source", "cycles", "instructions", "ipc")
+                  for suffix, delimiter in (("tsv", "\t"), ("csv", ",")):
+                      with open(f"out/nova-ci-results.{suffix}", "w", newline="") as out_f:
+                          writer = csv.writer(out_f, delimiter=delimiter, lineterminator="\n")
+                          writer.writerow(header)
+                          writer.writerows(result_rows)
 
                   job_bad = (
                       build_res != "success"
@@ -1652,6 +1662,7 @@ jobs:
                   mkdir -p "$REPO_DIR/$REPORT_SUBDIR"
                   cp out/nova-ci-report.md "$REPO_DIR/$REPORT_SUBDIR/nova-ci-report.md"
                   cp out/nova-ci-results.tsv "$REPO_DIR/$REPORT_SUBDIR/nova-ci-results.tsv"
+                  cp out/nova-ci-results.csv "$REPO_DIR/$REPORT_SUBDIR/nova-ci-results.csv"
                   cd "$REPO_DIR"
                   git config user.name "github-actions[bot]"
                   git config user.email "github-actions[bot]@users.noreply.github.com"
