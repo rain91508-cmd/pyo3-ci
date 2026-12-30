@@ -103,6 +103,11 @@ on:
                 required: false
                 default: '400000'
                 type: string
+            commit_report:
+                description: Commit the report to this repo under reports/nova/ (false = artifact + job summary only)
+                required: false
+                default: true
+                type: boolean
 
 concurrency:
     group: nova-ci-${{ inputs.nova_ref || 'main' }}-${{ inputs.testbench || 'bare_metal' }}-${{ inputs.bpu_mode || 'l2-tage' }}
@@ -1618,8 +1623,22 @@ jobs:
                       raise SystemExit(1)
                   PY
 
-            - name: Check in report under reports/nova/ only
+            # Always upload the aggregated report as a run artifact so it stays
+            # inspectable via `gh run download <id> -n nova-ci-report` even when
+            # commit_report=false skips the check-in below. (The job summary
+            # shows the same report in the web UI but has no API/gh access.)
+            - name: Upload report artifact
               if: always() && needs.nova-build.result == 'success'
+              uses: actions/upload-artifact@v6
+              with:
+                  name: nova-ci-report
+                  path: |
+                      out/nova-ci-report.md
+                      out/nova-ci-results.tsv
+                  if-no-files-found: ignore
+
+            - name: Check in report under reports/nova/ only
+              if: always() && needs.nova-build.result == 'success' && inputs.commit_report
               env:
                   GITHUB_TOKEN: ${{ github.token }}
                   NOVA_SHA: ${{ needs.nova-build.outputs.nova_sha }}
