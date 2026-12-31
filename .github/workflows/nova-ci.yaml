@@ -80,9 +80,9 @@ on:
                 default: false
                 type: boolean
             testbench:
-                description: 'Testbench mode: bare_metal (default, O3Core only) or cachehier (O3Cpu with ICacheV2+MMU+L1D+PL2+CacheCtrl)'
+                description: 'Testbench mode: cachehier (default, O3Cpu with ICacheV2+MMU+L1D+PL2+CacheCtrl) or bare_metal (O3Core only)'
                 required: false
-                default: bare_metal
+                default: cachehier
                 type: choice
                 options:
                     - bare_metal
@@ -110,7 +110,7 @@ on:
                 type: boolean
 
 concurrency:
-    group: nova-ci-${{ inputs.nova_ref || 'main' }}-${{ inputs.testbench || 'bare_metal' }}-${{ inputs.bpu_mode || 'l2-tage' }}
+    group: nova-ci-${{ inputs.nova_ref || 'main' }}-${{ inputs.testbench || 'cachehier' }}-${{ inputs.bpu_mode || 'l2-tage' }}
     cancel-in-progress: true
 
 env:
@@ -850,7 +850,7 @@ jobs:
               env:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
-                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
+                  TB_MODE: ${{ inputs.testbench || 'cachehier' }}
                   BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
@@ -954,7 +954,7 @@ jobs:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
                   ACT4_COSIM: ${{ inputs.act4_cosim }}
-                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
+                  TB_MODE: ${{ inputs.testbench || 'cachehier' }}
                   BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
@@ -1062,7 +1062,7 @@ jobs:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
                   BENCH_COSIM: ${{ inputs.bench_cosim }}
-                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
+                  TB_MODE: ${{ inputs.testbench || 'cachehier' }}
                   BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
@@ -1180,7 +1180,7 @@ jobs:
               env:
                   SHARD_ID: ${{ matrix.shard }}
                   MAX_CYCLES: ${{ inputs.cosim_max_cycles || '400000' }}
-                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
+                  TB_MODE: ${{ inputs.testbench || 'cachehier' }}
                   BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
@@ -1270,7 +1270,7 @@ jobs:
             - name: Run block-level suites in one runner (4 parallel)
               working-directory: nova
               env:
-                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
+                  TB_MODE: ${{ inputs.testbench || 'cachehier' }}
                   BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
@@ -1340,7 +1340,7 @@ jobs:
                   ACT4_FILTER: ${{ inputs.act4_extensions || 'all' }}
                   ACT4_COSIM: ${{ inputs.act4_cosim }}
                   BENCH_COSIM: ${{ inputs.bench_cosim }}
-                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
+                  TB_MODE: ${{ inputs.testbench || 'cachehier' }}
                   BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
                   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
               run: |
@@ -1382,7 +1382,7 @@ jobs:
                   act4_filter = os.environ.get("ACT4_FILTER", "all")
                   act4_cosim = os.environ.get("ACT4_COSIM", "true").lower() == "true"
                   bench_cosim = os.environ.get("BENCH_COSIM", "false").lower() == "true"
-                  tb_mode = os.environ.get("TB_MODE", "bare_metal")
+                  tb_mode = os.environ.get("TB_MODE", "cachehier")
                   bpu_mode = os.environ.get("BPU_MODE", "l2-tage")
 
                   failures = 0
@@ -1642,7 +1642,7 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ github.token }}
                   NOVA_SHA: ${{ needs.nova-build.outputs.nova_sha }}
-                  TB_MODE: ${{ inputs.testbench || 'bare_metal' }}
+                  TB_MODE: ${{ inputs.testbench || 'cachehier' }}
                   BPU_MODE: ${{ inputs.bpu_mode || 'l2-tage' }}
               run: |
                   set -euo pipefail
