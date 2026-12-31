@@ -1,9 +1,9 @@
 # Nova CI Regression Report
 
-- **Nova SHA:** `01394d33ea63f0255ac944e5515c0ff9e11aec5b`
+- **Nova SHA:** `f8916595b2d9b85c3116ceba0b142db10ac97fbf`
 - **Testbench:** `cachehier`
 - **BPU mode:** `l2-tage`
-- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52749814321
+- **Run:** https://github.com/rain91508-cmd/pyo3-ci/actions/runs/52873148178
 - **Selected suites:** riscv-tests=`False`, ACT4=`True` (filter=`all`, cosim=`True`), benchmarks=`False` (cosim=`True`), random=`False` (uncached), block=`False`
 - **Job results:** build=`success`, riscv-tests=`skipped`, act4=`failure`, benchmarks=`skipped`, random=`skipped`, block=`skipped`
 
@@ -11,28 +11,28 @@
 
 | Shard | Status | Total | Failures |
 | :--- | :--- | ---: | ---: |
-| 1 | FAIL | 150 | 39 |
-| 2 | FAIL | 150 | 41 |
+| 1 | FAIL | 150 | 41 |
+| 2 | FAIL | 150 | 39 |
 | 3 | FAIL | 150 | 46 |
-| 4 | FAIL | 150 | 46 |
-| 5 | FAIL | 150 | 45 |
-| 6 | FAIL | 150 | 47 |
-| 7 | FAIL | 149 | 50 |
-| 8 | FAIL | 149 | 50 |
+| 4 | FAIL | 150 | 47 |
+| 5 | FAIL | 150 | 49 |
+| 6 | FAIL | 150 | 46 |
+| 7 | FAIL | 149 | 45 |
+| 8 | FAIL | 149 | 52 |
 | 9 | FAIL | 149 | 43 |
-| 10 | FAIL | 149 | 45 |
-| 11 | FAIL | 149 | 40 |
-| 12 | FAIL | 149 | 41 |
+| 10 | FAIL | 149 | 40 |
+| 11 | FAIL | 149 | 47 |
+| 12 | FAIL | 149 | 48 |
 | 13 | FAIL | 149 | 41 |
-| 14 | FAIL | 149 | 44 |
-| 15 | FAIL | 149 | 49 |
+| 14 | FAIL | 149 | 39 |
+| 15 | FAIL | 149 | 50 |
 | 16 | FAIL | 149 | 49 |
-| 17 | FAIL | 149 | 44 |
+| 17 | FAIL | 149 | 48 |
 | 18 | FAIL | 149 | 47 |
-| 19 | FAIL | 149 | 45 |
-| 20 | FAIL | 149 | 46 |
+| 19 | FAIL | 149 | 42 |
+| 20 | FAIL | 149 | 43 |
 
-**ACT4 ELF cases:** 2986 | **Failed:** 898
+**ACT4 ELF cases:** 2986 | **Failed:** 902
 
 ### ACT4 Per-Extension Summary
 
@@ -42,18 +42,18 @@
 | `F` | 84 | 83 | 1 |
 | `I` | 51 | 43 | 8 |
 | `M` | 13 | 13 | 0 |
-| `Sv` | 57 | 52 | 5 |
+| `Sv` | 57 | 51 | 6 |
 | `Svbare` | 3 | 3 | 0 |
-| `Vf32` | 101 | 95 | 6 |
-| `Vf64` | 66 | 60 | 6 |
-| `Vls16` | 310 | 139 | 171 |
-| `Vls32` | 310 | 102 | 208 |
-| `Vls64` | 310 | 108 | 202 |
-| `Vls8` | 310 | 147 | 163 |
-| `Vx16` | 218 | 205 | 13 |
-| `Vx32` | 220 | 198 | 22 |
-| `Vx64` | 177 | 145 | 32 |
-| `Vx8` | 216 | 208 | 8 |
+| `Vf32` | 101 | 96 | 5 |
+| `Vf64` | 66 | 62 | 4 |
+| `Vls16` | 310 | 136 | 174 |
+| `Vls32` | 310 | 97 | 213 |
+| `Vls64` | 310 | 107 | 203 |
+| `Vls8` | 310 | 142 | 168 |
+| `Vx16` | 218 | 203 | 15 |
+| `Vx32` | 220 | 207 | 13 |
+| `Vx64` | 177 | 156 | 21 |
+| `Vx8` | 216 | 197 | 19 |
 | `Zaamo` | 18 | 0 | 18 |
 | `Zalrsc` | 4 | 2 | 2 |
 | `Zba` | 8 | 8 | 0 |
@@ -73,7 +73,7 @@
 | `Zicbom` | 3 | 3 | 0 |
 | `Zicbop` | 3 | 3 | 0 |
 | `Zicboz` | 1 | 0 | 1 |
-| `Zicclsm` | 20 | 0 | 20 |
+| `Zicclsm` | 20 | 1 | 19 |
 | `Zicntr` | 2 | 2 | 0 |
 | `Zicond` | 2 | 2 | 0 |
 | `Zicsr` | 6 | 6 | 0 |
@@ -87,16 +87,17 @@
 | `Zksh` | 2 | 2 | 0 |
 | `Zmmul` | 5 | 5 | 0 |
 
-## Failed ACT4 ELFs (898)
+## Failed ACT4 ELFs (902)
 
 <details>
-<summary>898 failed ACT4 ELFs (click to expand)</summary>
+<summary>902 failed ACT4 ELFs (click to expand)</summary>
 
-- `priv/Sv/Sv_ExceptionsSm_sv39_medeleg_Smode-00.elf`
+- `priv/Sv/Sv_ExceptionsSm_sv39_medeleg_Umode-00.elf`
 - `priv/Sv/Sv_Zicbo_sv39_zicbom_exceptions_Smode-00.elf`
 - `priv/Sv/Sv_Zicbo_sv39_zicbom_exceptions_Umode-00.elf`
 - `priv/Sv/Sv_sv39_canonical_Smode-00.elf`
 - `priv/Sv/Sv_sv39_canonical_Umode-00.elf`
+- `priv/Sv/Sv_sv39_mstatus_mxr_Umode-00.elf`
 - `rv64i/D/D-fld-00.elf`
 - `rv64i/F/F-flw-00.elf`
 - `rv64i/I/I-lb-00.elf`
@@ -107,19 +108,16 @@
 - `rv64i/I/I-sd-00.elf`
 - `rv64i/I/I-sh-00.elf`
 - `rv64i/I/I-sw-00.elf`
-- `rv64i/Vf32/Vf32-vfcvt.f.xu.v-00.elf`
+- `rv64i/Vf32/Vf32-vfcvt.xu.f.v-00.elf`
+- `rv64i/Vf32/Vf32-vfrec7.v-00.elf`
 - `rv64i/Vf32/Vf32-vfredosum.vs-00.elf`
-- `rv64i/Vf32/Vf32-vfwcvt.f.f.v-00.elf`
-- `rv64i/Vf32/Vf32-vmfeq.vv-00.elf`
-- `rv64i/Vf32/Vf32-vmfle.vv-00.elf`
-- `rv64i/Vf32/Vf32-vmfne.vv-00.elf`
-- `rv64i/Vf64/Vf64-vfmv.v.f-00.elf`
+- `rv64i/Vf32/Vf32-vfrsqrt7.v-00.elf`
+- `rv64i/Vf32/Vf32-vfslide1up.vf-00.elf`
+- `rv64i/Vf64/Vf64-vfmadd.vf-00.elf`
+- `rv64i/Vf64/Vf64-vfnmacc.vf-00.elf`
 - `rv64i/Vf64/Vf64-vfredosum.vs-00.elf`
-- `rv64i/Vf64/Vf64-vmfeq.vv-00.elf`
-- `rv64i/Vf64/Vf64-vmfle.vf-00.elf`
-- `rv64i/Vf64/Vf64-vmflt.vv-00.elf`
-- `rv64i/Vf64/Vf64-vmfne.vv-00.elf`
-- `rv64i/Vls16/Vls16-vl8re32.v-00.elf`
+- `rv64i/Vf64/Vf64-vfsqrt.v-00.elf`
+- `rv64i/Vls16/Vls16-vloxseg4ei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vloxseg8ei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vloxseg8ei32.v-00.elf`
 - `rv64i/Vls16/Vls16-vloxseg8ei64.v-00.elf`
@@ -166,13 +164,18 @@
 - `rv64i/Vls16/Vls16-vlsseg8e32.v-00.elf`
 - `rv64i/Vls16/Vls16-vlsseg8e64.v-00.elf`
 - `rv64i/Vls16/Vls16-vlsseg8e8.v-00.elf`
+- `rv64i/Vls16/Vls16-vluxseg4ei32.v-00.elf`
 - `rv64i/Vls16/Vls16-vluxseg7ei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vluxseg8ei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vluxseg8ei32.v-00.elf`
 - `rv64i/Vls16/Vls16-vluxseg8ei64.v-00.elf`
 - `rv64i/Vls16/Vls16-vluxseg8ei8.v-00.elf`
-- `rv64i/Vls16/Vls16-vs2r.v-00.elf`
+- `rv64i/Vls16/Vls16-vs4r.v-00.elf`
+- `rv64i/Vls16/Vls16-vs8r.v-00.elf`
+- `rv64i/Vls16/Vls16-vse16.v-00.elf`
+- `rv64i/Vls16/Vls16-vse32.v-00.elf`
 - `rv64i/Vls16/Vls16-vse64.v-00.elf`
+- `rv64i/Vls16/Vls16-vse8.v-00.elf`
 - `rv64i/Vls16/Vls16-vsoxei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vsoxei32.v-00.elf`
 - `rv64i/Vls16/Vls16-vsoxei64.v-00.elf`
@@ -255,6 +258,7 @@
 - `rv64i/Vls16/Vls16-vssseg7e16.v-00.elf`
 - `rv64i/Vls16/Vls16-vssseg7e32.v-00.elf`
 - `rv64i/Vls16/Vls16-vssseg7e64.v-00.elf`
+- `rv64i/Vls16/Vls16-vssseg7e8.v-00.elf`
 - `rv64i/Vls16/Vls16-vssseg8e16.v-00.elf`
 - `rv64i/Vls16/Vls16-vssseg8e32.v-00.elf`
 - `rv64i/Vls16/Vls16-vssseg8e64.v-00.elf`
@@ -264,7 +268,6 @@
 - `rv64i/Vls16/Vls16-vsuxei8.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg2ei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg2ei32.v-00.elf`
-- `rv64i/Vls16/Vls16-vsuxseg2ei64.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg2ei8.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg3ei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg3ei32.v-00.elf`
@@ -280,17 +283,14 @@
 - `rv64i/Vls16/Vls16-vsuxseg5ei8.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg6ei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg6ei32.v-00.elf`
-- `rv64i/Vls16/Vls16-vsuxseg6ei64.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg6ei8.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg7ei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg7ei32.v-00.elf`
-- `rv64i/Vls16/Vls16-vsuxseg7ei64.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg7ei8.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg8ei16.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg8ei32.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg8ei64.v-00.elf`
 - `rv64i/Vls16/Vls16-vsuxseg8ei8.v-00.elf`
-- `rv64i/Vls32/Vls32-vlm.v-00.elf`
 - `rv64i/Vls32/Vls32-vloxseg3ei16.v-00.elf`
 - `rv64i/Vls32/Vls32-vloxseg3ei32.v-00.elf`
 - `rv64i/Vls32/Vls32-vloxseg3ei64.v-00.elf`
@@ -343,6 +343,7 @@
 - `rv64i/Vls32/Vls32-vlseg8e64ff.v-00.elf`
 - `rv64i/Vls32/Vls32-vlseg8e8.v-00.elf`
 - `rv64i/Vls32/Vls32-vlseg8e8ff.v-00.elf`
+- `rv64i/Vls32/Vls32-vlsseg2e8.v-00.elf`
 - `rv64i/Vls32/Vls32-vlsseg3e32.v-00.elf`
 - `rv64i/Vls32/Vls32-vlsseg3e64.v-00.elf`
 - `rv64i/Vls32/Vls32-vlsseg4e32.v-00.elf`
@@ -357,6 +358,8 @@
 - `rv64i/Vls32/Vls32-vlsseg8e32.v-00.elf`
 - `rv64i/Vls32/Vls32-vlsseg8e64.v-00.elf`
 - `rv64i/Vls32/Vls32-vlsseg8e8.v-00.elf`
+- `rv64i/Vls32/Vls32-vluxei32.v-00.elf`
+- `rv64i/Vls32/Vls32-vluxseg2ei32.v-00.elf`
 - `rv64i/Vls32/Vls32-vluxseg3ei16.v-00.elf`
 - `rv64i/Vls32/Vls32-vluxseg3ei32.v-00.elf`
 - `rv64i/Vls32/Vls32-vluxseg3ei64.v-00.elf`
@@ -381,8 +384,11 @@
 - `rv64i/Vls32/Vls32-vluxseg8ei32.v-00.elf`
 - `rv64i/Vls32/Vls32-vluxseg8ei64.v-00.elf`
 - `rv64i/Vls32/Vls32-vluxseg8ei8.v-00.elf`
-- `rv64i/Vls32/Vls32-vs2r.v-00.elf`
-- `rv64i/Vls32/Vls32-vsm.v-00.elf`
+- `rv64i/Vls32/Vls32-vs4r.v-00.elf`
+- `rv64i/Vls32/Vls32-vs8r.v-00.elf`
+- `rv64i/Vls32/Vls32-vse16.v-00.elf`
+- `rv64i/Vls32/Vls32-vse32.v-00.elf`
+- `rv64i/Vls32/Vls32-vse64.v-00.elf`
 - `rv64i/Vls32/Vls32-vsoxei16.v-00.elf`
 - `rv64i/Vls32/Vls32-vsoxei32.v-00.elf`
 - `rv64i/Vls32/Vls32-vsoxei64.v-00.elf`
@@ -420,18 +426,17 @@
 - `rv64i/Vls32/Vls32-vsseg2e16.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg2e32.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg2e64.v-00.elf`
-- `rv64i/Vls32/Vls32-vsseg2e8.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg3e16.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg3e32.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg3e64.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg4e16.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg4e32.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg4e64.v-00.elf`
+- `rv64i/Vls32/Vls32-vsseg4e8.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg5e16.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg5e32.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg5e64.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg5e8.v-00.elf`
-- `rv64i/Vls32/Vls32-vsseg6e16.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg6e32.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg6e64.v-00.elf`
 - `rv64i/Vls32/Vls32-vsseg7e16.v-00.elf`
@@ -463,6 +468,7 @@
 - `rv64i/Vls32/Vls32-vssseg7e16.v-00.elf`
 - `rv64i/Vls32/Vls32-vssseg7e32.v-00.elf`
 - `rv64i/Vls32/Vls32-vssseg7e64.v-00.elf`
+- `rv64i/Vls32/Vls32-vssseg7e8.v-00.elf`
 - `rv64i/Vls32/Vls32-vssseg8e16.v-00.elf`
 - `rv64i/Vls32/Vls32-vssseg8e32.v-00.elf`
 - `rv64i/Vls32/Vls32-vssseg8e64.v-00.elf`
@@ -564,6 +570,7 @@
 - `rv64i/Vls64/Vls64-vlsseg8e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vlsseg8e64.v-00.elf`
 - `rv64i/Vls64/Vls64-vlsseg8e8.v-00.elf`
+- `rv64i/Vls64/Vls64-vluxei16.v-00.elf`
 - `rv64i/Vls64/Vls64-vluxseg3ei16.v-00.elf`
 - `rv64i/Vls64/Vls64-vluxseg3ei32.v-00.elf`
 - `rv64i/Vls64/Vls64-vluxseg3ei64.v-00.elf`
@@ -588,7 +595,10 @@
 - `rv64i/Vls64/Vls64-vluxseg8ei32.v-00.elf`
 - `rv64i/Vls64/Vls64-vluxseg8ei64.v-00.elf`
 - `rv64i/Vls64/Vls64-vluxseg8ei8.v-00.elf`
-- `rv64i/Vls64/Vls64-vs2r.v-00.elf`
+- `rv64i/Vls64/Vls64-vs4r.v-00.elf`
+- `rv64i/Vls64/Vls64-vs8r.v-00.elf`
+- `rv64i/Vls64/Vls64-vse32.v-00.elf`
+- `rv64i/Vls64/Vls64-vse64.v-00.elf`
 - `rv64i/Vls64/Vls64-vsoxei16.v-00.elf`
 - `rv64i/Vls64/Vls64-vsoxei32.v-00.elf`
 - `rv64i/Vls64/Vls64-vsoxei64.v-00.elf`
@@ -624,10 +634,8 @@
 - `rv64i/Vls64/Vls64-vsse16.v-00.elf`
 - `rv64i/Vls64/Vls64-vsse32.v-00.elf`
 - `rv64i/Vls64/Vls64-vsse64.v-00.elf`
-- `rv64i/Vls64/Vls64-vsseg2e16.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg2e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg2e64.v-00.elf`
-- `rv64i/Vls64/Vls64-vsseg2e8.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg3e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg3e64.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg4e16.v-00.elf`
@@ -637,7 +645,6 @@
 - `rv64i/Vls64/Vls64-vsseg5e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg5e64.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg5e8.v-00.elf`
-- `rv64i/Vls64/Vls64-vsseg6e16.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg6e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg6e64.v-00.elf`
 - `rv64i/Vls64/Vls64-vsseg7e32.v-00.elf`
@@ -649,21 +656,21 @@
 - `rv64i/Vls64/Vls64-vssseg2e16.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg2e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg2e64.v-00.elf`
-- `rv64i/Vls64/Vls64-vssseg2e8.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg3e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg3e64.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg4e16.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg4e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg4e64.v-00.elf`
+- `rv64i/Vls64/Vls64-vssseg4e8.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg5e16.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg5e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg5e64.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg5e8.v-00.elf`
-- `rv64i/Vls64/Vls64-vssseg6e16.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg6e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg6e64.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg7e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg7e64.v-00.elf`
+- `rv64i/Vls64/Vls64-vssseg7e8.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg8e16.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg8e32.v-00.elf`
 - `rv64i/Vls64/Vls64-vssseg8e64.v-00.elf`
@@ -700,7 +707,9 @@
 - `rv64i/Vls64/Vls64-vsuxseg8ei32.v-00.elf`
 - `rv64i/Vls64/Vls64-vsuxseg8ei64.v-00.elf`
 - `rv64i/Vls64/Vls64-vsuxseg8ei8.v-00.elf`
-- `rv64i/Vls8/Vls8-vlm.v-00.elf`
+- `rv64i/Vls8/Vls8-vl2re16.v-00.elf`
+- `rv64i/Vls8/Vls8-vl4re32.v-00.elf`
+- `rv64i/Vls8/Vls8-vl4re64.v-00.elf`
 - `rv64i/Vls8/Vls8-vloxseg8ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vloxseg8ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vloxseg8ei64.v-00.elf`
@@ -748,19 +757,23 @@
 - `rv64i/Vls8/Vls8-vlsseg8e64.v-00.elf`
 - `rv64i/Vls8/Vls8-vlsseg8e8.v-00.elf`
 - `rv64i/Vls8/Vls8-vluxseg7ei16.v-00.elf`
+- `rv64i/Vls8/Vls8-vluxseg7ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vluxseg8ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vluxseg8ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vluxseg8ei64.v-00.elf`
 - `rv64i/Vls8/Vls8-vluxseg8ei8.v-00.elf`
-- `rv64i/Vls8/Vls8-vs2r.v-00.elf`
-- `rv64i/Vls8/Vls8-vsm.v-00.elf`
+- `rv64i/Vls8/Vls8-vs4r.v-00.elf`
+- `rv64i/Vls8/Vls8-vs8r.v-00.elf`
+- `rv64i/Vls8/Vls8-vse16.v-00.elf`
+- `rv64i/Vls8/Vls8-vse32.v-00.elf`
+- `rv64i/Vls8/Vls8-vse64.v-00.elf`
+- `rv64i/Vls8/Vls8-vse8.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxei64.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxei8.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg2ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg2ei32.v-00.elf`
-- `rv64i/Vls8/Vls8-vsoxseg2ei64.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg2ei8.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg3ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg3ei32.v-00.elf`
@@ -775,7 +788,7 @@
 - `rv64i/Vls8/Vls8-vsoxseg5ei64.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg5ei8.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg6ei16.v-00.elf`
-- `rv64i/Vls8/Vls8-vsoxseg6ei64.v-00.elf`
+- `rv64i/Vls8/Vls8-vsoxseg6ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg7ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg7ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vsoxseg7ei8.v-00.elf`
@@ -835,6 +848,7 @@
 - `rv64i/Vls8/Vls8-vssseg7e16.v-00.elf`
 - `rv64i/Vls8/Vls8-vssseg7e32.v-00.elf`
 - `rv64i/Vls8/Vls8-vssseg7e64.v-00.elf`
+- `rv64i/Vls8/Vls8-vssseg7e8.v-00.elf`
 - `rv64i/Vls8/Vls8-vssseg8e16.v-00.elf`
 - `rv64i/Vls8/Vls8-vssseg8e32.v-00.elf`
 - `rv64i/Vls8/Vls8-vssseg8e64.v-00.elf`
@@ -842,102 +856,93 @@
 - `rv64i/Vls8/Vls8-vsuxei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxei8.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg2ei16.v-00.elf`
-- `rv64i/Vls8/Vls8-vsuxseg2ei32.v-00.elf`
-- `rv64i/Vls8/Vls8-vsuxseg2ei64.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg2ei8.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg3ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg3ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg3ei8.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg4ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg4ei32.v-00.elf`
-- `rv64i/Vls8/Vls8-vsuxseg4ei64.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg4ei8.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg5ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg5ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg5ei64.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg5ei8.v-00.elf`
-- `rv64i/Vls8/Vls8-vsuxseg6ei64.v-00.elf`
+- `rv64i/Vls8/Vls8-vsuxseg6ei16.v-00.elf`
+- `rv64i/Vls8/Vls8-vsuxseg6ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg7ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg7ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg8ei16.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg8ei32.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg8ei64.v-00.elf`
 - `rv64i/Vls8/Vls8-vsuxseg8ei8.v-00.elf`
-- `rv64i/Vx16/Vx16-vadc.vxm-00.elf`
-- `rv64i/Vx16/Vx16-vdiv.vv-00.elf`
-- `rv64i/Vx16/Vx16-vmadc.vi-00.elf`
-- `rv64i/Vx16/Vx16-vmadc.vvm-00.elf`
-- `rv64i/Vx16/Vx16-vmsbf.m-00.elf`
-- `rv64i/Vx16/Vx16-vmsof.m-00.elf`
-- `rv64i/Vx16/Vx16-vmulh.vv-00.elf`
-- `rv64i/Vx16/Vx16-vmulhu.vv-00.elf`
-- `rv64i/Vx16/Vx16-vwadd.vv-00.elf`
-- `rv64i/Vx16/Vx16-vwaddu.vv-00.elf`
+- `rv64i/Vx16/Vx16-vmadc.vv-00.elf`
+- `rv64i/Vx16/Vx16-vmsgt.vx-00.elf`
+- `rv64i/Vx16/Vx16-vmsltu.vv-00.elf`
+- `rv64i/Vx16/Vx16-vmsltu.vx-00.elf`
+- `rv64i/Vx16/Vx16-vmulh.vx-00.elf`
+- `rv64i/Vx16/Vx16-vmxor.mm-00.elf`
+- `rv64i/Vx16/Vx16-vnsra.wv-00.elf`
+- `rv64i/Vx16/Vx16-vnsrl.wv-00.elf`
+- `rv64i/Vx16/Vx16-vwadd.wv-00.elf`
+- `rv64i/Vx16/Vx16-vwaddu.wv-00.elf`
+- `rv64i/Vx16/Vx16-vwmulsu.vv-00.elf`
+- `rv64i/Vx16/Vx16-vwredsum.vs-00.elf`
 - `rv64i/Vx16/Vx16-vwsub.wv-00.elf`
 - `rv64i/Vx16/Vx16-vwsubu.wv-00.elf`
-- `rv64i/Vx16/Vx16-vxor.vv-00.elf`
+- `rv64i/Vx16/Vx16-vwsubu.wx-00.elf`
 - `rv64i/Vx32/Vx32-vadd.vv-00.elf`
-- `rv64i/Vx32/Vx32-vasub.vx-01.elf`
-- `rv64i/Vx32/Vx32-vasubu.vx-01.elf`
-- `rv64i/Vx32/Vx32-vmadc.vi-00.elf`
-- `rv64i/Vx32/Vx32-vmsle.vi-00.elf`
-- `rv64i/Vx32/Vx32-vmsltu.vv-00.elf`
-- `rv64i/Vx32/Vx32-vmul.vv-00.elf`
-- `rv64i/Vx32/Vx32-vmulhsu.vv-00.elf`
-- `rv64i/Vx32/Vx32-vmulhu.vx-00.elf`
-- `rv64i/Vx32/Vx32-vnclip.wv-00.elf`
-- `rv64i/Vx32/Vx32-vnclipu.wv-00.elf`
-- `rv64i/Vx32/Vx32-vnsra.wi-00.elf`
-- `rv64i/Vx32/Vx32-vredmin.vs-00.elf`
-- `rv64i/Vx32/Vx32-vremu.vv-00.elf`
-- `rv64i/Vx32/Vx32-vrsub.vi-00.elf`
-- `rv64i/Vx32/Vx32-vslideup.vi-00.elf`
-- `rv64i/Vx32/Vx32-vsmul.vx-01.elf`
-- `rv64i/Vx32/Vx32-vsra.vx-00.elf`
-- `rv64i/Vx32/Vx32-vssra.vx-01.elf`
-- `rv64i/Vx32/Vx32-vssrl.vx-01.elf`
-- `rv64i/Vx32/Vx32-vsub.vv-00.elf`
-- `rv64i/Vx32/Vx32-vzext.vf4-00.elf`
-- `rv64i/Vx64/Vx64-vadc.vim-00.elf`
-- `rv64i/Vx64/Vx64-vadd.vv-00.elf`
+- `rv64i/Vx32/Vx32-vmnand.mm-00.elf`
+- `rv64i/Vx32/Vx32-vmnor.mm-00.elf`
+- `rv64i/Vx32/Vx32-vmsbc.vv-00.elf`
+- `rv64i/Vx32/Vx32-vmv4r.v-00.elf`
+- `rv64i/Vx32/Vx32-vredminu.vs-00.elf`
+- `rv64i/Vx32/Vx32-vredsum.vs-00.elf`
+- `rv64i/Vx32/Vx32-vredxor.vs-00.elf`
+- `rv64i/Vx32/Vx32-vsaddu.vv-00.elf`
+- `rv64i/Vx32/Vx32-vsrl.vi-00.elf`
+- `rv64i/Vx32/Vx32-vssrl.vv-00.elf`
+- `rv64i/Vx32/Vx32-vwsubu.wv-00.elf`
+- `rv64i/Vx32/Vx32-vzext.vf2-00.elf`
+- `rv64i/Vx64/Vx64-vaadd.vx-01.elf`
+- `rv64i/Vx64/Vx64-vadc.vvm-00.elf`
 - `rv64i/Vx64/Vx64-vand.vv-00.elf`
-- `rv64i/Vx64/Vx64-vdivu.vv-00.elf`
-- `rv64i/Vx64/Vx64-vmacc.vv-00.elf`
-- `rv64i/Vx64/Vx64-vmadc.vi-00.elf`
+- `rv64i/Vx64/Vx64-vasub.vx-01.elf`
+- `rv64i/Vx64/Vx64-vcompress.vm-00.elf`
 - `rv64i/Vx64/Vx64-vmadd.vv-00.elf`
 - `rv64i/Vx64/Vx64-vmax.vv-00.elf`
-- `rv64i/Vx64/Vx64-vmaxu.vv-00.elf`
-- `rv64i/Vx64/Vx64-vmin.vv-00.elf`
-- `rv64i/Vx64/Vx64-vminu.vv-00.elf`
+- `rv64i/Vx64/Vx64-vmerge.vvm-00.elf`
 - `rv64i/Vx64/Vx64-vmsbc.vvm-00.elf`
-- `rv64i/Vx64/Vx64-vmseq.vi-00.elf`
 - `rv64i/Vx64/Vx64-vmsgt.vi-00.elf`
 - `rv64i/Vx64/Vx64-vmsgtu.vi-00.elf`
-- `rv64i/Vx64/Vx64-vmsle.vi-00.elf`
-- `rv64i/Vx64/Vx64-vmsleu.vi-00.elf`
-- `rv64i/Vx64/Vx64-vmsne.vi-00.elf`
-- `rv64i/Vx64/Vx64-vmsof.m-00.elf`
-- `rv64i/Vx64/Vx64-vmul.vv-00.elf`
-- `rv64i/Vx64/Vx64-vmulh.vv-00.elf`
 - `rv64i/Vx64/Vx64-vmulhu.vv-00.elf`
-- `rv64i/Vx64/Vx64-vmv.v.i-00.elf`
-- `rv64i/Vx64/Vx64-vmv1r.v-00.elf`
-- `rv64i/Vx64/Vx64-vredminu.vs-00.elf`
+- `rv64i/Vx64/Vx64-vredand.vs-00.elf`
+- `rv64i/Vx64/Vx64-vredmin.vs-00.elf`
 - `rv64i/Vx64/Vx64-vredor.vs-00.elf`
 - `rv64i/Vx64/Vx64-vredsum.vs-00.elf`
-- `rv64i/Vx64/Vx64-vrem.vv-00.elf`
-- `rv64i/Vx64/Vx64-vremu.vv-00.elf`
-- `rv64i/Vx64/Vx64-vsra.vv-00.elf`
-- `rv64i/Vx64/Vx64-vsub.vv-00.elf`
+- `rv64i/Vx64/Vx64-vredxor.vs-00.elf`
+- `rv64i/Vx64/Vx64-vslidedown.vi-00.elf`
+- `rv64i/Vx64/Vx64-vslidedown.vx-00.elf`
+- `rv64i/Vx64/Vx64-vsll.vv-00.elf`
 - `rv64i/Vx64/Vx64-vxor.vv-00.elf`
-- `rv64i/Vx8/Vx8-vmadc.vi-00.elf`
-- `rv64i/Vx8/Vx8-vmadc.vvm-00.elf`
-- `rv64i/Vx8/Vx8-vmadc.vx-00.elf`
-- `rv64i/Vx8/Vx8-vmnor.mm-00.elf`
-- `rv64i/Vx8/Vx8-vmsbc.vxm-00.elf`
-- `rv64i/Vx8/Vx8-vmv.s.x-00.elf`
-- `rv64i/Vx8/Vx8-vrem.vv-00.elf`
-- `rv64i/Vx8/Vx8-vssra.vv-00.elf`
+- `rv64i/Vx8/Vx8-vadd.vx-00.elf`
+- `rv64i/Vx8/Vx8-vand.vx-00.elf`
+- `rv64i/Vx8/Vx8-vdivu.vx-00.elf`
+- `rv64i/Vx8/Vx8-viota.m-00.elf`
+- `rv64i/Vx8/Vx8-vmacc.vx-00.elf`
+- `rv64i/Vx8/Vx8-vmand.mm-00.elf`
+- `rv64i/Vx8/Vx8-vmaxu.vx-00.elf`
+- `rv64i/Vx8/Vx8-vmorn.mm-00.elf`
+- `rv64i/Vx8/Vx8-vmsbc.vx-00.elf`
+- `rv64i/Vx8/Vx8-vmsle.vi-00.elf`
+- `rv64i/Vx8/Vx8-vmsltu.vv-00.elf`
+- `rv64i/Vx8/Vx8-vmul.vx-00.elf`
+- `rv64i/Vx8/Vx8-vnmsub.vx-00.elf`
+- `rv64i/Vx8/Vx8-vor.vx-00.elf`
+- `rv64i/Vx8/Vx8-vrem.vx-00.elf`
+- `rv64i/Vx8/Vx8-vslide1down.vx-00.elf`
+- `rv64i/Vx8/Vx8-vsll.vx-00.elf`
+- `rv64i/Vx8/Vx8-vsub.vx-00.elf`
+- `rv64i/Vx8/Vx8-vxor.vx-00.elf`
 - `rv64i/Zaamo/Zaamo-amoadd.d-00.elf`
 - `rv64i/Zaamo/Zaamo-amoadd.w-00.elf`
 - `rv64i/Zaamo/Zaamo-amoand.d-00.elf`
@@ -983,7 +988,6 @@
 - `rv64i/Zicclsm/ZicclsmF-flw-00.elf`
 - `rv64i/Zicclsm/ZicclsmF-fsw-00.elf`
 - `rv64i/Zicclsm/ZicclsmZca-c.ld-00.elf`
-- `rv64i/Zicclsm/ZicclsmZca-c.ldsp-00.elf`
 - `rv64i/Zicclsm/ZicclsmZca-c.lw-00.elf`
 - `rv64i/Zicclsm/ZicclsmZca-c.lwsp-00.elf`
 - `rv64i/Zicclsm/ZicclsmZca-c.sd-00.elf`
